@@ -1,6 +1,6 @@
 # PlotBack Lab | Codex Cloud handoff
 
-12 December 2026 · 0.2.0 · Offline lab library and experimental camera timing
+12 December 2026 · 0.3.0 · Experiments and Data Lab demo. Suhas confirmed an app and video deadline of 15 December. See docs/review/CHECKLIST.md.
 
 Use section 00 of the master for the current status. Suhas requested tested app changes on private GitHub `main`. Follow README.md for Linux builds and USB installation. The original M0 instructions below describe the initial setup.
 

@@ -70,7 +70,7 @@ fun Action(text: String, primary: Boolean = true, enabled: Boolean = true, onCli
 }
 
 @Composable
-fun Option(text: String, chosen: Boolean, onClick: () -> Unit) {
+fun Option(text: String, chosen: Boolean, spoken: String? = null, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     OutlinedButton(onClick, Modifier.fillMaxWidth().heightIn(min = 52.dp).semantics {
         selected = chosen
@@ -81,7 +81,8 @@ fun Option(text: String, chosen: Boolean, onClick: () -> Unit) {
             containerColor = if (chosen) Mint.copy(alpha = .12f) else Color.Transparent,
             contentColor = if (chosen) Mint else Color.White
         )) {
-        Text(text, Modifier.weight(1f), fontSize = 18.sp)
+        val label = if (spoken == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = spoken }
+        Text(text, Modifier.weight(1f).then(label), fontSize = 18.sp)
         if (chosen) Text("✓", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
     }
 }

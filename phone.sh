@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if (( $# > 1 )) || [[ ${1:-} != "" && ${1:-} != --build-only && ${1:-} != --copy ]]; then
-    echo "Usage: ./phone.sh [--build-only | --copy]" >&2
+if (( $# > 1 )) || [[ ${1:-} != "" && ${1:-} != --build-only && ${1:-} != --copy && ${1:-} != --video ]]; then
+    echo "Usage: ./phone.sh [--build-only | --copy | --video]" >&2
     exit 2
 fi
 
@@ -65,10 +65,29 @@ if ! sdk_ready; then
 fi
 export ANDROID_HOME="$sdk"
 export ANDROID_SDK_ROOT="$sdk"
+if [[ ${1:-} == --video ]]; then
+    for tool in ffmpeg python3 inkscape; do
+        if ! command -v "$tool" >/dev/null; then
+            echo "Missing $tool. Video rendering needs Python 3, Inkscape, Open Sans and FFmpeg with flite and libx264." >&2
+            exit 1
+        fi
+    done
+    filters=$(ffmpeg -hide_banner -filters 2>&1)
+    if [[ $filters != *" flite "* ]]; then
+        echo "FFmpeg needs the flite speech filter for narration." >&2
+        exit 1
+    fi
+    mkdir -p "$scratch/frames"
+    ./gradlew :app:testDebugUnitTest -PdemoFrames="$(realpath "$scratch/frames")" --tests org.plotback.lab.RenderTest
+    python3 tools/demo/render.py "$scratch"
+    exit 0
+fi
+
 ./gradlew :app:assembleDebug
 apk=app/build/outputs/apk/debug/app-debug.apk
 "$sdk/build-tools/36.0.0/apksigner" verify "$apk"
 echo "Verified $apk"
+sha256sum "$apk"
 if [[ ${1:-} == --build-only ]]; then
     exit 0
 fi

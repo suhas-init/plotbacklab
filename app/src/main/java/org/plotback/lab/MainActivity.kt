@@ -67,6 +67,18 @@ fun Lab(model: LabModel, audio: Feedback) {
     val context = LocalContext.current
     val holder = rememberSaveableStateHolder()
     val lesson = model.lesson
+    val pane = when (page) {
+        LabPage.SIM -> "Pendulum simulation. " + lesson.stage.name.lowercase()
+        LabPage.DATA -> when (model.rain.stage) {
+            RainStage.TABLE -> "Data Lab. Rainfall table"
+            RainStage.PLOT -> "Plot rainfall for ${rainfall[model.rain.selected].month}"
+            RainStage.QUESTION -> "Rainfall question"
+            RainStage.LOCKED -> "Answer locked"
+            RainStage.RESULT -> "Check your answer"
+        }
+        else -> page.title
+    }
+    val parent = if (page in experiments) LabPage.EXPERIMENTS else LabPage.HOME
     fun open(destination: LabPage) {
         model.pause()
         audio.stop()
@@ -93,22 +105,22 @@ fun Lab(model: LabModel, audio: Feedback) {
     }
     BackHandler(page != LabPage.HOME) {
         if (page != LabPage.SIM) {
-            open(LabPage.HOME)
+            open(parent)
             return@BackHandler
         }
         when (lesson.stage) {
             Stage.CONFIRM -> model.update(lesson.copy(stage = Stage.PREDICT))
             Stage.PREDICT -> model.update(lesson.copy(stage = Stage.GRAPH, choice = null))
-            else -> open(LabPage.HOME)
+            else -> open(parent)
         }
     }
 
-    LaunchedEffect(page, lesson.stage, lesson.selected) {
+    LaunchedEffect(page, lesson.stage, lesson.selected, model.rain.stage, model.rain.selected) {
         scroll.scrollTo(0)
         audio.stop()
     }
     LaunchedEffect(lesson.run.status, lesson.run.periods.size) {
-        if (page == LabPage.SIM && lesson.stage == Stage.MEASURE && model.announceCycles && audio.available) {
+        if (page == LabPage.SIM && lesson.stage == Stage.MEASURE && model.announceCycles && audio.available && !audio.touchExploration) {
             when (lesson.run.status) {
                 Status.RUNNING -> audio.read(if (lesson.run.periods.isEmpty()) "Simulation started" else
                     "${lesson.run.periods.size}")
@@ -124,7 +136,7 @@ fun Lab(model: LabModel, audio: Feedback) {
             Box(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 600.dp).fillMaxWidth().verticalScroll(scroll)
                     .padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 32.dp)
-                    .semantics { paneTitle = if (page == LabPage.SIM) lesson.stage.name.lowercase().replaceFirstChar { it.uppercase() } else page.title },
+                    .semantics { paneTitle = pane },
                     verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (page == LabPage.HOME) {
@@ -132,8 +144,8 @@ fun Lab(model: LabModel, audio: Feedback) {
                             Spacer(Modifier.width(10.dp))
                             Text("PlotBack Lab", Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 19.sp)
                         } else {
-                            TextButton({ open(LabPage.HOME) }, Modifier.weight(1f)) {
-                                Text("All labs", fontSize = 17.sp)
+                            TextButton({ open(parent) }, Modifier.weight(1f)) {
+                                Text(if (parent == LabPage.HOME) "Home" else "All labs", fontSize = 17.sp)
                             }
                         }
                         TextButton({
@@ -154,7 +166,9 @@ fun Lab(model: LabModel, audio: Feedback) {
                         TextButton({
                             val message = when (page) {
                                 LabPage.SIM -> lesson.summary()
-                                LabPage.HOME -> LabPage.entries.drop(1).joinToString(". ") { it.title }
+                                LabPage.HOME -> page.description
+                                LabPage.EXPERIMENTS -> experiments.joinToString(". ") { it.title + ". " + it.description }
+                                LabPage.DATA -> model.rain.instructions()
                                 LabPage.LIGHT, LabPage.TILT -> sensorInstructions(page)
                                 LabPage.READER, LabPage.CAMERA -> cameraInstructions(page)
                                 LabPage.SOUND -> "Play a frequency, then try a pair of tones. Decide if the second sounds higher, lower or the same."
@@ -169,7 +183,9 @@ fun Lab(model: LabModel, audio: Feedback) {
                         Text(it, color = Gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     when (page) {
-                        LabPage.HOME -> Library(model, ::open)
+                        LabPage.HOME -> StartScreen(model, audio, ::open)
+                        LabPage.EXPERIMENTS -> Library(model, ::open)
+                        LabPage.DATA -> holder.SaveableStateProvider("rainfall") { DataLab(model, audio) }
                         LabPage.LIGHT -> SensorLab(page, model.light, audio, model.touchCues, settings)
                         LabPage.TILT -> SensorLab(page, model.tilt, audio, model.touchCues, settings)
                         LabPage.SOUND -> PitchLab(audio)
@@ -205,7 +221,7 @@ fun Lab(model: LabModel, audio: Feedback) {
                             else "Offline English voice unavailable. You can use TalkBack.")
                         Action("Test voice", false) { audio.read("Welcome to PlotBack Lab. This is your reading speed.") }
                         audio.error?.let { Body(it, Gold) }
-                        Body("With TalkBack on, leave spoken counts off to avoid overlapping voices.")
+                        Body("Automatic counts stay silent during touch exploration. Use Listen for spoken instructions.")
                     }
                 }, confirmButton = { TextButton({ settings = false }) { Text("Done") } })
         }

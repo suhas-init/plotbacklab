@@ -17,6 +17,17 @@ class InstrumentsTest {
         assertNull(inclination(Double.NaN, 0.0, 9.8))
     }
 
+    @Test fun graphAudioOrdersByMonthAndScalesByRainfall() {
+        val tones = graphFrequencies(listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0)))
+        assertEquals(330.0, tones.first(), .001)
+        assertEquals(660.0, tones[1], .001)
+        assertTrue(tones.last() in 518.0..519.0)
+        val samples = toneSamples(tones)
+        assertEquals(36000, samples.size)
+        assertTrue(samples.any { it > 0 })
+        assertTrue(samples.takeLast(2400).all { it.toInt() == 0 })
+    }
+
     @Test fun comparesValuesRelativeToFirstReading() {
         assertTrue(difference(80.0, 55.0, "lux").startsWith("25.00 lux lower"))
         assertTrue(difference(10.0, 12.0, "degrees").startsWith("2.00 degrees higher"))
@@ -47,15 +58,15 @@ class InstrumentsTest {
         assertNull(locate(0).target)
     }
 
-    private fun calibrated(): MotionTrial {
-        val trial = MotionTrial()
+    private fun calibrated(goal: Int = 10): MotionTrial {
+        val trial = MotionTrial(goal)
         repeat(40) { trial.frame(it * 20_000_000L, Detection(Target(.5, .5, 30))) }
         assertTrue(trial.start().running)
         return trial
     }
 
     @Test fun threeFullSwingsFromSamples() {
-        val trial = calibrated()
+        val trial = calibrated(3)
         var result = Tracking()
         repeat(410) { index ->
             val x = .5 + .12 * sin(index * 2 * PI / 70)
@@ -75,6 +86,24 @@ class InstrumentsTest {
         }
         assertTrue(result.interrupted)
         assertTrue(result.periods.isEmpty())
+    }
+
+    @Test fun obstructedFourthSwingDoesNotEnterFreshTen() {
+        fun frame(take: MotionTrial, i: Int) = take.frame((40+i) * 20_000_000L,
+            Detection(Target(.5 + .12 * sin(i * 2 * PI / 70), .5, 30)))
+        val first = calibrated()
+        var i = 0
+        while (i < 500 && frame(first, i++).periods.size < 4) Unit
+        val interrupted = first.frame((40+i) * 20_000_000L, Detection(issue = "Blocked"))
+        assertTrue(interrupted.interrupted)
+        assertEquals(4, interrupted.periods.size)
+        assertEquals(interrupted, frame(first, i + 1))
+        val fresh = calibrated()
+        var result = Tracking()
+        repeat(900) { result = frame(fresh, it) }
+        assertEquals(10, result.periods.size)
+        assertEquals(14.0, result.periods.sum(), .001)
+        assertFalse(result.running)
     }
 
     @Test fun lostViewAndTimestampGapsSealTheTake() {

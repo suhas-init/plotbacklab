@@ -13,8 +13,8 @@ android {
         applicationId = "org.plotback.lab"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     buildFeatures { compose = true }
     compileOptions {
@@ -50,4 +50,13 @@ tasks.withType<Test>().configureEach {
         System.getProperty(key)?.let { systemProperty(key, it) }
     }
     systemProperty("user.home", gradle.gradleUserHomeDir.resolve("android-test-home").absolutePath)
+}
+
+// Demo frames are opt-in test output. The renderer is never packaged with the app.
+providers.gradleProperty("demoFrames").orNull?.let { folder ->
+    android.sourceSets.getByName("test").java.srcDir("../tools/demo")
+    tasks.withType<Test>().configureEach {
+        systemProperty("demoFrames", folder)
+        outputs.upToDateWhen { false }
+    }
 }

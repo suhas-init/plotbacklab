@@ -19,7 +19,9 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.*
 
 enum class LabPage(val title: String, val source: String, val description: String, val accent: Color) {
-    HOME("Explore", "OFFLINE", "Choose an activity. Each has spoken instructions and accessible controls.", Mint),
+    HOME("Choose a lab", "OFFLINE", "Choose Experiments for practice or live readings. Choose Data Lab to plot a rainfall table. No camera needed for practice or Data Lab.", Mint),
+    EXPERIMENTS("Experiments", "SCIENCE", "Start with a simulated pendulum or use your camera and sensors.", Mint),
+    DATA("Data Lab", "EXAMPLE DATA", "Plot a rainfall table and check your answer. No equipment needed.", Lilac),
     READER("Print reader", "CAMERA", "Read a worksheet aloud, one line at a time.", Lilac),
     LIGHT("Light lab", "LIVE SENSOR", "Compare light and shade with your phone.", Gold),
     TILT("Angle lab", "LIVE SENSOR", "Feel the incline and measure it in degrees.", Mint),
@@ -30,9 +32,9 @@ enum class LabPage(val title: String, val source: String, val description: Strin
 
 @Composable
 fun Library(model: LabModel, open: (LabPage) -> Unit) {
-    Display("Explore")
-    Body("Choose a tool or try a science experiment.")
-    LabPage.entries.filter { it != LabPage.HOME }.forEach { page ->
+    Display("Experiments")
+    Body("Try practice without equipment, or choose a live tool.")
+    experiments.forEach { page ->
         val resume = page == LabPage.SIM && model.lesson.stage != org.plotback.lab.domain.Stage.INTRO
         Surface(
             onClick = { open(page) },
@@ -45,7 +47,7 @@ fun Library(model: LabModel, open: (LabPage) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 LabIcon(page)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(page.source, color = page.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(if (page == LabPage.SIM) "PRACTICE  ·  SIMULATION" else page.source, color = page.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text(page.title, fontSize = 23.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
                     Text(if (resume) "Continue your session" else page.description, fontSize = 16.sp,
                         lineHeight = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -95,7 +97,58 @@ private fun LabIcon(page: LabPage) {
                 line(p(29,10), p(29,17))
                 line(p(29,41), p(29,48))
             }
-            LabPage.HOME -> Unit
+            else -> Unit
         }
     }
+}
+
+val experiments = listOf(LabPage.SIM, LabPage.CAMERA, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.READER)
+
+@Composable
+fun StartScreen(model: LabModel, audio: Feedback, open: (LabPage) -> Unit) {
+    Display("Choose a lab")
+    for (page in listOf(LabPage.EXPERIMENTS, LabPage.DATA)) {
+        val science = page == LabPage.EXPERIMENTS
+        val ink = page.accent
+        val resume = if (science) model.lesson.stage != org.plotback.lab.domain.Stage.INTRO
+            else model.rain.points.isNotEmpty()
+        Surface(
+            onClick = { open(page) },
+            modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = androidx.compose.foundation.BorderStroke(1.dp, ink.copy(alpha = if (model.highContrast) 1f else .5f))
+        ) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (science) "SCIENCE" else "GEOGRAPHY", color = ink,
+                        fontSize = 14.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Canvas(Modifier.size(92.dp, 36.dp)) {
+                        val u = size.width / 92f
+                        fun p(x: Int, y: Int) = Offset(x*u, y*u)
+                        if (science) {
+                            drawLine(ink,p(36,2),p(56,2),2*u,StrokeCap.Round)
+                            drawArc(ink.copy(alpha=.6f), 40f,100f,false,p(14,-30),Size(64*u,64*u),style=Stroke(2*u))
+                            for (x in listOf(22,46,70)) drawCircle(ink.copy(alpha=.45f),3*u,p(x, if(x==46) 34 else 23))
+                            drawLine(ink,p(46,2),p(70,23),2*u)
+                            drawCircle(Gold,6*u,p(70,23))
+                        } else {
+                            listOf(10,22,14,28,18,12,26).forEachIndexed { i, h ->
+                                drawLine(if (i==3) Gold else ink, p(10+13*i,33),p(10+13*i,33-h),6*u,StrokeCap.Round)
+                            }
+                        }
+                    }
+                }
+                Text(page.title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
+                Body(page.description)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (resume) "Continue" else if (science) "Choose an experiment" else "Start lesson",
+                        Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Text("→", Modifier.clearAndSetSemantics {}, fontSize = 23.sp, color = ink)
+                }
+            }
+        }
+    }
+    Body(if (audio.available) "Offline English voice detected. Use Access to test it."
+        else "App voice unavailable or starting. TalkBack can read the controls and point lists.")
 }

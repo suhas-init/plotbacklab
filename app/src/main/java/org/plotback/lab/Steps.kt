@@ -83,12 +83,18 @@ fun Measure(model: LabModel) {
         Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color = if (run.status == Status.PAUSED) Gold else Color.White, fontSize = 18.sp)
     }
-    when (run.status) {
-        Status.READY -> Action("Start simulation", onClick = model::play)
-        Status.RUNNING -> Action("Pause simulation", onClick = model::pause)
-        Status.PAUSED -> Action(if (state.timed) "Restart ten swings" else "Resume practice", onClick = model::play)
-        Status.COMPLETE -> Action(if (state.timed) "Continue" else "Plot a point") {
-            model.update(state.completeRun())
+    val action = when (run.status) {
+        Status.READY -> "Start simulation"
+        Status.RUNNING -> "Pause simulation"
+        Status.PAUSED -> if (state.timed) "Restart ten swings" else "Resume practice"
+        Status.COMPLETE -> if (state.timed) "Continue" else "Plot a point"
+    }
+    // Keep the same semantics node across pause and resume.
+    Action(action) {
+        when (run.status) {
+            Status.READY, Status.PAUSED -> model.play()
+            Status.RUNNING -> model.pause()
+            Status.COMPLETE -> model.update(state.completeRun())
         }
     }
     if (!state.timed && run.status == Status.RUNNING) Body("Try a pause. Completed swings will stay in your record.")
@@ -150,19 +156,22 @@ fun Plot(model: LabModel, audio: Feedback) {
     }
 }
 
-private fun coordinate(value: String): Double? {
+internal fun coordinate(value: String): Double? {
     if (!value.trim().matches(Regex("""[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)"""))) return null
     return value.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() }
 }
 
 @Composable
-private fun CoordinateField(label: String, text: String, update: (String) -> Unit) {
-    val error = text.isNotEmpty() && coordinate(text) == null
+internal fun CoordinateField(
+    label: String, text: String, hint: String = "Enter one decimal number.",
+    invalid: Boolean = coordinate(text) == null, update: (String) -> Unit
+) {
+    val error = text.isNotEmpty() && invalid
     OutlinedTextField(value = text, onValueChange = { if (it.length <= 16) update(it) },
         modifier = Modifier.fillMaxWidth(), singleLine = true, isError = error,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         label = { Text(label) },
-        supportingText = if (error) ({ Text("Enter one decimal number.") }) else null)
+        supportingText = if (error) ({ Text(hint) }) else null)
 }
 
 @Composable

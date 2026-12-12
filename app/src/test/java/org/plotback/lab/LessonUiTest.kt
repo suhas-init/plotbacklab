@@ -42,6 +42,7 @@ class LessonUiTest {
         org.robolectric.RuntimeEnvironment.setFontScale(2f)
         ui.activityRule.scenario.recreate()
         org.junit.Assert.assertEquals(2f, ui.activity.resources.configuration.fontScale, 0f)
+        click("Experiments")
         click("Pendulum lab")
         ui.onNodeWithText("SIMULATION").performScrollTo().assertIsDisplayed()
         ui.onNodeWithContentDescription("Accessibility settings").performScrollTo().performClick()
@@ -61,6 +62,7 @@ class LessonUiTest {
                 sensors.sendSensorEventToListeners(event, light)
             }
         }
+        click("Experiments")
         click("Light lab")
         ui.onNodeWithText("Save reading 1").assertIsNotEnabled()
         emit(100f)
@@ -92,6 +94,7 @@ class LessonUiTest {
                 sensors.sendSensorEventToListeners(event, gravity)
             }
         }
+        click("Experiments")
         click("Angle lab")
         emit(0f, 9.81f)
         repeat(4) { emit(9.81f, 0f) }
@@ -106,6 +109,7 @@ class LessonUiTest {
     }
 
     @Test fun libraryAndPitchChallenge() {
+        click("Experiments")
         click("Pitch lab")
         click("Higher frequency")
         ui.onNodeWithText("660 hertz").assertExists()
@@ -146,7 +150,61 @@ class LessonUiTest {
         }
     }
 
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    fun narrowRainfallAndVoiceFallback() {
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        ui.activityRule.scenario.recreate()
+        click("Data Lab")
+        click("Read table")
+        ui.onNodeWithText("Offline English speech unavailable.", substring = true).assertExists()
+        click("Start plotting")
+        ui.onNode(hasSetTextAction()).performTextInput("45")
+        click("Save point")
+        ui.onNodeWithText("Plot July").performScrollTo().assertIsDisplayed()
+        click("Home")
+        click("Data Lab")
+        ui.onNodeWithContentDescription("Edit Point 1 of 3. June, 45 millimetres.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun rainGraphUndoAndExplicitReveal() {
+        click("Data Lab")
+        click("Start plotting")
+        fun type(value: String) = ui.onNode(hasSetTextAction()).performTextReplacement(value)
+        type("2.5")
+        ui.onNodeWithText("Save point").assertIsNotEnabled()
+        for ((month, value) in listOf("June" to "45", "July" to "80", "August" to "65")) {
+            if (month != "June") click("Plot $month")
+            type(value)
+            click("Save point")
+        }
+        ui.onNodeWithContentDescription("Edit Point 2 of 3. July, 80 millimetres.").performScrollTo().performClick()
+        val editorId = ui.onNode(hasSetTextAction()).fetchSemanticsNode().id
+        type("8")
+        click("Save changes")
+        org.junit.Assert.assertEquals(editorId, ui.onNode(hasSetTextAction()).fetchSemanticsNode().id)
+        ui.onNodeWithText("Saved. Point 2 of 3. July, 8 millimetres.").assertExists()
+        click("Undo last save")
+        ui.onNodeWithText("Saved. Point 2 of 3. July, 80 millimetres.").assertExists()
+        click("Answer question")
+        ui.onNodeWithText("Lock answer").assertIsNotEnabled()
+        ui.onNodeWithText("July", useUnmergedTree = false).performScrollTo().performClick()
+        click("June")
+        click("Lock answer")
+        click("Home")
+        click("Data Lab")
+        ui.onNodeWithText("has the highest", substring = true).assertDoesNotExist()
+        ui.onNodeWithContentDescription("has the highest", substring = true).assertDoesNotExist()
+        click("Reveal solution")
+        ui.onNodeWithText("July has the highest", substring = true).assertExists()
+        ui.onNodeWithText("June").assertExists()
+        click("Clear lesson")
+        ui.onNodeWithText("Clear").performClick()
+        ui.onNodeWithText("Start plotting").assertExists()
+    }
+
     @Test fun cameraAccessIsOptional() {
+        click("Experiments")
         for (lab in listOf("Motion tracker", "Print reader")) {
             click(lab)
             ui.onNodeWithText("Allow camera").assertExists()
@@ -160,6 +218,7 @@ class LessonUiTest {
     }
 
     @Test fun practiceThroughChallenge() {
+        click("Experiments")
         click("Pendulum lab")
         ui.onNodeWithText("SIMULATION").assertIsDisplayed()
         click("It takes longer")
@@ -168,7 +227,9 @@ class LessonUiTest {
             click("Start simulation")
             if (i == 0) {
                 shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
+                val control = ui.onNodeWithText("Pause simulation").fetchSemanticsNode().id
                 click("Pause simulation")
+                org.junit.Assert.assertEquals(control, ui.onNodeWithText("Resume practice").fetchSemanticsNode().id)
                 ui.onNodeWithText("Paused.", substring = true).assertExists()
                 click("Resume practice")
             }

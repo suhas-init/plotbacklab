@@ -15,6 +15,7 @@ class LabModel : ViewModel() {
     var page by mutableStateOf(LabPage.HOME)
     var slowSpeech by mutableStateOf(false)
     var touchCues by mutableStateOf(false)
+    var rain by mutableStateOf(RainLesson())
     val light = SensorNotebook()
     val tilt = SensorNotebook()
 

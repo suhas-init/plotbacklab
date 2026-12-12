@@ -15,6 +15,8 @@ import kotlin.math.sin
 
 /** Only speak through installed English voices that advertise offline synthesis. */
 class Feedback(context: Context) {
+    private val accessibility = context.getSystemService(android.view.accessibility.AccessibilityManager::class.java)
+    val touchExploration get() = accessibility?.isTouchExplorationEnabled == true
     var slow = false
     var available by mutableStateOf(false)
         private set
@@ -63,26 +65,13 @@ class Feedback(context: Context) {
 
     fun playGraph(points: List<Point>) {
         if (points.isEmpty()) return stop()
-        val ordered = points.sortedBy { it.x }
-        val low = points.minOf { it.y }
-        val range = points.maxOf { it.y } - low
-        playTones(ordered.map { point ->
-            if (range == 0.0) 440.0 else 330 + 330 * (point.y - low) / range
-        })
+        playTones(graphFrequencies(points))
     }
 
     fun playTones(frequencies: List<Double>) {
         stop()
-        val rate = 24000
-        val samplesPerPoint = rate / 2
-        val sound = ShortArray(samplesPerPoint * frequencies.size)
-        frequencies.forEachIndexed { index, hz ->
-            for (i in 0 until samplesPerPoint * 4 / 5) {
-                val envelope = minOf(1.0, i / 250.0, (samplesPerPoint * 4 / 5 - i) / 500.0)
-                val wave = sin(2 * PI * hz * i / rate)
-                sound[index * samplesPerPoint + i] = (wave * 7000 * envelope).toInt().toShort()
-            }
-        }
+        val rate = sampleRate
+        val sound = toneSamples(frequencies)
         try {
             val player = AudioTrack.Builder()
                 .setAudioAttributes(AudioAttributes.Builder()
@@ -101,4 +90,30 @@ class Feedback(context: Context) {
             error = "Tone playback unavailable. Check your audio output and try again."
         }
     }
+}
+
+internal const val sampleRate = 24000
+
+internal fun graphFrequencies(points: List<Point>): List<Double> {
+    if (points.isEmpty()) return emptyList()
+    val ordered = points.sortedBy { it.x }
+    val low = points.minOf { it.y }
+    val range = points.maxOf { it.y } - low
+    return ordered.map { point ->
+        if (range == 0.0) 440.0 else 330 + 330 * (point.y - low) / range
+    }
+}
+
+internal fun toneSamples(frequencies: List<Double>): ShortArray {
+    val rate = sampleRate
+    val samplesPerPoint = rate / 2
+    val sound = ShortArray(samplesPerPoint * frequencies.size)
+    frequencies.forEachIndexed { index, hz ->
+        for (i in 0 until samplesPerPoint * 4 / 5) {
+            val envelope = minOf(1.0, i / 250.0, (samplesPerPoint * 4 / 5 - i) / 500.0)
+            val wave = sin(2 * PI * hz * i / rate)
+            sound[index * samplesPerPoint + i] = (wave * 7000 * envelope).toInt().toShort()
+        }
+    }
+    return sound
 }

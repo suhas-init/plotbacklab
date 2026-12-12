@@ -71,9 +71,15 @@ fun CameraLab(page: LabPage, audio: Feedback, settings: Boolean) {
         return
     }
     var session by remember { mutableIntStateOf(0) }
+    var goal by remember { mutableIntStateOf(10) }
+    var previous by remember { mutableStateOf<String?>(null) }
+    previous?.let { Body(it, Gold) }
     if (resumed && !settings) {
-        key(session) {
-            Capture(reader, audio, { lines = it }, { session++ })
+        key(session, goal) {
+            Capture(reader, audio, goal, { goal = it }, { lines = it }) { reason ->
+                previous = reason
+                session++
+            }
         }
     }
 }
@@ -96,7 +102,10 @@ internal fun ReadingPanel(lines: List<String>, audio: Feedback, clear: () -> Uni
 }
 
 @Composable
-private fun Capture(reader: Boolean, audio: Feedback, result: (List<String>) -> Unit, reset: () -> Unit) {
+private fun Capture(
+    reader: Boolean, audio: Feedback, goal: Int, changeGoal: (Int) -> Unit,
+    result: (List<String>) -> Unit, reset: (String?) -> Unit
+) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val main = remember { ContextCompat.getMainExecutor(context) }
@@ -107,7 +116,7 @@ private fun Capture(reader: Boolean, audio: Feedback, result: (List<String>) -> 
             scaleType = PreviewView.ScaleType.FIT_CENTER
         }
     }
-    val trial = remember { MotionTrial() }
+    val trial = remember { MotionTrial(goal) }
     var tracking by remember { mutableStateOf(Tracking()) }
     var failure by remember { mutableStateOf<String?>(null) }
     var ready by remember { mutableStateOf(false) }
@@ -177,7 +186,7 @@ private fun Capture(reader: Boolean, audio: Feedback, result: (List<String>) -> 
     }
     if (failure != null) {
         StatusText(requireNotNull(failure))
-        Action("Retry camera") { reset() }
+        Action("Retry camera") { reset(null) }
         return
     }
     AndroidView({ preview }, Modifier.fillMaxWidth().height(222.dp).clip(RoundedCornerShape(20.dp))
@@ -196,10 +205,10 @@ private fun Capture(reader: Boolean, audio: Feedback, result: (List<String>) -> 
                 busy = false
                 if (lines.isNullOrEmpty()) {
                     failure = message
-                    audio.read(message)
+                    if (!audio.touchExploration) audio.read(message)
                 } else {
                     result(lines)
-                    audio.read(lines.joinToString("\n"))
+                    if (!audio.touchExploration) audio.read(lines.joinToString("\n"))
                 }
             }
             try {
@@ -217,17 +226,37 @@ private fun Capture(reader: Boolean, audio: Feedback, result: (List<String>) -> 
         }
     } else {
         val count = tracking.periods.size
+        val complete = count == goal
         val message = when {
-            count == 3 -> "Mean period ${tracking.periods.average().fmt()} seconds across three swings."
-            tracking.interrupted -> "Stopped after $count swings. ${tracking.message}"
-            else -> "${tracking.message} $count of 3 swings."
+            complete -> "$goal swings took ${tracking.periods.sum().fmt()} seconds. " +
+                "Mean period ${tracking.periods.average().fmt()} seconds."
+            tracking.interrupted -> "Stopped after $count swings. ${tracking.message} " +
+                "Attempt excluded. Let the bob rest and retry from zero."
+            else -> "${tracking.message} $count of $goal swings."
         }
         StatusText(message)
+        val action = when {
+            tracking.interrupted -> "Retry from zero"
+            complete -> "New measurement"
+            tracking.running -> "Stop and recalibrate"
+            else -> "Start timing"
+        }
+        Action(action, enabled = tracking.interrupted || complete || tracking.running || ready && tracking.ready) {
+            audio.stop()
+            when {
+                complete -> reset(null)
+                tracking.interrupted -> reset("Previous attempt excluded after $count swings. ${tracking.message}")
+                tracking.running -> reset("Stopped manually. Start a fresh attempt.")
+                else -> tracking = trial.start()
+            }
+        }
         Action("Hear tracking status", false) { audio.read(message) }
-        if (tracking.interrupted || count == 3 || tracking.running) {
-            Action(if (tracking.running) "Stop and recalibrate" else "New measurement") { reset() }
-        } else {
-            Action("Start timing", enabled = ready && tracking.ready) { tracking = trial.start() }
+        if (complete) {
+            tracking.periods.forEachIndexed { i, seconds -> Body("Swing ${i + 1} · ${seconds.fmt()} seconds") }
+        } else if (!tracking.running && !tracking.interrupted) {
+            Action(if (goal == 10) "Use 3 swings" else "Use 10 swings", false) {
+                changeGoal(if (goal == 10) 3 else 10)
+            }
         }
         Body("Experimental timing. Keep the phone fixed. Compare the result with a stopwatch.")
     }

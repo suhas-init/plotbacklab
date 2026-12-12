@@ -93,7 +93,9 @@ data class Tracking(
 )
 
 /** One calibration per take. A contaminated take is closed, never stitched across a gap. */
-class MotionTrial {
+class MotionTrial(private val goal: Int = 10) {
+    init { require(goal == 3 || goal == 10) }
+
     private var rest: Target? = null
     private var stableSince = 0L
     private var previous: Target? = null
@@ -118,7 +120,7 @@ class MotionTrial {
 
     @Synchronized
     fun frame(time: Long, detection: Detection): Tracking {
-        if (state.interrupted || state.periods.size == 3) return state
+        if (state.interrupted || state.periods.size == goal) return state
         val target = detection.target
         val gap = lastTime >= 0 && (time <= lastTime || time - lastTime > 100_000_000L)
         lastTime = time
@@ -144,7 +146,7 @@ class MotionTrial {
                 target.x > .7 -> "Object on the right. Aim the camera farther right."
                 target.y < .15 -> "Object near the top. Aim higher."
                 target.y > .85 -> "Object near the bottom. Aim lower."
-                ready -> "Target steady. Ready to time three swings."
+                ready -> "Target steady. Ready to time $goal swings."
                 else -> "Hold the object still at its resting position."
             }
             state = Tracking(message, ready)
@@ -153,7 +155,7 @@ class MotionTrial {
         requireNotNull(center)
         val offset = target.x - center.x
         if (target.area.toDouble() !in center.area * .55..center.area * 1.6 || abs(target.y - center.y) > .15 ||
-            prior == null || abs(target.x - prior.x) > .18 || time - lastMotion > 6_000_000_000L) {
+            prior == null || abs(target.x - prior.x) > .18 || time - lastMotion > 8_000_000_000L) {
             return interrupt("Motion unclear. Check the support, object and lighting.")
         }
         if (offset < -.055) leftSeen = true
@@ -161,6 +163,8 @@ class MotionTrial {
         if (!primed) {
             if (!leftSeen || !rightSeen) return state
             primed = true
+            lastMotion = time
+            state = Tracking("Both sides seen. Waiting for a full swing.", running = true)
         }
         if (!anchorX.isFinite() || abs(target.x - anchorX) > .004) {
             stationarySince = time
@@ -178,8 +182,8 @@ class MotionTrial {
                 }
                 lastMotion = time
                 val periods = state.periods + event.seconds
-                val complete = periods.size == 3
-                state = Tracking(if (complete) "Three swings complete." else "Tracking…",
+                val complete = periods.size == goal
+                state = Tracking(if (complete) "$goal swings complete." else "Tracking…",
                     running = !complete, periods = periods)
                 leftSeen = false
                 rightSeen = false
