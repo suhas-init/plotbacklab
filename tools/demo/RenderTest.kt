@@ -30,7 +30,9 @@ class RenderTest {
             bitmap.recycle()
         }
     }
-    private fun see(label:String) = ui.onNodeWithText(label).performScrollTo()
+    private fun see(label: String) = ui.onNodeWithText(label).apply {
+        if (!isDisplayed()) performScrollTo()
+    }
     private fun click(label:String) = see(label).performClick()
     private fun type(value:String) = ui.onNode(hasSetTextAction()).performTextReplacement(value)
     @Test fun demo(){
@@ -76,6 +78,7 @@ class RenderTest {
         type("65")
         click("Save point")
         capture("aug65")
+        click("Review graph")
         see("Play graph tones")
         capture("graph")
         click("Play graph tones")
@@ -88,6 +91,7 @@ class RenderTest {
         type("8")
         click("Save changes")
         capture("edit")
+        click("Review graph")
         see("Play graph tones")
         capture("badgraph")
         click("Undo last save")

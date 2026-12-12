@@ -19,15 +19,15 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.*
 
 enum class LabPage(val title: String, val source: String, val description: String, val accent: Color) {
-    HOME("Choose a lab", "OFFLINE", "Choose Experiments for practice or live readings. Choose Data Lab to plot a rainfall table. No camera needed for practice or Data Lab.", Mint),
+    HOME("Home", "OFFLINE LEARNING", "Practise timing a pendulum, take live readings in Experiments, or hear a graph in Data Lab.", Mint),
     EXPERIMENTS("Experiments", "SCIENCE", "Start with a simulated pendulum or use your camera and sensors.", Mint),
     DATA("Data Lab", "EXAMPLE DATA", "Plot a rainfall table and check your answer. No equipment needed.", Lilac),
-    READER("Print reader", "CAMERA", "Read a worksheet aloud, one line at a time.", Lilac),
+    READER("Lab sheet reader", "CAMERA", "Read printed experiment instructions, one line at a time.", Lilac),
     LIGHT("Light lab", "LIVE SENSOR", "Compare light and shade with your phone.", Gold),
     TILT("Angle lab", "LIVE SENSOR", "Feel the incline and measure it in degrees.", Mint),
     SOUND("Pitch lab", "AUDIO", "Play tones and train your ear to compare pitch.", Color(0xFFFFAB9C)),
     SIM("Pendulum lab", "SIMULATION", "Plot three lengths and take the time challenge.", Color(0xFF96CEFF)),
-    CAMERA("Motion tracker", "LIVE CAMERA", "Practise timing a real pendulum against a plain background.", Mint)
+    CAMERA("Motion tracker", "LIVE CAMERA · EXPERIMENTAL", "Time a real pendulum against a plain background.", Mint)
 }
 
 @Composable
@@ -102,11 +102,12 @@ private fun LabIcon(page: LabPage) {
     }
 }
 
-val experiments = listOf(LabPage.SIM, LabPage.CAMERA, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.READER)
+val experiments = listOf(LabPage.SIM, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.CAMERA, LabPage.READER)
 
 @Composable
-fun StartScreen(model: LabModel, audio: Feedback, open: (LabPage) -> Unit) {
-    Display("Choose a lab")
+fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
+    Display("Hear your data")
+    Body("Time a swing, compare readings and explore graphs by sound.")
     for (page in listOf(LabPage.EXPERIMENTS, LabPage.DATA)) {
         val science = page == LabPage.EXPERIMENTS
         val ink = page.accent
@@ -142,13 +143,12 @@ fun StartScreen(model: LabModel, audio: Feedback, open: (LabPage) -> Unit) {
                 Text(page.title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
                 Body(page.description)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (resume) "Continue" else if (science) "Choose an experiment" else "Start lesson",
+                    Text(if (resume) "Continue" else if (science) "Explore experiments" else "Start rainfall lesson",
                         Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
                     Text("→", Modifier.clearAndSetSemantics {}, fontSize = 23.sp, color = ink)
                 }
             }
         }
     }
-    Body(if (audio.available) "Offline English voice detected. Use Access to test it."
-        else "App voice unavailable or starting. TalkBack can read the controls and point lists.")
+
 }

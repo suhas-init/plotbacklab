@@ -2,7 +2,7 @@
 
 Private preparation • 12 December 2026 • Smart Education • no submission or public link
 
-**Suhas confirmed an app upload and demo video due 15 December.** The private package contains a signed Android debug APK and an 89-second captioned 1080p MP4. The [shot list](DEMO.md) and [captions](demo.vtt) match that video. [VIDEO.md](VIDEO.md) is an alternative script for a new phone recording, if needed. Use the APK actually tested on the phone. Check acceptance before upload.
+**Suhas confirmed an app upload and demo video due 15 December.** **Use [FINAL_DEMO.md](FINAL_DEMO.md) for the 0.4.0 submission build and Redmi recording.** The earlier 0.3.0 private rehearsal package contains a signed Android debug APK and an 89-second captioned 1080p MP4. The [shot list](DEMO.md) and [captions](demo.vtt) match that video. [VIDEO.md](VIDEO.md) is an alternative script for a new phone recording, if needed. Use the APK actually tested on the phone. Check acceptance before upload.
 
 ## Idea text
 
@@ -25,8 +25,8 @@ The [organiser page](https://iqoobuilderscup.reskilll.com/) and [terms](https://
 | Registration, team, track | Confirm team in portal. Choose Smart Education if available. | Portal entries. Keep personal data out of media. | Idea, 15 Dec 2026 at 23:59 IST |
 | Title and idea | Title and copy above. Match field limits. | Confirm text versus file, length and visibility. | Idea, 15 Dec at 23:59 IST |
 | Deck or supporting document | Only if requested. Problem, phone workflow, feasibility, validation. | Type, size, slide count, viewer access unknown. | Field and deadline unknown |
-| Android app | App upload confirmed by Suhas. Candidate PlotBack-Lab-0.3.0.apk or the locally tested equivalent. | Confirm APK, AAB or link, signing rules, size, minimum OS and reviewer access. | 15 Dec per Suhas. Check exact cutoff. |
-| Team demo | Demo upload confirmed by Suhas. PlotBack-Lab-0.3.0.mp4, 89 s, H.264/AAC. | Confirm duration, rendered UI versus live recording, team appearance, size and visibility. | 15 Dec per Suhas. Check exact cutoff. |
+| Android app | App upload confirmed by Suhas. Locally signed and tested PlotBack Lab 0.4.0 APK. | Confirm APK, AAB or link, signing rules, size, minimum OS and reviewer access. | 15 Dec per Suhas. Check exact cutoff. |
+| Team demo | Demo upload confirmed by Suhas. Use the Redmi recording of 0.4.0. | Confirm duration, rendered UI versus live recording, team appearance, size and visibility. | 15 Dec per Suhas. Check exact cutoff. |
 | Source URL | Keep repository private. Supply only if required and approved. | Confirm whether judges need private access and to which revision. | Unknown |
 
 - [ ] Verify round, originality window and permission for each pre-window artifact, including practice source, existing screenshots, recordings, model redistribution and third-party libraries. Record the organiser's answer. Exclude anything unconfirmed. Keep dated history intact.
@@ -35,7 +35,7 @@ The [organiser page](https://iqoobuilderscup.reskilll.com/) and [terms](https://
 - [ ] Confirm the accepted variant. For a file field attach only the verified eligible file. For a link field use the required access scope, test from a separate reviewer-equivalent session, check the downloaded SHA-256 and launch it offline. Do not share the repo or a signing key. No link has been published or tested.
 - [ ] Complete the phone record, review the narration against the evidence and approve before sharing. Never count a retry as a single successful attempt.
 
-## Artifact record
+## Earlier rehearsal artifact record
 
 | File | Build or format | SHA-256 in the private cloud package |
 |---|---|---|
@@ -64,7 +64,7 @@ sha256sum app/build/outputs/apk/debug/app-debug.apk
 After an approved download, verify the filename and hash. Open the APK in Downloads on Android 8 or newer. If prompted, allow this file manager to install the verified app, then revoke that permission after installation. An installed offline English voice supports app speech. TalkBack can read the controls without the app voice. Camera permission is optional for practice.
 
 
-**First lesson** • Choose **Data Lab → Start plotting**. Enter 45 mm for June, 80 for July and 65 for August. Save each point and open the next month. Play the graph, then edit July to 8 and save. Read the point, undo and confirm 80. Choose **Answer question → July → Lock answer**. Verify the explanation stays hidden until **Reveal solution**. The table is fictional. This should take about two minutes.
+**First lesson** • Choose **Data Lab → Start plotting**. Enter 45 mm for June, 80 for July and 65 for August. Save each point and open the next month. Tap **Review graph**, then play the graph, then edit July to 8 and save. Read the point, undo and confirm 80. Choose **Answer question → July → Lock answer**. Verify the explanation stays hidden until **Reveal solution**. The table is fictional. This should take about two minutes.
 
 **Second route** • Choose **Experiments → Pendulum lab**. Pick a prediction, start the simulation, pause and resume, then read the period and enter your own point. No real apparatus is involved. For a camera test use the alternative recording plan in VIDEO.md.
 

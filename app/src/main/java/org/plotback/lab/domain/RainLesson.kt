@@ -4,7 +4,7 @@ data class RainRow(val month: String, val mm: Int)
 
 val rainfall = listOf(RainRow("June", 45), RainRow("July", 80), RainRow("August", 65))
 
-enum class RainStage { TABLE, PLOT, QUESTION, LOCKED, RESULT }
+enum class RainStage { TABLE, PLOT, GRAPH, QUESTION, LOCKED, RESULT }
 
 data class RainLesson(
     val stage: RainStage = RainStage.TABLE,
@@ -23,10 +23,11 @@ data class RainLesson(
     }
 
     fun undo(): RainLesson {
-        require(stage == RainStage.PLOT && revisions.isNotEmpty())
+        require(stage in listOf(RainStage.PLOT, RainStage.GRAPH) && revisions.isNotEmpty())
         val prior = revisions.dropLast(1)
         val changed = points.indices.first { points[it] != prior.lastOrNull()?.getOrNull(it) }
-        return copy(selected = changed, revisions = prior)
+        val nextStage = if (stage == RainStage.GRAPH && prior.lastOrNull()?.size != rainfall.size) RainStage.PLOT else stage
+        return copy(stage = nextStage, selected = changed, revisions = prior)
     }
 
     fun lock(): RainLesson {

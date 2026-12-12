@@ -23,4 +23,4 @@ Narrated Android UI demonstration, version 0.3.0. These frames come from the app
 | 78–83 s | Check the reasoning • result | July had the most rain. Eighty is greater than forty five and sixty five. |
 | 83–89 s | Next up Phone testing • home | Next we need live camera checks and feedback from blind and low vision students. |
 
-To reproduce this edit locally, run `./phone.sh --video` from the repository root. See README.md for dependencies. The output is `build/demo/PlotBack-Lab-0.3.0.mp4`.
+This is the 0.3.0 rehearsal reference. The current checkout renders a new rehearsal with `./phone.sh --video`. For the physical phone recording, see [FINAL_DEMO.md](FINAL_DEMO.md).

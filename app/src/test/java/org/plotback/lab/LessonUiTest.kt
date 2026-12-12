@@ -28,7 +28,9 @@ class LessonUiTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
     private fun click(label: String) {
-        ui.onNodeWithText(label).performScrollTo().performClick()
+        ui.onNodeWithText(label).apply {
+            if (!isDisplayed()) performScrollTo()
+        }.performClick()
     }
 
     private fun finishRun() {
@@ -45,7 +47,7 @@ class LessonUiTest {
         click("Experiments")
         click("Pendulum lab")
         ui.onNodeWithText("SIMULATION").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithContentDescription("Accessibility settings").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Accessibility settings").assertIsDisplayed().performClick()
         ui.onNodeWithText("Reduce motion").performScrollTo().performClick()
         ui.onNodeWithText("Done").performClick()
         click("I’m unsure")
@@ -159,12 +161,18 @@ class LessonUiTest {
         click("Read table")
         ui.onNodeWithText("Offline English speech unavailable.", substring = true).assertExists()
         click("Start plotting")
-        ui.onNode(hasSetTextAction()).performTextInput("45")
+        click("Adjust without keyboard")
+        repeat(4) { click("Add 10 millimetres") }
+        repeat(5) { click("Add 1 millimetre") }
+        ui.onNodeWithText("Draft: 45 millimetres").assertExists()
+        click("Hide value controls")
         click("Save point")
+        ui.onNodeWithText("Stop audio").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Accessibility settings").assertIsDisplayed()
         ui.onNodeWithText("Plot July").performScrollTo().assertIsDisplayed()
         click("Home")
         click("Data Lab")
-        ui.onNodeWithContentDescription("Edit Point 1 of 3. June, 45 millimetres.").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Saved. Point 1 of 3. June, 45 millimetres.").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun rainGraphUndoAndExplicitReveal() {
@@ -178,14 +186,17 @@ class LessonUiTest {
             type(value)
             click("Save point")
         }
+        click("Review graph")
         ui.onNodeWithContentDescription("Edit Point 2 of 3. July, 80 millimetres.").performScrollTo().performClick()
         val editorId = ui.onNode(hasSetTextAction()).fetchSemanticsNode().id
         type("8")
         click("Save changes")
         org.junit.Assert.assertEquals(editorId, ui.onNode(hasSetTextAction()).fetchSemanticsNode().id)
         ui.onNodeWithText("Saved. Point 2 of 3. July, 8 millimetres.").assertExists()
+        click("Review graph")
         click("Undo last save")
-        ui.onNodeWithText("Saved. Point 2 of 3. July, 80 millimetres.").assertExists()
+        ui.onNodeWithContentDescription("Edit Point 2 of 3. July, 80 millimetres.").assertExists()
+        ui.onNodeWithText("Restored July, 80 millimetres.").assertExists()
         click("Answer question")
         ui.onNodeWithText("Lock answer").assertIsNotEnabled()
         ui.onNodeWithText("July", useUnmergedTree = false).performScrollTo().performClick()
@@ -197,7 +208,7 @@ class LessonUiTest {
         ui.onNodeWithContentDescription("has the highest", substring = true).assertDoesNotExist()
         click("Reveal solution")
         ui.onNodeWithText("July has the highest", substring = true).assertExists()
-        ui.onNodeWithText("June").assertExists()
+        ui.onNodeWithText("You chose June.").assertExists()
         click("Clear lesson")
         ui.onNodeWithText("Clear").performClick()
         ui.onNodeWithText("Start plotting").assertExists()
@@ -205,7 +216,7 @@ class LessonUiTest {
 
     @Test fun cameraAccessIsOptional() {
         click("Experiments")
-        for (lab in listOf("Motion tracker", "Print reader")) {
+        for (lab in listOf("Motion tracker", "Lab sheet reader")) {
             click(lab)
             ui.onNodeWithText("Allow camera").assertExists()
             click("All labs")

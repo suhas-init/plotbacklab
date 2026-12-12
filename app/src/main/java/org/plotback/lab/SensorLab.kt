@@ -164,6 +164,8 @@ fun SensorLab(page: LabPage, book: SensorNotebook, audio: Feedback, touch: Boole
             }
         } else if (values.size < 12) {
             if (timing) {
+                Text("Timer active. Position the phone now.",
+                    Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = Gold, fontSize = 16.sp)
                 Action("Cancel timer", false) { timing = false }
             } else {
                 Action("Save reading ${values.size + 1}", enabled = value != null) {

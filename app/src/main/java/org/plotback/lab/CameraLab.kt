@@ -36,7 +36,7 @@ import org.plotback.lab.domain.*
 import java.util.concurrent.Executors
 
 internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
-    "Point the rear camera at one flat page of printed English text. Keep the whole page in light. Scans stay in memory."
+    "Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory."
 else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still to begin."
 
 @Composable
@@ -90,7 +90,7 @@ internal fun ReadingPanel(lines: List<String>, audio: Feedback, clear: () -> Uni
     val selected = "Line ${index + 1} of ${lines.size}. ${lines[index]}"
     Panel {
         Label("RECOGNIZED TEXT")
-        Body("Check numbers and equations against the page. Recognition can misread them.")
+        Body("Compare recognized text with the page before using a number or equation.")
         Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 23.sp, lineHeight = 32.sp)
         Action("Read line") { audio.read(selected) }
         Action("Previous line", false, index > 0) { audio.stop(); index-- }

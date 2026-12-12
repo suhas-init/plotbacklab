@@ -2,6 +2,7 @@ package org.plotback.lab
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -26,8 +27,8 @@ val Ink = Color(0xFF081525)
 
 fun palette(contrast: Boolean) = darkColorScheme(
     primary = Mint, onPrimary = Ink, secondary = Lilac, onSecondary = Ink,
-    background = if (contrast) Color.Black else Color(0xFF0C1425),
-    surface = if (contrast) Color.Black else Color(0xFF17243C),
+    background = if (contrast) Color.Black else Color(0xFF0B1220),
+    surface = if (contrast) Color.Black else Color(0xFF162337),
     surfaceVariant = if (contrast) Color(0xFF121212) else Color(0xFF213350),
     onBackground = Color.White, onSurface = Color.White,
     onSurfaceVariant = if (contrast) Color.White else Color(0xFFC2D0E8),
@@ -53,15 +54,21 @@ fun Label(text: String, color: Color = Mint) {
 
 @Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface, RoundedCornerShape(24.dp))
-        .padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    val shape = RoundedCornerShape(20.dp)
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().background(scheme.surface, shape)
+        .border(1.dp, scheme.outline.copy(alpha = if (scheme.background == Color.Black) 1f else .32f), shape)
+        .padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
 }
 
 @Composable
 fun Action(text: String, primary: Boolean = true, enabled: Boolean = true, onClick: () -> Unit) {
     val modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     val shape = RoundedCornerShape(16.dp)
-    val label = @Composable { Text(text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
+    val label = @Composable {
+        Text(text, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
     if (primary) {
         Button(onClick, modifier, enabled, shape) { label() }
     } else {
