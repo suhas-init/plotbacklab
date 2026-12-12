@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import org.plotback.lab.domain.Point
+import org.plotback.lab.domain.difference
 import kotlin.math.*
 
 class SensorNotebook {
@@ -37,13 +38,6 @@ internal fun inclination(x: Double, y: Double, z: Double): Double? {
     return Math.toDegrees(atan2(hypot(x, y), z))
 }
 
-internal fun difference(first: Double, last: Double, unit: String): String {
-    val delta = last - first
-    return when {
-        abs(delta) < .005 -> "No change at this precision."
-        else -> "${abs(delta).fmt()} $unit ${if (delta > 0) "higher" else "lower"} than the first reading."
-    }
-}
 
 private data class Reading(val value: Double? = null, val status: String = "Waiting for a reading…")
 

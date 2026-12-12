@@ -142,7 +142,7 @@ fun Plot(model: LabModel, audio: Feedback) {
     }
     if (state.practice.size > 1 && !changed) {
         Label("SELECT AN OBSERVATION TO EDIT")
-        state.practice.forEachIndexed { i, run ->
+        state.practice.take(state.points.size + 1).forEachIndexed { i, run ->
             Option("Observation ${i + 1}  ·  ${run.length} cm", i == index) {
                 model.update(state.copy(selected = i))
             }

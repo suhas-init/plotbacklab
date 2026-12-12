@@ -19,9 +19,9 @@ class InstrumentsTest {
 
     @Test fun graphAudioOrdersByMonthAndScalesByRainfall() {
         val tones = graphFrequencies(listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0)))
-        assertEquals(330.0, tones.first(), .001)
-        assertEquals(660.0, tones[1], .001)
-        assertTrue(tones.last() in 518.0..519.0)
+        assertEquals(478.5, tones.first(), .001)
+        assertEquals(594.0, tones[1], .001)
+        assertEquals(544.5, tones.last(), .001)
         val samples = toneSamples(tones)
         assertEquals(36000, samples.size)
         assertTrue(samples.any { it > 0 })

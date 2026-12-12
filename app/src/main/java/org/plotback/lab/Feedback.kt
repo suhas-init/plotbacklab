@@ -97,10 +97,9 @@ internal const val sampleRate = 24000
 internal fun graphFrequencies(points: List<Point>): List<Double> {
     if (points.isEmpty()) return emptyList()
     val ordered = points.sortedBy { it.x }
-    val low = points.minOf { it.y }
-    val range = points.maxOf { it.y } - low
+    val scale = org.plotback.lab.domain.Scale.covering(points.map { it.y }, 100.0)
     return ordered.map { point ->
-        if (range == 0.0) 440.0 else 330 + 330 * (point.y - low) / range
+        scale.hz(point.y)
     }
 }
 
