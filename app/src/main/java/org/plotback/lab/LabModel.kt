@@ -62,6 +62,11 @@ class LabModel : ViewModel() {
 
     val location: String get() = when {
         settings -> "Accessibility"
+        page == LabPage.READER && camera.tableMode -> when {
+            camera.confirmedView != null -> "Review table"
+            camera.candidate != null -> "Second view"
+            else -> "Scan a table"
+        }
         page == LabPage.DATA -> when {
             !dataStarted -> "Data Lab"
             rain.stage == RainStage.PLOT -> "Plot ${rain.rows[rain.selected].month}"
@@ -143,6 +148,20 @@ class LabModel : ViewModel() {
             page == LabPage.EXPERIMENTS -> navigate(LabPage.HOME)
             else -> navigate(parent)
         }
+    }
+
+    fun scanTable() {
+        val previous = lastTask
+        navigate(LabPage.READER)
+        parent = LabPage.DATA
+        lastTask = previous
+        camera.prepare(LabPage.READER, table = true)
+        scrolls.keys.removeAll { it in listOf("Review table", "Second view", "Scan a table") }
+    }
+
+    fun importTable(source: RainSource) {
+        navigate(LabPage.DATA)
+        startData(source)
     }
 
     fun startData(source: RainSource) {

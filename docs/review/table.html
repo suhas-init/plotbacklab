@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editable rainfall sheet · PlotBack Lab</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: black; background: white }
+  main { font: 600 min(10vw, 15vh)/1.75 system-ui, sans-serif; font-variant-numeric: tabular-nums }
+  [contenteditable]:focus { outline: 3px solid #006954 }
+  @media print { main { font-size: 46pt } }
+</style>
+<main aria-label="Edit each value in millimetres, then leave the field before scanning">
+  <div>June <span role="textbox" aria-label="June millimetres" contenteditable="plaintext-only">90</span> mm</div>
+  <div>July <span role="textbox" aria-label="July millimetres" contenteditable="plaintext-only">45</span> mm</div>
+  <div>August <span role="textbox" aria-label="August millimetres" contenteditable="plaintext-only">65</span> mm</div>
+</main>
+</html>

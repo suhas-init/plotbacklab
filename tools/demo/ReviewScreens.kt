@@ -158,6 +158,24 @@ class ReviewScreens {
     @Test @Config(qualifiers = "w350dp-h720dp-xxhdpi")
     fun dense() = small("dense")
 
+    @Test fun tableWorkflow() {
+        click("Explore a data table")
+        shot("source")
+        click("Scan a table")
+        shot("framing")
+        change { camera.captureFixture() }
+        shot("reposition")
+        change { camera.captureFixture(teacherPage("June 9 mm", "July 45 mm", "August 65 mm")) }
+        shot("disagreement")
+        change { camera.captureFixture() }
+        shot("table-review")
+        click("Show recognized lines")
+        see("Read view 2")
+        shot("raw-review")
+        click("Use this table")
+        shot("teacher-table")
+    }
+
     @Test fun shortenedViewport() {
         graph()
         click("Edit value")

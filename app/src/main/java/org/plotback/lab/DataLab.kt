@@ -51,6 +51,8 @@ fun DataLab(model: LabModel, audio: LabAudio) {
         Display("Data Lab")
         Body("Fictional rainfall. Plot three months, listen and check your entries.")
         Action("Use example table") { model.startData(RainSource.example) }
+        Action("Scan a table", false) { audio.stop(); model.scanTable() }
+        Body("Experimental. Read a teacher’s printed table offline, then check both views.")
         return
     }
     val lesson = model.rain
@@ -175,6 +177,7 @@ fun DataLab(model: LabModel, audio: LabAudio) {
             }
         }
     }
+    LinkAction("Scan a table") { audio.stop(); model.scanTable() }
     LinkAction("Clear lesson") { audio.stop(); clearing = true }
     if (clearing) ConfirmDialog("Clear rainfall points and answers?", "Clear", { clearing = false }) {
         model.startData(RainSource.example)

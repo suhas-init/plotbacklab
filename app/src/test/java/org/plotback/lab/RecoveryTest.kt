@@ -185,4 +185,48 @@ class RecoveryTest {
             } finally { owner.close() }
         }
     }
+@Test fun reviewedScanCannotSilentlyReplaceWork() {
+        draft()
+        click("Scan a table")
+        ui.onNodeWithText("Allow camera").assertExists()
+        ui.runOnIdle { ui.activity.model.camera.captureFixture() }
+        ui.onNodeWithText("Use this table").assertDoesNotExist()
+        ui.runOnIdle { ui.activity.model.camera.captureFixture() }
+        click("Show recognized lines")
+        ui.onAllNodesWithText("June 90 mm").assertCountEquals(2)
+        click("Use this table")
+        click("Keep work")
+        click("Return to my lesson")
+        ui.onNode(hasSetTextAction()).assertTextContains("81")
+        click("Scan a table")
+        ui.runOnIdle { repeat(2) { ui.activity.model.camera.captureFixture() } }
+        click("Use this table")
+        click("Replace lesson")
+        ui.onNodeWithText("Teacher table · scanned and confirmed").assertIsDisplayed()
+        click("Start plotting")
+        ui.onNodeWithText("Source · June, 90 mm").assertExists()
+        ui.onNode(hasSetTextAction()).assertTextContains("")
+        ui.runOnIdle {
+            val model = ui.activity.model
+            assertTrue(model.rain.revisions.isEmpty())
+            assertTrue(model.camera.lines.isEmpty())
+            assertNull(model.camera.confirmedView)
+            assertTrue(model.readback().contains("90 millimetres"))
+        }
+    }
+
+    @Test fun readerOffersDataLabOnlyForASupportedPage() {
+        click("Read a lab sheet")
+        ui.runOnIdle { ui.activity.model.camera.captureFixture(teacherPage("Science", "Measure the light.")) }
+        ui.onNodeWithText("Use in Data Lab").assertDoesNotExist()
+        click("Next line")
+        ui.runOnIdle { assertEquals("Line 2 of 2. Measure the light.", ui.activity.model.readback()) }
+        click("Clear and scan again")
+        ui.runOnIdle { ui.activity.model.camera.captureFixture() }
+        click("Use in Data Lab")
+        ui.onNodeWithText("Use this table").assertDoesNotExist()
+        ui.runOnIdle { ui.activity.model.camera.captureFixture() }
+        click("Use this table")
+        ui.onNodeWithText("Teacher table · scanned and confirmed").assertExists()
+    }
 }
