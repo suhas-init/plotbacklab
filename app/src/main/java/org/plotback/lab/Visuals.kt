@@ -133,13 +133,20 @@ fun Pendulum(position: () -> Float) {
 }
 
 @Composable
-fun Graph(points: List<Point>, selected: Int) {
+fun Graph(
+    points: List<Point>,
+    selected: Int,
+    horizontal: String = "Length (cm)",
+    vertical: String = "Period² (s²)",
+    width: Double = 70.0,
+    height: Double = 3.0
+) {
     val minX = minOf(0.0, points.minOf { it.x })
-    val maxX = maxOf(70.0, points.maxOf { it.x })
+    val maxX = maxOf(width, points.maxOf { it.x })
     val minY = minOf(0.0, points.minOf { it.y })
-    val maxY = maxOf(3.0, points.maxOf { it.y })
+    val maxY = maxOf(height, points.maxOf { it.y })
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Body("Period² (s²)   ·   ${minY.fmt()} to ${maxY.fmt()}")
+        Body("$vertical   ·   ${minY.fmt()} to ${maxY.fmt()}")
         Canvas(Modifier.fillMaxWidth().height(150.dp).padding(12.dp)) {
             fun x(value: Double) = size.width * ((value - minX) / (maxX - minX)).toFloat()
             fun y(value: Double) = size.height * ((maxY - value) / (maxY - minY)).toFloat()
@@ -152,6 +159,6 @@ fun Graph(points: List<Point>, selected: Int) {
                 drawCircle(if (i == selected) Gold else Mint, 6.dp.toPx(), p)
             }
         }
-        Text("Length (cm)   ·   ${minX.fmt()} to ${maxX.fmt()}", Modifier.align(Alignment.End))
+        Text("$horizontal   ·   ${minX.fmt()} to ${maxX.fmt()}", Modifier.align(Alignment.End))
     }
 }

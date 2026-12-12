@@ -1,6 +1,6 @@
 # PlotBack Lab | Codex Cloud handoff
 
-12 December 2026 · M1 · Simulated Android practice build
+12 December 2026 · 0.2.0 · Offline lab library and experimental camera timing
 
 Use section 00 of the master for the current status. Suhas requested tested app changes on private GitHub `main`. Follow README.md for Linux builds and USB installation. The original M0 instructions below describe the initial setup.
 

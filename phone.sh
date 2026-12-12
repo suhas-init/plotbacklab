@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if (( $# > 1 )) || [[ ${1:-} != "" && ${1:-} != --build-only ]]; then
-    echo "Usage: ./phone.sh [--build-only]" >&2
+if (( $# > 1 )) || [[ ${1:-} != "" && ${1:-} != --build-only && ${1:-} != --copy ]]; then
+    echo "Usage: ./phone.sh [--build-only | --copy]" >&2
     exit 2
 fi
 
@@ -77,6 +77,11 @@ adb="$sdk/platform-tools/adb"
 if ! "$adb" -d get-state | grep -qx device; then
     echo "Connect one phone by USB, enable USB debugging, approve this computer on the phone and rerun ./phone.sh." >&2
     exit 1
+fi
+if [[ ${1:-} == --copy ]]; then
+    "$adb" -d push "$apk" /sdcard/Download/PlotBackLab.apk
+    echo "On your phone open Downloads → PlotBackLab.apk and choose Update or Install."
+    exit 0
 fi
 "$adb" -d install -r "$apk"
 "$adb" -d shell am start -n org.plotback.lab/.MainActivity

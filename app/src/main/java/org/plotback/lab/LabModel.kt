@@ -12,6 +12,12 @@ import kotlinx.coroutines.launch
 import org.plotback.lab.domain.*
 
 class LabModel : ViewModel() {
+    var page by mutableStateOf(LabPage.HOME)
+    var slowSpeech by mutableStateOf(false)
+    var touchCues by mutableStateOf(false)
+    val light = SensorNotebook()
+    val tilt = SensorNotebook()
+
     var lesson by mutableStateOf(Lesson())
         private set
     var position by mutableFloatStateOf(-1f)

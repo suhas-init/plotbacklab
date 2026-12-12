@@ -4,7 +4,7 @@
 
 > Turn a phone into an accessible lab instrument. A learner chooses a physical change, measures its effect, builds a graph and defends a prediction. If the camera fails, help the learner recover. If the learner is wrong, let them discover why.
 
-This file carries the project decisions, rationale, build sequence, numerical evidence and working preferences from the planning conversation. It is sufficient to start a new coding task without the original chat, PDF, screenshots or datasets. The first simulated Android build has passed automated checks. Physical measurements and user outcomes remain unverified. The latest explicit user change can revise any project decision here. Preserve competition requirements and be honest about evidence.
+This file carries the project decisions, rationale, build sequence, numerical evidence and working preferences from the planning conversation. It is sufficient to start a new coding task without the original chat, PDF, screenshots or datasets. The Android lab library has passed automated checks. Physical measurements and user outcomes remain unverified. The latest explicit user change can revise any project decision here. Preserve competition requirements and be honest about evidence.
 
 ## 00. Start here on every task
 
@@ -14,19 +14,19 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 
 | Field | Handover state |
 |---|---|
-| Stage | 12 December 2026 · M1 private practice build requested by Suhas. The published dates recorded in section 03 place this in the idea phase. Recheck eligibility before any competition use. |
+| Stage | 12 December 2026 · Private 0.2.0 build requested by Suhas. Early M2 tracking prototype. The dates in section 03 place this in the idea phase. The terms page returned HTTP 403. Recheck eligibility before competition use. |
 | Active version | v1.2, including all v1.1 and v1 changes below. One Android app. |
-| Repository | Private `suhas-init/plotbacklab`, path `/workspace/plotbacklab`. Work started on `work` at `14f1687`, verified against `main`. |
-| Immediate priority | Install the debug APK over USB on Suhas's Linux machine. Check the simulated lesson, TalkBack focus, local English voice, graph audio and offline restart. Defer DIY apparatus and live data collection until the phone workflow is usable. |
+| Repository | Private `suhas-init/plotbacklab`, path `/workspace/plotbacklab`. Built from `work` at `e8dd51e`, verified against `main` before the update. |
+| Immediate priority | Suhas installed 0.1.0 on a Redmi K20 Pro. Update it from Linux and check the new labs offline with TalkBack. Begin with the light sensor, angle and pitch. Defer DIY pendulum tests until the phone workflow is usable. |
 | Design complete | Product scope, six main UI screen concepts, target-time challenge, preflight, recovery, test matrix, demo, resource plan. |
 | Evidence complete | Desktop calculations using published pendulum and spring observations, simulated signal failures and limited tracking experiments. See sections 15 and 16. |
-| Implementation | M1 · Kotlin/Compose, API 26–36 build settings. Synthetic pendulum, practice recovery, editable graph with undo and tones, target selection, lock, fresh timed run and review. M2 live camera and motion checks pending. Cloud toolchain prepared. Publication, local device authorization and phone performance unverified. |
+| Implementation | 0.2.0 · Kotlin/Compose, API 26–36 build settings. M1 simulation retained. Added in-memory light and angle experiments, delayed readings, predictions, graph tones, pitch practice, bundled English print recognition, accessibility preferences and experimental live camera timing. Three-swing tracker is separate from the ten-swing simulation. M2 phone-motion rejection and hardware validation remain open. |
 | Pending external facts | Registration/submission status, current team roster, available loaner kit, accessibility reviewers and venue rules for props. No partnerships confirmed. |
 | Biggest risk | A learner still needs a sighted person to run the station after setup. Measure every intervention. |
 | Second risk | A plausible-looking graph survives a bad observation. Separate data validity from academic feedback. |
-| Last tests | 12 December 2026 · Python section 16 passed. Six JVM tests and two Robolectric UI tests passed, including an Android 15 simulated lesson and a narrow display check with 200% text. Hardware, TalkBack, audible playback and accessibility pilot pending. |
-| Next user-facing step | Clone the private repository on Linux and use `./phone.sh` with one USB-authorized device. Pull tested changes from `main` using the README workflow. Check accessibility before collecting live measurements. |
-| Last verified build / revision | Local 0.1.0 debug build on top of `14f1687`. Output `app/build/outputs/apk/debug/app-debug.apk`. No release or competition submission. |
+| Last tests | 12 December 2026 · Section 16 Python reference previously passed. Clean debug build, 12 JVM tests and seven Robolectric UI tests passed. Includes injected sensors, synthetic tracking, reader navigation with supplied text and 200% font scale. Lint clean. Verified signature, bundled OCR assets, no Internet permission and simulated ADB copy. No physical measurements, live OCR, TalkBack or audible playback verified in 0.2.0. |
+| Next user-facing step | From the existing Linux clone run `git pull --ff-only origin main && ./phone.sh --copy`. On the phone, open Downloads → PlotBackLab.apk and choose Update or Install. Keep the existing debug signing key. |
+| Last verified build / revision | 0.2.0 (code 2) debug build based on `e8dd51e`. Output `app/build/outputs/apk/debug/app-debug.apk`. No release or competition submission. |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 
@@ -992,8 +992,9 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | M0, 12 Dec 2026 | Verify the private GitHub repository and add the project docs to `main` before creating the Cloud environment. Continue with Codex Web and use Linux terminal commands for development on Suhas's machine and tests on his Android phone. | Carry work and decisions into the new chat through the checkout. | GitHub access and starter files verified. Cloud setup and Android tests pending. |
 | M1, 12 Dec 2026 | Suhas requested an installable practice app before preparing real apparatus. Use three ideal simulated lengths with fixed time goals. Keep the sampled signal, detector, lesson state, and UI separate. | Rehearse the learner flow now. Live validation requires a physical station. | JVM and Android UI simulation passed. The Cloud proxy returned 403 for official terms. Confirm permitted reuse before any submission. |
 | Linux workflow, 12 Dec 2026 | Suhas requested that tested changes go to private GitHub `main`. Use a local clone and `./phone.sh` for USB installation and subsequent updates. | Direct APK download was unavailable to Suhas. | Phone installation and device tests pending. |
+| Accessible lab library, 12 Dec 2026 | Suhas requested activities beyond pendulums. Add two live sensor experiments, pitch comparison, offline print reading and experimental camera timing alongside the simulation. Add `--copy` for MIUI. | Students can practise using the phone alone. Direct USB installation was restricted on Suhas’s Redmi, where he installed 0.1.0 through Downloads. | 19 automated tests passed. 0.2.0 needs phone testing and accessibility review. The tracker does not yet detect support motion independently. |
 
-**Cloud build** · From the repository root, source `/workspace/plotbacklab-toolchain/activate.sh` and set `ANDROID_USER_HOME=/workspace/plotbacklab-toolchain/android-user` in the build environment. Use the included Gradle 8.13 wrapper with JDK 21, AGP 8.13.2, Kotlin 2.2.21, SDK 36 and Build Tools 36.0.0. Run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`. An initial dependency download needs network access. The lesson uses synthetic samples only.
+**Cloud build** · From the repository root, source `/workspace/plotbacklab-toolchain/activate.sh` and set `ANDROID_USER_HOME=/workspace/plotbacklab-toolchain/android-user` in the build environment. Use the included Gradle 8.13 wrapper with JDK 21, AGP 8.13.2, Kotlin 2.2.21, SDK 36 and Build Tools 36.0.0. Run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`. An initial dependency download needs network access. Only the pendulum lesson uses simulated motion. Live readings and experimental camera timing stay separate from the lesson.
 
 ### Update format for the next task
 

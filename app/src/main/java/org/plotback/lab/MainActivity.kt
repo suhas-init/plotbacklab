@@ -1,6 +1,7 @@
 package org.plotback.lab
 
 import android.os.Bundle
+import androidx.core.content.edit
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -15,6 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
@@ -32,6 +37,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         feedback = Feedback(this)
+        val prefs = getSharedPreferences("accessibility", MODE_PRIVATE)
+        model.highContrast = prefs.getBoolean("contrast", false)
+        model.reduceMotion = prefs.getBoolean("motion", false)
+        model.announceCycles = prefs.getBoolean("counts", false)
+        model.slowSpeech = prefs.getBoolean("slow", false)
+        model.touchCues = prefs.getBoolean("touch", false)
         setContent { Lab(model, feedback) }
     }
 
@@ -51,7 +62,27 @@ fun Double.fmt() = String.format(Locale.US, "%.2f", this)
 
 @Composable
 fun Lab(model: LabModel, audio: Feedback) {
+    val page = model.page
+    val haptic = LocalHapticFeedback.current
+    val context = LocalContext.current
+    val holder = rememberSaveableStateHolder()
     val lesson = model.lesson
+    fun open(destination: LabPage) {
+        model.pause()
+        audio.stop()
+        if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        model.page = destination
+    }
+    LaunchedEffect(model.slowSpeech, model.touchCues, model.highContrast, model.reduceMotion, model.announceCycles) {
+        audio.slow = model.slowSpeech
+        context.getSharedPreferences("accessibility", android.content.Context.MODE_PRIVATE).edit {
+            putBoolean("contrast", model.highContrast)
+            putBoolean("motion", model.reduceMotion)
+            putBoolean("counts", model.announceCycles)
+            putBoolean("slow", model.slowSpeech)
+            putBoolean("touch", model.touchCues)
+        }
+    }
     var settings by rememberSaveable { mutableStateOf(false) }
     var clearing by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
@@ -60,20 +91,24 @@ fun Lab(model: LabModel, audio: Feedback) {
         audio.stop()
         clearing = true
     }
-    BackHandler(lesson.stage != Stage.INTRO) {
+    BackHandler(page != LabPage.HOME) {
+        if (page != LabPage.SIM) {
+            open(LabPage.HOME)
+            return@BackHandler
+        }
         when (lesson.stage) {
             Stage.CONFIRM -> model.update(lesson.copy(stage = Stage.PREDICT))
             Stage.PREDICT -> model.update(lesson.copy(stage = Stage.GRAPH, choice = null))
-            else -> clearPrompt()
+            else -> open(LabPage.HOME)
         }
     }
 
-    LaunchedEffect(lesson.stage, lesson.selected) {
+    LaunchedEffect(page, lesson.stage, lesson.selected) {
         scroll.scrollTo(0)
         audio.stop()
     }
     LaunchedEffect(lesson.run.status, lesson.run.periods.size) {
-        if (lesson.stage == Stage.MEASURE && model.announceCycles && audio.available) {
+        if (page == LabPage.SIM && lesson.stage == Stage.MEASURE && model.announceCycles && audio.available) {
             when (lesson.run.status) {
                 Status.RUNNING -> audio.read(if (lesson.run.periods.isEmpty()) "Simulation started" else
                     "${lesson.run.periods.size}")
@@ -89,12 +124,18 @@ fun Lab(model: LabModel, audio: Feedback) {
             Box(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 600.dp).fillMaxWidth().verticalScroll(scroll)
                     .padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 32.dp)
-                    .semantics { paneTitle = lesson.stage.name.lowercase().replaceFirstChar { it.uppercase() } },
+                    .semantics { paneTitle = if (page == LabPage.SIM) lesson.stage.name.lowercase().replaceFirstChar { it.uppercase() } else page.title },
                     verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.ic_lab), null, Modifier.size(36.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text("PlotBack Lab", Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 19.sp)
+                        if (page == LabPage.HOME) {
+                            Image(painterResource(R.drawable.ic_lab), null, Modifier.size(36.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Text("PlotBack Lab", Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 19.sp)
+                        } else {
+                            TextButton({ open(LabPage.HOME) }, Modifier.weight(1f)) {
+                                Text("All labs", fontSize = 17.sp)
+                            }
+                        }
                         TextButton({
                             model.pause()
                             audio.stop()
@@ -108,9 +149,18 @@ fun Lab(model: LabModel, audio: Feedback) {
                         itemVerticalAlignment = Alignment.CenterVertically,
                         maxItemsInEachRow = if (LocalDensity.current.fontScale > 1.4f) 1 else 3
                     ) {
-                        Text("SIMULATION", color = Gold, fontWeight = FontWeight.Bold,
+                        Text(page.source, color = page.accent, fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp, fontSize = 14.sp)
-                        TextButton({ audio.read(lesson.summary()) }) { Text("Read aloud", fontSize = 16.sp) }
+                        TextButton({
+                            val message = when (page) {
+                                LabPage.SIM -> lesson.summary()
+                                LabPage.HOME -> LabPage.entries.drop(1).joinToString(". ") { it.title }
+                                LabPage.LIGHT, LabPage.TILT -> sensorInstructions(page)
+                                LabPage.READER, LabPage.CAMERA -> cameraInstructions(page)
+                                LabPage.SOUND -> "Play a frequency, then try a pair of tones. Decide if the second sounds higher, lower or the same."
+                            }
+                            audio.read(message)
+                        }) { Text(if (page == LabPage.SIM) "Read aloud" else "Listen", fontSize = 16.sp) }
                         TextButton(audio::stop, Modifier.semantics {
                             contentDescription = "Stop audio"
                         }) { Text("Stop", fontSize = 16.sp) }
@@ -118,22 +168,14 @@ fun Lab(model: LabModel, audio: Feedback) {
                     audio.error?.let {
                         Text(it, color = Gold, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
-                    when (lesson.stage) {
-                        Stage.INTRO -> Intro(model)
-                        Stage.MEASURE -> Measure(model)
-                        Stage.GRAPH -> Plot(model, audio)
-                        Stage.PREDICT -> Predict(model)
-                        Stage.CONFIRM -> Confirm(model)
-                        Stage.REVEAL -> {
-                            Display("Ten swings complete")
-                            Body("You chose ${lesson.choice} cm for a ${lesson.goal.fmt()} second target.")
-                            Action("Reveal result") { model.update(lesson.reveal()) }
-                        }
-                        Stage.REVIEW -> Review(model)
-                    }
-                    if (lesson.stage != Stage.INTRO) {
-                        TextButton(::clearPrompt, Modifier.align(Alignment.CenterHorizontally)) {
-                            Text("Clear session", fontSize = 16.sp)
+                    when (page) {
+                        LabPage.HOME -> Library(model, ::open)
+                        LabPage.LIGHT -> SensorLab(page, model.light, audio, model.touchCues, settings)
+                        LabPage.TILT -> SensorLab(page, model.tilt, audio, model.touchCues, settings)
+                        LabPage.SOUND -> PitchLab(audio)
+                        LabPage.READER, LabPage.CAMERA -> CameraLab(page, audio, settings)
+                        LabPage.SIM -> holder.SaveableStateProvider("pendulum") {
+                            PendulumLesson(model, audio, ::clearPrompt)
                         }
                     }
                 }
@@ -156,9 +198,13 @@ fun Lab(model: LabModel, audio: Feedback) {
                     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Toggle("High contrast", model.highContrast) { model.highContrast = it }
                         Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
+                        Toggle("Slower speech", model.slowSpeech) { model.slowSpeech = it }
+                        Toggle("Touch cues", model.touchCues) { model.touchCues = it }
                         Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
-                        Body(if (audio.available) "Local English voice detected. Test it with Read aloud."
+                        Body(if (audio.available) "Local English voice detected. Use Test voice to hear the speed."
                             else "Offline English voice unavailable. You can use TalkBack.")
+                        Action("Test voice", false) { audio.read("Welcome to PlotBack Lab. This is your reading speed.") }
+                        audio.error?.let { Body(it, Gold) }
                         Body("With TalkBack on, leave spoken counts off to avoid overlapping voices.")
                     }
                 }, confirmButton = { TextButton({ settings = false }) { Text("Done") } })
@@ -172,5 +218,29 @@ private fun Toggle(label: String, value: Boolean, set: (Boolean) -> Unit) {
         verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), fontSize = 18.sp)
         Switch(value, null)
+    }
+}
+
+
+@Composable
+private fun ColumnScope.PendulumLesson(model: LabModel, audio: Feedback, clearPrompt: () -> Unit) {
+    val lesson = model.lesson
+    when (lesson.stage) {
+        Stage.INTRO -> Intro(model)
+        Stage.MEASURE -> Measure(model)
+        Stage.GRAPH -> Plot(model, audio)
+        Stage.PREDICT -> Predict(model)
+        Stage.CONFIRM -> Confirm(model)
+        Stage.REVEAL -> {
+            Display("Ten swings complete")
+            Body("You chose ${lesson.choice} cm for a ${lesson.goal.fmt()} second target.")
+            Action("Reveal result") { model.update(lesson.reveal()) }
+        }
+        Stage.REVIEW -> Review(model)
+    }
+    if (lesson.stage != Stage.INTRO) {
+        TextButton(clearPrompt, Modifier.align(Alignment.CenterHorizontally)) {
+            Text("Clear session", fontSize = 16.sp)
+        }
     }
 }

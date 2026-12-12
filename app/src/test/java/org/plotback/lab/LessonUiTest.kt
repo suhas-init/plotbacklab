@@ -1,6 +1,15 @@
 package org.plotback.lab
 
+import android.hardware.Sensor
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
+import android.hardware.SensorManager
 import android.os.Looper
+import org.robolectric.shadows.SensorEventBuilder
+import org.robolectric.shadows.SensorBuilder
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Rule
@@ -33,6 +42,7 @@ class LessonUiTest {
         org.robolectric.RuntimeEnvironment.setFontScale(2f)
         ui.activityRule.scenario.recreate()
         org.junit.Assert.assertEquals(2f, ui.activity.resources.configuration.fontScale, 0f)
+        click("Pendulum lab")
         ui.onNodeWithText("SIMULATION").performScrollTo().assertIsDisplayed()
         ui.onNodeWithContentDescription("Accessibility settings").performScrollTo().performClick()
         ui.onNodeWithText("Reduce motion").performScrollTo().performClick()
@@ -41,7 +51,116 @@ class LessonUiTest {
         ui.onNodeWithText("Start simulation").performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun lightReadingsAndRecovery() {
+        val sensors = shadowOf(ui.activity.getSystemService(SensorManager::class.java))
+        val light = SensorBuilder.newBuilder().setType(Sensor.TYPE_LIGHT).build()
+        sensors.addSensor(light)
+        fun emit(lux: Float) {
+            ui.runOnIdle {
+                val event = SensorEventBuilder.newBuilder(light, floatArrayOf(lux)).build()
+                sensors.sendSensorEventToListeners(event, light)
+            }
+        }
+        click("Light lab")
+        ui.onNodeWithText("Save reading 1").assertIsNotEnabled()
+        emit(100f)
+        click("Save reading 1")
+        click("Lower")
+        click("Save in 3 seconds")
+        click("Cancel timer")
+        click("Save in 3 seconds")
+        emit(15f)
+        ui.mainClock.advanceTimeBy(3200)
+        ui.onNodeWithText("85.00 lux lower", substring = true).assertExists()
+        click("All labs")
+        ui.runOnIdle { org.junit.Assert.assertTrue(sensors.listeners.isEmpty()) }
+        click("Light lab")
+        ui.onNodeWithText("85.00 lux lower", substring = true).assertExists()
+        click("Undo last reading")
+        click("Clear readings")
+        ui.onNodeWithText("Clear").performClick()
+        ui.onNodeWithText("YOUR OBSERVATIONS").assertDoesNotExist()
+    }
+
+    @Test fun angleWaitsForStableReadings() {
+        val sensors = shadowOf(ui.activity.getSystemService(SensorManager::class.java))
+        val gravity = SensorBuilder.newBuilder().setType(Sensor.TYPE_GRAVITY).build()
+        sensors.addSensor(gravity)
+        fun emit(y: Float, z: Float) {
+            ui.runOnIdle {
+                val event = SensorEventBuilder.newBuilder(gravity, floatArrayOf(0f, y, z)).build()
+                sensors.sendSensorEventToListeners(event, gravity)
+            }
+        }
+        click("Angle lab")
+        emit(0f, 9.81f)
+        repeat(4) { emit(9.81f, 0f) }
+        ui.onNodeWithText("Save reading 1").assertIsNotEnabled()
+        emit(9.81f, 0f)
+        ui.onNodeWithText("90.00 degrees").assertExists()
+        click("Save in 3 seconds")
+        emit(0f, 0f)
+        ui.mainClock.advanceTimeBy(3200)
+        ui.onNodeWithText("Nothing saved.", substring = true).assertExists()
+        ui.onNodeWithText("YOUR OBSERVATIONS").assertDoesNotExist()
+    }
+
+    @Test fun libraryAndPitchChallenge() {
+        click("Pitch lab")
+        click("Higher frequency")
+        ui.onNodeWithText("660 hertz").assertExists()
+        click("Play a pair")
+        click("Higher")
+        ui.onNodeWithText("out of 1.", substring = true).assertExists()
+        click("Next pair")
+        ui.onNodeWithText("out of 1.", substring = true).assertDoesNotExist()
+        click("All labs")
+        click("Light lab")
+        ui.onNodeWithText("Read current value").assertExists()
+        click("All labs")
+        click("Angle lab")
+        ui.onNodeWithText("Read current value").assertExists()
+    }
+
+    @Test fun readerNavigationAndClear() {
+        val feedback = ui.runOnIdle { Feedback(ui.activity) }
+        var cleared = false
+        try {
+            ui.runOnIdle {
+                ui.activity.setContent {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        ReadingPanel(listOf("Science", "Reflection"), feedback) { cleared = true }
+                    }
+                }
+            }
+            ui.onNodeWithText("Previous line").assertIsNotEnabled()
+            click("Next line")
+            ui.onNodeWithText("Line 2 of 2. Reflection").assertExists()
+            ui.onNodeWithText("Next line").assertIsNotEnabled()
+            click("Previous line")
+            ui.onNodeWithText("Line 1 of 2. Science").assertExists()
+            click("Clear and scan again")
+            ui.runOnIdle { org.junit.Assert.assertTrue(cleared) }
+        } finally {
+            ui.runOnIdle { feedback.close() }
+        }
+    }
+
+    @Test fun cameraAccessIsOptional() {
+        for (lab in listOf("Motion tracker", "Print reader")) {
+            click(lab)
+            ui.onNodeWithText("Allow camera").assertExists()
+            click("All labs")
+        }
+        click("Pendulum lab")
+        click("It takes longer")
+        click("All labs")
+        click("Pendulum lab")
+        ui.onNodeWithText("Start simulation").assertExists()
+    }
+
     @Test fun practiceThroughChallenge() {
+        click("Pendulum lab")
         ui.onNodeWithText("SIMULATION").assertIsDisplayed()
         click("It takes longer")
         val readings = listOf("35" to "1.41", "50" to "2.01", "65" to "2.62")
