@@ -11,7 +11,7 @@ os.chdir(sys.argv[1])
 screens = Path("frames").absolute()
 shots = [
     (
-        6,
+        5,
         "home",
         0,
         "Can you hear|a graph?",
@@ -40,7 +40,7 @@ shots = [
     ),
     (5, "pause", 1, "Pause at three", "I pause. Three full swings are saved. Seven remain."),
     (
-        7,
+        6,
         "resume",
         1,
         "Resume without|losing your work",
@@ -83,7 +83,8 @@ shots = [
         "What if I miss|a zero?",
         "I change July from eighty to eight. The app keeps my entry.",
     ),
-    (4, "badgraph", 2, "Spot the dip", "The middle point drops. I can check its exact value."),
+    (2, "badgraph", 2, "Spot the dip", "[Only the middle tone drops.]"),
+    (3, "compare", 2, "Check July", "My entry is seventy two millimetres lower."),
     (4, "undo", 2, "Undo the edit", "Undo restores July to eighty millimetres."),
     (
         5,
@@ -100,7 +101,7 @@ shots = [
         "July had the most rain. Eighty is greater than forty five and sixty five.",
     ),
     (
-        6,
+        5,
         "home",
         0,
         "Next up|Phone testing",
@@ -122,7 +123,7 @@ vtt = ["WEBVTT", ""]
 script = [
     "# PlotBack Lab • demo shot list",
     "",
-    "Narrated Android UI demonstration, version 0.4.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.",
+    "Narrated Android UI demonstration, version 0.5.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.",
     "",
     "| Time | Shot | Narration and captions |",
     "|---|---|---|",
@@ -140,7 +141,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
     vtt.extend([ts(start) + " --> " + ts(start + d), *textwrap.wrap(line, 46), ""])
     script.append(f"| {start:02}–{start + d:02} s | {heading.replace('|', ' ')} • {shot} | {line} |")
     if line.startswith("["):
-        audio = (screens / "graph.pcm").read_bytes()
+        audio = (screens / (shot + ".pcm")).read_bytes()
     else:
         Path("voice.txt").write_text(line)
         run(
@@ -184,14 +185,11 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
     silence = d * 48000 - len(audio)
     lead = min(12000, silence // 4 * 2)
     sound.extend(bytes(lead) + audio + bytes(silence - lead))
-    c = ["#73F2D3", "#79EADB", "#C5B6FF"][mode]
+    c = ["#73F2D3", "#79EADB", "#FFCA82"][mode]
     label = ["ANDROID UI DEMO", "PENDULUM    /    SIMULATION", "DATA LAB    /    EXAMPLE DATA"][mode]
     svg = [
         """<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">
-    <defs><linearGradient id="bg" x2="1" y2=".5"><stop stop-color="#081222"/><stop offset="1" stop-color="#192A47"/></linearGradient>
-    <pattern id="dot" width="35" height="35" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#4C6483" /></pattern></defs>
-    <rect width="1920" height="1080" fill="url(#bg)"/>
-    <path d="M1090 0H1920V1080H1090Z" fill="url(#dot)" opacity=".45"/>
+    <rect width="1920" height="1080" fill="#101A1E"/>
     <rect x="1250" y="27" width="482" height="1026" rx="39" fill="#050C17" stroke="#597494" stroke-width="3"/>
     <path d="M115 128L151 90L188 109" fill="none" stroke="#73F2D3" stroke-width="6"/>
     <circle cx="115" cy="128" r="8" fill="#73F2D3"/><circle cx="151" cy="90" r="8" fill="#FFCD75"/><circle cx="188" cy="109" r="8" fill="#73F2D3"/>""",
@@ -209,7 +207,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
     svg.extend(
         [
             text(
-                114, 988, "ANDROID   /   0.4.0      •      RENDERED APP SCREENS", 23, 700, "#9FB5CF", 2
+                114, 988, "ANDROID   /   0.5.0      •      RENDERED UI   /   SYNTHETIC VOICE", 22, 700, "#9FB5CF", 2
             ),
             "</svg>",
         ]
@@ -234,7 +232,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
 Path("narration.pcm").write_bytes(sound)
 (out / "demo.vtt").write_text("\n".join(vtt) + "\n")
 (out / "DEMO.md").write_text("\n".join(script) + "\n")
-video = out / "PlotBack-Lab-0.4.0.mp4"
+video = out / "PlotBack-Lab-0.5.0.mp4"
 run(
     "ffmpeg",
     "-hide_banner",
@@ -262,7 +260,7 @@ run(
     "-map",
     "2:a",
     "-metadata",
-    "title=PlotBack Lab | Android UI demo • 0.4.0",
+    "title=PlotBack Lab | Android UI demo • 0.5.0",
     "-c:v",
     "libx264",
     "-threads",

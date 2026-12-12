@@ -1,172 +1,202 @@
 package org.plotback.lab
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.plotback.lab.domain.Point
 import kotlin.math.*
 
-val Mint = Color(0xFF76F1D3)
-val Gold = Color(0xFFFFCE72)
-val Lilac = Color(0xFFC0BAFF)
-val Ink = Color(0xFF081525)
+enum class Appearance(val label: String) { SYSTEM("System"), PAPER("Paper"), NIGHT("Night") }
 
-fun palette(contrast: Boolean) = darkColorScheme(
-    primary = Mint, onPrimary = Ink, secondary = Lilac, onSecondary = Ink,
-    background = if (contrast) Color.Black else Color(0xFF0B1220),
-    surface = if (contrast) Color.Black else Color(0xFF162337),
-    surfaceVariant = if (contrast) Color(0xFF121212) else Color(0xFF213350),
-    onBackground = Color.White, onSurface = Color.White,
-    onSurfaceVariant = if (contrast) Color.White else Color(0xFFC2D0E8),
-    outline = if (contrast) Color.White else Color(0xFF869BBF)
-)
+fun palette(contrast: Boolean, night: Boolean): ColorScheme {
+    val ink = when {
+        contrast -> if (night) Color.White else Color.Black
+        night -> Color(0xFFF5F7F4)
+        else -> Color(0xFF182A2D)
+    }
+    val paper = when {
+        contrast -> if (night) Color.Black else Color.White
+        night -> Color(0xFF101A1E)
+        else -> Color(0xFFFBFAF6)
+    }
+    val surface = if (contrast) paper else if (night) Color(0xFF1B292E) else Color.White
+    val trace = if (contrast) ink else if (night) Color(0xFF82E6C5) else Color(0xFF006954)
+    val selected = if (night) Color(0xFFFFCA82) else Color(0xFF914100)
+    val axis = if (contrast) ink else if (night) Color(0xFF839E9D) else Color(0xFF617979)
+    val muted = if (contrast) ink else if (night) Color(0xFFBACCCB) else Color(0xFF465E60)
+    val quiet = if (contrast) paper else if (night) Color(0xFF263C40) else Color(0xFFE6F1EB)
+    return (if (night) darkColorScheme() else lightColorScheme()).copy(
+        background = paper, onBackground = ink, surface = surface, onSurface = ink,
+        surfaceVariant = quiet, onSurfaceVariant = muted, surfaceContainerHigh = surface,
+        surfaceContainer = surface, surfaceTint = Color.Transparent, primary = trace,
+        onPrimary = if (night) Color.Black else Color.White, secondary = trace,
+        tertiary = selected, outline = axis, outlineVariant = axis,
+        error = if (night) Color(0xFFFFA99C) else Color(0xFFB53225)
+    )
+}
+
+internal val LocalReturnFocus = staticCompositionLocalOf { FocusTarget() }
+internal class FocusTarget {
+    var name by mutableStateOf<String?>(null)
+}
+
+@Composable
+internal fun Modifier.anchor(name: String): Modifier {
+    val target = LocalReturnFocus.current
+    val request = remember(name) { FocusRequester() }
+    var focused by remember { mutableStateOf(false) }
+    if (target.name == name) {
+        LaunchedEffect(name) {
+            withFrameNanos { }
+            if (target.name == name && request.requestFocus()) target.name = null
+        }
+    }
+    val ring = if (focused) Modifier.border(3.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(12.dp))
+        else Modifier
+    return this.focusRequester(request).onFocusChanged { focused = it.isFocused }.then(ring)
+}
 
 @Composable
 fun Display(text: String) {
-    Text(text, fontSize = 33.sp, lineHeight = 39.sp, fontWeight = FontWeight.Bold,
-        letterSpacing = (-0.9).sp, modifier = Modifier.semantics { heading() })
+    Text(text, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold,
+        letterSpacing = (-.6).sp, modifier = Modifier.semantics { heading() })
 }
 
 @Composable
 fun Body(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    Text(text, color = color, fontSize = 18.sp, lineHeight = 26.sp)
+    Text(text, color = color, fontSize = 17.sp, lineHeight = 24.sp)
 }
 
 @Composable
-fun Label(text: String, color: Color = Mint) {
-    Text(text, color = color, fontSize = 14.sp, letterSpacing = 1.3.sp,
-        fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+fun Label(text: String, color: Color = MaterialTheme.colorScheme.onSurface) {
+    Text(text, color = color, fontSize = 21.sp, lineHeight = 27.sp,
+        fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+}
+
+@Composable
+fun ReadingValue(text: String) {
+    Text(text, fontSize = 42.sp, lineHeight = 49.sp, fontWeight = FontWeight.Bold,
+        style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
+}
+
+@Composable
+fun Notice(text: String, warning: Boolean = false) {
+    if (text.isEmpty()) return
+    val ink = if (warning) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (warning) Text("!", Modifier.clearAndSetSemantics {}, color = ink, fontWeight = FontWeight.Bold)
+        Body(text, ink)
+    }
 }
 
 @Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(20.dp)
     val scheme = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().background(scheme.surface, shape)
-        .border(1.dp, scheme.outline.copy(alpha = if (scheme.background == Color.Black) 1f else .32f), shape)
-        .padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+    Column(Modifier.fillMaxWidth().background(scheme.surface, RoundedCornerShape(16.dp))
+        .padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }
 
 @Composable
-fun Action(text: String, primary: Boolean = true, enabled: Boolean = true, onClick: () -> Unit) {
-    val modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
-    val shape = RoundedCornerShape(16.dp)
+fun Action(text: String, primary: Boolean = true, enabled: Boolean = true,
+           modifier: Modifier = Modifier, focusKey: String = text, onClick: () -> Unit) {
+    val base = modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(focusKey)
+    val shape = RoundedCornerShape(12.dp)
+    val c = MaterialTheme.colorScheme
     val label = @Composable {
-        Text(text, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(text, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.Center)
     }
+    val padding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
     if (primary) {
-        Button(onClick, modifier, enabled, shape) { label() }
+        Button(onClick, base, enabled, shape, contentPadding = padding,
+            colors = ButtonDefaults.buttonColors(disabledContainerColor = c.surfaceVariant,
+                disabledContentColor = c.onSurfaceVariant)) { label() }
     } else {
-        OutlinedButton(onClick, modifier, enabled, shape) { label() }
+        OutlinedButton(onClick, base, enabled, shape, contentPadding = padding,
+            border = BorderStroke(1.dp, c.outline),
+            colors = ButtonDefaults.outlinedButtonColors(disabledContentColor = c.onSurfaceVariant)) { label() }
+    }
+}
+
+@Composable
+fun LinkAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+    TextButton(onClick, Modifier.heightIn(min = 48.dp).anchor(text), enabled,
+        colors = ButtonDefaults.textButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
+        Text(text, fontSize = 17.sp, lineHeight = 23.sp)
     }
 }
 
 @Composable
 fun Option(text: String, chosen: Boolean, spoken: String? = null, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    OutlinedButton(onClick, Modifier.fillMaxWidth().heightIn(min = 52.dp).semantics {
-        selected = chosen
-    }, shape = RoundedCornerShape(16.dp),
-        border = androidx.compose.foundation.BorderStroke(if (chosen) 2.dp else 1.dp,
-            if (chosen) Mint else colors.outline),
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = if (chosen) Mint.copy(alpha = .12f) else Color.Transparent,
-            contentColor = if (chosen) Mint else Color.White
-        )) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(text)
+        .selectable(selected = chosen, role = Role.RadioButton, onClick = onClick)
+        .padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        RadioButton(chosen, null, colors = RadioButtonDefaults.colors(
+            selectedColor = c.tertiary, unselectedColor = c.outline))
         val label = if (spoken == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = spoken }
-        Text(text, Modifier.weight(1f).then(label), fontSize = 18.sp)
-        if (chosen) Text("✓", Modifier.clearAndSetSemantics {}, fontSize = 20.sp)
+        Text(text, Modifier.weight(1f).then(label), fontSize = 18.sp, lineHeight = 24.sp,
+            fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal)
     }
 }
 
-private fun DrawScope.grid() {
-    val step = 22.dp.toPx()
-    for (i in 1..(size.width / step).toInt()) {
-        for (j in 1..(size.height / step).toInt()) {
-            drawCircle(Color.White.copy(alpha = 0.15f), 1.dp.toPx(), Offset(i * step, j * step))
+@Composable
+internal fun PairActions(first: String, second: String, firstClick: () -> Unit,
+                         secondClick: () -> Unit, firstEnabled: Boolean = true, secondEnabled: Boolean = true) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth.value < 310 * LocalDensity.current.fontScale) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Action(first, false, firstEnabled, onClick = firstClick)
+                Action(second, false, secondEnabled, onClick = secondClick)
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Action(first, false, firstEnabled, Modifier.weight(1f), onClick = firstClick)
+                Action(second, false, secondEnabled, Modifier.weight(1f), onClick = secondClick)
+            }
         }
     }
 }
 
 @Composable
 fun Pendulum(position: () -> Float) {
-    val surface = MaterialTheme.colorScheme.surface
-    Canvas(Modifier.fillMaxWidth().height(186.dp).background(
-        Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceVariant, surface)), RoundedCornerShape(26.dp)
-    )) {
-        grid()
-        val pivot = Offset(center.x, 30.dp.toPx())
-        val length = min(size.height * .68f, size.width * .5f)
+    val c = MaterialTheme.colorScheme
+    Canvas(Modifier.fillMaxWidth().height(148.dp).background(c.surface, RoundedCornerShape(16.dp))) {
+        val pivot = Offset(center.x, 20.dp.toPx())
+        val length = min(size.height * .70f, size.width * .53f)
         fun at(value: Float): Offset {
             val angle = value * .84f
             return pivot + Offset(length * sin(angle), length * cos(angle))
         }
         val arc = Path().apply {
             for (i in -50..50) {
-                val point = at(i / 50f)
-                if (i == -50) moveTo(point.x, point.y) else lineTo(point.x, point.y)
+                val p = at(i / 50f)
+                if (i == -50) moveTo(p.x, p.y) else lineTo(p.x, p.y)
             }
         }
-        drawPath(arc, Lilac, style = Stroke(2.dp.toPx(),
-            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 6.dp.toPx()))))
-        for (x in listOf(-1f, 0f, 1f)) {
-            drawLine(Lilac.copy(alpha = .33f), pivot, at(x), 1.dp.toPx())
-            drawCircle(Lilac, 4.dp.toPx(), at(x))
-        }
+        drawPath(arc, c.outline, style = Stroke(2.dp.toPx()))
+        for (x in listOf(-1f, 0f, 1f)) drawCircle(c.primary, 5.dp.toPx(), at(x))
         val bob = at(position())
-        drawLine(Mint, pivot, bob, 3.dp.toPx())
-        drawLine(Mint, pivot - Offset(18.dp.toPx(), 0f), pivot + Offset(18.dp.toPx(), 0f),
+        drawLine(c.primary, pivot, bob, 3.dp.toPx())
+        drawLine(c.primary, pivot - Offset(16.dp.toPx(), 0f), pivot + Offset(16.dp.toPx(), 0f),
             4.dp.toPx(), StrokeCap.Round)
-        drawCircle(surface, 8.dp.toPx(), pivot)
-        drawCircle(Mint, 5.dp.toPx(), pivot)
-        drawCircle(Gold.copy(alpha = .16f), 26.dp.toPx(), bob)
-        drawCircle(Gold, 17.dp.toPx(), bob)
-        drawCircle(Color.White.copy(alpha = .65f), 4.dp.toPx(), bob - Offset(5.dp.toPx(), 6.dp.toPx()))
-    }
-}
-
-@Composable
-fun Graph(
-    points: List<Point>,
-    selected: Int,
-    horizontal: String = "Length (cm)",
-    vertical: String = "Period² (s²)",
-    width: Double = 70.0,
-    height: Double = 3.0
-) {
-    val minX = minOf(0.0, points.minOf { it.x })
-    val maxX = maxOf(width, points.maxOf { it.x })
-    val minY = minOf(0.0, points.minOf { it.y })
-    val maxY = maxOf(height, points.maxOf { it.y })
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Body("$vertical   ·   ${minY.fmt()} to ${maxY.fmt()}")
-        Canvas(Modifier.fillMaxWidth().height(150.dp).padding(12.dp)) {
-            fun x(value: Double) = size.width * ((value - minX) / (maxX - minX)).toFloat()
-            fun y(value: Double) = size.height * ((maxY - value) / (maxY - minY)).toFloat()
-            grid()
-            drawLine(Lilac, Offset(x(0.0), 0f), Offset(x(0.0), size.height), 2.dp.toPx())
-            drawLine(Lilac, Offset(0f, y(0.0)), Offset(size.width, y(0.0)), 2.dp.toPx())
-            points.forEachIndexed { i, point ->
-                val p = Offset(x(point.x), y(point.y))
-                if (i == selected) drawCircle(Gold, 11.dp.toPx(), p, style = Stroke(2.dp.toPx()))
-                drawCircle(if (i == selected) Gold else Mint, 6.dp.toPx(), p)
-            }
-        }
-        Text("$horizontal   ·   ${minX.fmt()} to ${maxX.fmt()}", Modifier.align(Alignment.End))
+        drawCircle(c.primary, 5.dp.toPx(), pivot)
+        drawCircle(c.tertiary, 13.dp.toPx(), bob)
     }
 }

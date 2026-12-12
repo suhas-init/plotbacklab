@@ -1,6 +1,5 @@
 package org.plotback.lab
 
-import android.content.Context
 import android.hardware.*
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
@@ -13,24 +12,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
-import org.plotback.lab.domain.Point
-import org.plotback.lab.domain.difference
+import org.plotback.lab.domain.*
 import kotlin.math.*
-
-class SensorNotebook {
-    var values by mutableStateOf(emptyList<Double>())
-    var prediction by mutableStateOf<String?>(null)
-
-    fun clear() {
-        values = emptyList()
-        prediction = null
-    }
-}
 
 internal fun inclination(x: Double, y: Double, z: Double): Double? {
     val magnitude = sqrt(x*x + y*y + z*z)
@@ -38,169 +24,252 @@ internal fun inclination(x: Double, y: Double, z: Double): Double? {
     return Math.toDegrees(atan2(hypot(x, y), z))
 }
 
+class SensorNotebook(val kind: Quantity) {
+    var values by mutableStateOf(emptyList<Mark>())
+        private set
+    var prediction by mutableStateOf<String?>(null)
+    var active by mutableStateOf(false)
+    var exploring by mutableStateOf(false)
+    var selected by mutableIntStateOf(0)
+    var view by mutableStateOf(Exploration())
+    var notice by mutableStateOf("")
+    var deviceStatus = ""
+    var missing = false
+    var timer by mutableStateOf<Long?>(null)
+        private set
+    private var sequence = 0L
+    private var identity = 0
+    private var lastSave: Long? = null
+    val series get() = Series(kind, values)
+    val needsPrediction get() = values.size == 1 && prediction == null
+    fun countLabel() = if (values.size == 1) "1 reading" else "${values.size} readings"
 
-private data class Reading(val value: Double? = null, val status: String = "Waiting for a reading…")
+    fun summary(): String {
+        if (exploring) return series.let { graph ->
+            val point = graph.marks.first { it.id == selected }
+            graph.description(point) + " " + graph.compare(point)
+        }
+        val last = values.lastOrNull() ?: return if (active) {
+            when {
+                missing -> deviceStatus
+                timer != null || notice.startsWith("Could not") -> notice
+                else -> "$deviceStatus. Hold steady to save a first reading."
+            }
+        }
+            else "Start measuring to take your first reading."
+        return "Reading ${values.size}. ${last.point.y.fmt()} ${kind.spoken}. " +
+            if (values.size == 1) "Saved as your reference. Predict the next reading."
+            else difference(values.first().point.y, last.point.y, kind.spoken)
+    }
+
+    fun save(value: Double, now: Long): Boolean {
+        if (!active || timer != null || needsPrediction || values.size >= 12 ||
+            !value.isFinite() || value < 0 || (kind == Quantity.ANGLE && value > 180) ||
+            lastSave?.let { now - it < 350 } == true) return false
+        lastSave = now
+        val count = values.size + 1
+        selected = ++identity
+        values = values + Mark(selected, "Reading $count", Point(count.toDouble(), value))
+        notice = "Saved reading $count."
+        return true
+    }
+
+    fun startTimer() {
+        if (!active || timer != null || needsPrediction || values.size >= 12) return
+        timer = ++sequence
+        notice = "Timer active. Position the phone now."
+    }
+
+    fun finishTimer(token: Long, value: Double?, now: Long): Boolean {
+        if (!active || token != timer) return false
+        timer = null
+        if (value != null && save(value, now)) return true
+        notice = "Could not save. Wait for a stable reading and try again."
+        return false
+    }
+
+    fun cancelTimer() {
+        if (timer != null) notice = "Timer cancelled. Start again when ready."
+        timer = null
+    }
+
+    fun deactivate() {
+        cancelTimer()
+        active = false
+    }
+
+    fun undo() {
+        if (timer != null || values.isEmpty()) return
+        values = values.dropLast(1)
+        selected = values.lastOrNull()?.id ?: 0
+        if (values.size <= 1) prediction = null
+        notice = "Last reading removed."
+    }
+
+    fun clear() {
+        cancelTimer()
+        values = emptyList()
+        prediction = null
+        selected = 0
+        lastSave = null
+        view = Exploration()
+        notice = "Readings cleared."
+    }
+}
+
+private data class Reading(val value: Double? = null, val status: String = "Waiting for a reading…",
+                           val time: Long = 0, val unavailable: Boolean = false) {
+    fun current(light: Boolean) = value?.takeIf { light || SystemClock.elapsedRealtime() - time <= 750 }
+}
 
 @Composable
-private fun liveReading(light: Boolean): Reading {
-    val context = LocalContext.current
-    val manager = remember { context.getSystemService(Context.SENSOR_SERVICE) as SensorManager }
+private fun liveReading(light: Boolean, book: SensorNotebook): Reading {
+    val manager = LocalContext.current.getSystemService(SensorManager::class.java)
     val sensor = remember(light) {
-        if (light) manager.getDefaultSensor(Sensor.TYPE_LIGHT)
-        else manager.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        if (light) manager?.getDefaultSensor(Sensor.TYPE_LIGHT)
+        else manager?.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: manager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
     }
-    var reading by remember(light) { mutableStateOf(Reading()) }
-    var lastSample by remember { mutableLongStateOf(0L) }
-    var active by remember { mutableStateOf(false) }
-    LifecycleResumeEffect(sensor) {
+    var reading by remember { mutableStateOf(Reading()) }
+    LifecycleResumeEffect(sensor, book) {
+        var listening = true
         val recent = ArrayDeque<Double>()
         val listener = object : SensorEventListener {
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
-
             override fun onSensorChanged(event: SensorEvent) {
-                if (!active) return
+                if (!listening || !book.active) return
                 val data = event.values
-                val now = SystemClock.elapsedRealtimeNanos()
-                if (!light && now - lastSample > 750_000_000L) recent.clear()
-                lastSample = now
+                val now = SystemClock.elapsedRealtime()
                 if (light) {
-                    val lux = data[0].toDouble()
-                    reading = if (lux.isFinite() && lux >= 0) Reading(lux, "Ambient light")
-                        else Reading(status = "Light reading unavailable.")
+                    val lux = data.firstOrNull()?.toDouble()
+                    reading = if (lux != null && lux.isFinite() && lux >= 0) Reading(lux, "Ambient light", now)
+                        else Reading(status = "Light reading unavailable.", time = now)
                 } else {
-                    val tilt = inclination(data[0].toDouble(), data[1].toDouble(), data[2].toDouble())
+                    if (now - reading.time > 750) recent.clear()
+                    val tilt = if (data.size >= 3) inclination(data[0].toDouble(), data[1].toDouble(), data[2].toDouble()) else null
                     if (tilt == null) recent.clear() else recent.addLast(tilt)
                     if (recent.size > 5) recent.removeFirst()
                     reading = if (recent.size == 5 && recent.max() - recent.min() <= 2.0)
-                        Reading(recent.average(), "Angle from face up")
-                    else Reading(status = "Hold still for a moment.")
+                        Reading(recent.average(), "Angle from face up", now)
+                    else Reading(status = "Hold still for a moment.", time = now)
                 }
             }
         }
-        active = sensor != null && manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI)
-        lastSample = SystemClock.elapsedRealtimeNanos()
-        reading = if (active) Reading() else Reading(status = "This sensor is unavailable. Try another lab.")
+        val registered = sensor != null && runCatching {
+            manager?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI) == true
+        }.getOrDefault(false)
+        reading = if (registered) Reading(time = SystemClock.elapsedRealtime())
+            else Reading(status = "This sensor is unavailable. Try another lab.", unavailable = true)
         onPauseOrDispose {
-            active = false
-            manager.unregisterListener(listener)
+            listening = false
+            manager?.unregisterListener(listener)
+            book.cancelTimer()
             reading = Reading()
         }
     }
-    LaunchedEffect(active) {
-        while (active) {
-            delay(500)
-            // Ambient light is an on-change sensor. A steady light level may produce no events.
-            if ((!light || reading.value == null) && SystemClock.elapsedRealtimeNanos() - lastSample > 3_000_000_000L) {
-                reading = Reading(status = "No signal yet. Reopen this lab to retry.")
+    LaunchedEffect(book) {
+        while (book.active) {
+            delay(250)
+            val age = SystemClock.elapsedRealtime() - reading.time
+            if (!reading.unavailable && ((!light && age > 750 && reading.value != null) ||
+                    (reading.value == null && age > 3000))) {
+                reading = Reading(status = "No recent signal. Hold steady or restart measuring.", time = reading.time)
             }
         }
     }
     return reading
 }
 
-internal fun sensorInstructions(page: LabPage) = if (page == LabPage.LIGHT)
-    "Save a reading in room light. Then shade the top of the phone with your hand and compare."
-else "Start with your screen face up. Save a reading, raise one edge and hold still. Upright is 90 degrees."
-
 @Composable
-fun SensorLab(page: LabPage, book: SensorNotebook, audio: Feedback, touch: Boolean, settings: Boolean) {
+fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val light = page == LabPage.LIGHT
-    val unit = if (light) "lux" else "degrees"
-    val reading = liveReading(light)
-    val value = reading.value
+    val unit = book.kind.spoken
     val haptic = LocalHapticFeedback.current
     val values = book.values
-    val current = if (value == null) reading.status else "${value.fmt()} $unit"
-    val latest by rememberUpdatedState(reading)
-    var timing by remember { mutableStateOf(false) }
-    var notice by remember { mutableStateOf("") }
-    fun save(sample: Double) {
-        book.values = values + sample
-        if (touch) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        notice = ""
-    }
-    LifecycleResumeEffect(Unit) {
-        onPauseOrDispose { timing = false }
-    }
-    LaunchedEffect(timing, settings) {
-        if (settings) timing = false
-        if (timing) {
-            delay(3000)
-            if (timing) {
-                val sample = latest.value
-                if (sample == null) notice = "Nothing saved. ${latest.status}" else save(sample)
-                timing = false
-            }
+    val c = MaterialTheme.colorScheme
+    if (book.exploring && values.isNotEmpty()) {
+        Display(if (light) "Light readings" else "Angle readings")
+        Body("Which reading changed? Select a point to check it against another.")
+        Explorer(book.series, book.selected, book.view, model, audio, select = { book.selected = it }) {
+            Action("Return to readings", false) { model.back() }
         }
+        return
     }
     Display(page.title)
-    Body(sensorInstructions(page))
-    Panel {
-        Label(if (light) "AMBIENT LIGHT" else "ANGLE FROM FACE UP", page.accent)
-        if (!light) {
-            Canvas(Modifier.fillMaxWidth().height(84.dp)) {
-                drawLine(Lilac, Offset(0f, center.y), Offset(size.width, center.y), 1.dp.toPx())
-                if (value != null) {
-                    val angle = Math.toRadians(value)
-                    val arm = Offset(cos(angle).toFloat(), -sin(angle).toFloat()) * (size.height * .44f)
-                    drawLine(Mint, center - arm, center + arm, 8.dp.toPx(), StrokeCap.Round)
-                    drawCircle(Gold, 6.dp.toPx(), center + arm)
-                }
-            }
+    val reading = if (book.active) liveReading(light, book) else Reading(status = "Measurement paused.")
+    val value = reading.current(light)
+    val current = if (value == null) reading.status else "${value.fmt()} $unit"
+    val latest by rememberUpdatedState(reading)
+    SideEffect {
+        book.deviceStatus = current
+        book.missing = reading.unavailable
+    }
+    val timer = book.timer
+    fun confirm(ok: Boolean) {
+        if (ok && model.touchCues && light) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+    }
+    LaunchedEffect(timer) {
+        if (timer != null) {
+            delay(3000)
+            confirm(book.finishTimer(timer, latest.current(light), SystemClock.elapsedRealtime()))
         }
-        Text(current, fontSize = 26.sp, lineHeight = 32.sp, color = page.accent)
-        Action("Read current value", false) { audio.read(current) }
-        val needsPrediction = values.size == 1 && book.prediction == null
-        if (needsPrediction) {
-            Body("How will the next reading compare?")
+    }
+    if (value != null) {
+        ReadingValue(current)
+        if (!light) Canvas(Modifier.fillMaxWidth().height(72.dp)) {
+            drawLine(c.outline, Offset(0f, center.y), Offset(size.width, center.y), 2.dp.toPx())
+            val angle = Math.toRadians(value)
+            val arm = Offset(cos(angle).toFloat(), -sin(angle).toFloat()) * (size.height * .42f)
+            drawLine(c.primary, center - arm, center + arm, 6.dp.toPx(), StrokeCap.Round)
+            drawCircle(c.tertiary, 5.dp.toPx(), center + arm)
+        }
+        Body("Live · ${reading.status}")
+    } else Body(current)
+    when {
+        !book.active -> Action("Start measuring") { book.active = true }
+        reading.unavailable -> Action(if (light) "Measure an angle" else "Measure light") {
+            open(if (light) LabPage.TILT else LabPage.LIGHT)
+        }
+        book.needsPrediction -> {
+            Label("How will the next reading compare?")
             listOf("Higher", "Lower", "About the same").forEach { answer ->
-                Action(answer, false) { book.prediction = answer }
+                Action(answer, false) { if (book.needsPrediction) book.prediction = answer }
             }
-        } else if (values.size < 12) {
-            if (timing) {
-                Text("Timer active. Position the phone now.",
-                    Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = Gold, fontSize = 16.sp)
-                Action("Cancel timer", false) { timing = false }
-            } else {
-                Action("Save reading ${values.size + 1}", enabled = value != null) {
-                    if (value != null) save(value)
-                }
-                Action("Save in 3 seconds", false, enabled = value != null) {
-                    notice = ""
-                    timing = true
-                }
+        }
+        values.size == 12 -> Body("12 readings saved. Undo or clear to take another.")
+        timer != null -> Action("Cancel timer") { book.cancelTimer() }
+        else -> {
+            Action("Save reading", enabled = value != null) {
+                if (values === book.values) confirm(latest.current(light)?.let { book.save(it, SystemClock.elapsedRealtime()) } == true)
             }
-            if (notice.isNotEmpty()) {
-                Text(notice, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = Gold)
-            }
-        } else Body("You have 12 readings. Clear them to begin another experiment.")
+            Action("Save in 3 seconds", false, value != null) { book.startTimer() }
+        }
     }
-    if (values.isEmpty()) return
-    val summary = "Reading ${values.size}. ${values.last().fmt()} $unit. " +
-        if (values.size > 1) difference(values.first(), values.last(), unit) else "Saved as your reference."
-    Panel {
-        Label("YOUR OBSERVATIONS")
+    Notice(book.notice, book.notice.startsWith("Could not"))
+    if (book.active) {
+        LinkAction("Read current value") { audio.read(current) }
+        if (!reading.unavailable) Body(if (light) "Save room light, predict, then shade the top of the phone. Remove the shade for a third reading."
+            else "Start face up. Raise one edge and hold still. Upright is 90 degrees.")
+    }
+    if (values.isNotEmpty()) {
+        Label("Saved readings")
+        Body(book.summary())
         book.prediction?.let { Body("Prediction for reading 2 · $it") }
-        Text(summary, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 18.sp)
-        Action("Hear comparison", false) { audio.read(summary) }
-        val points = values.mapIndexed { i, v -> Point(i + 1.0, v) }
-        if (points.size > 1) {
-            Graph(points, points.lastIndex, "Reading", unit, values.size.toDouble(), 1.0)
-            Body("Higher tones represent larger values within this set.")
-            Action("Play graph tones", false) { audio.playGraph(points) }
+        if (values.size > 1) {
+            Action("Explore readings", enabled = timer == null) {
+                book.deactivate()
+                book.exploring = true
+            }
+            LinkAction("Hear comparison") { audio.read(book.summary()) }
         }
-        values.forEachIndexed { i, v -> Body("Reading ${i + 1}   ·   ${v.fmt()} $unit") }
-        Action("Undo last reading", false, !timing) {
+        Action("Undo last reading", false, timer == null) { audio.stop(); if (book.values === values) book.undo() }
+        var confirmClear by remember { mutableStateOf(false) }
+        LinkAction("Clear readings", timer == null) { confirmClear = true }
+        if (confirmClear) ConfirmDialog("Clear all readings in this lab?", "Clear", { confirmClear = false }) {
             audio.stop()
-            book.values = values.dropLast(1)
-            if (book.values.size <= 1) book.prediction = null
+            book.clear()
+            confirmClear = false
         }
     }
-    var confirm by remember { mutableStateOf(false) }
-    Action("Clear readings", false, !timing) { confirm = true }
-    if (confirm) {
-        AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Clear all readings in this lab?") },
-            confirmButton = { TextButton({ audio.stop(); book.clear(); confirm = false }) { Text("Clear") } },
-            dismissButton = { TextButton({ confirm = false }) { Text("Cancel") } })
-    }
+    if (book.active && timer == null && !reading.unavailable) LinkAction("Pause measuring") { book.deactivate() }
+    LinkAction("Practise with a pendulum") { open(LabPage.SIM) }
 }

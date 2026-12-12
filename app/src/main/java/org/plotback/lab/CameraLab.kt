@@ -39,73 +39,134 @@ internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
     "Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory."
 else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still to begin."
 
-@Composable
-fun CameraLab(page: LabPage, audio: Feedback, settings: Boolean) {
-    val context = LocalContext.current
-    fun allowed() = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-        PackageManager.PERMISSION_GRANTED
-    var granted by remember { mutableStateOf(allowed()) }
-    var resumed by remember { mutableStateOf(false) }
-    var denied by remember { mutableStateOf(false) }
-    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        granted = it
-        denied = !it
+class CameraSession {
+    var active by mutableStateOf(false)
+    var session by mutableIntStateOf(0)
+    var goal by mutableIntStateOf(10)
+    var status by mutableStateOf("")
+    var lines by mutableStateOf<List<String>>(emptyList())
+    var line by mutableIntStateOf(0)
+    var denied by mutableStateOf(false)
+    var completed by mutableStateOf<List<Double>>(emptyList())
+    private var mode = LabPage.READER
+
+    fun prepare(page: LabPage) {
+        mode = page
+        status = cameraInstructions(page)
     }
-    LifecycleResumeEffect(Unit) {
-        granted = allowed()
-        resumed = true
-        onPauseOrDispose { resumed = false }
+    fun start() {
+        session++
+        active = true
+        status = "Starting camera…"
+        if (mode == LabPage.CAMERA) completed = emptyList()
     }
-    val reader = page == LabPage.READER
-    Display(page.title)
-    Body(cameraInstructions(page))
-    if (!granted) {
-        Body(if (denied) "Camera access is off. You can allow it in Android app settings or return to All labs."
-            else "Allow camera access for this activity. Images are processed on this phone.")
-        Action("Allow camera") { request.launch(Manifest.permission.CAMERA) }
-        return
+    fun suspendCapture() {
+        if (!active) return
+        active = false
+        session++
+        status = if (mode == LabPage.CAMERA) "Stopped. Attempt excluded. Restart from zero with $goal swings."
+            else "Capture stopped. Restart the camera to scan."
     }
-    var lines by remember { mutableStateOf<List<String>>(emptyList()) }
-    if (lines.isNotEmpty()) {
-        ReadingPanel(lines, audio) { lines = emptyList() }
-        return
+    fun clearPage() {
+        lines = emptyList()
+        line = 0
+        status = cameraInstructions(mode)
     }
-    var session by remember { mutableIntStateOf(0) }
-    var goal by remember { mutableIntStateOf(10) }
-    var previous by remember { mutableStateOf<String?>(null) }
-    previous?.let { Body(it, Gold) }
-    if (resumed && !settings) {
-        key(session, goal) {
-            Capture(reader, audio, goal, { goal = it }, { lines = it }) { reason ->
-                previous = reason
-                session++
-            }
-        }
+    fun summary() = when {
+        lines.isNotEmpty() -> "Line ${line + 1} of ${lines.size}. ${lines[line]}"
+        mode == LabPage.CAMERA && completed.isNotEmpty() -> "$goal swings took ${completed.sum().fmt()} seconds. " +
+            "Mean period ${completed.average().fmt()} seconds."
+        else -> status
     }
 }
 
 @Composable
-internal fun ReadingPanel(lines: List<String>, audio: Feedback, clear: () -> Unit) {
-    var index by remember { mutableIntStateOf(0) }
+fun CameraLab(model: LabModel, audio: LabAudio) {
+    val context = LocalContext.current
+    val page = model.page
+    val state = model.camera
+    val reader = page == LabPage.READER
+    fun allowed() = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+        PackageManager.PERMISSION_GRANTED
+    var granted by remember { mutableStateOf(allowed()) }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        granted = it
+        state.denied = !it
+        state.status = if (it) cameraInstructions(page) else "Camera access is off. Choose Android settings or use an example."
+    }
+    LifecycleResumeEffect(Unit) {
+        granted = allowed()
+        onPauseOrDispose { state.suspendCapture() }
+    }
+    Display(page.title)
+    if (reader && state.lines.isNotEmpty()) {
+        ReadingPanel(state.lines, audio, state, model) { state.clearPage() }
+        return
+    }
+    if (!reader && state.completed.isNotEmpty()) {
+        Label("Experimental result")
+        Body(state.summary())
+        state.completed.forEachIndexed { i, t -> Body("Swing ${i + 1} · ${t.fmt()} seconds") }
+        Action("New measurement") { state.completed = emptyList(); state.prepare(page) }
+        return
+    }
+    if (!state.active) Body(cameraInstructions(page))
+    if (!granted) {
+        if (state.denied) {
+            Notice("Camera access is off. Allow access in Android settings.", true)
+            Action("Android settings") {
+                val uri = android.net.Uri.fromParts("package", context.packageName, null)
+                context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri))
+            }
+        } else Action("Allow camera") { request.launch(Manifest.permission.CAMERA) }
+        Action("Explore a data table", false) { model.navigate(LabPage.DATA) }
+        return
+    }
+    if (!state.active) {
+        if (state.status != cameraInstructions(page)) Notice(state.status)
+        Action("Start camera") { audio.stop(); state.start() }
+    } else {
+        key(state.session, state.goal) {
+            Capture(reader, audio, state, state.goal, { state.goal = it; state.start() }, {
+                state.lines = it
+                state.line = 0
+                state.active = false
+            }) { reason ->
+                state.suspendCapture()
+                if (reason != null) state.status = reason
+            }
+        }
+        Action("Stop camera", false) { audio.stop(); state.suspendCapture() }
+    }
+}
+
+@Composable
+internal fun ReadingPanel(lines: List<String>, audio: LabAudio, state: CameraSession = remember { CameraSession() },
+                          model: LabModel? = null, clear: () -> Unit) {
+    val index = state.line
     val selected = "Line ${index + 1} of ${lines.size}. ${lines[index]}"
     Panel {
-        Label("RECOGNIZED TEXT")
-        Body("Compare recognized text with the page before using a number or equation.")
-        Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 23.sp, lineHeight = 32.sp)
+        Label("Recognized text")
+        Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            color = androidx.compose.material3.MaterialTheme.colorScheme.primary, fontSize = 23.sp, lineHeight = 32.sp)
         Action("Read line") { audio.read(selected) }
-        Action("Previous line", false, index > 0) { audio.stop(); index-- }
-        Action("Next line", false, index < lines.lastIndex) { audio.stop(); index++ }
+        PairActions("Previous line", "Next line", { audio.stop(); state.line = index - 1 },
+            { audio.stop(); state.line = index + 1 }, index > 0, index < lines.lastIndex)
+        Action("Continue from this line", false) { audio.read(lines.drop(index).joinToString("\n")) }
         Action("Read whole page", false) { audio.read(lines.joinToString("\n")) }
+        if (model != null) Toggle("Slower speech", model.slowSpeech) { audio.stop(); model.slowSpeech = it }
         Action("Stop reading", false) { audio.stop() }
     }
+    Body("Check numbers and equations against the original or an accessible electronic copy.")
     Action("Clear and scan again", false) { audio.stop(); clear() }
 }
 
 @Composable
 private fun Capture(
-    reader: Boolean, audio: Feedback, goal: Int, changeGoal: (Int) -> Unit,
+    reader: Boolean, audio: LabAudio, state: CameraSession, goal: Int, changeGoal: (Int) -> Unit,
     result: (List<String>) -> Unit, reset: (String?) -> Unit
 ) {
+    val token = state.session
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val main = remember { ContextCompat.getMainExecutor(context) }
@@ -145,13 +206,17 @@ private fun Capture(
                             plane.rowStride, plane.pixelStride, frame.imageInfo.rotationDegrees)
                         val next = trial.frame(frame.imageInfo.timestamp, detection)
                         main.execute {
-                            if (live) {
+                            if (live && state.session == token) {
                                 lastFrame = SystemClock.elapsedRealtime()
                                 tracking = next
+                                if (next.periods.size == goal) {
+                                    state.completed = next.periods
+                                    state.active = false
+                                }
                             }
                         }
                     } catch (_: RuntimeException) {
-                        main.execute { if (live) failure = "Could not analyse camera frames." }
+                        main.execute { if (live && state.session == token) failure = "Could not analyse camera frames." }
                     } finally {
                         frame.close()
                     }
@@ -185,6 +250,7 @@ private fun Capture(
         }
     }
     if (failure != null) {
+        SideEffect { state.status = requireNotNull(failure) }
         StatusText(requireNotNull(failure))
         Action("Retry camera") { reset(null) }
         return
@@ -192,23 +258,24 @@ private fun Capture(
     AndroidView({ preview }, Modifier.fillMaxWidth().height(222.dp).clip(RoundedCornerShape(20.dp))
         .clearAndSetSemantics { contentDescription = "Rear camera preview" })
     if (reader) {
-        StatusText(when {
+        val status = when {
             busy -> "Reading page…"
-            ready -> "Camera ready. Hold steady and scan."
+            ready -> "Preview started. Centre the print and hold steady."
             else -> "Starting camera…"
-        })
+        }
+        SideEffect { state.status = status }
+        StatusText(status)
         Action("Scan and read", enabled = ready && !busy) {
+            if (busy) return@Action
             audio.stop()
             busy = true
             fun finish(lines: List<String>?, message: String) {
-                if (!live) return
+                if (!live || !state.active || token != state.session) return
                 busy = false
                 if (lines.isNullOrEmpty()) {
                     failure = message
-                    if (!audio.touchExploration) audio.read(message)
                 } else {
                     result(lines)
-                    if (!audio.touchExploration) audio.read(lines.joinToString("\n"))
                 }
             }
             try {
@@ -234,6 +301,7 @@ private fun Capture(
                 "Attempt excluded. Let the bob rest and retry from zero."
             else -> "${tracking.message} $count of $goal swings."
         }
+        SideEffect { state.status = message }
         StatusText(message)
         val action = when {
             tracking.interrupted -> "Retry from zero"
@@ -245,7 +313,7 @@ private fun Capture(
             audio.stop()
             when {
                 complete -> reset(null)
-                tracking.interrupted -> reset("Previous attempt excluded after $count swings. ${tracking.message}")
+                tracking.interrupted -> state.start()
                 tracking.running -> reset("Stopped manually. Start a fresh attempt.")
                 else -> tracking = trial.start()
             }

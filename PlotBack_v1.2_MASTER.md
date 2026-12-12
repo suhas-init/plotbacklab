@@ -14,19 +14,13 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 
 | Field | Handover state |
 |---|---|
-| Stage | 12 December 2026 · Final 0.4.0 submission demo build. Suhas will screen-record his Redmi and add narration. App and video due 15 December per Suhas. Exact portal specifications and event terms remain unverified from Cloud. |
-| Active version | v1.2, including all v1.1 and v1 changes below. One Android app. |
-| Repository | Private `suhas-init/plotbacklab`. The final demo change follows `1b186e6` on `main`. |
-| Immediate priority | Install 0.4.0 with the local debug key and rehearse the offline recording. Show pendulum simulation, a real light or angle reading if available, and the fictional Data Lab edit and undo. Check TalkBack on the Redmi before claiming it worked there. |
-| Design complete | Product scope, six main UI screen concepts, target-time challenge, preflight, recovery, test matrix, demo, resource plan. |
-| Evidence complete | Desktop calculations using published pendulum and spring observations, simulated signal failures and limited tracking experiments. See sections 15 and 16. |
-| Implementation | 0.4.0 · Fixed navigation, accessibility and speech controls. A dedicated rainfall graph adds exact point labels, undo feedback and a keyboard-free input option. Lab sheet reader uses bundled printed-English OCR. Live camera practice still restarts an interrupted attempt. All activities retain their original data sources. |
-| Pending external facts | Registration/submission status, current team roster, available loaner kit, accessibility reviewers and venue rules for props. No partnerships confirmed. |
-| Biggest risk | A learner still needs a sighted person to run the station after setup. Measure every intervention. |
-| Second risk | A plausible-looking graph survives a bad observation. Separate data validity from academic feedback. |
-| Last tests | 12 December 2026 · Clean build and 23 automated tests, including 200% text, no-voice fallback, numeric step controls, edit, undo and reveal. Android lint clean. Verified APK signature and no Internet permission. Visually checked rendered UI. Physical phone audio, live readings, camera accuracy and user testing remain pending. |
-| Next user-facing step | Run `git pull --ff-only origin main && ./phone.sh --copy`. On the Redmi open File Manager → Downloads → PlotBackLab.apk → Update. Record from `docs/review/FINAL_DEMO.md`. Use `docs/review/PlotBack-Lab-Pitch-v0.4.0.pdf` for the pitch. |
-| Last verified build / revision | 0.4.0 (4) debug on top of `1b186e6`. Cloud APK SHA-256 `30d6cb2152494afa80e89e3085c21ff04f1ea3777ddc209f336fa8f03a9d5a28`. The phone will use the local signing key. |
+| Stage | Idea review · 13 December 2026 IST. Prepare the app and recording by 15 December. Confirm portal limits with the organizer. |
+| Active version | Planning v1.2, Android 0.5.0 (5) on `codex/plotback-accessible-demo-0-5` from `ded7db4`. Keep private. |
+| Priority | Can a learner detect and correct a dropped zero independently? Pair the fictional rainfall task with a live sensor the reviewer can change. |
+| Implementation | Direct task starts and resume, paper and night palettes, explicit comparison and single-point audio. Source, entries and locked choice are separate. Practice is simulated. Interrupted real attempts restart from zero. |
+| Evidence | Historical 0.4.0 reproduced at 23 tests with 8 dependency notices. The previous repeated-undo sequence threw an index exception. Section 21 records corrections. |
+| Outstanding | Physical Redmi tests, real speech and camera, TalkBack and educator and learner observations. No shortlist or performance claim. |
+| Next step | Use the verified feature revision with the original Linux signing account. See the [recording guide](docs/review/FINAL_DEMO.md) and [checks](docs/review/CHECKLIST.md). |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 
@@ -995,8 +989,10 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | Accessible lab library, 12 Dec 2026 | Suhas requested activities beyond pendulums. Add two live sensor experiments, pitch comparison, offline print reading and experimental camera timing alongside the simulation. Add `--copy` for MIUI. | Students can practise using the phone alone. Direct USB installation was restricted on Suhas’s Redmi, where he installed 0.1.0 through Downloads. | 19 automated tests passed. 0.2.0 needs phone testing and accessibility review. The tracker does not yet detect support motion independently. |
 | Demo, 12 Dec 2026 | Suhas confirms the app and video are due on the 15th. Prioritise a demonstrable path today and keep all six activities. Add Data Lab and a short narrated Android UI video. | No apparatus needed to review editing and recovery. Clearly label fictional data and simulation. | 23 tests passed. Synthetic camera interruption is separate from device evidence. Verify portal format and rules before any upload. |
 | Final demo polish, 12 Dec 2026 | Lead with the documented classroom cueing problem, show a real phone sensor when it works, and let students read and correct an example graph. Add pinned access and audio actions and a keyboard-free editor. | Make the recording easy to follow and distinguish student editing from measurement rejection. | 23 tests, lint and signature passed. Live practice recovery that retains clean swings, ruler validation, hand vision, local explanations and acceleration tests are future work. |
+| 13 Dec IST · pre-shortlist A–B · `ce5c600` | Preserve later observations on repeated undo. Make both versions of a graph share a scale. Freeze each rainfall attempt. | Reproduced index 2 with one point. Old min/max mapping retuned untouched points. | Regression, tied X, full undo, range and disclosure tests. No physical playback claim. |
+| 13 Dec IST · pre-shortlist C · 0.5.0 | Use one explorer for measurements, predictions and rainfall. Pause acquisition outside the activity. Keep only preferences across relaunch. | The 0.4.0 screenshots hid exact quantities and the old resume link opened a catalogue. | Native Compose renders and test fixtures. Physical focus and sensor accuracy remain pending. |
 
-**Cloud build** · From the repository root, source `/workspace/plotbacklab-toolchain/activate.sh` and set `ANDROID_USER_HOME=/workspace/plotbacklab-toolchain/android-user` in the build environment. Use the included Gradle 8.13 wrapper with JDK 21, AGP 8.13.2, Kotlin 2.2.21, SDK 36 and Build Tools 36.0.0. Run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`. An initial dependency download needs network access. Only the pendulum lesson uses simulated motion. Live readings and experimental camera timing stay separate from the lesson.
+**Cloud build** · Use the checked-in wrapper after verifying the SDK and JDK in this checkout. See [README](README.md).
 
 ### Update format for the next task
 

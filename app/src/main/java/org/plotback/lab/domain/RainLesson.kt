@@ -2,7 +2,6 @@ package org.plotback.lab.domain
 
 data class RainRow(val month: String, val mm: Int)
 
-val rainfall get() = RainSource.example.rows
 val months = listOf("June", "July", "August")
 const val TIE = 3
 const val rainQuestion = "According to the source table, which month had the most rain?"

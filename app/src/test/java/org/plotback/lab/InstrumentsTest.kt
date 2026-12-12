@@ -18,7 +18,8 @@ class InstrumentsTest {
     }
 
     @Test fun graphAudioOrdersByMonthAndScalesByRainfall() {
-        val tones = graphFrequencies(listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0)))
+        val tones = Series(Quantity.RAIN, listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0))
+            .mapIndexed { i, point -> Mark(i, "Month", point) }).frequencies
         assertEquals(478.5, tones.first(), .001)
         assertEquals(594.0, tones[1], .001)
         assertEquals(544.5, tones.last(), .001)
