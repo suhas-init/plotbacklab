@@ -95,10 +95,19 @@ class RenderTest {
         capture("edit")
         click("Review graph")
         graph("badgraph")
-        click("Compare with source")
+        click("Large point view")
         capture("compare")
+        click("Large point view")
         click("Undo last save")
         graph("undo")
+        val original = java.io.File(frames, "graph.pcm").readBytes()
+        val changed = java.io.File(frames, "badgraph.pcm").readBytes()
+        check(original.contentEquals(java.io.File(frames, "undo.pcm").readBytes()))
+        val stride = original.size / 3
+        for (index in 0..2) {
+            val range = index * stride until (index + 1) * stride
+            check(original.sliceArray(range).contentEquals(changed.sliceArray(range)) == (index != 1))
+        }
         click("Answer question")
         capture("question")
         ui.onNode(hasText("July") and hasClickAction()).performScrollTo().performClick()

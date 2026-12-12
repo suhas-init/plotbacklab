@@ -10,105 +10,39 @@ out.mkdir(exist_ok=True, parents=True)
 os.chdir(sys.argv[1])
 screens = Path("frames").absolute()
 shots = [
-    (
-        5,
-        "home",
-        0,
-        "Can you hear|a graph?",
-        "How can a blind student check a graph without someone reading it out?",
-    ),
-    (
-        5,
-        "science",
-        1,
-        "Choose an|experiment",
-        "PlotBack Lab offers spoken instructions, large controls and optional touch cues.",
-    ),
-    (
-        5,
-        "intro",
-        1,
-        "Make a|prediction",
-        "In pendulum practice, I predict that a longer string swings more slowly.",
-    ),
-    (
-        5,
-        "swing",
-        1,
-        "Count full|swings",
-        "This is a simulation. The string is thirty five centimetres long.",
-    ),
-    (5, "pause", 1, "Pause at three", "I pause. Three full swings are saved. Seven remain."),
-    (
-        6,
-        "resume",
-        1,
-        "Resume without|losing your work",
-        "I resume the count. Each swing returns to the same position, moving in the same direction.",
-    ),
-    (
-        5,
-        "finish",
-        1,
-        "Ten swings|complete",
-        "The average time for one simulated swing is one point one nine seconds.",
-    ),
-    (
-        5,
-        "plot",
-        1,
-        "Plot your own|coordinates",
-        "I can enter both coordinates myself, then check what I typed.",
-    ),
-    (
-        5,
-        "table",
-        2,
-        "From physics|to geography",
-        "In Data Lab, I open a fictional rainfall table for three months.",
-    ),
-    (
-        6,
-        "entries",
-        2,
-        "One point|per month",
-        "I enter forty five millimetres for June, eighty for July, and sixty five for August.",
-    ),
-    (4, "graph", 2, "Listen to the|three points", "More rain produces a higher tone."),
-    (2, "graph", 2, "June, July,|August", "[Graph tones rise, then fall.]"),
-    (
-        5,
-        "edit",
-        2,
-        "What if I miss|a zero?",
-        "I change July from eighty to eight. The app keeps my entry.",
-    ),
-    (2, "badgraph", 2, "Spot the dip", "[Only the middle tone drops.]"),
-    (3, "compare", 2, "Check July", "My entry is seventy two millimetres lower."),
-    (4, "undo", 2, "Undo the edit", "Undo restores July to eighty millimetres."),
-    (
-        5,
-        "answer",
-        2,
-        "Commit before|the reveal",
-        "I choose July and lock my answer before opening the solution.",
-    ),
-    (
-        5,
-        "result",
-        2,
-        "Check the|reasoning",
-        "July had the most rain. Eighty is greater than forty five and sixty five.",
-    ),
-    (
-        5,
-        "home",
-        0,
-        "Next up|Phone testing",
-        "Next we need live camera checks and feedback from blind and low vision students.",
-    ),
+    (6, "home", 0, "Can you hear|a missing zero?",
+     "A single digit changes this graph. Can a student find it by ear?"),
+    (6, "table", 2, "Read the|source table",
+     "I open the fictional rainfall example. The source stays separate from my entries."),
+    (6, "entries", 2, "Plot three|months",
+     "I enter forty five, eighty, and sixty five millimetres. Some typing is omitted."),
+    (5, "graph", 2, "Listen to|the shape",
+     "Higher tones mean more rain. Listen for July in the middle."),
+    (2, "graph", 2, "June, July,|August", "[Three tones rise, then fall.]"),
+    (5, "edit", 2, "Drop one zero",
+     "I change July from eighty to eight. The app keeps my entry."),
+    (2, "badgraph", 2, "Same scale", "[Only the middle tone drops.]"),
+    (6, "compare", 2, "Check July",
+     "I compare the selected point with the source. My entry is seventy two millimetres lower."),
+    (5, "undo", 2, "Undo the edit",
+     "I undo that edit. Listen again. June and August stay the same."),
+    (2, "undo", 2, "July restored", "[The original three tones return.]"),
+    (6, "answer", 2, "Choose first",
+     "The question asks about the source. I choose July and lock my answer."),
+    (6, "result", 2, "Check the|reasoning",
+     "I reveal the comparison. July had the most rain, at eighty millimetres."),
+    (5, "intro", 1, "Try a physics|prediction",
+     "In pendulum practice I predict how length changes the time."),
+    (5, "swing", 1, "Simulated|swings",
+     "The app counts complete swings of a simulated pendulum."),
+    (4, "pause", 1, "Pause at three", "Three full swings are saved. Seven remain."),
+    (5, "resume", 1, "Resume|practice", "I resume. The animation here is sampled and retimed."),
+    (5, "finish", 1, "Ten swings",
+     "I can now plot my own coordinates and test a prediction."),
+    (6, "science", 0, "Next, a real|measurement",
+     "Next we will test live sensors on a phone and measure how much help students need."),
 ]
-assert sum(s[0] for s in shots) <= 90
+assert sum(s[0] for s in shots) == 87
 
 
 def run(*args):
@@ -200,7 +134,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
         svg.append(text(110, 390 + n * 108, h, 94 if len(h) < 16 else 82, 700))
     for j in range(len(shots)):
         svg.append(
-            f'<rect x="{115 + j * 53}" y="598" width="42" height="7" rx="3" fill="{c if j <= k else "#344761"}"/>'
+            f'<rect x="{115 + j * 50}" y="598" width="42" height="7" rx="3" fill="{c if j <= k else "#344761"}"/>'
         )
     for n, cap in enumerate(textwrap.wrap(line, 43)):
         svg.append(text(113, 735 + 65 * n, cap, 42, 500))
