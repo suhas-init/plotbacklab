@@ -1,0 +1,94 @@
+package org.plotback.lab
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import android.speech.tts.TextToSpeech
+import android.speech.tts.Voice
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.plotback.lab.domain.Point
+import kotlin.math.PI
+import kotlin.math.sin
+
+/** Only speak through installed English voices that advertise offline synthesis. */
+class Feedback(context: Context) {
+    var available by mutableStateOf(false)
+        private set
+    var error by mutableStateOf<String?>(null)
+        private set
+    private var track: AudioTrack? = null
+    private var speech: TextToSpeech? = null
+
+    init {
+        speech = TextToSpeech(context.applicationContext) { status ->
+            val engine = speech ?: return@TextToSpeech
+            if (status == TextToSpeech.SUCCESS) {
+                val voice = engine.voices.orEmpty().firstOrNull(::isLocalEnglish)
+                available = voice != null && engine.setVoice(voice) == TextToSpeech.SUCCESS
+            }
+        }
+    }
+
+    private fun isLocalEnglish(voice: Voice) = voice.locale.language == "en" &&
+        !voice.isNetworkConnectionRequired &&
+        TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in voice.features.orEmpty()
+
+    fun read(message: String) {
+        stop()
+        if (!available || speech?.speak(message, TextToSpeech.QUEUE_FLUSH, null, "lesson") != TextToSpeech.SUCCESS) {
+            error = "Offline English speech unavailable. Use TalkBack or install an offline voice."
+        }
+    }
+
+    fun stop() {
+        speech?.stop()
+        track?.release()
+        track = null
+        error = null
+    }
+
+    fun close() {
+        stop()
+        speech?.shutdown()
+        speech = null
+    }
+
+    fun playGraph(points: List<Point>) {
+        stop()
+        if (points.isEmpty()) return
+        val rate = 24000
+        val samplesPerPoint = rate / 2
+        val sound = ShortArray(samplesPerPoint * points.size)
+        val ordered = points.sortedBy { it.x }
+        val low = points.minOf { it.y }
+        val range = points.maxOf { it.y } - low
+        ordered.forEachIndexed { index, point ->
+            val hz = if (range == 0.0) 440.0 else 330 + 330 * (point.y - low) / range
+            for (i in 0 until samplesPerPoint * 4 / 5) {
+                val envelope = minOf(1.0, i / 250.0, (samplesPerPoint * 4 / 5 - i) / 500.0)
+                val wave = sin(2 * PI * hz * i / rate)
+                sound[index * samplesPerPoint + i] = (wave * 7000 * envelope).toInt().toShort()
+            }
+        }
+        try {
+            val player = AudioTrack.Builder()
+                .setAudioAttributes(AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(AudioFormat.Builder().setSampleRate(rate)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(sound.size * 2).build()
+            track = player
+            check(player.write(sound, 0, sound.size) == sound.size)
+            player.play()
+        } catch (_: RuntimeException) {
+            stop()
+            error = "Audio unavailable. Explore the values in the point list."
+        }
+    }
+}

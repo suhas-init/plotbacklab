@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">PlotBack Lab</string>
+    <style name="Theme.PlotBack" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C1425</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#76F1D3</item>
+    </style>
+</resources>

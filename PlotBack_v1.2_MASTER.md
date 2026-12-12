@@ -4,7 +4,7 @@
 
 > Turn a phone into an accessible lab instrument. A learner chooses a physical change, measures its effect, builds a graph and defends a prediction. If the camera fails, help the learner recover. If the learner is wrong, let them discover why.
 
-This file carries the project decisions, rationale, build sequence, numerical evidence and working preferences from the planning conversation. It is sufficient to start a new coding task without the original chat, PDF, screenshots or datasets. Android implementation and user outcomes remain unverified. The latest explicit user change can revise any project decision here. Preserve competition requirements and be honest about evidence.
+This file carries the project decisions, rationale, build sequence, numerical evidence and working preferences from the planning conversation. It is sufficient to start a new coding task without the original chat, PDF, screenshots or datasets. The first simulated Android build has passed automated checks. Physical measurements and user outcomes remain unverified. The latest explicit user change can revise any project decision here. Preserve competition requirements and be honest about evidence.
 
 ## 00. Start here on every task
 
@@ -14,19 +14,19 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 
 | Field | Handover state |
 |---|---|
-| Stage | Idea stage as of 12 December 2026. M0 repository and continuity setup complete. Codex Cloud environment setup is next. |
+| Stage | 12 December 2026 · M1 private practice build requested by Suhas. The published dates recorded in section 03 place this in the idea phase. Recheck eligibility before any competition use. |
 | Active version | v1.2, including all v1.1 and v1 changes below. One Android app. |
-| Repository | Private `suhas-init/plotbacklab`, default branch `main`. GitHub access, README and Android `.gitignore` verified. Bootstrap commit `3ce8a5c7447c80428f3f6d035920e9144942f409`. |
-| Immediate priority | Open the Codex Cloud setup for this repository. Confirm checkout and inspect the setup report and actual Android tooling. See [CODEX_HANDOFF.md](CODEX_HANDOFF.md). |
+| Repository | Private `suhas-init/plotbacklab`, path `/workspace/plotbacklab`. Work started on `work` at `14f1687`, verified against `main`. |
+| Immediate priority | Install the debug APK over USB on Suhas's Linux machine. Check the simulated lesson, TalkBack focus, local English voice, graph audio and offline restart. Defer DIY apparatus and live data collection until the phone workflow is usable. |
 | Design complete | Product scope, six main UI screen concepts, target-time challenge, preflight, recovery, test matrix, demo, resource plan. |
 | Evidence complete | Desktop calculations using published pendulum and spring observations, simulated signal failures and limited tracking experiments. See sections 15 and 16. |
-| Implementation | Repository initialized. No verified Android project, Gradle build, APK, deployment, connected phone or on-device model run. Local Linux and access to an Android test phone are user-reported. Android tooling and phone configuration remain unverified. |
+| Implementation | M1 · Kotlin/Compose, API 26–36 build settings. Synthetic pendulum, practice recovery, editable graph with undo and tones, target selection, lock, fresh timed run and review. M2 live camera and motion checks pending. Cloud toolchain prepared. Publication, local device authorization and phone performance unverified. |
 | Pending external facts | Registration/submission status, current team roster, available loaner kit, accessibility reviewers and venue rules for props. No partnerships confirmed. |
 | Biggest risk | A learner still needs a sighted person to run the station after setup. Measure every intervention. |
 | Second risk | A plausible-looking graph survives a bad observation. Separate data validity from academic feedback. |
-| Last tests | Research reference checks only. No Gradle build, field study, HackTracker or iQOO measurements claimed. |
-| Next user-facing step | Create the Codex Cloud environment with this repo and review the setup report. Give at most two or three actions when a human step is necessary. |
-| Last verified build / revision | None recorded. Use the actual Git history when this changes. |
+| Last tests | 12 December 2026 · Python section 16 passed. Six JVM tests and two Robolectric UI tests passed, including an Android 15 simulated lesson and a narrow display check with 200% text. Hardware, TalkBack, audible playback and accessibility pilot pending. |
+| Next user-facing step | Clone the private repository on Linux and use `./phone.sh` with one USB-authorized device. Pull tested changes from `main` using the README workflow. Check accessibility before collecting live measurements. |
+| Last verified build / revision | Local 0.1.0 debug build on top of `14f1687`. Output `app/build/outputs/apk/debug/app-debug.apk`. No release or competition submission. |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 
@@ -990,6 +990,10 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | v1.2 | Add preflight, distinguishability, deliberate commit and recovery. Retain prior work and expose uncertainty. | Protect the student from instrument mistakes while preserving their own reasoning. | Design and stress tests. Device validation pending. |
 | Handover, 12 Dec 2026 | Integrate decisions and add a portable reference test, separate practice recovery from uninterrupted timing and propose an initial rehearsal policy. | Make continuation possible in a different coding environment without prior attachments. | Embedded Python reference executed successfully. Android implementation unverified. |
 | M0, 12 Dec 2026 | Verify the private GitHub repository and add the project docs to `main` before creating the Cloud environment. Continue with Codex Web and use Linux terminal commands for development on Suhas's machine and tests on his Android phone. | Carry work and decisions into the new chat through the checkout. | GitHub access and starter files verified. Cloud setup and Android tests pending. |
+| M1, 12 Dec 2026 | Suhas requested an installable practice app before preparing real apparatus. Use three ideal simulated lengths with fixed time goals. Keep the sampled signal, detector, lesson state, and UI separate. | Rehearse the learner flow now. Live validation requires a physical station. | JVM and Android UI simulation passed. The Cloud proxy returned 403 for official terms. Confirm permitted reuse before any submission. |
+| Linux workflow, 12 Dec 2026 | Suhas requested that tested changes go to private GitHub `main`. Use a local clone and `./phone.sh` for USB installation and subsequent updates. | Direct APK download was unavailable to Suhas. | Phone installation and device tests pending. |
+
+**Cloud build** · From the repository root, source `/workspace/plotbacklab-toolchain/activate.sh` and set `ANDROID_USER_HOME=/workspace/plotbacklab-toolchain/android-user` in the build environment. Use the included Gradle 8.13 wrapper with JDK 21, AGP 8.13.2, Kotlin 2.2.21, SDK 36 and Build Tools 36.0.0. Run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`. An initial dependency download needs network access. The lesson uses synthetic samples only.
 
 ### Update format for the next task
 

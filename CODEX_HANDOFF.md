@@ -1,8 +1,10 @@
 # PlotBack Lab | Codex Cloud handoff
 
-12 December 2026 · M0 · Repository connected, environment setup pending
+12 December 2026 · M1 · Simulated Android practice build
 
-## Resume here
+Use section 00 of the master for the current status. Suhas requested tested app changes on private GitHub `main`. Follow README.md for Linux builds and USB installation. The original M0 instructions below describe the initial setup.
+
+## Original M0 handoff
 
 Read `PlotBack_v1.2_MASTER.md` completely. Section 00 is the current checkpoint and section 21 is the decision history. Continue the existing v1.2 plan. The master carries the prior product research, scope, architecture, competition plan, validation protocols, reference calculations and working preferences.
 
