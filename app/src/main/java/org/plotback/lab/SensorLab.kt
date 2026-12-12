@@ -58,7 +58,8 @@ class SensorNotebook(val kind: Quantity) {
         }
             else "Start measuring to take your first reading."
         return "Reading ${values.size}. ${last.point.y.fmt()} ${kind.spoken}. " +
-            if (values.size == 1) "Saved as your reference. Predict the next reading."
+            if (values.size == 1) prediction?.let { "Prediction for reading 2, $it. Save another reading." }
+                ?: "Saved as your reference. Predict the next reading."
             else difference(values.first().point.y, last.point.y, kind.spoken)
     }
 
@@ -253,9 +254,9 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
     if (values.isNotEmpty()) {
         Label("Saved readings")
         Body(book.summary())
-        book.prediction?.let { Body("Prediction for reading 2 · $it") }
+        if (values.size > 1) book.prediction?.let { Body("Prediction for reading 2 · $it") }
         if (values.size > 1) {
-            Action("Explore readings", enabled = timer == null) {
+            Action("Explore readings", primary = !book.active, enabled = timer == null) {
                 book.deactivate()
                 book.exploring = true
             }

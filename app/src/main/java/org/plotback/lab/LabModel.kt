@@ -95,7 +95,19 @@ class LabModel : ViewModel() {
         else -> null
     }
 
+    private fun hasWork(task: LabPage): Boolean = when (task) {
+        LabPage.DATA -> dataStarted
+        LabPage.LIGHT -> light.values.isNotEmpty()
+        LabPage.TILT -> tilt.values.isNotEmpty()
+        LabPage.SIM -> lesson.stage != Stage.INTRO
+        LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
+        LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active
+        else -> false
+    }
+
     fun navigate(next: LabPage, resume: Boolean = false) {
+        if (hasWork(page)) lastTask = page
+        else if (lastTask == page) lastTask = null
         pause()
         light.deactivate()
         tilt.deactivate()
@@ -111,7 +123,8 @@ class LabModel : ViewModel() {
                 val book = if (next == LabPage.LIGHT) light else tilt
                 book.active = !resume && !book.exploring
             }
-            if (next != LabPage.DATA || dataStarted) lastTask = next
+            // Visiting an empty tool or a permission prompt must not displace existing work.
+            if (hasWork(next)) lastTask = next
         }
         page = next
     }

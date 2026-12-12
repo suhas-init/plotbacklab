@@ -62,7 +62,10 @@ internal fun Modifier.anchor(name: String): Modifier {
     if (target.name == name) {
         LaunchedEffect(name) {
             withFrameNanos { }
-            if (target.name == name && request.requestFocus()) target.name = null
+            if (target.name == name) {
+                request.requestFocus()
+                target.name = null
+            }
         }
     }
     val ring = if (focused) Modifier.border(3.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(12.dp))
@@ -113,7 +116,13 @@ fun Panel(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 fun Action(text: String, primary: Boolean = true, enabled: Boolean = true,
-           modifier: Modifier = Modifier, focusKey: String = text, onClick: () -> Unit) {
+           focusKey: String = text, onClick: () -> Unit) {
+    LabButton(text, Modifier, primary, enabled, focusKey, onClick)
+}
+
+@Composable
+private fun LabButton(text: String, modifier: Modifier, primary: Boolean, enabled: Boolean,
+                      focusKey: String, onClick: () -> Unit) {
     val base = modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(focusKey)
     val shape = RoundedCornerShape(12.dp)
     val c = MaterialTheme.colorScheme
@@ -129,7 +138,8 @@ fun Action(text: String, primary: Boolean = true, enabled: Boolean = true,
     } else {
         OutlinedButton(onClick, base, enabled, shape, contentPadding = padding,
             border = BorderStroke(1.dp, c.outline),
-            colors = ButtonDefaults.outlinedButtonColors(disabledContentColor = c.onSurfaceVariant)) { label() }
+            colors = ButtonDefaults.outlinedButtonColors(disabledContainerColor = c.surfaceVariant,
+                disabledContentColor = c.onSurfaceVariant)) { label() }
     }
 }
 
@@ -167,8 +177,8 @@ internal fun PairActions(first: String, second: String, firstClick: () -> Unit,
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Action(first, false, firstEnabled, Modifier.weight(1f), onClick = firstClick)
-                Action(second, false, secondEnabled, Modifier.weight(1f), onClick = secondClick)
+                LabButton(first, Modifier.weight(1f), false, firstEnabled, first, firstClick)
+                LabButton(second, Modifier.weight(1f), false, secondEnabled, second, secondClick)
             }
         }
     }

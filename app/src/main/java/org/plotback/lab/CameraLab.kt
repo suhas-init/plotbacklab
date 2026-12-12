@@ -37,7 +37,7 @@ import java.util.concurrent.Executors
 
 internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
     "Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory."
-else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still to begin."
+else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still. Interrupted attempts restart from zero."
 
 internal const val tableDirections = "Show only three upright lines in one column. June, July and August, once each. " +
     "On each line put the month, a whole number from 0 to 9999 and mm, separated by spaces. No title. Take two views."
@@ -204,7 +204,9 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
     if (table && state.confirmedView != null) {
         TableReview(state, audio, ::use)
     } else if (!state.active) {
-        if (state.status != state.directions && (!state.denied || state.status.startsWith("Open Android"))) Notice(state.status)
+        if (state.status != state.directions && (!state.denied || state.status.startsWith("Open Android"))) {
+            Notice(state.status, warning = !state.status.startsWith("First reading saved"))
+        }
         Body(state.directions)
         if (!granted) {
             if (state.denied) {
@@ -229,6 +231,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
     } else {
         key(state.session, state.goal) {
             Capture(reader, audio, state, state.goal, { state.goal = it; state.start() }) { reason ->
+                audio.stop()
                 state.suspendCapture()
                 if (reason != null) state.status = reason
             }
@@ -388,10 +391,10 @@ private fun Capture(
             fun finish(page: PrintedPage?, message: String) {
                 if (!live || !busy || !state.active || token != state.session) return
                 busy = false
+                audio.stop()
                 if (page == null || page.lines.isEmpty()) {
                     failure = message
                 } else {
-                    audio.stop()
                     state.receive(token, page)
                 }
             }

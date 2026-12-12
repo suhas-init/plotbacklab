@@ -62,7 +62,7 @@ fun Measure(model: LabModel) {
     val state = model.lesson
     val run = state.run
     val count = run.periods.size
-    Label(if (state.timed) "Simulation · locked prediction" else "Simulation · practice ${state.practice.size + 1} OF 3")
+    Label(if (state.timed) "Simulation · locked prediction" else "Simulation · practice ${state.practice.size + 1} of 3")
     Display("${run.length} cm string")
     if (state.timed) Body("Goal  ·  ${state.goal.fmt()} seconds for ten swings")
     if (!model.reduceMotion) Pendulum { model.position }

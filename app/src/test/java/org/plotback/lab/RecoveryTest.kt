@@ -229,4 +229,43 @@ class RecoveryTest {
         click("Use this table")
         ui.onNodeWithText("Teacher table · scanned and confirmed").assertExists()
     }
+@Test fun passiveVisitDoesNotHideADraftAndKeyboardErrorsStayEditable() {
+        draft()
+        click("Home")
+        click("Read a lab sheet")
+        click("Home")
+        click("Continue rainfall · July, point 2 of 3")
+        val field = ui.onNode(hasSetTextAction())
+        for (bad in listOf("99999", "1e3", "1.2")) {
+            field.performTextReplacement(bad)
+            field.assertTextContains(bad)
+            ui.onNodeWithText("Use one to four digits, 0 to 9999.").assertExists()
+            ui.onNodeWithText("Save July").assertIsNotEnabled()
+        }
+        field.performTextClearance()
+        click("Adjust without keyboard")
+        click("Set zero")
+        click("Save July")
+        ui.runOnIdle { assertEquals(listOf(45, 0), ui.activity.model.rain.points) }
+    }
+
+    @Test fun quietModeAndSettingsDoNotRestartInterruptedPractice() {
+        click("Practise with a pendulum")
+        click("I’m unsure")
+        click("Start simulation")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(4))
+        click("Accessibility")
+        click("Quiet mode")
+        ui.onNodeWithText("Test tones").assertIsNotEnabled()
+        click("Done")
+        click("Home")
+        click("Continue pendulum · measure")
+        ui.onNodeWithText("Resume practice").assertIsEnabled()
+        ui.runOnIdle {
+            val model = ui.activity.model
+            assertTrue(model.quiet)
+            assertTrue(model.lesson.run.periods.isNotEmpty())
+            assertFalse(model.camera.active || model.tilt.active || model.light.active)
+        }
+    }
 }

@@ -137,7 +137,7 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                 select = { update(lesson.copy(selected = it)) },
                 edit = { model.editRain(lesson.selected, true) }, previous = lesson.previous) {
                 Action("Undo last save", false, onClick = ::undo)
-                Action("Answer question") { update(lesson.copy(stage = RainStage.QUESTION)) }
+                Action("Answer question", false) { update(lesson.copy(stage = RainStage.QUESTION)) }
             }
         }
         RainStage.QUESTION -> {
