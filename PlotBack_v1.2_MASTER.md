@@ -1,6 +1,6 @@
 # PlotBack Lab v1.2 | Master handover for Codex Web
 
-**Project owner** Suhas B Hiremath · **Track** Smart Education · **Event** iQOO Builders Cup, India 2026 · **Snapshot** 12 December 2026, IST · **New spending** ₹0
+**Project owner** Suhas B Hiremath · **Track** Smart Education · **Event** iQOO Builders Cup, India 2026 · **Snapshot** 13 December 2026, IST · **New spending** ₹0
 
 > Turn a phone into an accessible lab instrument. A learner chooses a physical change, measures its effect, builds a graph and defends a prediction. If the camera fails, help the learner recover. If the learner is wrong, let them discover why.
 
@@ -18,7 +18,9 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 | Active version | Planning v1.2, Android 0.5.0 (5) on `codex/plotback-accessible-demo-0-5` from `ded7db4`. Keep private. |
 | Priority | Can a learner detect and correct a dropped zero independently? Pair the fictional rainfall task with a live sensor the reviewer can change. |
 | Implementation | Direct task starts and resume, paper and night palettes, explicit comparison and single-point audio. Source, entries and locked choice are separate. Practice is simulated. Interrupted real attempts restart from zero. |
-| Evidence | Historical 0.4.0 reproduced at 23 tests with 8 dependency notices. The previous repeated-undo sequence threw an index exception. Section 21 records corrections. |
+| Evidence | 0.5.0 clean build, 49 standard tests passed, debug v2 signature verified. See the [evidence log](docs/review/CHECKLIST.md) for the checks, SHA-256 and gaps. |
+| Camera | Experimental on-device Latin OCR. Review two matching captures of June–August integer millimetres and explicitly accept. The fictional example works without a camera. |
+| Plan | [Later stages](docs/review/CHECKLIST.md#roadmap) are conditional. Check organizer directions first. |
 | Outstanding | Physical Redmi tests, real speech and camera, TalkBack and educator and learner observations. No shortlist or performance claim. |
 | Next step | Use the verified feature revision with the original Linux signing account. See the [recording guide](docs/review/FINAL_DEMO.md) and [checks](docs/review/CHECKLIST.md). |
 
@@ -989,9 +991,10 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | Accessible lab library, 12 Dec 2026 | Suhas requested activities beyond pendulums. Add two live sensor experiments, pitch comparison, offline print reading and experimental camera timing alongside the simulation. Add `--copy` for MIUI. | Students can practise using the phone alone. Direct USB installation was restricted on Suhas’s Redmi, where he installed 0.1.0 through Downloads. | 19 automated tests passed. 0.2.0 needs phone testing and accessibility review. The tracker does not yet detect support motion independently. |
 | Demo, 12 Dec 2026 | Suhas confirms the app and video are due on the 15th. Prioritise a demonstrable path today and keep all six activities. Add Data Lab and a short narrated Android UI video. | No apparatus needed to review editing and recovery. Clearly label fictional data and simulation. | 23 tests passed. Synthetic camera interruption is separate from device evidence. Verify portal format and rules before any upload. |
 | Final demo polish, 12 Dec 2026 | Lead with the documented classroom cueing problem, show a real phone sensor when it works, and let students read and correct an example graph. Add pinned access and audio actions and a keyboard-free editor. | Make the recording easy to follow and distinguish student editing from measurement rejection. | 23 tests, lint and signature passed. Live practice recovery that retains clean swings, ruler validation, hand vision, local explanations and acceleration tests are future work. |
-| 13 Dec IST · pre-shortlist A–B · `ce5c600` | Preserve later observations on repeated undo. Make both versions of a graph share a scale. Freeze each rainfall attempt. | Reproduced index 2 with one point. Old min/max mapping retuned untouched points. | Regression, tied X, full undo, range and disclosure tests. No physical playback claim. |
+| 12–13 Dec IST · pre-shortlist A–B · `ce5c600` | Preserve later observations on repeated undo. Make both versions of a graph share a scale. Freeze each rainfall attempt. | Reproduced index 2 with one point. Old min/max mapping retuned untouched points. | Regression, tied X, full undo, range and disclosure tests. No physical playback claim. |
 | 13 Dec IST · pre-shortlist C · 0.5.0 | Use one explorer for measurements, predictions and rainfall. Pause acquisition outside the activity. Keep only preferences across relaunch. | The 0.4.0 screenshots hid exact quantities and the old resume link opened a catalogue. | Native Compose renders and test fixtures. Physical focus and sensor accuracy remain pending. |
 | 13 Dec IST · pre-shortlist D · 0.5.0 | Ask for two user-triggered, matching printed-table views and explicit acceptance. Retain the general line reader and fictional table. | A single missing digit can change the leader. On-device Latin OCR can still misread both views. | 47 standard tests passed including the alternate June winner, mismatches, refusal and stale callbacks. Real OCR remains experimental. |
+| 13 Dec IST · pre-shortlist E · 0.5.0 · app `ccb7614` | Retain meaningful resume after a passive visit, label scan disagreement, verify the signed package and update the rehearsal. | A new route must preserve work. A rendered example must use the actual edited audio. | Clean build and 49 tests passed. See [checks](docs/review/CHECKLIST.md) and [recording plan](docs/review/FINAL_DEMO.md). Device, educator and learner evidence pending. |
 
 **Cloud build** · Use the checked-in wrapper after verifying the SDK and JDK in this checkout. See [README](README.md).
 

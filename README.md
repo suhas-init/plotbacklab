@@ -1,54 +1,46 @@
 # PlotBack Lab
 
-PlotBack Lab 0.4.0 is an offline Android app. Choose **Experiments** for six science tools or **Data Lab** for an example geography lesson. See the [final recording guide](docs/review/FINAL_DEMO.md) and [submission checklist](docs/review/CHECKLIST.md).
+**Android 0.5.0 (5) · Smart Education · pre-shortlist**
+Can you catch a dropped zero by ear? Plot three months of rain, change July from 80 to 8 mm, compare with the untouched source and undo. Only the middle tone should move. Decide which month leads in the source table, lock your answer and reveal the explanation.
 
-**Data Lab** uses a fictional rainfall table. Enter readings for June, July and August, hear the graph, edit a value and undo it. Lock an answer before revealing the worked solution. The table and saved entries are separate. No camera or account is required.
+[Phone recording guide](docs/review/FINAL_DEMO.md) · [Build evidence and phone checks](docs/review/CHECKLIST.md) · [Later phases](docs/review/CHECKLIST.md#roadmap) · [Editable practice sheet](docs/review/table.html)
 
-## Experiments
+## On the phone
 
-- **Light lab** compares ambient light in lux. Save one reading, predict the next, shade the sensor and hear how the value changes.
-- **Angle lab** measures tilt from screen face up. Hold still for five consistent samples. Both sensor labs offer a three-second timer, spoken comparisons, a point list, undo and graph tones. Higher tones mean larger values within the current graph. Each lab holds up to 12 readings in memory during this session.
-- **Pitch lab** plays five frequencies from 220 to 880 Hz. Try the two-tone listening challenge at low media volume.
-- **Lab sheet reader** recognizes printed English instructions on this phone using a bundled model. Listen to the page or step through individual lines. Check numbers and equations against the original. Leaving the reader clears the scan.
-- **Pendulum lab** uses simulated motion. Plot your own points, hear the graph, lock a prediction and review the result.
-- **Motion tracker** is an experimental camera timer for ten full swings with a shorter three-swing option. Use a supported phone, one dark bob and a plain bright background. An interrupted attempt is excluded. Let the bob rest, retry from zero and wait for stable framing. Compare timing with a stopwatch before relying on it.
+- **Measure light** in lux or **Measure an angle** from face up. Angle requires five consistent samples. Save a reference, predict, change the light or tilt and save again. **Save in 3 seconds** leaves both hands free. Keep up to 12 readings per sensor. **Explore readings** selects an earlier point without changing it. **Continue** on Home resumes saved work with measurement paused.
+- **Explore a data table** opens a fictional example. **Scan a table** is experimental. Use the bundled English text recognizer on three printed lines. Check two captures against the original before importing. A tie is a possible answer. **Adjust without keyboard** includes step size, add, subtract, zero and reset.
+- **Read a lab sheet** steps through printed English by line. Check numbers and equations against an accessible original. **Use in Data Lab** appears for a supported table. A fresh second view is still required.
+- **All experiments** also offers **Pendulum lab** for three simulated lengths, editable coordinates and a locked prediction. Practice keeps complete swings on pause. An interrupted timed run needs ten fresh cycles. **Pitch lab** plays absolute frequencies from 220 to 880 Hz. Start with low media volume. **Motion tracker** is experimental. Support the phone side-on to a dark bob against a bright wall. Use three or ten complete swings. A broken attempt restarts from zero. Check against an independent timer.
 
-Open **Access** for contrast, reduced motion, slower speech, touch cues, simulation counts and a voice test. These choices persist across launches. Speech needs an installed offline English voice. TalkBack can also read controls and values. **Read screen** and **Stop audio** stay available while scrolling through any activity. Only the reader and tracker need camera permission. The app does not save photos or request Internet access.
+**Accessibility** offers System, Paper, Night, High contrast, Reduce motion, Quiet mode, touch cues, slower speech and tones, and optional simulation counts. **Read this step** reports the current record or action. App speech needs an installed offline English voice. **Stop audio** controls app playback. At high zoom or on a short display, navigation scrolls and Stop stays available during playback.
 
-## First install from Linux
+Only preferences persist. Session work survives rotation and can be lost if Android terminates the process. Leaving the reader clears its captured text. A confirmed table keeps the three values in session memory. No photos are saved. The camera is optional. No account or network permission is needed for the lesson.
 
-Use a GitHub account with SSH access to this private repository. On x86-64 Linux, have Git, curl, tar, gzip and unzip available. Enable USB debugging on one Android 8.0 or newer phone, connect it with a data cable and approve the computer when prompted.
+## Linux build and install
 
-```bash
-git clone git@github.com:suhas-init/plotbacklab.git
-cd plotbacklab
-./phone.sh
-```
+Use the tested commit from the handoff in a detached worktree. The feature branch is `codex/plotback-accessible-demo-0-5`. Check your revision with `git rev-parse HEAD`. Keep the original Linux account and Android debug key for updates.
 
-The script uses JDK 21 and Android SDK 36. It downloads missing tools into your user cache and the Gradle wrapper fetches build dependencies. The first build requires Internet access. The script verifies the debug APK, installs it on the USB phone and launches PlotBack Lab. You can rerun it after authorizing the computer.
+For a first checkout only, with access to the private repository, use `git clone --branch codex/plotback-accessible-demo-0-5 git@github.com:suhas-init/plotbacklab.git` while the branch exists. On x86-64 Linux have Git, curl, tar, gzip, unzip and coreutils available. The first build can need Internet access for tools and dependencies. From the checkout run one of the following.
 
-## Update from main
+| Command | Result |
+|---|---|
+| `./phone.sh --build-only` | Verify the signed debug APK and print its SHA-256. Output is `app/build/outputs/apk/debug/app-debug.apk`. |
+| `./phone.sh` | Build locally, verify, update with ADB and launch on one authorized USB phone running Android 8 or newer. |
+| `./phone.sh --copy` | MIUI fallback. Open **File Manager → Downloads → PlotBackLab.apk → Update** on the phone. |
 
-From the same checkout, run the following after a tested change lands on GitHub.
+Enable USB debugging and authorize this computer on the phone. Copying cannot fix a signing mismatch. Keep the installed app and locate the original key locally. Never send a key. The local APK hash can differ from the cloud build.
 
-```bash
-git pull --ff-only origin main && ./phone.sh
-```
+## Verification
 
-On the Redmi K20 Pro, MIUI can block direct USB installation. Use this alternative in your checkout with USB debugging enabled.
+The installer looks for JDK 21 and Android SDK 36, then uses the user cache for missing tools. For a separate shell, use the actual JDK and SDK selected by the installer. If it downloaded both, their locations are `${XDG_CACHE_HOME:-$HOME/.cache}/plotbacklab/temurin-21.0.13.1` and `${XDG_CACHE_HOME:-$HOME/.cache}/plotbacklab/android-sdk`. Set `JAVA_HOME` and `ANDROID_HOME` accordingly. JVM output targets 17. The checked-in wrapper pins Gradle 8.13.
 
 ```bash
-git pull --ff-only origin main && ./phone.sh --copy
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+./gradlew :app:testDebugUnitTest -PdemoFrames="$PWD/build/review" --tests org.plotback.lab.ReviewScreens
 ```
 
-Open **File Manager → Downloads → PlotBackLab.apk** on the phone and tap **Update** or **Install**. The script copies the APK over USB. Android handles the installation on the phone. Keep using the same Linux account and debug signing key.
+The second command runs opt-in screenshot and layout checks with test fixtures. Save standard test reports first because the second run replaces them. These are Robolectric checks. See the [phone protocol](docs/review/CHECKLIST.md#phone-protocol) for physical validation.
 
-For a build without a phone, run `./phone.sh --build-only`. The signed debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. Keep the local Android debug key for future updates.
+## Private rehearsal
 
-With JDK 21 and the Android SDK configured, run `./gradlew :app:testDebugUnitTest :app:lintDebug` for the automated checks.
-
-## Recreate the demo video locally
-
-Use `./phone.sh --video` on Linux to render a captioned 89-second rehearsal into `build/demo/PlotBack-Lab-0.4.0.mp4`. It also writes the captions and narration alongside the video. This option needs Python 3, FFmpeg with flite and libx264, Inkscape and Open Sans. On Debian-based systems the usual package names are `python3 ffmpeg inkscape fonts-open-sans`. No physical phone is needed.
-
-The renderer runs a separate UI test, samples the simulated pendulum and uses the app’s graph audio functions. The video includes synthetic narration. It does not record a phone or prove physical performance. The MP4 hash can vary with local tools and fonts.
+`./phone.sh --video` generates `build/demo/PlotBack-Lab-0.5.0.mp4`, `DEMO.md` and `demo.vtt`. The optional renderer needs Python 3, Inkscape, Open Sans and FFmpeg with flite and libx264. It uses Android API 35 Robolectric renders, synthetic narration and three PCM sequences from the app. The animation is sampled and retimed. Record real measurements separately. Keep builds, videos, keys and private inputs out of Git.

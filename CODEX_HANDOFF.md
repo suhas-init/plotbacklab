@@ -1,8 +1,12 @@
 # PlotBack Lab | Codex Cloud handoff
 
-12 December 2026 · 0.4.0 · Final screen-recording build. Suhas confirmed app and video are due 15 December. See docs/review/FINAL_DEMO.md.
+**13 December 2026 IST · Android 0.5.0 (5) · pre-shortlist**
+Read [section 00 and the decision log](PlotBack_v1.2_MASTER.md) first. Planning version v1.2 continues. Private feature branch `codex/plotback-accessible-demo-0-5` starts at `ded7db4`. The app source was verified at `ccb7614`. Check the remote head and current work before editing. The M0 instructions below are historical.
 
-Use section 00 of the master for the current status. Suhas requested tested app changes on private GitHub `main`. Follow README.md for Linux builds and USB installation. The original M0 instructions below describe the initial setup.
+- [Linux workflow](README.md) and [release evidence](docs/review/CHECKLIST.md) cover the verified build, test counts, signing, open risks and later roadmap. Keep the original Linux debug key. Work from the exact SHA in the delivery message. Do not assume this branch has been merged.
+- First phone pass on the Redmi K20 Pro is pending. Authorize USB and use the existing installer. For MIUI use `./phone.sh --copy` and install from Downloads. Preserve the existing app. Record the local APK hash, Android version and actual foreground screen. Check sensor readback and July 80 → 8 → undo, then run the separate TalkBack pass.
+- Follow the [recording guide](docs/review/FINAL_DEMO.md). Camera import is experimental until two real views and rejection pass. The teacher sheet starts with June 90. The fictional example starts with June 45. Retain both routes. A rendered clip cannot establish on-device performance.
+- Idea deadline 15 December at 23:59 IST. Suhas needs app and recording workflows by then. Portal constraints and stage carry-forward permission require current organizer confirmation. No submission, public release or later-phase implementation is authorized by this checkpoint.
 
 ## Original M0 handoff
 
