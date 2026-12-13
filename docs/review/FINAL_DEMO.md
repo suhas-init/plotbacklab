@@ -1,4 +1,4 @@
-# How to record PlotBack Lab 0.5.0
+# How to record PlotBack Lab 0.6.0
 
 **Smart Education · private rehearsal · 13 December 2026 IST**
 
@@ -6,7 +6,7 @@ The question is whether a learner can hear one changed point, locate it, verify 
 
 ## Before filming
 
-1. Verify version 0.5.0 (5) and the local APK hash on the device you will film. Force-stop, enable airplane mode, switch off Wi-Fi and relaunch. Check **Accessibility → Test voice** and **Test tones**. Record a short sample and listen back to confirm the actual app audio is captured. Avoid notifications, names and private material.
+1. Verify version 0.6.0 (6) and the local APK hash on the device you will film. Force-stop, enable airplane mode, switch off Wi-Fi and relaunch. Check **Accessibility → Test voice** and **Test tones**. Record a short sample and listen back to confirm the actual app audio is captured. Avoid notifications, names and private material.
 2. Run the [phone protocol](CHECKLIST.md#phone-protocol). Use the example route until the scan passes on the same phone. If Light fails, try Angle. If neither works, label the pendulum as simulated practice and report the live proof as pending.
 3. Confirm the actual portal fields, duration, team appearance, file limits, link access and permitted format. The 89-second plan below is an internal target. Keep captions in sync, announce cuts, use normal playback speed and preserve a continuous shot of the live change. Obtain permission before filming another person.
 
@@ -39,6 +39,10 @@ Open [table.html](table.html) offline on the existing laptop. Edit a number dire
 | 84–89 | Hold the measurement. | “Next we’ll measure how many prompts each task takes.” |
 
 If the views disagree, preserve the old work and retry or use **Start over**. If reliability remains uncertain, film the first route from the beginning and identify the example. For a reviewer’s different table, use its actual numbers and choose **Tie for highest** when appropriate. Never preselect a winner.
+
+## Optional live camera practice after a verified run
+
+With the phone supported and offline, open **Motion tracker → Camera practice**. Choose three swings. Start only after the resting bob is recognized. Block the view after a full confirmed swing. Keep the phone and apparatus in frame so the retained count is visible. Remove the obstruction, let the bob rest, then resume counting. Show the completed count and one interruption. A stopwatch comparison uses **Timed run** from a fresh, uninterrupted attempt. Keep this take separate from the simulated pendulum lesson and omit it if the setup is unreliable.
 
 ## Questions from judges
 

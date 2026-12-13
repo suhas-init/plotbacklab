@@ -32,17 +32,24 @@ class LabModel : ViewModel() {
     var settings by mutableStateOf(false)
     var appearance by mutableStateOf(Appearance.SYSTEM)
     var slowSpeech by mutableStateOf(false)
+    internal var voicePitch by mutableStateOf(VoicePitch.DEFAULT)
     var slowTones by mutableStateOf(false)
     var quiet by mutableStateOf(false)
     var touchCues by mutableStateOf(false)
     var reduceMotion by mutableStateOf(false)
-    var highContrast by mutableStateOf(false)
+    var highContrast by mutableStateOf(true)
     var announceCycles by mutableStateOf(false)
+    var autoPlayRain by mutableStateOf(false)
     internal val focus = FocusTarget()
     val scrolls = mutableMapOf<String, Int>()
+    var scrollGeneration by mutableIntStateOf(0)
+        private set
     var lastTask by mutableStateOf<LabPage?>(null)
     private var returningToResume = false
     var notice by mutableStateOf("")
+    var pendingRainSpeech by mutableStateOf<String?>(null)
+    var pendingRainTones by mutableStateOf(false)
+    var rainGraphReviewed = false
     var dataStarted by mutableStateOf(false)
     var rain by mutableStateOf(RainLesson())
     val rainDraft = Draft()
@@ -90,7 +97,8 @@ class LabModel : ViewModel() {
         LabPage.LIGHT -> "Continue light lab · ${light.countLabel()}"
         LabPage.TILT -> "Continue angle lab · ${tilt.countLabel()}"
         LabPage.SOUND -> "Continue pitch lab"
-        LabPage.CAMERA -> "Continue motion tracker · ${camera.goal} swings"
+        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept"
+            else "Continue motion tracker · ${camera.goal} swings"
         LabPage.READER -> "Return to sheet reader"
         else -> null
     }
@@ -101,7 +109,7 @@ class LabModel : ViewModel() {
         LabPage.TILT -> tilt.values.isNotEmpty()
         LabPage.SIM -> lesson.stage != Stage.INTRO
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
-        LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active
+        LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active || camera.practice.periods.isNotEmpty()
         else -> false
     }
 
@@ -183,6 +191,9 @@ class LabModel : ViewModel() {
         lastTask = LabPage.DATA
         editingGraph = false
         notice = ""
+        pendingRainSpeech = null
+        pendingRainTones = false
+        rainGraphReviewed = false
         rainDraft.reset()
         rainView = Exploration()
         scrolls.keys.removeAll { it.startsWith("Rainfall") || it.startsWith("Plot ") }
@@ -204,6 +215,29 @@ class LabModel : ViewModel() {
         light.deactivate()
         tilt.deactivate()
         camera.suspendCapture()
+    }
+
+    fun clearSessionData() {
+        interrupt()
+        update(Lesson())
+        loadCoordinates()
+        simView = Exploration()
+        startData(RainSource.example)
+        dataStarted = false
+        for (book in listOf(light, tilt)) {
+            book.clear()
+            book.exploring = false
+        }
+        pitch.clear()
+        camera.clearSession()
+        lastTask = null
+        returningToResume = false
+        parent = LabPage.HOME
+        page = LabPage.HOME
+        settings = false
+        focus.name = "access"
+        scrolls.clear()
+        scrollGeneration++
     }
 
     fun selectObservation(index: Int) {

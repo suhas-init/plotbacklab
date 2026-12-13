@@ -89,11 +89,18 @@ data class Tracking(
     val ready: Boolean = false,
     val running: Boolean = false,
     val periods: List<Double> = emptyList(),
-    val interrupted: Boolean = false
+    val interrupted: Boolean = false,
+    val breaks: List<TrackingBreak> = emptyList()
 )
 
-/** One calibration per take. A contaminated take is closed, never stitched across a gap. */
-class MotionTrial(private val goal: Int = 10) {
+data class TrackingBreak(val timeNs: Long, val count: Int, val reason: String)
+
+/** Only practice carries confirmed periods into a fresh segment. No period crosses a break. */
+class MotionTrial(
+    private val goal: Int = 10,
+    private val practice: Boolean = false,
+    previousPractice: Tracking = Tracking()
+) {
     init { require(goal == 3 || goal == 10) }
 
     private var rest: Target? = null
@@ -107,12 +114,18 @@ class MotionTrial(private val goal: Int = 10) {
     private var lastMotion = 0L
     private var stationarySince = 0L
     private var anchorX = Double.NaN
-    private var state = Tracking()
+    private var state = if (practice) Tracking(periods = previousPractice.periods, breaks = previousPractice.breaks)
+        else Tracking()
+    private var previousPeriod: Double? = null
+
+    @Synchronized
+    fun snapshot() = state
 
     @Synchronized
     fun start(): Tracking {
-        if (state.ready) {
-            state = Tracking("Release gently. Keep both ends of the swing in view.", running = true)
+        if (state.ready && state.periods.size < goal) {
+            state = state.copy(message = "Release gently. Keep both ends of the swing in view.",
+                ready = false, running = true)
             lastMotion = lastTime
         }
         return state
@@ -121,15 +134,16 @@ class MotionTrial(private val goal: Int = 10) {
     @Synchronized
     fun frame(time: Long, detection: Detection): Tracking {
         if (state.interrupted || state.periods.size == goal) return state
-        val target = detection.target
-        val gap = lastTime >= 0 && (time <= lastTime || time - lastTime > 100_000_000L)
+        val target = detection.target?.takeIf { it.x.isFinite() && it.y.isFinite() && it.area > 0 }
+        val gap = time < 0 || lastTime >= 0 && (time <= lastTime || time - lastTime > 100_000_000L)
         lastTime = time
         val prior = previous
         previous = target
         if (target == null || gap) {
             rest = null
-            val issue = if (target == null) detection.issue else "Frame timing interrupted."
-            state = state.copy(message = issue, ready = false, running = false, interrupted = state.running)
+            val issue = if (gap) "Frame timing interrupted." else detection.issue.ifBlank { "Could not see the bob." }
+            if (state.running) return interrupt(issue)
+            state = state.copy(message = issue, ready = false)
             return state
         }
         val center = rest
@@ -149,7 +163,7 @@ class MotionTrial(private val goal: Int = 10) {
                 ready -> "Target steady. Ready to time $goal swings."
                 else -> "Hold the object still at its resting position."
             }
-            state = Tracking(message, ready)
+            state = state.copy(message = message, ready = ready)
             return state
         }
         requireNotNull(center)
@@ -164,26 +178,27 @@ class MotionTrial(private val goal: Int = 10) {
             if (!leftSeen || !rightSeen) return state
             primed = true
             lastMotion = time
-            state = Tracking("Both sides seen. Waiting for a full swing.", running = true)
+            state = state.copy(message = "Both sides seen. Waiting for a full swing.")
         }
         if (!anchorX.isFinite() || abs(target.x - anchorX) > .004) {
             stationarySince = time
             anchorX = target.x
         } else if (time - stationarySince >= 500_000_000L) {
-            return interrupt("Movement stopped. Check the camera and start again.")
+            return interrupt("Movement stopped. Check the camera and let the bob rest.")
         }
         when (val event = detector.add(Sample(time, offset / .25))) {
             Event.Interrupted -> return interrupt("Frame timing interrupted.")
             is Event.Cycle -> {
-                val priorPeriod = state.periods.lastOrNull()
+                val priorPeriod = previousPeriod
                 if (!leftSeen || !rightSeen || event.seconds !in .45..3.0 ||
                     (priorPeriod != null && abs(event.seconds - priorPeriod) > max(.12, priorPeriod * .15))) {
                     return interrupt("Timing changed too much. Try a steady swing.")
                 }
                 lastMotion = time
+                previousPeriod = event.seconds
                 val periods = state.periods + event.seconds
                 val complete = periods.size == goal
-                state = Tracking(if (complete) "$goal swings complete." else "Tracking…",
+                state = state.copy(message = if (complete) "$goal swings complete." else "Tracking…",
                     running = !complete, periods = periods)
                 leftSeen = false
                 rightSeen = false
@@ -194,7 +209,17 @@ class MotionTrial(private val goal: Int = 10) {
     }
 
     private fun interrupt(reason: String): Tracking {
-        state = state.copy(message = reason, interrupted = true, running = false)
+        detector.interrupt()
+        previousPeriod = null
+        rest = null
+        previous = null
+        primed = false
+        leftSeen = false
+        rightSeen = false
+        anchorX = Double.NaN
+        state = state.copy(message = reason, ready = false, interrupted = !practice, running = false,
+            breaks = if (practice) (state.breaks + TrackingBreak(lastTime, state.periods.size, reason)).takeLast(20)
+                else state.breaks)
         return state
     }
 }

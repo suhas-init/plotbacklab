@@ -56,6 +56,17 @@ fun DataLab(model: LabModel, audio: LabAudio) {
         return
     }
     val lesson = model.rain
+    LaunchedEffect(model.pendingRainSpeech, model.pendingRainTones) {
+        val phrase = model.pendingRainSpeech
+        val playGraph = model.pendingRainTones
+        model.pendingRainSpeech = null
+        model.pendingRainTones = false
+        if (!model.quiet && playGraph && !audio.touchExploration && lesson.stage == RainStage.GRAPH) {
+            audio.playTones(lesson.series().frequencies, highlight = true)
+        } else if (phrase != null && !model.quiet && !audio.touchExploration && audio.voice == VoiceState.AVAILABLE) {
+            audio.read(phrase)
+        }
+    }
     var clearing by remember { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
     fun update(next: RainLesson) {
@@ -103,6 +114,9 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                         val next = lesson.save(requireNotNull(number))
                         update(next)
                         draft.text = number.toString()
+                        if (model.editingGraph) {
+                            model.pendingRainSpeech = "${item.month} is now $number millimetres. Graph updated."
+                        }
                         if (next.series().scale != lesson.series().scale) {
                             model.notice = "Graph and tones now use ${next.series().scale.label()} millimetres."
                         }
@@ -117,6 +131,10 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                         val scaleChange = model.notice
                         update(lesson.copy(stage = RainStage.GRAPH))
                         model.notice = scaleChange
+                        if (!model.rainGraphReviewed) {
+                            model.rainGraphReviewed = true
+                            model.pendingRainTones = model.autoPlayRain
+                        }
                         if (model.editingGraph) model.focus.name = "edit"
                     }
                 }
@@ -148,7 +166,10 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                 for (i in 0..TIE) Option(answerName(i), lesson.choice == i) { update(lesson.copy(choice = i)) }
             }
             Action("Lock answer", enabled = lesson.choice != null) {
-                if (model.rain == lesson) update(lesson.lock())
+                if (model.rain == lesson) {
+                    update(lesson.lock())
+                    model.pendingRainSpeech = "Answer locked. Reveal the solution when ready."
+                }
             }
             Action("Review graph", false) { model.back() }
         }

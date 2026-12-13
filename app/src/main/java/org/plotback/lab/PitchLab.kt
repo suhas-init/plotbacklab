@@ -22,6 +22,13 @@ class PitchSession {
     var response by mutableStateOf<String?>(null)
     var correct by mutableIntStateOf(0)
     var total by mutableIntStateOf(0)
+    fun clear() {
+        frequency = 440
+        second = 0
+        response = null
+        correct = 0
+        total = 0
+    }
     fun summary() = response ?: if (second != 0) "The first tone is 440 hertz. Compare the second or replay the pair."
         else "$frequency hertz. Play the tone or try a pair."
 }

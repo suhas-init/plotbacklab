@@ -115,4 +115,23 @@ class PrintedTableTest {
         assertEquals(3, model.camera.goal)
         assertTrue(model.camera.completed.isEmpty())
     }
+
+    @Test fun pausedPracticeRetainsConfirmedCountAndDropsLateFrames() {
+        val model = LabModel()
+        model.navigate(LabPage.CAMERA)
+        val camera = model.camera
+        camera.chooseMotionMode(true)
+        camera.start()
+        val token = camera.session
+        camera.recordMotion(token, Tracking(periods = listOf(1.4), running = true))
+        model.interrupt()
+        assertEquals(1, camera.practice.periods.size)
+        assertFalse(camera.practice.running)
+        assertTrue(camera.completed.isEmpty())
+        camera.recordMotion(token, Tracking(periods = List(10) { 1.4 }))
+        assertEquals(1, camera.practice.periods.size)
+        assertTrue(camera.completed.isEmpty())
+        camera.start()
+        assertEquals(1, camera.practice.periods.size)
+    }
 }

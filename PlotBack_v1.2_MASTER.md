@@ -15,14 +15,14 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 | Field | Handover state |
 |---|---|
 | Stage | Idea review · 13 December 2026 IST. Prepare the app and recording by 15 December. Confirm portal limits with the organizer. |
-| Active version | Planning v1.2, Android 0.5.0 (5) on `codex/plotback-accessible-demo-0-5` from `ded7db4`. Keep private. |
-| Priority | Can a learner detect and correct a dropped zero independently? Pair the fictional rainfall task with a live sensor the reviewer can change. |
-| Implementation | Direct task starts and resume, paper and night palettes, explicit comparison and single-point audio. Source, entries and locked choice are separate. Practice is simulated. Interrupted real attempts restart from zero. |
-| Evidence | 0.5.0 clean build, 49 standard tests passed, debug v2 signature verified. See the [evidence log](docs/review/CHECKLIST.md) for the checks, SHA-256 and gaps. |
-| Camera | Experimental on-device Latin OCR. Review two matching captures of June–August integer millimetres and explicitly accept. The fictional example works without a camera. |
-| Plan | [Later stages](docs/review/CHECKLIST.md#roadmap) are conditional. Check organizer directions first. |
-| Outstanding | Physical Redmi tests, real speech and camera, TalkBack and educator and learner observations. No shortlist or performance claim. |
-| Next step | Use the verified feature revision with the original Linux signing account. See the [recording guide](docs/review/FINAL_DEMO.md) and [checks](docs/review/CHECKLIST.md). |
+| Active version | Planning v1.2, Android 0.6.0 (6) on `codex/plotback-accessible-demo-0-5`. Repository private. |
+| Priority | Can a learner detect and correct a dropped zero independently? Pair the rainfall task with an actual phone measurement or a verified practice recovery. |
+| Implementation | Experimental camera practice retains confirmed swings through loss and recalibration. Strict timed runs exclude broken attempts. Data Lab keeps source values, authored entries and locked choices separate. Accessibility adds speech pitch, optional first graph playback, a TalkBack practice panel and a confirmed session clear. |
+| Evidence | See the [0.6.0 checkpoint](docs/review/CHECKLIST.md#version-060) for verification and gaps. Earlier hashes and results are historical. |
+| Camera | Offline Latin OCR needs two matching captures and explicit acceptance. The live pendulum uses deterministic image and timestamp checks. Check both features on the physical phone before filming. |
+| Plan | [Features and validation for all three phases](docs/review/RELEASE_PLAN.md). |
+| Outstanding | Physical Redmi and TalkBack, educator and learner observations, organizer portal requirements and on-site build rules. |
+| Next step | Install the exact tested revision with the original Linux signing account and follow the [recording guide](docs/review/FINAL_DEMO.md). |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 
@@ -995,6 +995,7 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | 13 Dec IST · pre-shortlist C · 0.5.0 | Use one explorer for measurements, predictions and rainfall. Pause acquisition outside the activity. Keep only preferences across relaunch. | The 0.4.0 screenshots hid exact quantities and the old resume link opened a catalogue. | Native Compose renders and test fixtures. Physical focus and sensor accuracy remain pending. |
 | 13 Dec IST · pre-shortlist D · 0.5.0 | Ask for two user-triggered, matching printed-table views and explicit acceptance. Retain the general line reader and fictional table. | A single missing digit can change the leader. On-device Latin OCR can still misread both views. | 47 standard tests passed including the alternate June winner, mismatches, refusal and stale callbacks. Real OCR remains experimental. |
 | 13 Dec IST · pre-shortlist E · 0.5.0 · app `ccb7614` | Retain meaningful resume after a passive visit, label scan disagreement, verify the signed package and update the rehearsal. | A new route must preserve work. A rendered example must use the actual edited audio. | Clean build and 49 tests passed. See [checks](docs/review/CHECKLIST.md) and [recording plan](docs/review/FINAL_DEMO.md). Device, educator and learner evidence pending. |
+| 13 Dec IST · pre-shortlist · 0.6.0 | Implement recoverable camera practice, preserve strict uninterrupted timing, add accessible confirmations and session clear. | The same app supports interrupted practice and strict measurement without mixing their results. | See the [0.6.0 checkpoint](docs/review/CHECKLIST.md#version-060) and the [release plan](docs/review/RELEASE_PLAN.md). |
 
 **Cloud build** · Use the checked-in wrapper after verifying the SDK and JDK in this checkout. See [README](README.md).
 

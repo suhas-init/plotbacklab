@@ -250,7 +250,7 @@ class RecoveryTest {
     }
 
     @Test fun quietModeAndSettingsDoNotRestartInterruptedPractice() {
-        click("Practise with a pendulum")
+        click("Pendulum lab")
         click("I’m unsure")
         click("Start simulation")
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(4))
@@ -266,6 +266,30 @@ class RecoveryTest {
             assertTrue(model.quiet)
             assertTrue(model.lesson.run.periods.isNotEmpty())
             assertFalse(model.camera.active || model.tilt.active || model.light.active)
+        }
+    }
+
+    @Test fun screenReaderPracticeAndConfirmedSessionClearPreservePreferences() {
+        draft()
+        click("Accessibility")
+        ui.runOnIdle { ui.activity.model.quiet = true }
+        click("Test TalkBack controls")
+        click("Next test point")
+        ui.onNodeWithText("Test point 2. July, 80 millimetres.").assertExists()
+        click("Clear all session data")
+        click("Keep work")
+        ui.runOnIdle { assertTrue(ui.activity.model.dataStarted) }
+        click("Clear all session data")
+        click("Clear session data")
+        ui.onNodeWithText("Session data cleared. Accessibility settings kept.").assertExists()
+        ui.runOnIdle {
+            val model = ui.activity.model
+            assertFalse(model.dataStarted)
+            assertTrue(model.rain.points.isEmpty())
+            assertTrue(model.rainDraft.text.isEmpty())
+            assertTrue(model.quiet)
+            assertNull(model.lastTask)
+            assertEquals(LabPage.HOME, model.page)
         }
     }
 }

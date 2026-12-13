@@ -57,7 +57,7 @@ vtt = ["WEBVTT", ""]
 script = [
     "# PlotBack Lab • demo shot list",
     "",
-    "Narrated Android UI demonstration, version 0.5.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.",
+    "Narrated Android UI demonstration, version 0.6.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.",
     "",
     "| Time | Shot | Narration and captions |",
     "|---|---|---|",
@@ -141,7 +141,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
     svg.extend(
         [
             text(
-                114, 988, "ANDROID   /   0.5.0      •      RENDERED UI   /   SYNTHETIC VOICE", 22, 700, "#9FB5CF", 2
+                114, 988, "ANDROID   /   0.6.0      •      RENDERED UI   /   SYNTHETIC VOICE", 22, 700, "#9FB5CF", 2
             ),
             "</svg>",
         ]
@@ -166,7 +166,7 @@ for k, (d, shot, mode, heading, line) in enumerate(shots):
 Path("narration.pcm").write_bytes(sound)
 (out / "demo.vtt").write_text("\n".join(vtt) + "\n")
 (out / "DEMO.md").write_text("\n".join(script) + "\n")
-video = out / "PlotBack-Lab-0.5.0.mp4"
+video = out / "PlotBack-Lab-0.6.0.mp4"
 run(
     "ffmpeg",
     "-hide_banner",
@@ -194,7 +194,7 @@ run(
     "-map",
     "2:a",
     "-metadata",
-    "title=PlotBack Lab | Android UI demo • 0.5.0",
+    "title=PlotBack Lab | Android UI demo • 0.6.0",
     "-c:v",
     "libx264",
     "-threads",

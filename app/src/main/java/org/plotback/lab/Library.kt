@@ -29,7 +29,7 @@ enum class LabPage(val title: String, val description: String) {
     TILT("Measure an angle", "Tilt your phone to measure degrees."),
     SOUND("Pitch lab", "Compare two tones at your own pace."),
     SIM("Pendulum lab", "Simulate a swing and test a prediction."),
-    CAMERA("Motion tracker", "Time a real pendulum. Experimental.")
+    CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental.")
 }
 
 val experiments = listOf(LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
@@ -43,11 +43,11 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
         Action(resume, focusKey = "resume") { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     Display("What would you like to do?")
-    for (item in listOf(measure, LabPage.DATA, LabPage.READER, LabPage.EXPERIMENTS)) {
+    for (item in listOf(LabPage.SIM, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
         TaskRow(item, open)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
-    LinkAction("Practise with a pendulum") { open(LabPage.SIM) }
+    LinkAction("Read a lab sheet") { open(LabPage.READER) }
 }
 
 @Composable

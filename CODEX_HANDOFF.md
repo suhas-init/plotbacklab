@@ -1,12 +1,13 @@
 # PlotBack Lab | Codex Cloud handoff
 
-**13 December 2026 IST · Android 0.5.0 (5) · pre-shortlist**
-Read [section 00 and the decision log](PlotBack_v1.2_MASTER.md) first. Planning version v1.2 continues. Private feature branch `codex/plotback-accessible-demo-0-5` starts at `ded7db4`. The app source was verified at `ccb7614`. Check the remote head and current work before editing. The M0 instructions below are historical.
+**13 December 2026 IST · Android 0.6.0 (6) · pre-shortlist**
 
-- [Linux workflow](README.md) and [release evidence](docs/review/CHECKLIST.md) cover the verified build, test counts, signing, open risks and later roadmap. Keep the original Linux debug key. Work from the exact SHA in the delivery message. Do not assume this branch has been merged.
-- First phone pass on the Redmi K20 Pro is pending. Authorize USB and use the existing installer. For MIUI use `./phone.sh --copy` and install from Downloads. Preserve the existing app. Record the local APK hash, Android version and actual foreground screen. Check sensor readback and July 80 → 8 → undo, then run the separate TalkBack pass.
-- Follow the [recording guide](docs/review/FINAL_DEMO.md). Camera import is experimental until two real views and rejection pass. The teacher sheet starts with June 90. The fictional example starts with June 45. Retain both routes. A rendered clip cannot establish on-device performance.
-- Idea deadline 15 December at 23:59 IST. Suhas needs app and recording workflows by then. Portal constraints and stage carry-forward permission require current organizer confirmation. No submission, public release or later-phase implementation is authorized by this checkpoint.
+Read [the master checkpoint and decision log](PlotBack_v1.2_MASTER.md) first. Continue from the private feature branch `codex/plotback-accessible-demo-0-5` and verify the HEAD of [draft PR #1](https://github.com/suhas-init/plotbacklab/pull/1).
+
+- [Release plan](docs/review/RELEASE_PLAN.md) describes the current app, the 16–20 December prototype window and the 26–27 December finale. Product features in the later stages remain proposals.
+- [Linux workflow](README.md), [verification evidence](docs/review/CHECKLIST.md#version-060) and [recording guide](docs/review/FINAL_DEMO.md) cover the install and demo. For MIUI, keep the original local debug key, use `./phone.sh --copy` and update from Downloads.
+- Android tests use fixtures. The team’s next device check should cover airplane mode with Wi-Fi off, TalkBack at large text, two-view OCR and a camera practice run with a deliberate obstruction. Compare uninterrupted timings separately against a stopwatch. Document close calls and user assistance before making any classroom claims.
+- Idea deadline is 15 December at 23:59 IST. Confirm live portal requirements for app, video, deck and repo access. Preserve original history, the organizer’s permitted starting revision and the loaner and freeze rules.
 
 ## Original M0 handoff
 

@@ -1,4 +1,31 @@
-# PlotBack Lab 0.5.0 · release evidence
+# PlotBack Lab release evidence
+
+## Version 0.6.0
+
+**13 December 2026 IST · Smart Education · idea stage · ₹0 additional spend**
+
+Use the [release plan](RELEASE_PLAN.md) for the current scope and [recording guide](FINAL_DEMO.md) for the current phone workflow. Keep the results below under their original version.
+
+| Check | Result |
+|---|---|
+| Gradle offline build | `./gradlew --offline :app:testDebugUnitTest :app:lintDebug :app:assembleDebug -PdemoFrames="$PWD/build/final-review-0.6.0"` passed. |
+| Automated checks | 61 passed with zero failures or skips. Includes 52 standard tests, eight opt-in render checks and one rendered rehearsal scenario. New regressions cover practice interruptions and fresh segments, stale camera callbacks and confirmed session clear. |
+| Layout | Reviewed the home screen and 200% text renders of practice setup and the TalkBack controls. The screenshot checks exercise layouts and fixtures. Actual service focus and announcements remain pending. |
+| Lint | Zero errors, eight dependency update notices. |
+| Signed debug APK | Android v2 signature verified. Package `org.plotback.lab`, version 0.6.0 (6). SHA-256 `5413c7086314924d45eefbed51277c5531d0d7ec3a3ac8d71fc8ec12b8c3c17a`. A local build uses its own debug signer. |
+| Permissions | Camera and the app-scoped receiver permission. No internet, network state or microphone permission. |
+| Rehearsal | 87 seconds, 1920 × 1080, 24 fps. Decoded audio shows the middle tone drop from about 594 to 356 Hz and return on undo. The first and last tones stay at about 479 and 544 Hz. The clip shows rendered UI and fixtures. |
+| Device and user trials | Pending. This environment has no authorized physical Android device. No physical timing, TalkBack, learner or educator result was measured. |
+
+The repository was verified private. GitHub returned 403 for changes to the description and topics with this installation credential. The APK and rehearsal are local build outputs.
+
+### Phone check for camera practice
+
+1. On the existing Android phone, verify 0.6.0 and open **All experiments → Motion tracker**. With airplane mode on and Wi-Fi off, choose **Camera practice**, choose three swings and allow the rear camera. Support the phone, frame a dark bob on a light background, hold the bob at rest and start counting when ready.
+2. Interrupt after a confirmed swing. Verify the retained count and the pause cue. Show the bob at rest again and resume. Verify that finishing practice displays the count. Enable TalkBack and large text for a separate pass. Record assistance, refusals, any false counts and all retries.
+3. Switch to **Timed run** and check a clean run against an independent stopwatch or video. Repeat with an obstruction. The disrupted attempt must show no timed result. Record the setup, number of attempts and error of clean runs. Keep simulated and physical evidence labelled.
+
+## Version 0.5.0 archive
 
 **13 December 2026 IST · Smart Education · idea stage · ₹0 additional spend**
 

@@ -1,6 +1,6 @@
 # PlotBack Lab • demo shot list
 
-Narrated Android UI demonstration, version 0.5.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.
+Narrated Android UI demonstration, version 0.6.0. These frames come from the app rendered by Robolectric on Android API 35. The pendulum sequence is sampled and retimed. The speech is a separate synthetic narration. The graph tones come from the app’s audio generator. No physical phone, live camera footage or TalkBack session is represented.
 
 | Time | Shot | Narration and captions |
 |---|---|---|

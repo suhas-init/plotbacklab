@@ -39,10 +39,13 @@ class MainActivity : ComponentActivity() {
         feedback = Feedback(this)
         val prefs = getSharedPreferences("accessibility", MODE_PRIVATE)
         if (savedInstanceState == null || lastNonConfigurationInstance == null) {
-            model.highContrast = prefs.getBoolean("contrast", false)
+            model.highContrast = prefs.getBoolean("contrast", true)
             model.reduceMotion = prefs.getBoolean("motion", false)
             model.announceCycles = prefs.getBoolean("counts", false)
             model.slowSpeech = prefs.getBoolean("slow", false)
+            model.voicePitch = VoicePitch.entries.firstOrNull { it.name == prefs.getString("voicePitch", null) }
+                ?: VoicePitch.DEFAULT
+            model.autoPlayRain = prefs.getBoolean("autoPlayRain", false)
             model.touchCues = prefs.getBoolean("touch", false)
             model.slowTones = prefs.getBoolean("pace", false)
             model.quiet = prefs.getBoolean("quiet", false)
@@ -99,9 +102,10 @@ fun Lab(model: LabModel, audio: LabAudio) {
         audio.slow = model.slowSpeech
         audio.slowTones = model.slowTones
         audio.quiet = model.quiet
+        if (audio is Feedback) audio.pitch = model.voicePitch.multiplier
     }
     LaunchedEffect(model.slowSpeech, model.touchCues, model.highContrast, model.reduceMotion,
-        model.announceCycles, model.appearance, model.slowTones, model.quiet) {
+        model.announceCycles, model.appearance, model.slowTones, model.quiet, model.voicePitch, model.autoPlayRain) {
         context.getSharedPreferences("accessibility", Context.MODE_PRIVATE).edit {
             putBoolean("contrast", model.highContrast)
             putBoolean("motion", model.reduceMotion)
@@ -110,6 +114,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
             putBoolean("touch", model.touchCues)
             putBoolean("pace", model.slowTones)
             putBoolean("quiet", model.quiet)
+            putBoolean("autoPlayRain", model.autoPlayRain)
+            putString("voicePitch", model.voicePitch.name)
             putString("theme", model.appearance.name)
         }
     }
@@ -118,6 +124,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
     val lesson = model.lesson
     var clearing by remember { mutableStateOf(false) }
     var discard by remember { mutableStateOf(false) }
+    var clearedSession by remember { mutableStateOf(false) }
     fun open(destination: LabPage) {
         audio.stop()
         model.navigate(destination)
@@ -156,19 +163,30 @@ fun Lab(model: LabModel, audio: LabAudio) {
                     }
                     Column(Modifier.widthIn(max = 620.dp).fillMaxSize()) {
                         if (!compact) header()
-                        key(location) {
+                        val scrollGeneration = model.scrollGeneration
+                        key(location, scrollGeneration) {
                             val scroll = remember { ScrollState(model.scrolls[location] ?: 0) }
                             DisposableEffect(scroll) {
-                                onDispose { model.scrolls[location] = scroll.value }
+                                onDispose {
+                                    if (model.scrollGeneration == scrollGeneration) model.scrolls[location] = scroll.value
+                                }
                             }
                             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll)
                                 .padding(horizontal = if (compact) 16.dp else 20.dp, vertical = 16.dp)
                                 .semantics { paneTitle = location },
                                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 if (compact) header()
-                                if (model.settings) Settings(model, audio, ::back)
+                                if (clearedSession) Notice("Session data cleared. Accessibility settings kept.")
+                                if (model.settings) Settings(model, audio, ::back) {
+                                    audio.stop()
+                                    model.clearSessionData()
+                                    clearedSession = true
+                                }
                                 else when (page) {
-                                    LabPage.HOME -> StartScreen(model, ::open)
+                                    LabPage.HOME -> StartScreen(model) {
+                                        clearedSession = false
+                                        open(it)
+                                    }
                                     LabPage.EXPERIMENTS -> Library(::open)
                                     LabPage.DATA -> DataLab(model, audio)
                                     LabPage.LIGHT -> SensorLab(page, model.light, model, audio, ::open)
@@ -256,8 +274,11 @@ private fun Header(model: LabModel, back: () -> Unit, home: () -> Unit, access: 
 }
 
 @Composable
-private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit) {
+private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: () -> Unit) {
     val haptic = LocalHapticFeedback.current
+    var confirmClear by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var testPoint by remember { mutableIntStateOf(0) }
     Display("Accessibility")
     Label("Appearance")
     Column(Modifier.selectableGroup()) {
@@ -271,6 +292,14 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit) {
     Toggle("Quiet mode", model.quiet) { audio.stop(); model.quiet = it }
     Body("Quiet mode silences app audio. TalkBack uses its own controls.")
     Toggle("Slower speech", model.slowSpeech) { model.slowSpeech = it }
+    Column(Modifier.selectableGroup()) {
+        VoicePitch.entries.forEach { pitch ->
+            Option(pitch.label, model.voicePitch == pitch) {
+                audio.stop()
+                model.voicePitch = pitch
+            }
+        }
+    }
     Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
     Body("Automatic counts pause during touch exploration.")
     Body(audio.voice.label)
@@ -279,9 +308,27 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit) {
     }
     Label("Graph and touch")
     Toggle("Slower tones", model.slowTones) { model.slowTones = it }
+    Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
     Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
     Toggle("Touch cues", model.touchCues) { model.touchCues = it }
     Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+    Toggle("Test TalkBack controls", checking) {
+        checking = it
+        testPoint = 0
+    }
+    if (checking) {
+        Body("With TalkBack enabled, swipe to Next test point and double-tap. Then swipe to read the value.")
+        val row = RainSource.example.rows[testPoint]
+        Action("Next test point", false) { testPoint = (testPoint + 1) % 3 }
+        Text("Test point ${testPoint + 1}. ${row.month}, ${row.mm} millimetres.",
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    }
+    LinkAction("Clear all session data") { audio.stop(); confirmClear = true }
+    if (confirmClear) ConfirmDialog("Clear all readings, drafts, and answers?", "Clear session data",
+        { confirmClear = false }) {
+        confirmClear = false
+        clear()
+    }
     Action("Return to activity", onClick = done)
 }
 

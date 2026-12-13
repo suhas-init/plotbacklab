@@ -20,6 +20,12 @@ enum class VoiceState(val label: String) {
     FAILED("Voice failed. Check the offline voice in Android settings and try again.")
 }
 
+internal enum class VoicePitch(val label: String, val multiplier: Float) {
+    LOWER("Lower voice pitch", .85f),
+    DEFAULT("Standard voice pitch", 1f),
+    HIGHER("Higher voice pitch", 1.15f)
+}
+
 interface LabAudio {
     val voice: VoiceState
     val error: String?
@@ -67,6 +73,7 @@ class Feedback(context: Context) : LabAudio {
     override var slow = false
     override var slowTones = false
     override var quiet = false
+    var pitch = VoicePitch.DEFAULT.multiplier
     override var voice by mutableStateOf(VoiceState.LOADING)
         private set
     override var error by mutableStateOf<String?>(null)
@@ -183,6 +190,7 @@ class Feedback(context: Context) : LabAudio {
         utterance = id
         val started = runCatching {
             speech?.setSpeechRate(if (slow) .72f else 1f)
+            speech?.setPitch(pitch)
             speech?.speak(queue.removeFirst(), TextToSpeech.QUEUE_ADD, null, id) == TextToSpeech.SUCCESS
         }.getOrDefault(false)
         if (!started) failVoice()

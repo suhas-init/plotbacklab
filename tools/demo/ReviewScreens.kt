@@ -192,4 +192,29 @@ class ReviewScreens {
             ui.runOnIdle { audio.close() }
         }
     }
+
+    @Test @Config(qualifiers = "w320dp-h640dp-xhdpi")
+    fun practiceAndAccessAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        ui.activityRule.scenario.recreate()
+        click("All experiments")
+        click("Motion tracker")
+        click("Camera practice")
+        change {
+            camera.start()
+            camera.recordMotion(camera.session, Tracking(periods = listOf(1.4), running = true))
+            camera.suspendCapture()
+        }
+        see("1 of 10 full swings kept.")
+        shot("practice-continued")
+        click("Start practice from zero")
+        see("Keep work")
+        shot("practice-reset")
+        click("Keep work")
+        click("Accessibility")
+        click("Test TalkBack controls")
+        click("Next test point")
+        see("Test point 2. July, 80 millimetres.")
+        shot("talkback-controls")
+    }
 }

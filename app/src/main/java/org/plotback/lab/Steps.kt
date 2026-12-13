@@ -55,6 +55,7 @@ fun Intro(model: LabModel) {
         Action(answer, primary = false) { model.update(model.lesson.begin(answer)) }
     }
     Body("This practice lesson uses simulated motion. Your work lasts until you clear it or close the app.")
+    LinkAction("Try the live motion tracker") { model.navigate(LabPage.CAMERA) }
 }
 
 @Composable
