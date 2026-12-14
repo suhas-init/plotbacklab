@@ -8,9 +8,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.math.BigDecimal
 
 private val decimalSyntax = Regex("""[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)""")
@@ -34,11 +36,19 @@ fun NumericEntry(draft: Draft, label: String, integer: Boolean, unit: String) {
     val invalid = text.isNotEmpty() && !valid
     val reason = if (integer) "Use one to four digits, 0 to 9999." else
         "Use a decimal number with a dot or comma, up to 16 characters."
-    Body(label, MaterialTheme.colorScheme.onSurface)
+    Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, lineHeight = 24.sp,
+        fontWeight = FontWeight.SemiBold)
     OutlinedTextField(text, { draft.text = it }, modifier = Modifier.fillMaxWidth().anchor("coordinate-" + label.first()).semantics {
         contentDescription = label
         if (invalid) error(reason)
-    }, singleLine = true, isError = invalid,
+    }, singleLine = true, isError = invalid, shape = controlShape,
+        textStyle = LocalTextStyle.current.copy(fontWeight = FontWeight.Bold, fontSize = 24.sp,
+            lineHeight = 32.sp, fontFeatureSettings = "tnum"),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+            errorContainerColor = MaterialTheme.colorScheme.errorContainer
+        ),
         keyboardOptions = KeyboardOptions(keyboardType = if (integer) KeyboardType.Number else KeyboardType.Decimal,
             imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),

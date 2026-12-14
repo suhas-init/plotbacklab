@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -171,7 +172,9 @@ private fun TableReview(state: CameraSession, audio: LabAudio, accept: (RainSour
     val first = requireNotNull(state.candidate)
     Label("Check the teacher table")
     Notice(state.status)
-    second.source.rows.forEach { Body("${it.month} · ${it.mm} millimetres") }
+    Panel {
+        second.source.rows.forEach { Body("${it.month} · ${it.mm} millimetres") }
+    }
     Action("Read these values", false) { audio.read(state.summary()) }
     Body("Both scans can make the same mistake.")
     var details by remember { mutableStateOf(false) }
@@ -224,7 +227,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
         onPauseOrDispose { state.suspendCapture() }
     }
     Display(if (table) "Scan a table" else page.title)
-    if (!reader) Body("Live camera · Experimental")
+    if (!reader) SourceLabel("Live camera · Experimental")
     if (reader && state.lines.isNotEmpty()) {
         if (state.candidate != null) Action("Use in Data Lab") { audio.stop(); state.useReaderTable() }
         ReadingPanel(state.lines, audio, state, model) { state.clearPage() }
@@ -232,12 +235,12 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
     }
     val result = !reader && (state.completed.isNotEmpty() ||
         state.practiceMode && state.practice.periods.size == state.goal)
-    if (table) Body("Experimental · on-device text recognition")
+    if (table) SourceLabel("Experimental · on-device text recognition")
     if (table && state.confirmedView != null) {
         TableReview(state, audio, ::use)
     } else if (result) {
         Label(if (state.practiceMode) "Practice complete" else "Timed result")
-        StatusText(state.summary())
+        Panel { StatusText(state.summary()) }
         if (state.practiceMode) {
             PracticeBreaks(state.practice)
             Action("New practice") { state.restartPractice() }
@@ -251,7 +254,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
         if (state.status != state.directions && (!state.denied || state.status.startsWith("Open Android"))) {
             Notice(state.status, warning = !state.status.startsWith("First reading saved"))
         }
-        Body(state.directions)
+        Panel { Body(state.directions) }
         if (!granted) {
             if (state.denied) {
                 Notice("Camera access is off. Allow access in Android settings.", true)
@@ -630,5 +633,5 @@ private class StillReader : AutoCloseable {
 @Composable
 private fun StatusText(message: String, announce: Boolean = true) {
     val modifier = if (announce) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier
-    Text(message, modifier, fontSize = 18.sp, lineHeight = 25.sp)
+    Text(message, modifier, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold)
 }

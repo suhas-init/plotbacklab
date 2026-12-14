@@ -215,7 +215,7 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
         }
     }
     if (value != null) {
-        ReadingValue(current)
+        Panel { ReadingValue(current) }
         if (!light) Canvas(Modifier.fillMaxWidth().height(72.dp)) {
             drawLine(c.outline, Offset(0f, center.y), Offset(size.width, center.y), 2.dp.toPx())
             val angle = Math.toRadians(value)
@@ -223,8 +223,8 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
             drawLine(c.primary, center - arm, center + arm, 6.dp.toPx(), StrokeCap.Round)
             drawCircle(c.tertiary, 5.dp.toPx(), center + arm)
         }
-        Body("Live · ${reading.status}")
-    } else Body(current)
+        SourceLabel("Live · ${reading.status}")
+    } else Panel { Body(current, if (reading.unavailable) c.error else c.onSurfaceVariant) }
     when {
         !book.active -> Action("Start measuring") { book.active = true }
         reading.unavailable -> Action(if (light) "Measure an angle" else "Measure light") {
@@ -252,9 +252,11 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
             else "Start face up. Raise one edge and hold still. Upright is 90 degrees.")
     }
     if (values.isNotEmpty()) {
-        Label("Saved readings")
-        Body(book.summary())
-        if (values.size > 1) book.prediction?.let { Body("Prediction for reading 2 · $it") }
+        Panel {
+            Label("Saved readings", c.secondary)
+            Body(book.summary())
+            if (values.size > 1) book.prediction?.let { Body("Prediction for reading 2 · $it") }
+        }
         if (values.size > 1) {
             Action("Explore readings", primary = !book.active, enabled = timer == null) {
                 book.deactivate()

@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -23,30 +24,39 @@ import kotlin.math.*
 enum class Appearance(val label: String) { SYSTEM("System"), PAPER("Paper"), NIGHT("Night") }
 
 fun palette(contrast: Boolean, night: Boolean): ColorScheme {
-    val ink = when {
-        contrast -> if (night) Color.White else Color.Black
-        night -> Color(0xFFF5F7F4)
-        else -> Color(0xFF182A2D)
-    }
-    val paper = when {
-        contrast -> if (night) Color.Black else Color.White
-        night -> Color(0xFF101A1E)
-        else -> Color(0xFFFBFAF6)
-    }
-    val surface = if (contrast) paper else if (night) Color(0xFF1B292E) else Color.White
-    val trace = if (contrast) ink else if (night) Color(0xFF82E6C5) else Color(0xFF006954)
-    val selected = if (night) Color(0xFFFFCA82) else Color(0xFF914100)
-    val axis = if (contrast) ink else if (night) Color(0xFF839E9D) else Color(0xFF617979)
-    val muted = if (contrast) ink else if (night) Color(0xFFBACCCB) else Color(0xFF465E60)
-    val quiet = if (contrast) paper else if (night) Color(0xFF263C40) else Color(0xFFE6F1EB)
+    fun tone(light: Long, dark: Long) = Color(if (night) dark else light)
+    val ink = if (contrast) tone(0xFF000000, 0xFFFFFFFF) else tone(0xFF12203E, 0xFFF3F7FF)
+    val paper = if (contrast) tone(0xFFFFFFFF, 0xFF000000) else tone(0xFFF5F8FC, 0xFF091325)
+    val surface = if (contrast) paper else tone(0xFFFFFFFF, 0xFF13223A)
+    val blue = if (contrast) tone(0xFF103BAF, 0xFFBBD5FF) else tone(0xFF2059DF, 0xFF98BFFF)
+    val teal = if (contrast) tone(0xFF004F48, 0xFF95F8E4) else tone(0xFF066F65, 0xFF68E0CA)
+    val violet = if (contrast) tone(0xFF481A98, 0xFFE0CEFF) else tone(0xFF6536B9, 0xFFCCB2FF)
+    val quiet = tone(0xFFEAF2FF, 0xFF192F52)
+    val muted = if (contrast) ink else tone(0xFF475569, 0xFFBFCDE3)
+    val axis = if (contrast) ink else tone(0xFF738299, 0xFF91A6C7)
+    val edge = if (contrast) tone(0xFF364764, 0xFFD8E6FF) else tone(0xFFDBE5F2, 0xFF304766)
+    val inverse = if (night) Color.Black else Color.White
     return (if (night) darkColorScheme() else lightColorScheme()).copy(
         background = paper, onBackground = ink, surface = surface, onSurface = ink,
         surfaceVariant = quiet, onSurfaceVariant = muted, surfaceContainerHigh = surface,
-        surfaceContainer = surface, surfaceTint = Color.Transparent, primary = trace,
-        onPrimary = if (night) Color.Black else Color.White, secondary = trace,
-        tertiary = selected, outline = axis, outlineVariant = axis,
-        error = if (night) Color(0xFFFFA99C) else Color(0xFFB53225)
+        surfaceContainer = surface, surfaceContainerHighest = quiet, surfaceTint = Color.Transparent,
+        primary = blue, onPrimary = inverse, primaryContainer = quiet, onPrimaryContainer = ink,
+        secondary = teal, onSecondary = inverse, secondaryContainer = tone(0xFFDCF7F1, 0xFF103C3E),
+        tertiary = violet, onTertiary = inverse, tertiaryContainer = tone(0xFFF1EBFF, 0xFF30264E),
+        outline = axis, outlineVariant = edge,
+        error = if (contrast) tone(0xFF8C1722, 0xFFFFC5BC) else tone(0xFFA72130, 0xFFFFABA9),
+        errorContainer = tone(0xFFFFEDEE, 0xFF431D2A)
     )
+}
+
+internal val cardShape = RoundedCornerShape(20.dp)
+internal val controlShape = RoundedCornerShape(14.dp)
+
+@Composable
+internal fun Modifier.labCard(featured: Boolean = false): Modifier {
+    val c = MaterialTheme.colorScheme
+    return background(if (featured) c.primaryContainer else c.surface, cardShape)
+        .border(1.dp, if (featured) c.primary.copy(alpha = .55f) else c.outlineVariant, cardShape)
 }
 
 internal val LocalReturnFocus = staticCompositionLocalOf { FocusTarget() }
@@ -68,86 +78,121 @@ internal fun Modifier.anchor(name: String): Modifier {
             }
         }
     }
-    val ring = if (focused) Modifier.border(3.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(12.dp))
-        else Modifier
+    val ring = if (focused) Modifier.border(3.dp, MaterialTheme.colorScheme.tertiary, controlShape)
+        .border(5.dp, MaterialTheme.colorScheme.surface, controlShape) else Modifier
     return this.focusRequester(request).onFocusChanged { focused = it.isFocused }.then(ring)
 }
 
 @Composable
 fun Display(text: String) {
     Text(text, fontSize = 30.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold,
-        letterSpacing = (-.6).sp, modifier = Modifier.semantics { heading() })
+        letterSpacing = (-.8).sp, color = MaterialTheme.colorScheme.onSurface,
+        style = LocalTextStyle.current.copy(lineBreak = LineBreak.Heading), modifier = Modifier.semantics { heading() })
 }
 
 @Composable
 fun Body(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    Text(text, color = color, fontSize = 17.sp, lineHeight = 24.sp)
+    Text(text, color = color, fontSize = 17.sp, lineHeight = 25.sp, letterSpacing = 0.sp)
 }
 
 @Composable
 fun Label(text: String, color: Color = MaterialTheme.colorScheme.onSurface) {
     Text(text, color = color, fontSize = 21.sp, lineHeight = 27.sp,
-        fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+        fontWeight = FontWeight.Bold, letterSpacing = (-.3).sp,
+        style = LocalTextStyle.current.copy(lineBreak = LineBreak.Heading), modifier = Modifier.semantics { heading() })
 }
 
 @Composable
-fun ReadingValue(text: String) {
-    Text(text, fontSize = 42.sp, lineHeight = 49.sp, fontWeight = FontWeight.Bold,
+fun ReadingValue(text: String, color: Color = MaterialTheme.colorScheme.primary) {
+    Text(text, color = color, letterSpacing = (-.8).sp, fontSize = 42.sp, lineHeight = 49.sp, fontWeight = FontWeight.Bold,
         style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
+}
+
+@Composable
+internal fun SourceLabel(text: String) {
+    val c = MaterialTheme.colorScheme
+    Text(text, Modifier.background(c.secondaryContainer, controlShape)
+        .padding(horizontal = 12.dp, vertical = 6.dp), color = c.secondary,
+        fontSize = 17.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold)
 }
 
 @Composable
 fun Notice(text: String, warning: Boolean = false) {
     if (text.isEmpty()) return
-    val ink = if (warning) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
-    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+    val c = MaterialTheme.colorScheme
+    val ink = if (warning) c.error else c.secondary
+    Row(Modifier.fillMaxWidth()
+        .background(if (warning) c.errorContainer else c.secondaryContainer, controlShape)
+        .padding(12.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (warning) Text("!", Modifier.clearAndSetSemantics {}, color = ink, fontWeight = FontWeight.Bold)
+        Canvas(Modifier.padding(top = 3.dp).size(18.dp)) {
+            drawCircle(ink, center.x - 1.dp.toPx(), style = Stroke(2.dp.toPx()))
+            val direction = if (warning) -1f else 1f
+            drawCircle(ink, 1.2.dp.toPx(), center - Offset(0f, direction * 4.dp.toPx()))
+            drawLine(ink, center - Offset(0f, direction * 1.dp.toPx()),
+                center + Offset(0f, direction * 4.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
+        }
         Body(text, ink)
     }
 }
 
 @Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
-    val scheme = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().background(scheme.surface, RoundedCornerShape(16.dp))
+    Column(Modifier.fillMaxWidth().labCard()
         .padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }
 
 @Composable
 fun Action(text: String, primary: Boolean = true, enabled: Boolean = true,
-           focusKey: String = text, onClick: () -> Unit) {
-    LabButton(text, Modifier, primary, enabled, focusKey, onClick)
+           focusKey: String = text, icon: Glyph? = null, onClick: () -> Unit) {
+    LabButton(text, Modifier, primary, enabled, focusKey, onClick, icon)
 }
 
 @Composable
 private fun LabButton(text: String, modifier: Modifier, primary: Boolean, enabled: Boolean,
-                      focusKey: String, onClick: () -> Unit) {
+                      focusKey: String, onClick: () -> Unit, icon: Glyph? = null) {
     val base = modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(focusKey)
-    val shape = RoundedCornerShape(12.dp)
+    val shape = controlShape
     val c = MaterialTheme.colorScheme
+    val disabled = lerp(c.surface, c.onSurface, .12f)
     val label = @Composable {
-        Text(text, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (icon != null) LabGlyph(icon, LocalContentColor.current)
+            Text(text, fontSize = 17.sp, lineHeight = 23.sp,
+                fontWeight = if (enabled) FontWeight.SemiBold else FontWeight.Normal,
+                textAlign = TextAlign.Center)
+        }
     }
     val padding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)
     if (primary) {
         Button(onClick, base, enabled, shape, contentPadding = padding,
-            colors = ButtonDefaults.buttonColors(disabledContainerColor = c.surfaceVariant,
+            colors = ButtonDefaults.buttonColors(disabledContainerColor = disabled,
                 disabledContentColor = c.onSurfaceVariant)) { label() }
     } else {
         OutlinedButton(onClick, base, enabled, shape, contentPadding = padding,
-            border = BorderStroke(1.dp, c.outline),
-            colors = ButtonDefaults.outlinedButtonColors(disabledContainerColor = c.surfaceVariant,
+            border = BorderStroke(1.dp, if (enabled) c.outline else c.outlineVariant),
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = c.surface, disabledContainerColor = disabled,
                 disabledContentColor = c.onSurfaceVariant)) { label() }
     }
 }
 
 @Composable
-fun LinkAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
-    TextButton(onClick, Modifier.heightIn(min = 48.dp).anchor(text), enabled,
+fun LinkAction(text: String, enabled: Boolean = true, card: LabPage? = null,
+               icon: Glyph? = null, onClick: () -> Unit) {
+    val base = if (card == null) Modifier else Modifier.fillMaxWidth().labCard()
+    TextButton(onClick, base.heightIn(min = 48.dp).anchor(text), enabled, shape = controlShape,
         colors = ButtonDefaults.textButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
-        Text(text, fontSize = 17.sp, lineHeight = 23.sp)
+        if (card != null) {
+            LabIcon(card)
+            Spacer(Modifier.width(12.dp))
+        }
+        if (icon != null) {
+            LabGlyph(icon, LocalContentColor.current)
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(text, if (card == null) Modifier else Modifier.weight(1f),
+            fontSize = 17.sp, lineHeight = 23.sp, fontWeight = if (enabled) FontWeight.SemiBold else FontWeight.Normal)
+        if (card != null) LabGlyph(Glyph.Next, LocalContentColor.current)
     }
 }
 
@@ -155,11 +200,13 @@ fun LinkAction(text: String, enabled: Boolean = true, onClick: () -> Unit) {
 fun Option(text: String, chosen: Boolean, spoken: String? = null, onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(text)
+        .background(if (chosen) c.primaryContainer else Color.Transparent, controlShape)
+        .then(if (chosen) Modifier.border(2.dp, c.primary, controlShape) else Modifier)
         .selectable(selected = chosen, role = Role.RadioButton, onClick = onClick)
-        .padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        .padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         RadioButton(chosen, null, colors = RadioButtonDefaults.colors(
-            selectedColor = c.tertiary, unselectedColor = c.outline))
+            selectedColor = c.primary, unselectedColor = c.outline))
         val label = if (spoken == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = spoken }
         Text(text, Modifier.weight(1f).then(label), fontSize = 18.sp, lineHeight = 24.sp,
             fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal)
@@ -187,7 +234,7 @@ internal fun PairActions(first: String, second: String, firstClick: () -> Unit,
 @Composable
 fun Pendulum(position: () -> Float) {
     val c = MaterialTheme.colorScheme
-    Canvas(Modifier.fillMaxWidth().height(148.dp).background(c.surface, RoundedCornerShape(16.dp))) {
+    Canvas(Modifier.fillMaxWidth().height(148.dp).labCard(featured = true)) {
         val pivot = Offset(center.x, 20.dp.toPx())
         val length = min(size.height * .70f, size.width * .53f)
         fun at(value: Float): Offset {
@@ -200,13 +247,13 @@ fun Pendulum(position: () -> Float) {
                 if (i == -50) moveTo(p.x, p.y) else lineTo(p.x, p.y)
             }
         }
-        drawPath(arc, c.outline, style = Stroke(2.dp.toPx()))
-        for (x in listOf(-1f, 0f, 1f)) drawCircle(c.primary, 5.dp.toPx(), at(x))
+        drawLine(c.outline, pivot, at(0f), 1.dp.toPx(), pathEffect = dashedGuide())
+        drawPath(arc, c.primary, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, pathEffect = dashedGuide()))
+        for (x in listOf(-1f, 0f, 1f)) {
+            drawCircle(c.primary, 5.dp.toPx(), at(x))
+            drawCircle(c.primaryContainer, 2.5.dp.toPx(), at(x))
+        }
         val bob = at(position())
-        drawLine(c.primary, pivot, bob, 3.dp.toPx())
-        drawLine(c.primary, pivot - Offset(16.dp.toPx(), 0f), pivot + Offset(16.dp.toPx(), 0f),
-            4.dp.toPx(), StrokeCap.Round)
-        drawCircle(c.primary, 5.dp.toPx(), pivot)
-        drawCircle(c.tertiary, 13.dp.toPx(), bob)
+        suspension(pivot, bob, c, 13.dp.toPx())
     }
 }

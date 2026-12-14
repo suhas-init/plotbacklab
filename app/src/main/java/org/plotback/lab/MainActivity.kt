@@ -17,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.*
@@ -199,16 +200,22 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
-                                if (compact && !model.settings) LinkAction("Read this step") { audio.read(model.readback()) }
+                                if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }
                             }
                         }
                         if (!compact || audio.playing) {
-                            HorizontalDivider(color = colors.outline)
+                            HorizontalDivider(color = colors.outlineVariant)
                             if (!compact) audio.error?.let { Box(Modifier.padding(horizontal = 16.dp)) { Notice(it, true) } }
                             Row(Modifier.fillMaxWidth().background(colors.surface), horizontalArrangement = Arrangement.SpaceEvenly) {
-                                if (!compact && !model.settings) LinkAction("Read this step") { audio.read(model.readback()) }
-                                LinkAction("Stop audio", audio.playing || audio.error != null) { audio.stop() }
+                                if (!compact && !model.settings) {
+                                    Box(Modifier.weight(1.2f), contentAlignment = Alignment.Center) {
+                                        LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
+                                    }
+                                }
+                                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    LinkAction("Stop audio", audio.playing || audio.error != null, icon = Glyph.Stop) { audio.stop() }
+                                }
                             }
                         }
                     }
@@ -233,7 +240,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
 
 @Composable
 internal fun ConfirmDialog(title: String, confirm: String, cancel: () -> Unit, accept: () -> Unit) {
-    AlertDialog(onDismissRequest = cancel, title = { Text(title, Modifier.verticalScroll(rememberScrollState())) },
+    AlertDialog(onDismissRequest = cancel, shape = cardShape, containerColor = MaterialTheme.colorScheme.surface,
+        title = { Text(title, Modifier.verticalScroll(rememberScrollState()), fontWeight = FontWeight.Bold) },
         confirmButton = { TextButton(accept) { Text(confirm) } },
         dismissButton = { TextButton(cancel) { Text("Keep work") } })
 }
@@ -243,24 +251,29 @@ private fun Header(model: LabModel, back: () -> Unit, home: () -> Unit, access: 
     val compact = LocalDensity.current.fontScale > 1.4f
     val isHome = model.page == LabPage.HOME
     val accessButton = @Composable {
-        TextButton(access, Modifier.heightIn(min = 48.dp).anchor("access")) {
-            Text("Accessibility", fontSize = 16.sp, lineHeight = 23.sp)
+        TextButton(access, Modifier.heightIn(min = 48.dp).anchor("access"), shape = controlShape,
+            colors = ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+            LabGlyph(Glyph.Access, LocalContentColor.current)
+            Spacer(Modifier.width(6.dp))
+            Text("Accessibility", fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold)
         }
     }
-    Column {
-        Row(Modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else 12.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().background(c.surface)) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (model.settings) LinkAction("Done", onClick = back)
             else {
-                if (isHome) {
-                    Image(painterResource(R.drawable.ic_lab), null, Modifier.size(36.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text("PlotBack Lab", Modifier.weight(1f), fontWeight = FontWeight.Bold,
-                        fontSize = 19.sp, lineHeight = 24.sp)
-                } else {
-                    LinkAction("Back", onClick = back)
-                    if (!compact) LinkAction("Home", onClick = home)
-                    Spacer(Modifier.weight(1f))
+                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (isHome) {
+                        Image(painterResource(R.drawable.ic_lab), null, Modifier.size(36.dp).clip(controlShape))
+                        Spacer(Modifier.width(8.dp))
+                        Text("PlotBack Lab", fontWeight = FontWeight.Bold, letterSpacing = (-.5).sp,
+                            fontSize = 20.sp, lineHeight = 26.sp)
+                    } else {
+                        LinkAction("Back", icon = Glyph.Back, onClick = back)
+                        if (!compact) LinkAction("Home", onClick = home)
+                    }
                 }
                 if (!compact) accessButton()
             }
@@ -269,7 +282,7 @@ private fun Header(model: LabModel, back: () -> Unit, home: () -> Unit, access: 
             if (!isHome) LinkAction("Home", onClick = home)
             accessButton()
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+        HorizontalDivider(color = c.outlineVariant)
     }
 }
 
@@ -280,48 +293,54 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     var checking by remember { mutableStateOf(false) }
     var testPoint by remember { mutableIntStateOf(0) }
     Display("Accessibility")
-    Label("Appearance")
-    Column(Modifier.selectableGroup()) {
-        Appearance.entries.forEach { choice ->
-            Option(choice.label, choice == model.appearance) { model.appearance = choice }
-        }
-    }
-    Toggle("High contrast", model.highContrast) { model.highContrast = it }
-    Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
-    Label("Speech")
-    Toggle("Quiet mode", model.quiet) { audio.stop(); model.quiet = it }
-    Body("Quiet mode silences app audio. TalkBack uses its own controls.")
-    Toggle("Slower speech", model.slowSpeech) { model.slowSpeech = it }
-    Column(Modifier.selectableGroup()) {
-        VoicePitch.entries.forEach { pitch ->
-            Option(pitch.label, model.voicePitch == pitch) {
-                audio.stop()
-                model.voicePitch = pitch
+    Panel {
+        Label("Appearance", MaterialTheme.colorScheme.primary)
+        Column(Modifier.selectableGroup()) {
+            Appearance.entries.forEach { choice ->
+                Option(choice.label, choice == model.appearance) { model.appearance = choice }
             }
         }
+        Toggle("High contrast", model.highContrast) { model.highContrast = it }
+        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
     }
-    Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
-    Body("Automatic counts pause during touch exploration.")
-    Body(audio.voice.label)
-    Action("Test voice", false, !model.quiet && audio.voice == VoiceState.AVAILABLE) {
-        audio.read("This is your reading speed. The reading is forty five millimetres.")
+    Panel {
+        Label("Speech", MaterialTheme.colorScheme.primary)
+        Toggle("Quiet mode", model.quiet) { audio.stop(); model.quiet = it }
+        Body("Quiet mode silences app audio. TalkBack uses its own controls.")
+        Toggle("Slower speech", model.slowSpeech) { model.slowSpeech = it }
+        Column(Modifier.selectableGroup()) {
+            VoicePitch.entries.forEach { pitch ->
+                Option(pitch.label, model.voicePitch == pitch) {
+                    audio.stop()
+                    model.voicePitch = pitch
+                }
+            }
+        }
+        Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
+        Body("Automatic counts pause during touch exploration.")
+        Body(audio.voice.label)
+        Action("Test voice", false, !model.quiet && audio.voice == VoiceState.AVAILABLE) {
+            audio.read("This is your reading speed. The reading is forty five millimetres.")
+        }
     }
-    Label("Graph and touch")
-    Toggle("Slower tones", model.slowTones) { model.slowTones = it }
-    Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
-    Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
-    Toggle("Touch cues", model.touchCues) { model.touchCues = it }
-    Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
-    Toggle("Test TalkBack controls", checking) {
-        checking = it
-        testPoint = 0
-    }
-    if (checking) {
-        Body("With TalkBack enabled, swipe to Next test point and double-tap. Then swipe to read the value.")
-        val row = RainSource.example.rows[testPoint]
-        Action("Next test point", false) { testPoint = (testPoint + 1) % 3 }
-        Text("Test point ${testPoint + 1}. ${row.month}, ${row.mm} millimetres.",
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    Panel {
+        Label("Graph and touch", MaterialTheme.colorScheme.primary)
+        Toggle("Slower tones", model.slowTones) { model.slowTones = it }
+        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
+        Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
+        Toggle("Touch cues", model.touchCues) { model.touchCues = it }
+        Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+        Toggle("Test TalkBack controls", checking) {
+            checking = it
+            testPoint = 0
+        }
+        if (checking) {
+            Body("With TalkBack enabled, swipe to Next test point and double-tap. Then swipe to read the value.")
+            val row = RainSource.example.rows[testPoint]
+            Action("Next test point", false) { testPoint = (testPoint + 1) % 3 }
+            Text("Test point ${testPoint + 1}. ${row.month}, ${row.mm} millimetres.",
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
     }
     LinkAction("Clear all session data") { audio.stop(); confirmClear = true }
     if (confirmClear) ConfirmDialog("Clear all readings, drafts, and answers?", "Clear session data",
@@ -337,7 +356,8 @@ internal fun Toggle(label: String, value: Boolean, set: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(label)
         .toggleable(value, role = Role.Switch, onValueChange = set),
         verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), fontSize = 18.sp, lineHeight = 24.sp)
+        Text(label, Modifier.weight(1f).padding(end = 12.dp), fontSize = 18.sp, lineHeight = 24.sp,
+            fontWeight = FontWeight.Medium)
         Switch(value, null)
     }
 }

@@ -3,17 +3,21 @@ package org.plotback.lab
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,14 +44,14 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
     val resume = model.resumeLabel()
     if (resume != null) {
-        Action(resume, focusKey = "resume") { model.navigate(requireNotNull(model.lastTask), resume = true) }
+        Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     Display("What would you like to do?")
     for (item in listOf(LabPage.SIM, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
-        TaskRow(item, open)
+        TaskRow(item, open, featured = item == LabPage.SIM)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
-    LinkAction("Read a lab sheet") { open(LabPage.READER) }
+    LinkAction("Read a lab sheet", card = LabPage.READER) { open(LabPage.READER) }
 }
 
 @Composable
@@ -58,43 +62,74 @@ fun Library(open: (LabPage) -> Unit) {
         "Practise" to listOf(LabPage.SIM, LabPage.SOUND),
         "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA)
     )) {
-        Label(title, MaterialTheme.colorScheme.primary)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Label(title, MaterialTheme.colorScheme.primary)
+            HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        }
         pages.forEach { TaskRow(it, open) }
     }
     TaskRow(LabPage.DATA, open)
 }
 
 @Composable
-private fun TaskRow(page: LabPage, open: (LabPage) -> Unit) {
-    Column {
-        Row(Modifier.fillMaxWidth().heightIn(min = 76.dp).anchor(page.name)
-            .clickable(role = Role.Button) { open(page) }.padding(vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            LabIcon(page)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(page.title, fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold)
-                Text(page.description, fontSize = 16.sp, lineHeight = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun TaskRow(page: LabPage, open: (LabPage) -> Unit, featured: Boolean = false) {
+    val c = MaterialTheme.colorScheme
+    BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 76.dp).anchor(page.name)
+        .clip(cardShape).labCard(featured).clickable(role = Role.Button) { open(page) }
+        .padding(if (featured) 16.dp else 12.dp)) {
+        val stacked = maxWidth < (if (featured) 276.dp else 184.dp) * LocalDensity.current.fontScale
+        val copy = @Composable {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(page.title, fontSize = if (featured) 24.sp else 20.sp,
+                    lineHeight = if (featured) 30.sp else 26.sp, fontWeight = FontWeight.Bold,
+                    letterSpacing = (-.3).sp)
+                Text(page.description, fontSize = 16.sp, lineHeight = 22.sp,
+                    color = c.onSurfaceVariant, letterSpacing = 0.sp)
             }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = .4f))
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (featured) PendulumArtwork() else LabIcon(page)
+                    LabGlyph(Glyph.Next, c.primary)
+                }
+                copy()
+            }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (!featured) LabIcon(page)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    copy()
+                    if (featured) Box(Modifier.background(c.primary, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)) { LabGlyph(Glyph.Next, c.onPrimary) }
+                }
+                if (featured) PendulumArtwork() else LabGlyph(Glyph.Next, c.primary)
+            }
+        }
     }
 }
 
 @Composable
-private fun LabIcon(page: LabPage) {
-    val c = MaterialTheme.colorScheme.primary
-    val selected = MaterialTheme.colorScheme.tertiary
-    Canvas(Modifier.size(40.dp)) {
+internal fun LabIcon(page: LabPage) {
+    val scheme = MaterialTheme.colorScheme
+    val (c, tint) = when (page) {
+        LabPage.TILT, LabPage.LIGHT, LabPage.CAMERA -> scheme.secondary to scheme.secondaryContainer
+        LabPage.EXPERIMENTS, LabPage.SOUND -> scheme.tertiary to scheme.tertiaryContainer
+        else -> scheme.primary to scheme.primaryContainer
+    }
+    val selected = scheme.secondary
+    Canvas(Modifier.size(44.dp).background(tint, controlShape)) {
         val u = size.width / 58
         fun p(x: Int, y: Int) = Offset(x * u, y * u)
         fun line(a: Offset, b: Offset) = drawLine(c, a, b, 3 * u, StrokeCap.Round)
         when (page) {
             LabPage.READER -> {
-                drawRect(c, p(17, 13), Size(24*u, 32*u), style = Stroke(2*u))
+                drawRect(c, p(16, 11), Size(26*u, 36*u), style = Stroke(3*u))
                 for (y in listOf(22, 29, 36)) line(p(23, y), p(if (y == 36) 30 else 35, y))
             }
             LabPage.LIGHT -> {
-                drawCircle(c, 9*u)
+                drawCircle(c, 9*u, style = Stroke(3*u))
                 repeat(8) {
                     val offset = Offset(cos(it * PI / 4).toFloat(), sin(it * PI / 4).toFloat())
                     line(center + offset * (14*u), center + offset * (19*u))
@@ -115,14 +150,20 @@ private fun LabIcon(page: LabPage) {
                 drawArc(c, 62f, 62f, false, p(2,-13), Size(54*u,54*u), style = Stroke(2*u))
             }
             LabPage.CAMERA -> {
-                drawCircle(c, 16*u, style = Stroke(2*u))
+                drawCircle(c, 15*u, style = Stroke(3*u))
                 drawCircle(c, 7*u)
+                line(p(10,29), p(17,29))
+                line(p(41,29), p(48,29))
                 line(p(29,10), p(29,17))
                 line(p(29,41), p(29,48))
             }
             LabPage.DATA -> {
                 listOf(30, 12, 21).forEachIndexed { i, top ->
                     line(p(13 + 16 * i, 46), p(13 + 16 * i, top))
+                    if (i == 1) {
+                        line(p(13,30),p(29,12))
+                        line(p(29,12),p(45,21))
+                    }
                     drawCircle(if (i == 1) selected else c, 4*u, p(13 + 16 * i, top))
                 }
             }

@@ -1,6 +1,7 @@
 package org.plotback.lab
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -9,6 +10,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.PI
@@ -40,8 +42,9 @@ fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
     Body("Frequency counts vibrations per second. Double it to hear one octave higher. Start at low media volume.")
     Panel {
         Label("Wave explorer", c.primary)
-        Text("$frequency hertz", Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 26.sp)
-        Canvas(Modifier.fillMaxWidth().height(90.dp)) {
+        Text("$frequency hertz", Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 32.sp,
+            lineHeight = 40.sp, fontWeight = FontWeight.Bold, color = c.tertiary)
+        Canvas(Modifier.fillMaxWidth().height(90.dp).background(c.tertiaryContainer, controlShape)) {
             val curve = Path()
             drawLine(c.outline, Offset(0f, center.y), Offset(size.width, center.y))
             for (i in 0..400) {
@@ -49,10 +52,10 @@ fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
                 val y = center.y - sin(2 * PI * i * frequency / 40000).toFloat() * center.y * .8f
                 if (i == 0) curve.moveTo(x, y) else curve.lineTo(x, y)
             }
-            drawPath(curve, c.primary, style = Stroke(3.dp.toPx()))
+            drawPath(curve, c.tertiary, style = Stroke(3.dp.toPx()))
         }
         Body("${frequency / 100.0} cycles in 10 milliseconds")
-        Action("Play $frequency Hz") { audio.playTones(listOf(frequency.toDouble())) }
+        Action("Play $frequency Hz", icon = Glyph.Play) { audio.playTones(listOf(frequency.toDouble())) }
         Action("Lower frequency", false, frequency != frequencies.first()) {
             if (frequency != frequencies.first()) frequency = frequencies[frequencies.indexOf(frequency) - 1]
         }
@@ -70,7 +73,8 @@ fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
         if (second == 0 || response != null) {
             if (response != null) {
                 val result = "$response Score $correct out of $total."
-                Text(result, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 18.sp)
+                Text(result, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 18.sp,
+                    lineHeight = 26.sp, fontWeight = FontWeight.Medium)
                 Action("Read result", false) { audio.read(result) }
             }
             Action(if (second == 0) "Play a pair" else "Next pair") {

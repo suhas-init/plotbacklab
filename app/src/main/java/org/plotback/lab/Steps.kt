@@ -46,7 +46,7 @@ fun Lesson.summary(): String = "Simulation. " + when (stage) {
 @Composable
 fun Intro(model: LabModel) {
     Display("Pendulum lab")
-    Body("Simulated motion", MaterialTheme.colorScheme.primary)
+    SourceLabel("Simulated motion")
     Body("Can you make ten swings take a chosen time? Try three lengths, plot your results and test your prediction.")
     Pendulum { .72f }
     Label("Your first prediction")
@@ -68,9 +68,10 @@ fun Measure(model: LabModel) {
     if (state.timed) Body("Goal  ·  ${state.goal.fmt()} seconds for ten swings")
     if (!model.reduceMotion) Pendulum { model.position }
     Panel {
-        Text("$count of 10 swings", fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Text("$count of 10 swings", fontSize = 28.sp, lineHeight = 36.sp,
+            color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         LinearProgressIndicator(progress = { count / 10f }, modifier = Modifier.fillMaxWidth().height(8.dp),
-            color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.outline.copy(alpha = .4f))
+            color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.outline.copy(alpha = .26f))
         val message = when (run.status) {
             Status.READY -> if (state.timed) "Complete ten swings in a row. Pausing restarts the count."
                 else "One full swing returns to the same position moving in the same direction."
@@ -80,7 +81,8 @@ fun Measure(model: LabModel) {
                 else "Mean period  ·  ${run.observation().period.fmt()} seconds"
         }
         Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            color = if (run.status == Status.PAUSED) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface, fontSize = 18.sp)
+            color = if (run.status == Status.PAUSED) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface,
+            fontSize = 18.sp, lineHeight = 26.sp)
     }
     val action = when (run.status) {
         Status.READY -> "Start simulation"
@@ -111,9 +113,11 @@ fun Plot(model: LabModel, audio: LabAudio) {
     val dirty = if (point == null) model.xDraft.text.isNotEmpty() || model.yDraft.text.isNotEmpty()
         else point.x != x || point.y != y
     Display("Plot your data")
-    Label("Simulated observation ${index + 1}")
-    Body("Length ${reading.lengthCm} cm · Period ${reading.period.fmt()} seconds")
-    Body("Period squared ${reading.squared.fmt()} seconds squared, calculated before rounding.")
+    Panel {
+        Label("Simulated observation ${index + 1}")
+        Body("Length ${reading.lengthCm} cm · Period ${reading.period.fmt()} seconds")
+        Body("Period squared ${reading.squared.fmt()} seconds squared, calculated before rounding.")
+    }
     NumericEntry(model.xDraft, "X · Length in centimetres", false, "centimetres")
     NumericEntry(model.yDraft, "Y · Period squared in seconds squared", false, "seconds squared")
     if (point == null || dirty) {
@@ -158,7 +162,9 @@ fun Plot(model: LabModel, audio: LabAudio) {
     Label("Original observations")
     state.practice.forEachIndexed { i, run ->
         val raw = run.observation()
-        Body("Observation ${i + 1} · ${run.length} cm · ${raw.period.fmt()} seconds · ${raw.squared.fmt()} seconds squared")
+        Panel {
+            Body("Observation ${i + 1} · ${run.length} cm · ${raw.period.fmt()} seconds · ${raw.squared.fmt()} seconds squared")
+        }
         if (i != index && i < state.points.size) {
             LinkAction("Edit observation ${i + 1}", !dirty) { audio.stop(); model.selectObservation(i) }
         }

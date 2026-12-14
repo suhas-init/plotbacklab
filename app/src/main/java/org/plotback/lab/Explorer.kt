@@ -6,13 +6,13 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -55,22 +55,26 @@ fun Explorer(
             showReadout = false
         }
     }
-    Column(Modifier.fillMaxWidth().background(c.surface, RoundedCornerShape(16.dp)).padding(16.dp),
+    Column(Modifier.fillMaxWidth().labCard().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(Modifier.bringIntoViewRequester(readout).clearAndSetSemantics {
+        Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, controlShape).padding(12.dp)
+            .bringIntoViewRequester(readout).clearAndSetSemantics {
             contentDescription = series.description(current)
             liveRegion = LiveRegionMode.Polite
         }) {
             Text("$name  ·  ${index + 1} of ${marks.size}", color = c.tertiary,
                 fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp)
-            ReadingValue("${series.value(current)} ${series.kind.unit}")
+            ReadingValue("${series.value(current)} ${series.kind.unit}", c.tertiary)
         }
-        if (view.large || view.comparison) SelectionContainer { Body(comparison, c.onSurface) }
+        if (view.large || view.comparison) SelectionContainer {
+            Text(comparison, color = c.onSurface, fontWeight = FontWeight.Medium,
+                fontSize = 17.sp, lineHeight = 25.sp)
+        }
         if (!view.large && !largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor)
     }
     PairActions("Previous point", "Next point", { step(index - 1) }, { step(index + 1) },
         index > 0, index < marks.lastIndex)
-    Action(if (audio.cursor == null) "Play graph" else "Restart graph", enabled = !model.quiet) {
+    Action(if (audio.cursor == null) "Play graph" else "Restart graph", enabled = !model.quiet, icon = Glyph.Play) {
         audio.playTones(series.frequencies, highlight = true)
     }
     PairActions("Read point", if (current.reference == null) "Compare readings" else "Compare with source",
@@ -78,7 +82,7 @@ fun Explorer(
             view.comparison = true
             if (!model.quiet) audio.read(comparison)
         }, !model.quiet)
-    if (edit != null) Action("Edit value", false, focusKey = "edit", onClick = edit)
+    if (edit != null) Action("Edit value", false, focusKey = "edit", icon = Glyph.Edit, onClick = edit)
     actions()
     if (!view.large && largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor)
     Toggle("Large point view", view.large) {
@@ -134,6 +138,11 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
                     else (i + .5f) * size.width / marks.size
                 return Offset(x, size.height * (1 - series.scale.fraction(p.y)).toFloat())
             }
+            for (row in 0..4) {
+                val y = size.height * row / 4f
+                drawLine(c.outline.copy(alpha = .32f), Offset(0f, y), Offset(size.width, y),
+                    1.dp.toPx(), pathEffect = dashedGuide())
+            }
             drawLine(c.outline, Offset(0f, base), Offset(size.width, base), 2.dp.toPx())
             if (period) {
                 val x = pad + (size.width - 2 * pad) * series.horizontal.fraction(0.0).toFloat()
@@ -143,29 +152,34 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
                 val p = position(i)
                 if (rain || marks[i].id == selected) drawLine(
                     if (marks[i].id == selected) c.tertiary else c.primary, Offset(p.x, base), p,
-                    if (rain) 7.dp.toPx() else 2.dp.toPx(), StrokeCap.Round)
-                if (!rain && !period && i > 0) drawLine(c.primary, position(i - 1), p, 2.dp.toPx())
+                    if (rain) 10.dp.toPx() else 2.dp.toPx(), StrokeCap.Round)
+                if (!rain && !period && i > 0) drawLine(c.primary, position(i - 1), p, 3.dp.toPx())
                 drawCircle(c.primary, 5.dp.toPx(), p)
+                drawCircle(c.surface, 2.dp.toPx(), p)
             }
             val point = position(marks.indexOfFirst { it.id == selected })
-            drawCircle(c.surface, 10.dp.toPx(), point)
-            drawCircle(c.tertiary, 10.dp.toPx(), point, style = Stroke(3.dp.toPx()))
-            drawCircle(c.tertiary, 5.dp.toPx(), point)
+            drawCircle(c.surface, 9.dp.toPx(), point)
+            drawCircle(c.tertiary, 8.dp.toPx(), point, style = Stroke(2.dp.toPx()))
+            drawCircle(c.tertiary, 4.dp.toPx(), point)
             if (playing != null && playing in marks.indices) {
-                drawCircle(c.onSurface, 9.dp.toPx(), position(playing), style = Stroke(3.dp.toPx()))
+                // The square frames the selection ring even when both refer to the same point.
+                val r = 11.dp.toPx()
+                val corner = position(playing) - Offset(r, r)
+                drawRect(c.onSurface, corner, Size(2 * r, 2 * r), style = Stroke(2.dp.toPx()))
             }
         }
         if (rain && LocalDensity.current.fontScale <= 1.35f) {
             Row {
                 marks.forEach { mark ->
-                    Text("${mark.name.take(3)}\n${series.value(mark)}", Modifier.weight(1f),
+                    val cell = if (mark.id == selected) Modifier.background(c.tertiaryContainer, controlShape) else Modifier
+                    Text("${mark.name.take(3)}\n${series.value(mark)}", Modifier.weight(1f).then(cell).padding(vertical = 4.dp),
                         textAlign = TextAlign.Center, fontWeight = if (mark.id == selected) FontWeight.Bold else FontWeight.Normal,
                         color = if (mark.id == selected) c.tertiary else c.onSurface, fontSize = 16.sp, lineHeight = 22.sp)
                 }
             }
         }
         val x = if (period) "Length ${series.horizontal.label()} cm" else series.kind.horizontal
-        Text("$x  ·  ${series.scale.label()} ${series.kind.unit}", Modifier.align(Alignment.CenterHorizontally),
+        Text("$x  ·  ${series.scale.label()} ${series.kind.unit}", Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp),
             color = c.onSurfaceVariant, fontSize = 16.sp, lineHeight = 22.sp)
     }
 }

@@ -31,14 +31,14 @@ fun RainLesson.instructions(draft: String): String = source.description + ". " +
 
 @Composable
 private fun SourceTable(lesson: RainLesson, audio: LabAudio) {
-    Column {
-        lesson.rows.forEach { row ->
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).clearAndSetSemantics {
+    Column(Modifier.fillMaxWidth().labCard().padding(horizontal = 16.dp)) {
+        lesson.rows.forEachIndexed { i, row ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            FlowRow(Modifier.fillMaxWidth().padding(vertical = 12.dp).clearAndSetSemantics {
                 contentDescription = "${row.month}, ${row.mm} millimetres."
-            }, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(row.month, Modifier.weight(1f), fontSize = 19.sp, lineHeight = 25.sp)
-                Text("${row.mm} mm", fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
+            }, horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(row.month, Modifier.padding(end = 12.dp), fontSize = 19.sp, lineHeight = 25.sp)
+                Text("${row.mm} mm", color = MaterialTheme.colorScheme.secondary, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -104,7 +104,9 @@ fun DataLab(model: LabModel, audio: LabAudio) {
             val focus = LocalFocusManager.current
             Display("Plot ${item.month}")
             Body(lesson.source.description)
-            Label("Source · ${item.month}, ${item.mm} mm", MaterialTheme.colorScheme.primary)
+            Panel {
+                Label("Source · ${item.month}, ${item.mm} mm", MaterialTheme.colorScheme.secondary)
+            }
             NumericEntry(draft, "Your entry in millimetres", true, "millimetres")
             val changed = model.dirtyRain
             if (changed || saved == null) {
@@ -144,7 +146,7 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                 draft.reset(saved?.toString().orEmpty())
                 if (model.editingGraph) model.back()
             }
-            if (lesson.points.isNotEmpty()) Action("Undo last save", false, !changed, onClick = ::undo)
+            if (lesson.points.isNotEmpty()) Action("Undo last save", false, !changed, icon = Glyph.Undo, onClick = ::undo)
             LinkAction("Read table") { audio.read(lesson.table()) }
         }
         RainStage.GRAPH -> {
@@ -154,7 +156,7 @@ fun DataLab(model: LabModel, audio: LabAudio) {
             Explorer(lesson.series(), lesson.selected, model.rainView, model, audio,
                 select = { update(lesson.copy(selected = it)) },
                 edit = { model.editRain(lesson.selected, true) }, previous = lesson.previous) {
-                Action("Undo last save", false, onClick = ::undo)
+                Action("Undo last save", false, icon = Glyph.Undo, onClick = ::undo)
                 Action("Answer question", false) { update(lesson.copy(stage = RainStage.QUESTION)) }
             }
         }
@@ -182,12 +184,17 @@ fun DataLab(model: LabModel, audio: LabAudio) {
         RainStage.RESULT -> {
             Display("Check your answer")
             Body(lesson.source.description)
-            Label("You chose ${answerName(requireNotNull(lesson.choice))}.")
-            Body(lesson.solution())
+            Panel {
+                Label("You chose ${answerName(requireNotNull(lesson.choice))}.", MaterialTheme.colorScheme.tertiary)
+                Body(lesson.solution())
+            }
             Action("Read solution", false) { audio.read(lesson.instructions("")) }
             Label("Compare with the source")
-            lesson.rows.forEachIndexed { i, item ->
-                Body("${item.month}. Table ${item.mm} mm. Your point ${lesson.points[i]} mm.")
+            Panel {
+                lesson.rows.forEachIndexed { i, item ->
+                    if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Body("${item.month}. Table ${item.mm} mm. Your point ${lesson.points[i]} mm.")
+                }
             }
             Action("Revisit graph") { update(lesson.copy(stage = RainStage.GRAPH, choice = null)) }
             if (lesson.attempts.size > 1) {
