@@ -1,70 +1,69 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:06.000
-How can a blind student check a graph without
-someone reading it out?
+A single digit changes this graph. Can a
+student find it by ear?
 
-00:00:06.000 --> 00:00:11.000
-PlotBack Lab offers spoken instructions, large
-controls and optional touch cues.
+00:00:06.000 --> 00:00:12.000
+I open the fictional rainfall example. The
+source stays separate from my entries.
 
-00:00:11.000 --> 00:00:16.000
-In pendulum practice, I predict that a longer
-string swings more slowly.
+00:00:12.000 --> 00:00:18.000
+I enter forty five, eighty, and sixty five
+millimetres. Some typing is omitted.
 
-00:00:16.000 --> 00:00:21.000
-This is a simulation. The string is thirty
-five centimetres long.
+00:00:18.000 --> 00:00:23.000
+Higher tones mean more rain. Listen for July
+in the middle.
 
-00:00:21.000 --> 00:00:26.000
-I pause. Three full swings are saved. Seven
-remain.
+00:00:23.000 --> 00:00:25.000
+[Three tones rise, then fall.]
 
-00:00:26.000 --> 00:00:33.000
-I resume the count. Each swing returns to the
-same position, moving in the same direction.
-
-00:00:33.000 --> 00:00:38.000
-The average time for one simulated swing is
-one point one nine seconds.
-
-00:00:38.000 --> 00:00:43.000
-I can enter both coordinates myself, then
-check what I typed.
-
-00:00:43.000 --> 00:00:48.000
-In Data Lab, I open a fictional rainfall table
-for three months.
-
-00:00:48.000 --> 00:00:54.000
-I enter forty five millimetres for June,
-eighty for July, and sixty five for August.
-
-00:00:54.000 --> 00:00:58.000
-More rain produces a higher tone.
-
-00:00:58.000 --> 00:01:00.000
-[Graph tones rise, then fall.]
-
-00:01:00.000 --> 00:01:05.000
+00:00:25.000 --> 00:00:30.000
 I change July from eighty to eight. The app
 keeps my entry.
 
-00:01:05.000 --> 00:01:09.000
-The middle point drops. I can check its exact
-value.
+00:00:30.000 --> 00:00:32.000
+[Only the middle tone drops.]
 
-00:01:09.000 --> 00:01:13.000
-Undo restores July to eighty millimetres.
+00:00:32.000 --> 00:00:38.000
+I compare the selected point with the source.
+My entry is seventy two millimetres lower.
 
-00:01:13.000 --> 00:01:18.000
-I choose July and lock my answer before
-opening the solution.
+00:00:38.000 --> 00:00:43.000
+I undo that edit. Listen again. June and
+August stay the same.
 
-00:01:18.000 --> 00:01:23.000
-July had the most rain. Eighty is greater than
-forty five and sixty five.
+00:00:43.000 --> 00:00:45.000
+[The original three tones return.]
 
-00:01:23.000 --> 00:01:29.000
-Next we need live camera checks and feedback
-from blind and low vision students.
+00:00:45.000 --> 00:00:51.000
+The question asks about the source. I choose
+July and lock my answer.
+
+00:00:51.000 --> 00:00:57.000
+I reveal the comparison. July had the most
+rain, at eighty millimetres.
+
+00:00:57.000 --> 00:01:02.000
+In pendulum practice I predict how length
+changes the time.
+
+00:01:02.000 --> 00:01:07.000
+The app counts complete swings of a simulated
+pendulum.
+
+00:01:07.000 --> 00:01:11.000
+Three full swings are saved. Seven remain.
+
+00:01:11.000 --> 00:01:16.000
+I resume. The animation here is sampled and
+retimed.
+
+00:01:16.000 --> 00:01:21.000
+I can now plot my own coordinates and test a
+prediction.
+
+00:01:21.000 --> 00:01:27.000
+Next we will test live sensors on a phone and
+measure how much help students need.

@@ -18,10 +18,11 @@ class InstrumentsTest {
     }
 
     @Test fun graphAudioOrdersByMonthAndScalesByRainfall() {
-        val tones = graphFrequencies(listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0)))
-        assertEquals(330.0, tones.first(), .001)
-        assertEquals(660.0, tones[1], .001)
-        assertTrue(tones.last() in 518.0..519.0)
+        val tones = Series(Quantity.RAIN, listOf(Point(1.0, 80.0), Point(0.0, 45.0), Point(2.0, 65.0))
+            .mapIndexed { i, point -> Mark(i, "Month", point) }).frequencies
+        assertEquals(478.5, tones.first(), .001)
+        assertEquals(594.0, tones[1], .001)
+        assertEquals(544.5, tones.last(), .001)
         val samples = toneSamples(tones)
         assertEquals(36000, samples.size)
         assertTrue(samples.any { it > 0 })
@@ -112,5 +113,50 @@ class InstrumentsTest {
         assertFalse(trial.start().running)
         assertTrue(calibrated().frame(900_000_000, Detection(Target(.5, .5, 30))).interrupted)
         assertTrue(calibrated().frame(800_000_000, Detection(Target(.5, .5, 99))).interrupted)
+    }
+
+    @Test fun practiceCountsOnlyFullSwingsAfterObstructionAndTimestampGap() {
+        val trial = MotionTrial(3, practice = true)
+        var clock = 0L
+        fun frame(x: Double = .5): Tracking {
+            clock += 20_000_000
+            return trial.frame(clock, Detection(Target(x, .5, 30)))
+        }
+        fun calibrate() {
+            repeat(40) { frame() }
+            assertTrue(trial.start().running)
+        }
+        fun swingUntil(count: Int, samplesPerSwing: Int = 70) {
+            for (index in 0 until 410) {
+                val x = .5 + .12 * sin(index * 2 * PI / samplesPerSwing)
+                if (frame(x).periods.size == count) return
+            }
+            error("Failed to count $count confirmed swings.")
+        }
+        calibrate()
+        swingUntil(1)
+        val kept = trial.snapshot().periods
+        clock += 20_000_000
+        val blocked = trial.frame(clock, Detection(issue = "Blocked"))
+        assertEquals(kept, blocked.periods)
+        assertFalse(blocked.running)
+        assertFalse(blocked.ready)
+        assertFalse(trial.start().running)
+        assertEquals(1, blocked.breaks.single().count)
+        assertEquals(clock, blocked.breaks.single().timeNs)
+        calibrate()
+        assertEquals(kept, trial.snapshot().periods)
+        swingUntil(2, 90)
+        // Lose frame continuity between the second and third confirmed swings.
+        clock += 200_000_000
+        assertFalse(frame().running)
+        assertEquals(listOf(1, 2), trial.snapshot().breaks.map { it.count })
+        calibrate()
+        swingUntil(3)
+        val finished = trial.snapshot()
+        assertFalse(finished.running)
+        assertEquals(kept.single(), finished.periods[0], .001)
+        assertEquals(1.8, finished.periods[1], .001)
+        assertEquals(1.4, finished.periods[2], .001)
     }
 }

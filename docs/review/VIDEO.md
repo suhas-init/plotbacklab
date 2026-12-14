@@ -1,3 +1,5 @@
+> **Historical rehearsal.** The scripts below and the older live.vtt and simulation.vtt use earlier controls. Use the [0.5.0 recording guide](FINAL_DEMO.md) for the current build.
+
 # PlotBack Lab • 90-second rehearsal
 
 This is a script. The portal's limit, team appearance requirements and permission to reuse footage are unconfirmed. Record only an eligible, tested version. Use the simulation cut until a full physical run passes. Keep the source label visible throughout, including when the app header scrolls away. The caption files contain the narration verbatim. Synchronise them with the actual recording.

@@ -1,8 +1,13 @@
 # PlotBack Lab | Codex Cloud handoff
 
-12 December 2026 · 0.4.0 · Final screen-recording build. Suhas confirmed app and video are due 15 December. See docs/review/FINAL_DEMO.md.
+**13 December 2026 IST · Android 0.6.0 (6) · pre-shortlist**
 
-Use section 00 of the master for the current status. Suhas requested tested app changes on private GitHub `main`. Follow README.md for Linux builds and USB installation. The original M0 instructions below describe the initial setup.
+Read [the master checkpoint and decision log](PlotBack_v1.2_MASTER.md) first. Continue from the private feature branch `codex/plotback-accessible-demo-0-5` and verify the HEAD of [draft PR #1](https://github.com/suhas-init/plotbacklab/pull/1).
+
+- [Release plan](docs/review/RELEASE_PLAN.md) describes the current app, the 16–20 December prototype window and the 26–27 December finale. Product features in the later stages remain proposals.
+- [Linux workflow](README.md), [verification evidence](docs/review/CHECKLIST.md#version-060) and [recording guide](docs/review/FINAL_DEMO.md) cover the install and demo. For MIUI, keep the original local debug key, use `./phone.sh --copy` and update from Downloads.
+- Android tests use fixtures. The team’s next device check should cover airplane mode with Wi-Fi off, TalkBack at large text, two-view OCR and a camera practice run with a deliberate obstruction. Compare uninterrupted timings separately against a stopwatch. Document close calls and user assistance before making any classroom claims.
+- Idea deadline is 15 December at 23:59 IST. Confirm live portal requirements for app, video, deck and repo access. Preserve original history, the organizer’s permitted starting revision and the loaner and freeze rules.
 
 ## Original M0 handoff
 

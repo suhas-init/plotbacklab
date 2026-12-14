@@ -1,77 +1,135 @@
 package org.plotback.lab
 
+import android.hardware.Sensor
+import android.hardware.SensorManager
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.semantics.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.*
 
-enum class LabPage(val title: String, val source: String, val description: String, val accent: Color) {
-    HOME("Home", "OFFLINE LEARNING", "Practise timing a pendulum, take live readings in Experiments, or hear a graph in Data Lab.", Mint),
-    EXPERIMENTS("Experiments", "SCIENCE", "Start with a simulated pendulum or use your camera and sensors.", Mint),
-    DATA("Data Lab", "EXAMPLE DATA", "Plot a rainfall table and check your answer. No equipment needed.", Lilac),
-    READER("Lab sheet reader", "CAMERA", "Read printed experiment instructions, one line at a time.", Lilac),
-    LIGHT("Light lab", "LIVE SENSOR", "Compare light and shade with your phone.", Gold),
-    TILT("Angle lab", "LIVE SENSOR", "Feel the incline and measure it in degrees.", Mint),
-    SOUND("Pitch lab", "AUDIO", "Play tones and train your ear to compare pitch.", Color(0xFFFFAB9C)),
-    SIM("Pendulum lab", "SIMULATION", "Plot three lengths and take the time challenge.", Color(0xFF96CEFF)),
-    CAMERA("Motion tracker", "LIVE CAMERA · EXPERIMENTAL", "Time a real pendulum against a plain background.", Mint)
+enum class LabPage(val title: String, val description: String) {
+    HOME("PlotBack Lab", "Measure with your phone, explore a data table or read a lab sheet."),
+    EXPERIMENTS("All experiments", "Find every tool, including pendulum practice."),
+    DATA("Explore a data table", "Plot rainfall and check your entries by ear."),
+    READER("Read a lab sheet", "Listen to printed English, line by line."),
+    LIGHT("Measure light", "Compare room light and shade in lux."),
+    TILT("Measure an angle", "Tilt your phone to measure degrees."),
+    SOUND("Pitch lab", "Compare two tones at your own pace."),
+    SIM("Pendulum lab", "Simulate a swing and test a prediction."),
+    CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental.")
+}
+
+val experiments = listOf(LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
+
+@Composable
+fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
+    val sensors = LocalContext.current.getSystemService(SensorManager::class.java)
+    val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
+    val resume = model.resumeLabel()
+    if (resume != null) {
+        Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
+    }
+    Display("What would you like to do?")
+    for (item in listOf(LabPage.SIM, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
+        TaskRow(item, open, featured = item == LabPage.SIM)
+    }
+    if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
+    LinkAction("Read a lab sheet", card = LabPage.READER) { open(LabPage.READER) }
 }
 
 @Composable
-fun Library(model: LabModel, open: (LabPage) -> Unit) {
-    Display("Experiments")
-    Body("Try practice without equipment, or choose a live tool.")
-    experiments.forEach { page ->
-        val resume = page == LabPage.SIM && model.lesson.stage != org.plotback.lab.domain.Stage.INTRO
-        Surface(
-            onClick = { open(page) },
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = androidx.compose.foundation.BorderStroke(1.dp, page.accent.copy(alpha = if (model.highContrast) 1f else .3f)),
-            modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }
-        ) {
-            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                LabIcon(page)
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text(if (page == LabPage.SIM) "PRACTICE  ·  SIMULATION" else page.source, color = page.accent, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text(page.title, fontSize = 23.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
-                    Text(if (resume) "Continue your session" else page.description, fontSize = 16.sp,
-                        lineHeight = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+fun Library(open: (LabPage) -> Unit) {
+    Display("All experiments")
+    for ((title, pages) in listOf(
+        "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
+        "Practise" to listOf(LabPage.SIM, LabPage.SOUND),
+        "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA)
+    )) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Label(title, MaterialTheme.colorScheme.primary)
+            HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        }
+        pages.forEach { TaskRow(it, open) }
+    }
+    TaskRow(LabPage.DATA, open)
+}
+
+@Composable
+private fun TaskRow(page: LabPage, open: (LabPage) -> Unit, featured: Boolean = false) {
+    val c = MaterialTheme.colorScheme
+    BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 76.dp).anchor(page.name)
+        .clip(cardShape).labCard(featured).clickable(role = Role.Button) { open(page) }
+        .padding(if (featured) 16.dp else 12.dp)) {
+        val stacked = maxWidth < (if (featured) 276.dp else 184.dp) * LocalDensity.current.fontScale
+        val copy = @Composable {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(page.title, fontSize = if (featured) 24.sp else 20.sp,
+                    lineHeight = if (featured) 30.sp else 26.sp, fontWeight = FontWeight.Bold,
+                    letterSpacing = (-.3).sp)
+                Text(page.description, fontSize = 16.sp, lineHeight = 22.sp,
+                    color = c.onSurfaceVariant, letterSpacing = 0.sp)
+            }
+        }
+        if (stacked) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween) {
+                    if (featured) PendulumArtwork() else LabIcon(page)
+                    LabGlyph(Glyph.Next, c.primary)
                 }
+                copy()
+            }
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (!featured) LabIcon(page)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    copy()
+                    if (featured) Box(Modifier.background(c.primary, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)) { LabGlyph(Glyph.Next, c.onPrimary) }
+                }
+                if (featured) PendulumArtwork() else LabGlyph(Glyph.Next, c.primary)
             }
         }
     }
 }
 
 @Composable
-private fun LabIcon(page: LabPage) {
-    Canvas(Modifier.size(58.dp)) {
-        val c = page.accent
+internal fun LabIcon(page: LabPage) {
+    val scheme = MaterialTheme.colorScheme
+    val (c, tint) = when (page) {
+        LabPage.TILT, LabPage.LIGHT, LabPage.CAMERA -> scheme.secondary to scheme.secondaryContainer
+        LabPage.EXPERIMENTS, LabPage.SOUND -> scheme.tertiary to scheme.tertiaryContainer
+        else -> scheme.primary to scheme.primaryContainer
+    }
+    val selected = scheme.secondary
+    Canvas(Modifier.size(44.dp).background(tint, controlShape)) {
         val u = size.width / 58
         fun p(x: Int, y: Int) = Offset(x * u, y * u)
         fun line(a: Offset, b: Offset) = drawLine(c, a, b, 3 * u, StrokeCap.Round)
-        drawCircle(c.copy(alpha = .12f))
         when (page) {
             LabPage.READER -> {
-                drawRect(c, p(17, 13), Size(24*u, 32*u), style = Stroke(2*u))
+                drawRect(c, p(16, 11), Size(26*u, 36*u), style = Stroke(3*u))
                 for (y in listOf(22, 29, 36)) line(p(23, y), p(if (y == 36) 30 else 35, y))
             }
             LabPage.LIGHT -> {
-                drawCircle(c, 9*u)
+                drawCircle(c, 9*u, style = Stroke(3*u))
                 repeat(8) {
                     val offset = Offset(cos(it * PI / 4).toFloat(), sin(it * PI / 4).toFloat())
                     line(center + offset * (14*u), center + offset * (19*u))
@@ -88,67 +146,30 @@ private fun LabIcon(page: LabPage) {
             LabPage.SIM -> {
                 line(p(22,14),p(35,14))
                 line(p(29,14),p(40,38))
-                drawCircle(Gold, 6*u, p(40,38))
+                drawCircle(selected, 6*u, p(40,38))
                 drawArc(c, 62f, 62f, false, p(2,-13), Size(54*u,54*u), style = Stroke(2*u))
             }
             LabPage.CAMERA -> {
-                drawCircle(c, 16*u, style = Stroke(2*u))
+                drawCircle(c, 15*u, style = Stroke(3*u))
                 drawCircle(c, 7*u)
+                line(p(10,29), p(17,29))
+                line(p(41,29), p(48,29))
                 line(p(29,10), p(29,17))
                 line(p(29,41), p(29,48))
             }
-            else -> Unit
-        }
-    }
-}
-
-val experiments = listOf(LabPage.SIM, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.CAMERA, LabPage.READER)
-
-@Composable
-fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
-    Display("Hear your data")
-    Body("Time a swing, compare readings and explore graphs by sound.")
-    for (page in listOf(LabPage.EXPERIMENTS, LabPage.DATA)) {
-        val science = page == LabPage.EXPERIMENTS
-        val ink = page.accent
-        val resume = if (science) model.lesson.stage != org.plotback.lab.domain.Stage.INTRO
-            else model.rain.points.isNotEmpty()
-        Surface(
-            onClick = { open(page) },
-            modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = androidx.compose.foundation.BorderStroke(1.dp, ink.copy(alpha = if (model.highContrast) 1f else .5f))
-        ) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (science) "SCIENCE" else "GEOGRAPHY", color = ink,
-                        fontSize = 14.sp, letterSpacing = 1.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    Canvas(Modifier.size(92.dp, 36.dp)) {
-                        val u = size.width / 92f
-                        fun p(x: Int, y: Int) = Offset(x*u, y*u)
-                        if (science) {
-                            drawLine(ink,p(36,2),p(56,2),2*u,StrokeCap.Round)
-                            drawArc(ink.copy(alpha=.6f), 40f,100f,false,p(14,-30),Size(64*u,64*u),style=Stroke(2*u))
-                            for (x in listOf(22,46,70)) drawCircle(ink.copy(alpha=.45f),3*u,p(x, if(x==46) 34 else 23))
-                            drawLine(ink,p(46,2),p(70,23),2*u)
-                            drawCircle(Gold,6*u,p(70,23))
-                        } else {
-                            listOf(10,22,14,28,18,12,26).forEachIndexed { i, h ->
-                                drawLine(if (i==3) Gold else ink, p(10+13*i,33),p(10+13*i,33-h),6*u,StrokeCap.Round)
-                            }
-                        }
+            LabPage.DATA -> {
+                listOf(30, 12, 21).forEachIndexed { i, top ->
+                    line(p(13 + 16 * i, 46), p(13 + 16 * i, top))
+                    if (i == 1) {
+                        line(p(13,30),p(29,12))
+                        line(p(29,12),p(45,21))
                     }
-                }
-                Text(page.title, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
-                Body(page.description)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (resume) "Continue" else if (science) "Explore experiments" else "Start rainfall lesson",
-                        Modifier.weight(1f), color = ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                    Text("→", Modifier.clearAndSetSemantics {}, fontSize = 23.sp, color = ink)
+                    drawCircle(if (i == 1) selected else c, 4*u, p(13 + 16 * i, top))
                 }
             }
+            LabPage.EXPERIMENTS -> for (x in listOf(10, 33)) for (y in listOf(10, 33))
+                drawRect(c, p(x, y), Size(15 * u, 15 * u), style = Stroke(3 * u))
+            LabPage.HOME -> Unit
         }
     }
-
 }

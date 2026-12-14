@@ -13,6 +13,7 @@ import androidx.camera.view.CameraController
 import androidx.camera.view.LifecycleCameraController
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -34,78 +36,348 @@ import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.delay
 import org.plotback.lab.domain.*
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
     "Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory."
-else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still to begin."
+else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still."
 
-@Composable
-fun CameraLab(page: LabPage, audio: Feedback, settings: Boolean) {
-    val context = LocalContext.current
-    fun allowed() = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-        PackageManager.PERMISSION_GRANTED
-    var granted by remember { mutableStateOf(allowed()) }
-    var resumed by remember { mutableStateOf(false) }
-    var denied by remember { mutableStateOf(false) }
-    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        granted = it
-        denied = !it
+internal const val tableDirections = "Show only three upright lines in one column. June, July and August, once each. " +
+    "On each line put the month, a whole number from 0 to 9999 and mm, separated by spaces. No title. Take two views."
+
+class CameraSession {
+    var active by mutableStateOf(false)
+    var session by mutableIntStateOf(0)
+    var goal by mutableIntStateOf(10)
+    var practiceMode by mutableStateOf(false)
+        private set
+    var practice by mutableStateOf(Tracking())
+        private set
+    var status by mutableStateOf("")
+    var lines by mutableStateOf<List<String>>(emptyList())
+    var line by mutableIntStateOf(0)
+    var denied by mutableStateOf(false)
+    var completed by mutableStateOf<List<Double>>(emptyList())
+    var tableMode by mutableStateOf(false)
+    var candidate by mutableStateOf<TableRead?>(null)
+        private set
+    var confirmedView by mutableStateOf<TableRead?>(null)
+        private set
+    private var mode = LabPage.READER
+    val directions get() = if (tableMode) tableDirections else cameraInstructions(mode)
+
+    fun prepare(page: LabPage, table: Boolean = false) {
+        mode = page
+        tableMode = table
+        status = directions
     }
-    LifecycleResumeEffect(Unit) {
-        granted = allowed()
-        resumed = true
-        onPauseOrDispose { resumed = false }
+    fun start() {
+        session++
+        active = true
+        status = "Starting camera…"
+        if (mode == LabPage.CAMERA) completed = emptyList()
     }
-    val reader = page == LabPage.READER
-    Display(page.title)
-    Body(cameraInstructions(page))
-    if (!granted) {
-        Body(if (denied) "Camera access is off. You can allow it in Android app settings or return to All labs."
-            else "Allow camera access for this activity. Images are processed on this phone.")
-        Action("Allow camera") { request.launch(Manifest.permission.CAMERA) }
-        return
+    fun chooseMotionMode(practice: Boolean) {
+        if (active) return
+        practiceMode = practice
+        completed = emptyList()
+        status = directions
     }
-    var lines by remember { mutableStateOf<List<String>>(emptyList()) }
-    if (lines.isNotEmpty()) {
-        ReadingPanel(lines, audio) { lines = emptyList() }
-        return
+    fun recordMotion(token: Int, result: Tracking) {
+        if (!active || token != session || mode != LabPage.CAMERA) return
+        if (practiceMode) practice = result
+        if (result.periods.size == goal && !result.interrupted) {
+            if (!practiceMode) completed = result.periods
+            active = false
+        }
     }
-    var session by remember { mutableIntStateOf(0) }
-    var goal by remember { mutableIntStateOf(10) }
-    var previous by remember { mutableStateOf<String?>(null) }
-    previous?.let { Body(it, Gold) }
-    if (resumed && !settings) {
-        key(session, goal) {
-            Capture(reader, audio, goal, { goal = it }, { lines = it }) { reason ->
-                previous = reason
-                session++
+    fun restartPractice() {
+        practice = Tracking()
+        status = directions
+    }
+    fun clearSession() {
+        clearPage()
+        completed = emptyList()
+        restartPractice()
+        practiceMode = false
+        goal = 10
+        prepare(LabPage.READER)
+    }
+    fun suspendCapture() {
+        if (!active) return
+        active = false
+        session++
+        status = if (mode == LabPage.CAMERA && practiceMode) {
+            practice = practice.copy(running = false, ready = false)
+            "Camera paused. Kept ${practice.periods.size} confirmed swings."
+        } else if (mode == LabPage.CAMERA) "Stopped. Attempt excluded. Restart from zero with $goal swings."
+            else "Capture stopped. Restart the camera to scan."
+    }
+    fun clearPage() {
+        suspendCapture()
+        candidate = null
+        confirmedView = null
+        lines = emptyList()
+        line = 0
+        status = directions
+    }
+    fun useReaderTable() {
+        if (candidate == null) return
+        tableMode = true
+        lines = emptyList()
+        line = 0
+        status = "First reading saved. Reposition the phone slightly and capture again."
+    }
+    fun receive(token: Int, page: PrintedPage) {
+        if (!active || token != session || mode != LabPage.READER) return
+        active = false
+        session++
+        val check = checkTable(page)
+        val read = check.candidate?.let { TableRead(it, page.text) }
+        when {
+            !tableMode -> {
+                candidate = read
+                lines = page.text
+                line = 0
+            }
+            read == null -> status = check.guidance
+            candidate == null -> {
+                candidate = read
+                useReaderTable()
+            }
+            candidate?.source != read.source ->
+                status = "The two views disagree. First reading kept. Recapture the second view or start over."
+            else -> {
+                confirmedView = read
+                status = "Both views agree. Check each number against the original before accepting."
             }
         }
+    }
+
+    fun summary() = when {
+        lines.isNotEmpty() -> "Line ${line + 1} of ${lines.size}. ${lines[line]}"
+        tableMode && confirmedView != null -> "$status " + requireNotNull(confirmedView).source.rows.joinToString(" ") {
+            "${it.month}, ${it.mm} millimetres."
+        }
+        mode == LabPage.CAMERA && practiceMode && practice.periods.size == goal -> "Practice complete. $goal full swings counted."
+        mode == LabPage.CAMERA && completed.isNotEmpty() -> "$goal swings took ${completed.sum().fmt()} seconds. " +
+            "Mean period ${completed.average().fmt()} seconds."
+        else -> status
     }
 }
 
 @Composable
-internal fun ReadingPanel(lines: List<String>, audio: Feedback, clear: () -> Unit) {
-    var index by remember { mutableIntStateOf(0) }
+private fun TableReview(state: CameraSession, audio: LabAudio, accept: (RainSource) -> Unit) {
+    val second = requireNotNull(state.confirmedView)
+    val first = requireNotNull(state.candidate)
+    Label("Check the teacher table")
+    Notice(state.status)
+    Panel {
+        second.source.rows.forEach { Body("${it.month} · ${it.mm} millimetres") }
+    }
+    Action("Read these values", false) { audio.read(state.summary()) }
+    Body("Both scans can make the same mistake.")
+    var details by remember { mutableStateOf(false) }
+    Toggle("Show recognized lines", details) { details = it }
+    if (details) {
+        for ((i, read) in listOf(first, second).withIndex()) {
+            Label("View ${i + 1}")
+            read.originals.forEach { Body(it) }
+            Action("Read view ${i + 1}", false) { audio.read(read.originals.joinToString(". ")) }
+        }
+    }
+    Action("Use this table") { accept(second.source) }
+    LinkAction("Start over") { audio.stop(); state.clearPage() }
+}
+
+@Composable
+fun CameraLab(model: LabModel, audio: LabAudio) {
+    val context = LocalContext.current
+    val page = model.page
+    val state = model.camera
+    val reader = page == LabPage.READER
+    val table = reader && state.tableMode
+    var replacing by remember { mutableStateOf<RainSource?>(null) }
+    fun use(source: RainSource) {
+        audio.stop()
+        if (model.dataStarted) replacing = source else model.importTable(source)
+    }
+    replacing?.let { source ->
+        ConfirmDialog("Replace rainfall work, drafts and answers?", "Replace lesson", { replacing = null }) {
+            replacing = null
+            model.importTable(source)
+        }
+    }
+    fun allowed() = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+        PackageManager.PERMISSION_GRANTED
+    var granted by remember { mutableStateOf(allowed()) }
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        if (model.page == page) {
+            granted = it
+            state.denied = !it
+            state.status = if (it) state.directions else "Camera access is off. Use Android settings or the example."
+        }
+    }
+    LifecycleResumeEffect(Unit) {
+        granted = allowed()
+        if (granted && state.denied) {
+            state.denied = false
+            state.status = state.directions
+        }
+        onPauseOrDispose { state.suspendCapture() }
+    }
+    Display(if (table) "Scan a table" else page.title)
+    if (!reader) SourceLabel("Live camera · Experimental")
+    if (reader && state.lines.isNotEmpty()) {
+        if (state.candidate != null) Action("Use in Data Lab") { audio.stop(); state.useReaderTable() }
+        ReadingPanel(state.lines, audio, state, model) { state.clearPage() }
+        return
+    }
+    val result = !reader && (state.completed.isNotEmpty() ||
+        state.practiceMode && state.practice.periods.size == state.goal)
+    if (table) SourceLabel("Experimental · on-device text recognition")
+    if (table && state.confirmedView != null) {
+        TableReview(state, audio, ::use)
+    } else if (result) {
+        Label(if (state.practiceMode) "Practice complete" else "Timed result")
+        Panel { StatusText(state.summary()) }
+        if (state.practiceMode) {
+            PracticeBreaks(state.practice)
+            Action("New practice") { state.restartPractice() }
+            LinkAction("Choose timed run") { state.chooseMotionMode(false) }
+        } else {
+            state.completed.forEachIndexed { i, t -> Body("Swing ${i + 1} · ${t.fmt()} seconds") }
+            Action("New measurement") { state.completed = emptyList(); state.prepare(page) }
+        }
+    } else if (!state.active) {
+        if (!reader) MotionSetup(state)
+        if (state.status != state.directions && (!state.denied || state.status.startsWith("Open Android"))) {
+            Notice(state.status, warning = !state.status.startsWith("First reading saved"))
+        }
+        Panel { Body(state.directions) }
+        if (!granted) {
+            if (state.denied) {
+                Notice("Camera access is off. Allow access in Android settings.", true)
+                Action("Android settings") {
+                    val uri = android.net.Uri.fromParts("package", context.packageName, null)
+                    val settings = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)
+                    if (runCatching { context.startActivity(settings) }.isFailure)
+                        state.status = "Open Android settings, then Apps, PlotBack Lab and Permissions."
+                }
+            } else Action("Allow camera") { request.launch(Manifest.permission.CAMERA) }
+        } else {
+            val startLabel = when {
+                table && state.candidate != null -> "Start second view"
+                !reader && state.practiceMode && state.practice.periods.isNotEmpty() -> "Continue practice"
+                else -> "Start camera"
+            }
+            Action(startLabel) {
+                audio.stop()
+                state.start()
+            }
+        }
+        if (table && state.candidate != null) {
+            LinkAction("Read first view") { audio.read(requireNotNull(state.candidate).originals.joinToString(". ")) }
+            LinkAction("Start over") { audio.stop(); state.clearPage() }
+        }
+    } else {
+        key(state.session) {
+            Capture(reader, audio, state) { reason ->
+                audio.stop()
+                state.suspendCapture()
+                if (reason != null) state.status = reason
+            }
+        }
+        Action(if (!reader && state.practiceMode) "Pause practice" else "Stop camera", false) {
+            audio.stop()
+            state.suspendCapture()
+        }
+    }
+    if (table) {
+        if (model.dataStarted) LinkAction("Return to my lesson") { model.back() }
+        Action("Use example table", false) { use(RainSource.example) }
+    } else if (!granted) Action("Explore a data table", false) { model.navigate(LabPage.DATA) }
+}
+
+@Composable
+private fun MotionSetup(state: CameraSession) {
+    var restart by remember { mutableStateOf(false) }
+    var newGoal by remember { mutableStateOf<Int?>(null) }
+    Label("Choose a run")
+    Column(Modifier.selectableGroup()) {
+        Option("Timed run", !state.practiceMode) { state.chooseMotionMode(false) }
+        Option("Camera practice", state.practiceMode) { state.chooseMotionMode(true) }
+    }
+    if (state.practiceMode) {
+        Body("Keep confirmed swings through interruptions. Only the count is saved.")
+        if (state.practice.periods.isNotEmpty()) {
+            Body("${state.practice.periods.size} of ${state.goal} full swings kept.")
+            LinkAction("Start practice from zero") { restart = true }
+        }
+    } else Body("Time one continuous run. An interruption requires a fresh attempt.")
+    Column(Modifier.selectableGroup()) {
+        for (goal in listOf(3, 10)) {
+            Option("$goal swings", state.goal == goal) {
+                if (state.goal != goal) {
+                    if (state.practice.periods.isEmpty()) {
+                        state.goal = goal
+                        state.restartPractice()
+                    } else {
+                        newGoal = goal
+                        restart = true
+                    }
+                }
+            }
+        }
+    }
+    if (restart) ConfirmDialog("Clear the confirmed practice swings?", "Start from zero", {
+        restart = false
+        newGoal = null
+    }) {
+        newGoal?.let { state.goal = it }
+        newGoal = null
+        restart = false
+        state.restartPractice()
+    }
+}
+
+@Composable
+private fun PracticeBreaks(practice: Tracking) {
+    if (practice.breaks.isEmpty()) return
+    var visible by remember { mutableStateOf(false) }
+    Toggle("Show recent interruptions", visible) { visible = it }
+    if (visible) practice.breaks.forEach {
+        Body("After ${it.count} confirmed swings. ${it.reason}")
+    }
+}
+
+@Composable
+internal fun ReadingPanel(lines: List<String>, audio: LabAudio, state: CameraSession = remember { CameraSession() },
+                          model: LabModel? = null, clear: () -> Unit) {
+    val index = state.line
     val selected = "Line ${index + 1} of ${lines.size}. ${lines[index]}"
     Panel {
-        Label("RECOGNIZED TEXT")
-        Body("Compare recognized text with the page before using a number or equation.")
-        Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 23.sp, lineHeight = 32.sp)
+        Label("Recognized text")
+        Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            color = androidx.compose.material3.MaterialTheme.colorScheme.primary, fontSize = 23.sp, lineHeight = 32.sp)
         Action("Read line") { audio.read(selected) }
-        Action("Previous line", false, index > 0) { audio.stop(); index-- }
-        Action("Next line", false, index < lines.lastIndex) { audio.stop(); index++ }
+        PairActions("Previous line", "Next line", { audio.stop(); state.line = index - 1 },
+            { audio.stop(); state.line = index + 1 }, index > 0, index < lines.lastIndex)
+        Action("Continue from this line", false) { audio.read(lines.drop(index).joinToString("\n")) }
         Action("Read whole page", false) { audio.read(lines.joinToString("\n")) }
+        if (model != null) Toggle("Slower speech", model.slowSpeech) { audio.stop(); model.slowSpeech = it }
         Action("Stop reading", false) { audio.stop() }
     }
+    Body("Check numbers and equations against the original or an accessible electronic copy.")
     Action("Clear and scan again", false) { audio.stop(); clear() }
 }
 
 @Composable
 private fun Capture(
-    reader: Boolean, audio: Feedback, goal: Int, changeGoal: (Int) -> Unit,
-    result: (List<String>) -> Unit, reset: (String?) -> Unit
+    reader: Boolean, audio: LabAudio, state: CameraSession,
+    reset: (String?) -> Unit
 ) {
+    val token = remember { state.session }
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val main = remember { ContextCompat.getMainExecutor(context) }
@@ -116,8 +388,11 @@ private fun Capture(
             scaleType = PreviewView.ScaleType.FIT_CENTER
         }
     }
-    val trial = remember { MotionTrial(goal) }
-    var tracking by remember { mutableStateOf(Tracking()) }
+    val still = remember { StillReader() }
+    val goal = state.goal
+    val practiceMode = state.practiceMode
+    val trial = remember { MotionTrial(goal, !reader && practiceMode, state.practice) }
+    var tracking by remember { mutableStateOf(trial.snapshot()) }
     var failure by remember { mutableStateOf<String?>(null) }
     var ready by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -138,20 +413,25 @@ private fun Capture(
                         ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER)).build()
             } else {
                 val finder = TargetFinder()
+                val pendingUpdate = AtomicBoolean(false)
                 controller.setImageAnalysisAnalyzer(worker) { frame ->
                     try {
                         val plane = frame.planes.first()
                         val detection = finder.find(plane.buffer, frame.width, frame.height,
                             plane.rowStride, plane.pixelStride, frame.imageInfo.rotationDegrees)
-                        val next = trial.frame(frame.imageInfo.timestamp, detection)
-                        main.execute {
-                            if (live) {
-                                lastFrame = SystemClock.elapsedRealtime()
-                                tracking = next
+                        trial.frame(frame.imageInfo.timestamp, detection)
+                        if (pendingUpdate.compareAndSet(false, true)) {
+                            main.execute {
+                                pendingUpdate.set(false)
+                                if (live && state.active && state.session == token) {
+                                    lastFrame = SystemClock.elapsedRealtime()
+                                    tracking = trial.snapshot()
+                                    state.recordMotion(token, tracking)
+                                }
                             }
                         }
                     } catch (_: RuntimeException) {
-                        main.execute { if (live) failure = "Could not analyse camera frames." }
+                        main.execute { if (live && state.active && state.session == token) failure = "Could not analyse camera frames." }
                     } finally {
                         frame.close()
                     }
@@ -161,18 +441,28 @@ private fun Capture(
             controller.bindToLifecycle(owner)
             val init = controller.initializationFuture
             init.addListener({
-                if (live && runCatching { init.get() }.isFailure) failure = "Camera unavailable."
+                if (live && token == state.session && runCatching { init.get() }.isFailure) failure = "Camera unavailable."
             }, main)
         } catch (_: RuntimeException) {
             failure = "Could not start the rear camera."
         }
         onDispose {
             live = false
+            still.close()
             stream.removeObserver(observer)
             controller.clearImageAnalysisAnalyzer()
             controller.unbind()
             preview.controller = null
             worker.shutdown()
+        }
+    }
+    LaunchedEffect(busy) {
+        if (busy) {
+            delay(12000)
+            if (busy && live && token == state.session) {
+                still.close()
+                reset("Reading timed out. Reframe and start again.")
+            }
         }
     }
     LaunchedEffect(controller) {
@@ -185,30 +475,36 @@ private fun Capture(
         }
     }
     if (failure != null) {
+        LaunchedEffect(failure) { reset(failure) }
         StatusText(requireNotNull(failure))
-        Action("Retry camera") { reset(null) }
         return
     }
-    AndroidView({ preview }, Modifier.fillMaxWidth().height(222.dp).clip(RoundedCornerShape(20.dp))
-        .clearAndSetSemantics { contentDescription = "Rear camera preview" })
     if (reader) {
-        StatusText(when {
+        CameraPreview(preview)
+        val status = when {
             busy -> "Reading page…"
-            ready -> "Camera ready. Hold steady and scan."
+            ready -> "Preview started. Centre the print and hold steady."
             else -> "Starting camera…"
-        })
-        Action("Scan and read", enabled = ready && !busy) {
+        }
+        SideEffect { state.status = status }
+        StatusText(status)
+        val capture = when {
+            !state.tableMode -> "Scan and read"
+            state.candidate == null -> "Capture first view"
+            else -> "Capture second view"
+        }
+        Action(capture, enabled = ready && !busy) {
+            if (busy || state.session != token || !state.active) return@Action
             audio.stop()
             busy = true
-            fun finish(lines: List<String>?, message: String) {
-                if (!live) return
+            fun finish(page: PrintedPage?, message: String) {
+                if (!live || !busy || !state.active || token != state.session) return
                 busy = false
-                if (lines.isNullOrEmpty()) {
+                audio.stop()
+                if (page == null || page.lines.isEmpty()) {
                     failure = message
-                    if (!audio.touchExploration) audio.read(message)
                 } else {
-                    result(lines)
-                    if (!audio.touchExploration) audio.read(lines.joinToString("\n"))
+                    state.receive(token, page)
                 }
             }
             try {
@@ -217,7 +513,7 @@ private fun Capture(
                         main.execute { finish(null, "Could not take a picture. Try again.") }
                     }
                     override fun onCaptureSuccess(image: ImageProxy) {
-                        recognize(image) { text, error -> main.execute { finish(text, error) } }
+                        still.recognize(image) { text, error -> main.execute { finish(text, error) } }
                     }
                 })
             } catch (_: RuntimeException) {
@@ -226,63 +522,116 @@ private fun Capture(
         }
     } else {
         val count = tracking.periods.size
-        val complete = count == goal
         val message = when {
-            complete -> "$goal swings took ${tracking.periods.sum().fmt()} seconds. " +
-                "Mean period ${tracking.periods.average().fmt()} seconds."
             tracking.interrupted -> "Stopped after $count swings. ${tracking.message} " +
                 "Attempt excluded. Let the bob rest and retry from zero."
-            else -> "${tracking.message} $count of $goal swings."
+            else -> "${tracking.message} $count of $goal swings confirmed."
         }
-        StatusText(message)
+        SideEffect { state.status = message }
+        val latestBreak = tracking.breaks.lastOrNull()
+        Label(if (practiceMode) "Camera practice" else "Timed run")
+        if (practiceMode && latestBreak != null && !tracking.running) {
+            Notice("${latestBreak.reason} Kept ${latestBreak.count} confirmed swings. " +
+                "Let the bob rest before continuing.", warning = true)
+        }
+        StatusText(message, announce = tracking.interrupted || tracking.ready)
+        ReadingValue("$count of $goal")
         val action = when {
             tracking.interrupted -> "Retry from zero"
-            complete -> "New measurement"
-            tracking.running -> "Stop and recalibrate"
+            tracking.running -> if (practiceMode) "Pause and recalibrate" else "Stop and recalibrate"
+            practiceMode && (count > 0 || latestBreak != null) -> "Resume counting"
+            practiceMode -> "Start counting"
             else -> "Start timing"
         }
-        Action(action, enabled = tracking.interrupted || complete || tracking.running || ready && tracking.ready) {
+        Action(action, enabled = tracking.interrupted || tracking.running || ready && tracking.ready) {
             audio.stop()
             when {
-                complete -> reset(null)
-                tracking.interrupted -> reset("Previous attempt excluded after $count swings. ${tracking.message}")
-                tracking.running -> reset("Stopped manually. Start a fresh attempt.")
+                tracking.interrupted -> state.start()
+                tracking.running -> reset(if (practiceMode) null else "Stopped manually. Start a fresh attempt.")
                 else -> tracking = trial.start()
             }
         }
         Action("Hear tracking status", false) { audio.read(message) }
-        if (complete) {
-            tracking.periods.forEachIndexed { i, seconds -> Body("Swing ${i + 1} · ${seconds.fmt()} seconds") }
-        } else if (!tracking.running && !tracking.interrupted) {
-            Action(if (goal == 10) "Use 3 swings" else "Use 10 swings", false) {
-                changeGoal(if (goal == 10) 3 else 10)
-            }
-        }
-        Body("Experimental timing. Keep the phone fixed. Compare the result with a stopwatch.")
-    }
-}
-
-private fun recognize(image: ImageProxy, complete: (List<String>?, String) -> Unit) {
-    val failure = "Could not read this image. Try a clearer view."
-    try {
-        val bitmap = image.toBitmap()
-        val input = InputImage.fromBitmap(bitmap, image.imageInfo.rotationDegrees)
-        val engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        engine.process(input).addOnCompleteListener { task ->
-            engine.close()
-            if (task.isSuccessful) {
-                val lines = task.result.text.lines().map(String::trim).filter(String::isNotEmpty)
-                complete(lines, "No text found. Move closer or improve the lighting.")
-            } else complete(null, failure)
-        }
-    } catch (_: RuntimeException) {
-        complete(null, failure)
-    } finally {
-        image.close()
+        CameraPreview(preview)
+        Body(if (practiceMode) "Practice counts swings. Use a timed run to measure the period."
+            else "Check timing against a stopwatch. Interrupted attempts are excluded.")
     }
 }
 
 @Composable
-private fun StatusText(message: String) {
-    Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 18.sp, lineHeight = 25.sp)
+private fun CameraPreview(preview: PreviewView) {
+    AndroidView({ preview }, Modifier.fillMaxWidth().height(222.dp).clip(RoundedCornerShape(12.dp))
+        .clearAndSetSemantics { contentDescription = "Rear camera preview" })
+}
+/** One still at a time. CameraX owns the proxy until the worker has copied its pixels. */
+private class StillReader : AutoCloseable {
+    private val closed = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val current = java.util.concurrent.atomic.AtomicReference<com.google.mlkit.vision.text.TextRecognizer?>()
+
+    override fun close() {
+        closed.set(true)
+        current.getAndSet(null)?.close()
+    }
+
+    fun recognize(image: ImageProxy, complete: (PrintedPage?, String) -> Unit) {
+        val failure = "Could not read this image. Try a clearer view."
+        val rotation: Int
+        val bitmap: android.graphics.Bitmap
+        try {
+            if (closed.get()) return
+            rotation = image.imageInfo.rotationDegrees
+            bitmap = image.toBitmap()
+        } catch (_: RuntimeException) {
+            complete(null, failure)
+            return
+        } finally {
+            image.close()
+        }
+        if (closed.get()) return
+        try {
+            val engine = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            current.set(engine)
+            if (closed.get()) {
+                close()
+                return
+            }
+            val input = InputImage.fromBitmap(bitmap, rotation)
+            engine.process(input).addOnCompleteListener(Dispatchers.Default.asExecutor()) { task ->
+                if (current.compareAndSet(engine, null)) engine.close()
+                if (closed.get()) return@addOnCompleteListener
+                if (!task.isSuccessful) {
+                    complete(null, failure)
+                    return@addOnCompleteListener
+                }
+                try {
+                    val lines = task.result.textBlocks.flatMap { it.lines }.filter { it.text.isNotBlank() }
+                    if (lines.size > 200 || lines.sumOf { it.text.length } > 16000) {
+                        complete(null, "Too much text at once. Scan one section at a time.")
+                        return@addOnCompleteListener
+                    }
+                    val rows = lines.map { line ->
+                        val bounds = line.boundingBox ?: android.graphics.Rect()
+                        val boxes = line.elements.mapNotNull { it.boundingBox }.sortedBy { it.left }
+                        val gap = boxes.zipWithNext().maxOfOrNull { (a, b) -> b.left - a.right } ?: 0
+                        PrintedLine(line.text, bounds.left, bounds.top, bounds.right, bounds.bottom, line.angle, gap)
+                    }
+                    val turned = rotation == 90 || rotation == 270
+                    val page = PrintedPage(if (turned) bitmap.height else bitmap.width,
+                        if (turned) bitmap.width else bitmap.height, rotation, rows)
+                    complete(page, "No text found. Reframe and try again.")
+                } catch (_: RuntimeException) {
+                    complete(null, failure)
+                }
+            }
+        } catch (_: RuntimeException) {
+            close()
+            complete(null, failure)
+        }
+    }
+}
+
+@Composable
+private fun StatusText(message: String, announce: Boolean = true) {
+    val modifier = if (announce) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier
+    Text(message, modifier, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold)
 }

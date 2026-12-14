@@ -70,7 +70,10 @@ data class Lesson(
     }
 
     fun plot(point: Point): Lesson {
-        require(stage == Stage.GRAPH && selected in practice.indices)
+        if (stage != Stage.GRAPH || practice.isEmpty()) return this
+        if (selected !in practice.indices || selected > points.size) {
+            return copy(selected = minOf(points.size, practice.lastIndex))
+        }
         val updated = points.toMutableList()
         if (selected == points.size) updated.add(point) else updated[selected] = point
         if (updated == points) return this
