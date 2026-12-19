@@ -95,7 +95,7 @@ fun difference(first: Double, last: Double, unit: String, label: String = "the f
     val delta = last.measured().toBigDecimal() - first.measured().toBigDecimal()
     return when (delta.signum()) {
         0 -> "No change at this precision compared with $label."
-        else -> "${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "higher" else "lower" than $label."
+        else -> "${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "higher" else "lower"} than $label."
     }
 }
 

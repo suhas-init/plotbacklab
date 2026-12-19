@@ -313,7 +313,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
             }
         }
         Toggle("High contrast", model.highContrast) { model.highContrast = it }
-        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion) { model.reduceMotion = it }
+        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
     }
     Panel {
         Label("Speech", MaterialTheme.colorScheme.primary)
@@ -338,7 +338,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     Panel {
         Label("Graph and touch", MaterialTheme.colorScheme.primary)
         Toggle("Slower tones", model.slowTones) { model.slowTones = it }
-        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain } { model.autoPlayRain = it }
+        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
         Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
         Toggle("Touch cues", model.touchCues) { model.touchCues = it }
         Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }

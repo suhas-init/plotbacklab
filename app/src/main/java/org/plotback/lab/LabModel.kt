@@ -115,7 +115,8 @@ class LabModel : ViewModel() {
         LabPage.LIGHT -> "Continue light lab · ${light.countLabel()}"
         LabPage.TILT -> "Continue angle lab · ${tilt.countLabel()}"
         LabPage.SOUND -> "Continue pitch lab"
-        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept" else "Continue motion tracker · ${camera.goal} swings"
+        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept"
+            else "Continue motion tracker · ${camera.goal} swings"
         LabPage.READER -> "Return to sheet reader"
         else -> null
     }

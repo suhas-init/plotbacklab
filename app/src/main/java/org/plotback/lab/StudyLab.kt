@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import org.plotback.lab.domain.*
 
 /**
- * Shared guided structure for the studies: question, apparatus, prediction,
+ * Shared guided structure for the studies: question, apparatus and safety, prediction,
  * capture, table, graph, inference, practice assessment and review of saved work.
  */
 @Composable
