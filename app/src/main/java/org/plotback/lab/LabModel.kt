@@ -58,11 +58,19 @@ class LabModel : ViewModel() {
     internal val evidence = EvidenceSession()
     val light = SensorNotebook(Quantity.LIGHT)
     val tilt = SensorNotebook(Quantity.ANGLE)
+    val study = PendulumStudy()
+    val dissolve = DissolveStudy()
     val pitch = PitchSession()
     val camera = CameraSession()
     val xDraft = Draft()
     val yDraft = Draft()
     var simView by mutableStateOf(Exploration())
+    /** Local transactional store for explicitly saved investigations. Null in plain JVM tests. */
+    var store: NotebookStore? = null
+        internal set
+    var saved by mutableStateOf(emptyList<SavedSummary>())
+        private set
+    var storeNotice by mutableStateOf("")
     var lesson by mutableStateOf(Lesson())
         private set
     var position by mutableFloatStateOf(-1f)
@@ -81,6 +89,8 @@ class LabModel : ViewModel() {
             else -> "Rainfall · ${rain.stage.name.lowercase()}"
         }
         page == LabPage.SIM -> "Simulation · ${lesson.stage.name.lowercase()} ${lesson.run.length} cm"
+        page == LabPage.STUDY -> "Pendulum study · ${study.stage.title.lowercase()}"
+        page == LabPage.DISSOLVE -> "Dissolving study · ${dissolve.stage.title.lowercase()}"
         page == LabPage.EVIDENCE -> evidence.location
         page == LabPage.LIGHT && light.exploring -> "Light readings"
         page == LabPage.TILT && tilt.exploring -> "Angle readings"
@@ -96,22 +106,28 @@ class LabModel : ViewModel() {
             else -> "${rain.rows[rain.selected].month}, point ${rain.selected + 1} of 3"
         } else null
         LabPage.SIM -> "Continue pendulum · ${lesson.stage.name.lowercase()}"
-        LabPage.EVIDENCE -> "Continue Evidence Challenge"
+        LabPage.STUDY -> "Continue pendulum study · ${study.stage.title.lowercase()}"
+        LabPage.DISSOLVE -> "Continue dissolving study · ${dissolve.stage.title.lowercase()}"
+        LabPage.EVIDENCE -> when {
+            evidence.peer != null -> "Continue peer challenge"
+            else -> "Continue Evidence Challenge"
+        }
         LabPage.LIGHT -> "Continue light lab · ${light.countLabel()}"
         LabPage.TILT -> "Continue angle lab · ${tilt.countLabel()}"
         LabPage.SOUND -> "Continue pitch lab"
-        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept"
-            else "Continue motion tracker · ${camera.goal} swings"
+        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept" else "Continue motion tracker · ${camera.goal} swings"
         LabPage.READER -> "Return to sheet reader"
         else -> null
     }
 
     private fun hasWork(task: LabPage): Boolean = when (task) {
         LabPage.DATA -> dataStarted
-        LabPage.EVIDENCE -> evidence.current != null
+        LabPage.EVIDENCE -> evidence.current != null || evidence.peer != null
         LabPage.LIGHT -> light.values.isNotEmpty()
         LabPage.TILT -> tilt.values.isNotEmpty()
         LabPage.SIM -> lesson.stage != Stage.INTRO
+        LabPage.STUDY -> study.inProgress
+        LabPage.DISSOLVE -> dissolve.inProgress
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
         LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active || camera.practice.periods.isNotEmpty()
         else -> false
@@ -130,7 +146,10 @@ class LabModel : ViewModel() {
         } else {
             parent = if (page == LabPage.EXPERIMENTS) LabPage.EXPERIMENTS else LabPage.HOME
             returningToResume = resume
-            if (next == LabPage.EVIDENCE && !resume) evidence.current = null
+            if (next == LabPage.EVIDENCE && !resume) {
+                evidence.current = null
+                evidence.peer = null
+            }
             if (next == LabPage.CAMERA || next == LabPage.READER) camera.prepare(next)
             if (next == LabPage.LIGHT || next == LabPage.TILT) {
                 val book = if (next == LabPage.LIGHT) light else tilt
@@ -148,6 +167,7 @@ class LabModel : ViewModel() {
                 settings = false
                 focus.name = "access"
             }
+            page == LabPage.EVIDENCE && evidence.peer != null -> evidence.back()
             page == LabPage.EVIDENCE && evidence.current != null -> evidence.back()
             page == LabPage.DATA && dataStarted -> when (rain.stage) {
                 RainStage.QUESTION -> {
@@ -173,6 +193,8 @@ class LabModel : ViewModel() {
                 focus.name = "Explore readings"
             }
             page == LabPage.EXPERIMENTS -> navigate(LabPage.HOME)
+            page == LabPage.STUDY -> if (study.back()) navigate(parent)
+            page == LabPage.DISSOLVE -> if (dissolve.back()) navigate(parent)
             else -> navigate(parent)
         }
     }
@@ -223,6 +245,116 @@ class LabModel : ViewModel() {
         camera.suspendCapture()
     }
 
+    // ---- Durable investigations ----------------------------------------------
+
+    fun attachStore(notebookStore: NotebookStore?) {
+        store = notebookStore
+        refreshSaved()
+    }
+
+    fun refreshSaved() {
+        saved = store?.list().orEmpty()
+    }
+
+    private fun persist(doc: InvestigationDoc): Boolean {
+        val result = store?.save(doc) ?: false
+        storeNotice = when {
+            result -> ""
+            store == null -> ""
+            else -> store?.lastError ?: "Could not save. Try again."
+        }
+        refreshSaved()
+        return result
+    }
+
+    /** Used by the guided studies to save their investigation document. */
+    fun persistStudy(doc: InvestigationDoc): Boolean = persist(doc)
+
+    /** Saves the challenge notebook as one durable investigation. Idempotent per notebook. */
+    fun saveInvestigation(book: EvidenceBook, explanation: String = ""): Boolean {
+        if (book.practice) {
+            storeNotice = "Practice copies stay in this session. They are not saved."
+            return false
+        }
+        val title = book.savedTitle ?: "Light notebook · ${book.entries.size} readings"
+        val doc = InvestigationDoc.fromLight(book.savedId, title, book, light,
+            evidence.peer?.stored().orEmpty(), explanation)
+        if (persist(doc)) {
+            book.savedId = doc.id
+            book.savedTitle = title
+            return true
+        }
+        return false
+    }
+
+    /** Saves a completed pass-the-phone review with the readings it examined. */
+    fun savePeerChallenge(peer: PeerBook): Boolean {
+        if (peer.practice) {
+            storeNotice = "Practice copies stay in this session. They are not saved."
+            return false
+        }
+        val title = peer.notebook.savedTitle ?: "Peer review · ${peer.notebook.entries.size} readings"
+        val doc = InvestigationDoc.fromPeer(peer.notebook.savedId, title, peer, light, "")
+        if (persist(doc)) {
+            peer.notebook.savedId = doc.id
+            peer.notebook.savedTitle = title
+            return true
+        }
+        return false
+    }
+
+    fun openSaved(id: String) {
+        val doc = store?.load(id)
+        if (doc == null) {
+            storeNotice = "That investigation could not be reopened. The saved copy stays listed."
+            return
+        }
+        when (doc.kind) {
+            InvestigationDoc.LIGHT, InvestigationDoc.PEER -> {
+                val book = doc.restoreBook()
+                if (book == null) {
+                    storeNotice = "That investigation could not be reopened. The saved copy stays listed."
+                    return
+                }
+                navigate(LabPage.EVIDENCE, resume = true)
+                evidence.live = book
+                evidence.current = book
+            }
+            InvestigationDoc.PENDULUM -> {
+                navigate(LabPage.STUDY, resume = true)
+                study.openSaved(doc)
+            }
+            InvestigationDoc.DISSOLVE -> {
+                navigate(LabPage.DISSOLVE, resume = true)
+                dissolve.openSaved(doc)
+            }
+            else -> storeNotice = "That investigation could not be reopened."
+        }
+    }
+
+    fun renameSaved(id: String, title: String) {
+        if (store?.rename(id, title) == true) refreshSaved() else storeNotice = "Could not rename. Try again."
+    }
+
+    fun deleteSaved(id: String) {
+        if (store?.delete(id) == true) refreshSaved() else storeNotice = "Could not delete. Try again."
+    }
+
+    fun startPeerChallenge(): Boolean {
+        if (light.values.size < 3) return false
+        navigate(LabPage.EVIDENCE)
+        evidence.peer = PeerBook(EvidenceBook.fromLight(light.values), practice = false)
+        evidence.peer?.notice = "Learner B, press Start when you have the phone."
+        focus.name = "Evidence Challenge"
+        return true
+    }
+
+    fun startPeerPractice() {
+        navigate(LabPage.EVIDENCE)
+        evidence.peer = PeerBook(evidence.practice.random(), practice = true)
+        focus.name = "Evidence Challenge"
+    }
+
     fun clearSessionData() {
         interrupt()
         update(Lesson())
@@ -235,8 +367,12 @@ class LabModel : ViewModel() {
             book.exploring = false
         }
         evidence.clear()
+        study.clear()
+        dissolve.clear()
         pitch.clear()
         camera.clearSession()
+        // Saved investigations live in the local store and survive a session clear.
+        refreshSaved()
         lastTask = null
         returningToResume = false
         parent = LabPage.HOME

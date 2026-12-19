@@ -42,7 +42,9 @@ enum class Quantity(val horizontal: String, val unit: String, val spoken: String
     RAIN("Month", "mm", "millimetres", 100.0),
     LIGHT("Reading", "lux", "lux", 100.0),
     ANGLE("Reading", "°", "degrees", 180.0),
-    PERIOD("Length in cm", "s²", "seconds squared", 3.0)
+    PERIOD("Length in cm", "s²", "seconds squared", 3.0),
+    TIME2("Length in m", "s²", "seconds squared", 5.0),
+    DISSOLVING("Trial", "s", "seconds", 60.0)
 }
 
 data class Mark(val id: Int, val name: String, val point: Point, val reference: Point? = null,
@@ -63,7 +65,11 @@ class Series(val kind: Quantity, records: List<Mark>, comparison: List<Point> = 
     }
 
     fun description(mark: Mark): String {
-        val x = if (kind == Quantity.PERIOD) " ${mark.point.x.number()} centimetres." else ""
+        val x = when (kind) {
+            Quantity.PERIOD -> " ${mark.point.x.number()} centimetres."
+            Quantity.TIME2 -> " ${mark.point.x.number()} metres."
+            else -> ""
+        }
         return "Point ${marks.indexOf(mark) + 1} of ${marks.size}. ${mark.name}.$x ${value(mark)} ${kind.spoken}." +
             (mark.capture?.warning?.let { " $it" } ?: "")
     }
@@ -89,7 +95,7 @@ fun difference(first: Double, last: Double, unit: String, label: String = "the f
     val delta = last.measured().toBigDecimal() - first.measured().toBigDecimal()
     return when (delta.signum()) {
         0 -> "No change at this precision compared with $label."
-        else -> "${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "higher" else "lower"} than $label."
+        else -> "${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "higher" else "lower" than $label."
     }
 }
 

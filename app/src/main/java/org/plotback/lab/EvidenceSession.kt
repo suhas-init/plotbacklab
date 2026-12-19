@@ -7,6 +7,20 @@ internal enum class EvidenceStep(val title: String) {
     GRAPH("Notebook"), EDIT("Edit notebook"), VIVA("Short viva"), RESULT("Viva result"), REPEAT("Repeat measurement")
 }
 
+/** Everything needed to reopen an evidence notebook exactly as it was left. */
+internal data class EvidenceSnapshot(
+    val title: String, val practice: Boolean, val source: List<EvidencePoint>,
+    val entries: List<Double>, val revisions: List<Pair<Int, Double>>,
+    val selected: Int, val step: EvidenceStep, val answers: List<VivaAnswer>,
+    val savedId: String?
+)
+
+/** Recorded parts of a saved investigation that are shown as read-only history. */
+internal data class SavedTrail(
+    val prediction: String?, val conclusionChoice: String?, val conclusionReason: String?,
+    val conclusionSubmitted: Boolean, val explanation: String, val peer: List<StoredPeer>
+)
+
 internal class EvidenceBook private constructor(
     val title: String,
     val source: List<EvidencePoint>,
@@ -27,6 +41,16 @@ internal class EvidenceBook private constructor(
                 listOf(EvidencePoint(120.0), EvidencePoint(middle), EvidencePoint(120.0)),
                 listOf(120.0, 12.0, 120.0), true)
         }
+
+        fun restore(snapshot: EvidenceSnapshot): EvidenceBook {
+            val book = EvidenceBook(snapshot.title, snapshot.source, snapshot.entries, snapshot.practice)
+            book.revisions = snapshot.revisions
+            book.selected = snapshot.selected
+            book.step = snapshot.step
+            book.answers = snapshot.answers
+            book.savedId = snapshot.savedId
+            return book
+        }
     }
 
     val view = Exploration().apply { comparison = true }
@@ -43,6 +67,12 @@ internal class EvidenceBook private constructor(
         private set
     var choice by mutableStateOf<Decision?>(null)
     var reason by mutableStateOf<Reason?>(null)
+    /** Identifier of the durable copy, once this notebook has been saved or reopened. */
+    var savedId by mutableStateOf<String?>(null)
+    /** Durable investigation title, shown in the saved list and renameable there. */
+    var savedTitle by mutableStateOf<String?>(null)
+    /** Original session parts attached when this notebook was reopened from storage. */
+    var trail by mutableStateOf<SavedTrail?>(null)
     var notice by mutableStateOf("")
         private set
 
@@ -134,6 +164,9 @@ internal class EvidenceBook private constructor(
         step = EvidenceStep.GRAPH
     }
 
+    fun snapshot() = EvidenceSnapshot(title, practice, source, entries, revisions,
+        selected, step, answers, savedId)
+
     fun summary(): String {
         val point = "Reading ${selected + 1}. $comparison"
         return "$title. " + when (step) {
@@ -157,10 +190,13 @@ internal class EvidenceSession {
     var live by mutableStateOf<EvidenceBook?>(null)
         private set
     var current by mutableStateOf<EvidenceBook?>(null)
+    var peer by mutableStateOf<PeerBook?>(null)
     private var snapshot = emptyList<Mark>()
 
-    val location get() = current?.let { "${it.title} · ${it.step.title}" } ?: LabPage.EVIDENCE.title
-    fun summary() = current?.summary() ?: "Evidence Challenge. Use saved light readings or choose a practice notebook."
+    val location get() = peer?.let { "${it.title} · ${it.step.title}" }
+        ?: current?.let { "${it.title} · ${it.step.title}" } ?: LabPage.EVIDENCE.title
+    fun summary() = peer?.summary()
+        ?: current?.summary() ?: "Evidence Challenge. Use saved light readings or choose a practice notebook."
     fun hasNewReadings(values: List<Mark>) = values.isNotEmpty() && values != snapshot
 
     fun startLive(values: List<Mark>) {
@@ -170,6 +206,10 @@ internal class EvidenceSession {
     }
 
     fun back() {
+        peer?.let { flow ->
+            if (flow.back()) peer = null
+            return
+        }
         val book = current ?: return
         when (book.step) {
             EvidenceStep.GRAPH -> current = null
@@ -181,6 +221,7 @@ internal class EvidenceSession {
     fun clear() {
         current = null
         live = null
+        peer = null
         snapshot = emptyList()
         practice = EvidenceBook.practiceSet()
     }
