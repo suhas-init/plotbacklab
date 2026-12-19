@@ -34,10 +34,13 @@ enum class LabPage(val title: String, val description: String) {
     TILT("Measure an angle", "Ramp angle · compare flat and raised."),
     SOUND("Pitch lab", "Compare two tones at your own pace."),
     SIM("Pendulum lab", "Simulate a swing and test a prediction."),
+    STUDY("Pendulum study", "Time real swings at several lengths. Plot T squared against length."),
+    DISSOLVE("Dissolving study", "Compare dissolving times with and without stirring."),
     CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental.")
 }
 
-val experiments = listOf(LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
+val experiments = listOf(LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
+    LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
 fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
@@ -48,11 +51,57 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     Display("What would you like to do?")
-    for (item in listOf(LabPage.SIM, LabPage.EVIDENCE, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
-        TaskRow(item, open, featured = item == LabPage.SIM)
+    for (item in listOf(LabPage.STUDY, LabPage.EVIDENCE, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
+        TaskRow(item, open, featured = item == LabPage.STUDY)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
     LinkAction("Read a lab sheet", card = LabPage.READER) { open(LabPage.READER) }
+    SavedInvestigations(model)
+}
+
+@Composable
+private fun SavedInvestigations(model: LabModel) {
+    if (model.saved.isEmpty() && model.storeNotice.isEmpty()) return
+    Label("Saved investigations")
+    Body("These stay on this phone after you close the app and survive clearing session data. " +
+        "They are kept out of device backups.")
+    Notice(model.storeNotice, model.storeNotice.contains("Could not") ||
+        model.storeNotice.contains("damaged"))
+    model.saved.forEach { item ->
+        Panel {
+            Body(item.title + " · " + item.readings + (if (item.readings == 1) " record" else " records"),
+                MaterialTheme.colorScheme.onSurface)
+            Body(item.experiment, MaterialTheme.colorScheme.onSurfaceVariant)
+            Action("Open ${item.title.take(40)}", false) { model.openSaved(item.id) }
+            PairActions("Rename", "Delete",
+                { model.renamePrompt = item.id }, { model.deletePrompt = item.id })
+        }
+    }
+    model.renamePrompt?.let { id ->
+        val current = model.saved.firstOrNull { it.id == id } ?: return
+        var draft by androidx.compose.runtime.saveable.rememberSaveable(id) {
+            mutableStateOf(current.title)
+        }
+        AlertDialog(onDismissRequest = { model.renamePrompt = null }, shape = cardShape,
+            containerColor = MaterialTheme.colorScheme.surface,
+            title = { Text("Rename investigation", fontWeight = FontWeight.Bold) },
+            text = { OutlinedTextField(draft, { draft = it.take(80) }, label = { Text("New name") }) },
+            confirmButton = {
+                TextButton({
+                    model.renameSaved(id, draft)
+                    model.renamePrompt = null
+                }) { Text("Save name") }
+            },
+            dismissButton = { TextButton({ model.renamePrompt = null }) { Text("Cancel") } })
+    }
+    model.deletePrompt?.let { id ->
+        val current = model.saved.firstOrNull { it.id == id } ?: return
+        ConfirmDialog("Delete '${current.title.take(50)}'? This cannot be undone.",
+            "Delete", { model.deletePrompt = null }) {
+            model.deleteSaved(id)
+            model.deletePrompt = null
+        }
+    }
 }
 
 @Composable
@@ -60,6 +109,7 @@ fun Library(open: (LabPage) -> Unit) {
     Display("All experiments")
     for ((title, pages) in listOf(
         "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
+        "Investigate" to listOf(LabPage.STUDY, LabPage.DISSOLVE),
         "Practise" to listOf(LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
         "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA)
     )) {

@@ -53,6 +53,7 @@ class MainActivity : ComponentActivity() {
             model.appearance = Appearance.entries.firstOrNull { it.name == prefs.getString("theme", "") }
                 ?: Appearance.SYSTEM
         }
+        model.attachStore(NotebookStore(this))
         setContent { Lab(model, feedback) }
     }
 
@@ -75,6 +76,8 @@ internal fun LabModel.readback(): String = when (page) {
         val graph = lesson.series()
         graph.description(graph.marks.first { it.id == lesson.selected }) + " " + lesson.summary()
     } else lesson.summary()
+    LabPage.STUDY -> study.summary()
+    LabPage.DISSOLVE -> dissolve.summary()
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")
     LabPage.EXPERIMENTS -> experiments.joinToString(". ") { it.title }
     LabPage.DATA -> if (dataStarted) rain.instructions(rainDraft.text) else "Data Lab. Choose a rainfall source."
@@ -198,6 +201,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     LabPage.EVIDENCE -> EvidenceLab(model, audio, ::open)
                                     LabPage.LIGHT -> SensorLab(page, model.light, model, audio, ::open)
                                     LabPage.TILT -> SensorLab(page, model.tilt, model, audio, ::open)
+                                    LabPage.STUDY -> StudyLab(model, audio, model.study, ::open)
+                                    LabPage.DISSOLVE -> DissolveLab(model, audio, model.dissolve, ::open)
                                     LabPage.SOUND -> PitchLab(audio, model.pitch)
                                     LabPage.READER, LabPage.CAMERA -> CameraLab(model, audio)
                                     LabPage.SIM -> PendulumLesson(model, audio) {
@@ -308,7 +313,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
             }
         }
         Toggle("High contrast", model.highContrast) { model.highContrast = it }
-        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
+        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion) { model.reduceMotion = it }
     }
     Panel {
         Label("Speech", MaterialTheme.colorScheme.primary)
@@ -333,7 +338,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     Panel {
         Label("Graph and touch", MaterialTheme.colorScheme.primary)
         Toggle("Slower tones", model.slowTones) { model.slowTones = it }
-        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
+        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain } { model.autoPlayRain = it }
         Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
         Toggle("Touch cues", model.touchCues) { model.touchCues = it }
         Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
@@ -350,8 +355,8 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
         }
     }
     LinkAction("Clear all session data") { audio.stop(); confirmClear = true }
-    if (confirmClear) ConfirmDialog("Clear all readings, drafts, and answers?", "Clear session data",
-        { confirmClear = false }) {
+    if (confirmClear) ConfirmDialog("Clear all readings, drafts, and answers? Saved investigations are kept.",
+        "Clear session data", { confirmClear = false }) {
         confirmClear = false
         clear()
     }
