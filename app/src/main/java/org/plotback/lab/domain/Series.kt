@@ -45,7 +45,8 @@ enum class Quantity(val horizontal: String, val unit: String, val spoken: String
     PERIOD("Length in cm", "s²", "seconds squared", 3.0)
 }
 
-data class Mark(val id: Int, val name: String, val point: Point, val reference: Point? = null)
+data class Mark(val id: Int, val name: String, val point: Point, val reference: Point? = null,
+                val capture: LightCapture? = null)
 
 class Series(val kind: Quantity, records: List<Mark>, comparison: List<Point> = emptyList()) {
     val marks = records.sortedBy { it.point.x }
@@ -63,7 +64,8 @@ class Series(val kind: Quantity, records: List<Mark>, comparison: List<Point> = 
 
     fun description(mark: Mark): String {
         val x = if (kind == Quantity.PERIOD) " ${mark.point.x.number()} centimetres." else ""
-        return "Point ${marks.indexOf(mark) + 1} of ${marks.size}. ${mark.name}.$x ${value(mark)} ${kind.spoken}."
+        return "Point ${marks.indexOf(mark) + 1} of ${marks.size}. ${mark.name}.$x ${value(mark)} ${kind.spoken}." +
+            (mark.capture?.warning?.let { " $it" } ?: "")
     }
 
     fun compare(mark: Mark): String {

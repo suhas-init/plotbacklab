@@ -27,16 +27,17 @@ import kotlin.math.*
 enum class LabPage(val title: String, val description: String) {
     HOME("PlotBack Lab", "Measure with your phone, explore a data table or read a lab sheet."),
     EXPERIMENTS("All experiments", "Find every tool, including pendulum practice."),
+    EVIDENCE("Evidence Challenge", "Check a light reading and defend your decision."),
     DATA("Explore a data table", "Plot rainfall and check your entries by ear."),
     READER("Read a lab sheet", "Listen to printed English, line by line."),
-    LIGHT("Measure light", "Compare room light and shade in lux."),
-    TILT("Measure an angle", "Tilt your phone to measure degrees."),
+    LIGHT("Measure light", "Room light versus shade · compare lux."),
+    TILT("Measure an angle", "Ramp angle · compare flat and raised."),
     SOUND("Pitch lab", "Compare two tones at your own pace."),
     SIM("Pendulum lab", "Simulate a swing and test a prediction."),
     CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental.")
 }
 
-val experiments = listOf(LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
+val experiments = listOf(LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
 fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
@@ -47,7 +48,7 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     Display("What would you like to do?")
-    for (item in listOf(LabPage.SIM, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
+    for (item in listOf(LabPage.SIM, LabPage.EVIDENCE, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
         TaskRow(item, open, featured = item == LabPage.SIM)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
@@ -59,7 +60,7 @@ fun Library(open: (LabPage) -> Unit) {
     Display("All experiments")
     for ((title, pages) in listOf(
         "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
-        "Practise" to listOf(LabPage.SIM, LabPage.SOUND),
+        "Practise" to listOf(LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
         "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA)
     )) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -127,6 +128,12 @@ internal fun LabIcon(page: LabPage) {
             LabPage.READER -> {
                 drawRect(c, p(16, 11), Size(26*u, 36*u), style = Stroke(3*u))
                 for (y in listOf(22, 29, 36)) line(p(23, y), p(if (y == 36) 30 else 35, y))
+            }
+            LabPage.EVIDENCE -> {
+                drawCircle(c, 14*u, p(25,25), style = Stroke(3*u))
+                line(p(35,35),p(48,48))
+                line(p(17,25),p(23,31))
+                line(p(23,31),p(32,19))
             }
             LabPage.LIGHT -> {
                 drawCircle(c, 9*u, style = Stroke(3*u))

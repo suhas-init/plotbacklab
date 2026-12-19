@@ -1,11 +1,18 @@
 # PlotBack Lab
 
-**Android 0.6.0 (6) · Smart Education · pre-shortlist**
+**Android 0.7.0 (7) · Smart Education · Build 2**
 Can you catch a dropped zero by ear? Plot three months of rain, change July from 80 to 8 mm, compare with the untouched source and undo. Only the middle tone should move. Decide which month leads in the source table, lock your answer and reveal the explanation.
 
 [Phone recording guide](docs/review/FINAL_DEMO.md) · [Build evidence and phone checks](docs/review/CHECKLIST.md) · [Three-phase release plan](docs/review/RELEASE_PLAN.md) · [Editable practice sheet](docs/review/table.html)
 
 ## On the phone
+
+- **All experiments → Measure an angle** starts Ramp angle. **Measure light** starts Room light versus shade. Follow the prompts to save the baseline, predict and take a second reading. Choose **Explore readings → Play graph**. Defend your conclusion using the first pair. Light readings also open Evidence Challenge.
+- **Ask about this experiment** opens offline notes on light, ramp angles or pendulums. Select a question or type a short English question. Use **Read answer** for the passage and source. With TalkBack, focus the answer or request playback. **Explain with on-device model** requires Gemini Nano already available through Android AICore. PlotBack checks availability locally and sends the matching reference question and passage to the installed model. The source remains accessible if inference fails.
+
+- **Evidence Challenge** opens from Home or **Measure light**. Save one or more readings, choose **Use … readings**, then compare a notebook point with the frozen sensor record. **Edit value** changes the copy only. Play the graph or listen to the notebook and source on the same scale. In **Start viva**, choose Keep, Correct or Repeat and select a reason. A supported correction still needs your approval. A repeat saves a separate observation with that attempt.
+- **Practice · example data** works without a light sensor. All three graphs start at 120, 12, 120 lux. Inspect reading 2. A source of 12 supports Keep, 120 supports Correct, and a missing value requires Repeat. The repeat in practice is simulated.
+- **Evidence quality** is checked when saved. Missing timestamps, repeated events and samples older than five seconds cannot justify Keep or Correct. A steady light sensor may only report changes. Briefly shade the sensor, restore the conditions and wait for a new reading. Time spent reviewing a saved notebook does not invalidate the original. Comparisons use the two decimals shown and spoken in lux.
 
 - **Measure light** in lux or **Measure an angle** from face up. Angle requires five consistent samples. Save a reference, predict, change the light or tilt and save again. **Save in 3 seconds** leaves both hands free. Keep up to 12 readings per sensor. **Explore readings** selects an earlier point without changing it. **Continue** on Home resumes saved work with measurement paused.
 - **Explore a data table** opens a fictional example. **Scan a table** is experimental. Use the bundled English text recognizer on three printed lines. Check two captures against the original before importing. A tie is a possible answer. **Adjust without keyboard** includes step size, add, subtract, zero and reset.
@@ -14,7 +21,7 @@ Can you catch a dropped zero by ear? Plot three months of rain, change July from
 
 **Accessibility** offers System, Paper, Night, High contrast, Reduce motion, Quiet mode, touch cues, slower speech and tones, voice pitch, optional first graph playback, a TalkBack controls check and a confirmed clear of all session data. **Read this step** reports the current record or action. App speech needs an installed offline English voice. **Stop audio** controls app playback. At high zoom or on a short display, navigation scrolls and Stop stays available during playback.
 
-Only preferences persist. Session work survives rotation and can be lost if Android terminates the process. Leaving the reader clears its captured text. A confirmed table keeps the three values in session memory. No photos are saved. The camera is optional. No account or network permission is needed for the lesson.
+Only preferences persist. The notebook, sensor snapshot and viva history stay in memory until you replace them or clear session data. Session work survives rotation and can be lost if Android terminates the process. Leaving the reader clears its captured text. A confirmed table keeps the three values in session memory. No photos are saved. The camera is optional. No account or network permission is needed for the lesson.
 
 ## Linux build and install
 

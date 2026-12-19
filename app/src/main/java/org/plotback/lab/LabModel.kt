@@ -55,6 +55,7 @@ class LabModel : ViewModel() {
     val rainDraft = Draft()
     var editingGraph by mutableStateOf(false)
     var rainView by mutableStateOf(Exploration())
+    internal val evidence = EvidenceSession()
     val light = SensorNotebook(Quantity.LIGHT)
     val tilt = SensorNotebook(Quantity.ANGLE)
     val pitch = PitchSession()
@@ -80,6 +81,7 @@ class LabModel : ViewModel() {
             else -> "Rainfall · ${rain.stage.name.lowercase()}"
         }
         page == LabPage.SIM -> "Simulation · ${lesson.stage.name.lowercase()} ${lesson.run.length} cm"
+        page == LabPage.EVIDENCE -> evidence.location
         page == LabPage.LIGHT && light.exploring -> "Light readings"
         page == LabPage.TILT && tilt.exploring -> "Angle readings"
         else -> page.title
@@ -94,6 +96,7 @@ class LabModel : ViewModel() {
             else -> "${rain.rows[rain.selected].month}, point ${rain.selected + 1} of 3"
         } else null
         LabPage.SIM -> "Continue pendulum · ${lesson.stage.name.lowercase()}"
+        LabPage.EVIDENCE -> "Continue Evidence Challenge"
         LabPage.LIGHT -> "Continue light lab · ${light.countLabel()}"
         LabPage.TILT -> "Continue angle lab · ${tilt.countLabel()}"
         LabPage.SOUND -> "Continue pitch lab"
@@ -105,6 +108,7 @@ class LabModel : ViewModel() {
 
     private fun hasWork(task: LabPage): Boolean = when (task) {
         LabPage.DATA -> dataStarted
+        LabPage.EVIDENCE -> evidence.current != null
         LabPage.LIGHT -> light.values.isNotEmpty()
         LabPage.TILT -> tilt.values.isNotEmpty()
         LabPage.SIM -> lesson.stage != Stage.INTRO
@@ -126,6 +130,7 @@ class LabModel : ViewModel() {
         } else {
             parent = if (page == LabPage.EXPERIMENTS) LabPage.EXPERIMENTS else LabPage.HOME
             returningToResume = resume
+            if (next == LabPage.EVIDENCE && !resume) evidence.current = null
             if (next == LabPage.CAMERA || next == LabPage.READER) camera.prepare(next)
             if (next == LabPage.LIGHT || next == LabPage.TILT) {
                 val book = if (next == LabPage.LIGHT) light else tilt
@@ -143,6 +148,7 @@ class LabModel : ViewModel() {
                 settings = false
                 focus.name = "access"
             }
+            page == LabPage.EVIDENCE && evidence.current != null -> evidence.back()
             page == LabPage.DATA && dataStarted -> when (rain.stage) {
                 RainStage.QUESTION -> {
                     rain = rain.copy(stage = RainStage.GRAPH, choice = null)
@@ -228,6 +234,7 @@ class LabModel : ViewModel() {
             book.clear()
             book.exploring = false
         }
+        evidence.clear()
         pitch.clear()
         camera.clearSession()
         lastTask = null

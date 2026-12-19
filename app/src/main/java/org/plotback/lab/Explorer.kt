@@ -29,7 +29,7 @@ import org.plotback.lab.domain.*
 fun Explorer(
     series: Series, selected: Int, view: Exploration, model: LabModel, audio: LabAudio,
     select: (Int) -> Unit, edit: (() -> Unit)? = null,
-    previous: List<Int>? = null, actions: @Composable () -> Unit = {}
+    previous: List<Int>? = null, evidenceComparison: String? = null, actions: @Composable () -> Unit = {}
 ) {
     val marks = series.marks
     if (marks.isEmpty()) return
@@ -44,7 +44,7 @@ fun Explorer(
         if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
     }
     val name = if (series.kind == Quantity.PERIOD) "${current.name} · ${current.point.x.number()} cm" else current.name
-    val comparison = series.compare(current)
+    val comparison = evidenceComparison ?: series.compare(current)
     val largeText = LocalDensity.current.fontScale > 1.35f
     val readout = remember { BringIntoViewRequester() }
     var showReadout by remember { mutableStateOf(false) }
@@ -59,7 +59,8 @@ fun Explorer(
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, controlShape).padding(12.dp)
             .bringIntoViewRequester(readout).clearAndSetSemantics {
-            contentDescription = series.description(current)
+            contentDescription = evidenceComparison?.let { "$name. ${index + 1} of ${marks.size}. $it" }
+                ?: series.description(current)
             liveRegion = LiveRegionMode.Polite
         }) {
             Text("$name  ·  ${index + 1} of ${marks.size}", color = c.tertiary,
@@ -70,6 +71,7 @@ fun Explorer(
             Text(comparison, color = c.onSurface, fontWeight = FontWeight.Medium,
                 fontSize = 17.sp, lineHeight = 25.sp)
         }
+        current.capture?.warning?.let { Body(it, c.error) }
         if (!view.large && !largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor)
     }
     PairActions("Previous point", "Next point", { step(index - 1) }, { step(index + 1) },
@@ -77,7 +79,7 @@ fun Explorer(
     Action(if (audio.cursor == null) "Play graph" else "Restart graph", enabled = !model.quiet, icon = Glyph.Play) {
         audio.playTones(series.frequencies, highlight = true)
     }
-    PairActions("Read point", if (current.reference == null) "Compare readings" else "Compare with source",
+    PairActions("Read point", if (current.reference == null && evidenceComparison == null) "Compare readings" else "Compare with source",
         { audio.read(series.description(current)) }, {
             view.comparison = true
             if (!model.quiet) audio.read(comparison)

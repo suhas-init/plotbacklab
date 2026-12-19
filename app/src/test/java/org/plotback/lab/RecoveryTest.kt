@@ -55,6 +55,10 @@ class RecoveryTest {
         ui.onNodeWithText("Start measuring").assertExists()
         ui.runOnIdle { assertTrue(sensors.listeners.isEmpty()) }
         click("Explore readings")
+        click("Higher")
+        click("I compared the two recorded values at the displayed precision.")
+        click("Check conclusion")
+        ui.onNodeWithText("Supported. Reading 2. Higher", substring = true).assertExists()
         click("Previous point")
         ui.onNodeWithText("Previous point").assertIsNotEnabled()
         click("Large point view")
@@ -87,6 +91,154 @@ class RecoveryTest {
         click("Start measuring")
         ui.onNodeWithText("Save reading").assertIsNotEnabled()
         ui.runOnIdle { assertEquals(2, ui.activity.model.light.values.size) }
+    }
+
+    @Test fun liveNotebookEditAndVivaSurviveRecreation() {
+        val sensor = SensorBuilder.newBuilder().setType(Sensor.TYPE_LIGHT).build()
+        sensors.addSensor(sensor)
+        click("Evidence Challenge")
+        click("Measure light")
+        fun measure(value: Float) = ui.runOnIdle {
+            val event = SensorEventBuilder.newBuilder(sensor, floatArrayOf(value)).build()
+            event.timestamp = android.os.SystemClock.elapsedRealtimeNanos()
+            sensors.sendSensorEventToListeners(event, sensor)
+        }
+        measure(120f)
+        click("Save reading")
+        click("Lower")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        measure(12f)
+        click("Save reading")
+        click("Evidence Challenge")
+        click("Use 2 readings")
+        ui.runOnIdle { assertTrue(sensors.listeners.isEmpty()) }
+        click("Edit value")
+        ui.onNode(hasSetTextAction()).performTextReplacement("120")
+        ui.activityRule.scenario.recreate()
+        click("Save notebook entry")
+        click("Start viva")
+        ui.onNodeWithText("Notebook 120.00 lux. Source 12.00 lux.").assertExists()
+        click("Correct")
+        ui.onNodeWithText("Submit answer").assertIsNotEnabled()
+        click("The notebook differs from a reliable source.")
+        click("Submit answer")
+        click("Apply correction")
+        ui.runOnIdle {
+            val model = ui.activity.model
+            assertEquals(12.0, model.light.values.last().point.y, 0.0)
+            assertEquals(12.0, model.evidence.current!!.entries.last(), 0.0)
+        }
+        click("Undo notebook edit")
+        ui.runOnIdle { assertEquals(120.0, ui.activity.model.evidence.current!!.entries.last(), 0.0) }
+    }
+
+    @Test fun evidenceComparisonAndVivaAreAccessibleInQuietMode() {
+        ui.runOnIdle { ui.activity.model.quiet = true }
+        click("Evidence Challenge")
+        click("Practice 1 of 3")
+        ui.onNodeWithText("Play graph").assertIsNotEnabled()
+        ui.onNodeWithContentDescription("Notebook 12.00 lux. Source", substring = true).assertExists()
+        click("Previous point")
+        ui.onNodeWithContentDescription("Notebook 120.00 lux. Source 120.00 lux.", substring = true).assertExists()
+        click("Return to reading 2")
+        click("Start viva")
+        click("Keep")
+        ui.onNodeWithText("Keep").assertIsSelected()
+        click("The shape of the graph proves the value.")
+        click("Submit answer")
+        ui.onNodeWithText("Check the evidence again").assertExists()
+        ui.onNodeWithText("Apply correction").assertDoesNotExist()
+        click("Review notebook")
+        ui.onNodeWithText("Attempt 1.", substring = true).assertExists()
+    }
+
+    @Test fun allPracticeCasesCanBeDefendedWithoutHardware() {
+        click("Evidence Challenge")
+        for (i in 1..3) {
+            click("Practice $i of 3")
+            val book = ui.runOnIdle { ui.activity.model.evidence.current!! }
+            click("Start viva")
+            when (book.current.original) {
+                null -> {
+                    click("Repeat")
+                    click("The source is missing or stale.")
+                }
+                12.0 -> {
+                    click("Keep")
+                    click("The notebook matches a reliable source.")
+                }
+                else -> {
+                    click("Correct")
+                    click("The notebook differs from a reliable source.")
+                }
+            }
+            click("Submit answer")
+            ui.onNodeWithText("Evidence supports your choice").assertExists()
+            if (book.current.original == null) {
+                click("Simulate a repeat")
+                click("Save simulated repeat")
+                ui.onNodeWithText("New observation · 14.00 lux").assertExists()
+            }
+            click("Choose another notebook")
+        }
+    }
+
+    @Test fun staleEvidenceNeedsANewEventAndPreservesTheOldValue() {
+        val light = SensorBuilder.newBuilder().setType(Sensor.TYPE_LIGHT).build()
+        sensors.addSensor(light)
+        click("Evidence Challenge")
+        click("Measure light")
+        fun measure(value: Float, timestamp: Long) = ui.runOnIdle {
+            val event = SensorEventBuilder.newBuilder(light, floatArrayOf(value)).build()
+            event.timestamp = timestamp
+            sensors.sendSensorEventToListeners(event, light)
+        }
+        val old = android.os.SystemClock.elapsedRealtimeNanos()
+        measure(120f, old)
+        click("Save reading")
+        click("About the same")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
+        click("Save reading")
+        click("Explore readings")
+        click("Need fresh readings")
+        click("At least one reading has a sensor warning.")
+        click("Check conclusion")
+        ui.onNodeWithText("Supported. Repeat the flagged", substring = true).assertExists()
+        click("Evidence Challenge")
+        click("Use 2 readings")
+        click("Start viva")
+        ui.onNodeWithText("Stale evidence", substring = true).assertExists()
+        click("Repeat")
+        click("The source is missing or stale.")
+        click("Submit answer")
+        click("Repeat measurement")
+        measure(120f, old)
+        ui.onNodeWithText("Save repeat").assertDoesNotExist()
+        measure(0f, android.os.SystemClock.elapsedRealtimeNanos())
+        click("Save repeat")
+        ui.onNodeWithText("New observation · 0.00 lux").assertExists()
+        ui.runOnIdle {
+            val model = ui.activity.model
+            assertEquals(120.0, model.evidence.current!!.current.original!!, 0.0)
+            assertEquals(120.0, model.light.values.last().point.y, 0.0)
+            assertTrue(sensors.listeners.isEmpty())
+        }
+    }
+
+    @Test fun offlineQuestionsShowSourcesAndDeclineUnknownTopics() {
+        click("All experiments")
+        click("Measure an angle")
+        click("Ask about this experiment")
+        click("Why does raising the ramp change its angle?")
+        ui.onNodeWithText("OpenStax", substring = true).assertExists()
+        click("Explain with on-device model")
+        ui.onNodeWithText("Generated on device", substring = true).assertDoesNotExist()
+        ui.onNodeWithText("Read answer").assertIsEnabled()
+        ui.onNode(hasSetTextAction()).performTextReplacement("How much does a ramp cost?")
+        click("Search notes")
+        ui.onNodeWithText("do not cover", substring = true).assertExists()
+        click("Close help")
+        ui.onNodeWithText("Ramp angle").assertExists()
     }
 
     private fun draft() {

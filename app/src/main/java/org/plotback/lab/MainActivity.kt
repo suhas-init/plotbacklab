@@ -78,8 +78,9 @@ internal fun LabModel.readback(): String = when (page) {
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")
     LabPage.EXPERIMENTS -> experiments.joinToString(". ") { it.title }
     LabPage.DATA -> if (dataStarted) rain.instructions(rainDraft.text) else "Data Lab. Choose a rainfall source."
-    LabPage.LIGHT -> light.summary()
-    LabPage.TILT -> tilt.summary()
+    LabPage.EVIDENCE -> evidence.summary()
+    LabPage.LIGHT -> light.summary() + " " + light.instruction()
+    LabPage.TILT -> tilt.summary() + " " + tilt.instruction()
     LabPage.READER, LabPage.CAMERA -> camera.summary()
     LabPage.SOUND -> pitch.summary()
 }
@@ -166,7 +167,11 @@ fun Lab(model: LabModel, audio: LabAudio) {
                         if (!compact) header()
                         val scrollGeneration = model.scrollGeneration
                         key(location, scrollGeneration) {
-                            val scroll = remember { ScrollState(model.scrolls[location] ?: 0) }
+                            val scroll = remember {
+                                // Start each new viva at the reading, even after an earlier attempt.
+                                val start = if (page == LabPage.EVIDENCE && !model.settings) 0 else model.scrolls[location] ?: 0
+                                ScrollState(start)
+                            }
                             DisposableEffect(scroll) {
                                 onDispose {
                                     if (model.scrollGeneration == scrollGeneration) model.scrolls[location] = scroll.value
@@ -190,6 +195,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     }
                                     LabPage.EXPERIMENTS -> Library(::open)
                                     LabPage.DATA -> DataLab(model, audio)
+                                    LabPage.EVIDENCE -> EvidenceLab(model, audio, ::open)
                                     LabPage.LIGHT -> SensorLab(page, model.light, model, audio, ::open)
                                     LabPage.TILT -> SensorLab(page, model.tilt, model, audio, ::open)
                                     LabPage.SOUND -> PitchLab(audio, model.pitch)
@@ -200,6 +206,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
+                                if (!model.settings) LabHelp(page, audio, model.quiet)
                                 if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }
                             }
