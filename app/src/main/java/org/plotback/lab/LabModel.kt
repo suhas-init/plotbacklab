@@ -114,37 +114,37 @@ class LabModel : ViewModel() {
     val location: String get() = when {
         settings -> "Accessibility"
         page == LabPage.READER && camera.tableMode -> when {
-            camera.confirmedView != null -> "Review table"
-            camera.candidate != null -> "Second view"
-            else -> "Scan a table"
+            camera.confirmedView != null -> tx("Review table")
+            camera.candidate != null -> tx("Second view")
+            else -> tx("Scan a table")
         }
         page == LabPage.DATA -> when {
-            !dataStarted -> "Data Lab"
-            rain.stage == RainStage.PLOT -> "Plot ${rain.rows[rain.selected].month}"
-            else -> "Rainfall · ${rain.stage.name.lowercase()}"
+            !dataStarted -> tx("Data Lab")
+            rain.stage == RainStage.PLOT -> tx("Plot %s", rain.rows[rain.selected].month)
+            else -> tx("Rainfall · %s", rain.stage.name.lowercase())
         }
-        page == LabPage.SIM -> "Simulation · ${lesson.stage.name.lowercase()} ${lesson.run.length} cm"
-        page == LabPage.STUDY -> "Pendulum study · ${study.stage.title.lowercase()}"
-        page == LabPage.DISSOLVE -> "Dissolving study · ${dissolve.stage.title.lowercase()}"
+        page == LabPage.SIM -> tx("Simulation · %s %s cm", lesson.stage.name.lowercase(), lesson.run.length)
+        page == LabPage.STUDY -> tx("Pendulum study · %s", study.stage.title.lowercase())
+        page == LabPage.DISSOLVE -> tx("Dissolving study · %s", dissolve.stage.title.lowercase())
         page == LabPage.EVIDENCE -> evidence.location
-        page == LabPage.DUO -> "Two-phone pendulum · ${duo.role.name.lowercase()}"
+        page == LabPage.DUO -> tx("Two-phone pendulum · %s", duo.role.name.lowercase())
         page == LabPage.EXAM -> exam.location()
-        page == LabPage.ACTIVITIES -> activityDoc?.let { "Saved activity · " + it.title } ?: activity?.let { id ->
+        page == LabPage.ACTIVITIES -> activityDoc?.let { tx("Saved activity · ") + it.title } ?: activity?.let { id ->
             val a = exam.bank.activity(id)
             val p = book.of(id)
-            "Activity · " + (a?.title ?: tx("sheet")) + " · " + p.stage.title.lowercase() +
-                (if (p.stage == AStage.STEPS && a != null) " ${p.step.coerceIn(0, a.steps.lastIndex) + 1} of ${a.steps.size}" else "")
-        } ?: "Activity sheets"
-        page == LabPage.SHEET -> sheetDoc?.let { "Saved lab sheet · " + it.title } ?: when (sheet.stage) {
-            SheetStage.SOURCE -> "Lab sheet checklist"
-            SheetStage.REVIEW -> "Lab sheet · check the text"
-            SheetStage.CHECKLIST -> "Lab sheet · step ${sheet.current + 1} of ${sheet.steps.size}"
-            SheetStage.DONE -> "Lab sheet · finished"
+            tx("Activity · ") + (a?.title ?: tx("sheet")) + " · " + p.stage.title.lowercase() +
+                (if (p.stage == AStage.STEPS && a != null) tx(" %s of %s", p.step.coerceIn(0, a.steps.lastIndex) + 1, a.steps.size) else "")
+        } ?: tx("Activity sheets")
+        page == LabPage.SHEET -> sheetDoc?.let { tx("Saved lab sheet · ") + it.title } ?: when (sheet.stage) {
+            SheetStage.SOURCE -> tx("Lab sheet checklist")
+            SheetStage.REVIEW -> tx("Lab sheet · check the text")
+            SheetStage.CHECKLIST -> tx("Lab sheet · step %s of %s", sheet.current + 1, sheet.steps.size)
+            SheetStage.DONE -> tx("Lab sheet · finished")
         }
-        page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
+        page == LabPage.FAULTY -> tx("Find the faulty trial · %s", faulty.stage.title.lowercase()) +
             (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
-        page == LabPage.LIGHT && light.exploring -> "Light readings"
-        page == LabPage.TILT && tilt.exploring -> "Angle readings"
+        page == LabPage.LIGHT && light.exploring -> tx("Light readings")
+        page == LabPage.TILT && tilt.exploring -> tx("Angle readings")
         else -> page.title
     }
 

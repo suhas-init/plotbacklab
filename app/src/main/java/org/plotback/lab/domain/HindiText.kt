@@ -373,5 +373,28 @@ object HindiText {
         // FaultyTrial.kt — example graph
         "Idealised example, supplied data. Not your measurement." to
             "आदर्श उदाहरण, दिया गया डेटा। यह आपकी माप नहीं है।",
+        // LabModel.kt — spoken navigation locations
+        "Review table" to "तालिका समीक्षा",
+        "Second view" to "दूसरा दृश्य",
+        "Scan a table" to "तालिका स्कैन करें",
+        "Data Lab" to "डेटा लैब",
+        "Plot %s" to "आरेख %s",
+        "Rainfall · %s" to "वर्षा · %s",
+        "Simulation · %s %s cm" to "अनुकरण · %s %s सेमी",
+        "Pendulum study · %s" to "लोलक अध्ययन · %s",
+        "Dissolving study · %s" to "घुलने का अध्ययन · %s",
+        "Two-phone pendulum · %s" to "दो-फ़ोन लोलक · %s",
+        "Saved activity · " to "सहेजी गतिविधि · ",
+        "Activity · " to "गतिविधि · ",
+        " %s of %s" to " %s / %s",
+        "Activity sheets" to "गतिविधि शीट",
+        "Saved lab sheet · " to "सहेजी लैब शीट · ",
+        "Lab sheet checklist" to "लैब शीट जाँचसूची",
+        "Lab sheet · check the text" to "लैब शीट · शब्द जाँचें",
+        "Lab sheet · step %s of %s" to "लैब शीट · चरण %s / %s",
+        "Lab sheet · finished" to "लैब शीट · पूरा",
+        "Find the faulty trial · %s" to "गलत परीक्षण खोजें · %s",
+        "Light readings" to "प्रकाश माप",
+        "Angle readings" to "कोण माप",
     )
 }

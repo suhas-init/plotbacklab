@@ -48,8 +48,9 @@ class HindiTextTest {
     }
 
     @Test fun hindiIsDevanagariAndNotBlank() {
-        val bad = HindiText.map.filter { (en, hi) ->
-            hi.isBlank() || !hi.any { it.code in 0x900..0x97F } || !en.any { it.isLetterOrDigit() }
+        val bad = HindiText.map.filter { (en, hi0) ->
+            val hi = hi0.replace("%s", "")
+            hi.isBlank() || (!hi.any { it.code in 0x900..0x97F } && hi.any { it.isLetter() }) || !en.any { it.isLetterOrDigit() }
         }.keys
         assertTrue("bad entries: $bad", bad.isEmpty())
     }
