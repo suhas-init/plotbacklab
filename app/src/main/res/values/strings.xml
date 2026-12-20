@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App-language resources. Hindi lives in values-hi and is machine-drafted: see docs/review/HINDI_REVIEW.md. -->
+    <string name="exam_discard_ask">Discard this practice and every answer in it? This cannot be undone.</string>
+    <string name="exam_discard_confirm">Discard practice</string>
+    <string name="exam_title">Practise an exam</string>
+    <string name="exam_intro">One question at a time, at your own pace. Nothing is timed unless you choose it. Help and the tutor are switched off until you submit. Questions and answers stay on this phone.</string>
+    <string name="exam_none">No practice questions were found on this phone.</string>
+    <string name="exam_all_questions">Use all questions</string>
+    <string name="exam_timed">Timed practice</string>
+    <string name="exam_time_allowed">Time allowed</string>
+    <string name="exam_extra_title">Extra time, if you need it</string>
+    <string name="exam_extra_0">No extra time</string>
+    <string name="exam_extra_25">25 percent extra</string>
+    <string name="exam_extra_50">50 percent extra</string>
+    <string name="exam_extra_100">Double time</string>
+    <string name="exam_clock_note">The clock stops while you are away from this screen. You will hear when five minutes and one minute are left, never while you are answering.</string>
+    <string name="exam_untimed">Untimed. Take as long as you need.</string>
+    <string name="exam_begin">Begin practice</string>
+    <string name="exam_spoken_note">Some questions are answered in words. You can type them, or dictate them if this phone has offline speech recognition. Whatever is heard is shown to you first, and you confirm it.</string>
+    <string name="exam_flagged">Flagged for review</string>
+    <string name="exam_listening">Listening. Say your answer now. It will be shown to you before it is kept.</string>
+    <string name="exam_stop_listening">Stop listening</string>
+    <string name="exam_draft">Draft, not saved yet</string>
+    <string name="exam_confirm">Confirm this answer</string>
+    <string name="exam_say_again">Say it again</string>
+    <string name="exam_type_instead">Type instead</string>
+    <string name="exam_cancel_draft">Cancel this draft</string>
+    <string name="exam_type_answer">Type your answer</string>
+    <string name="exam_check_typed">Check my typed answer</string>
+    <string name="exam_reading_first">Reading the question first. You can type now, or dictate when the reading ends.</string>
+    <string name="exam_by_voice">Answer by voice</string>
+    <string name="exam_skip_reading">Skip the reading</string>
+    <string name="exam_repeat">Repeat question</string>
+    <string name="exam_unflag">Remove flag</string>
+    <string name="exam_flag">Flag for review</string>
+    <string name="nav_previous">Previous</string>
+    <string name="nav_next">Next</string>
+    <string name="exam_skip">Skip</string>
+    <string name="exam_review_all">Review all answers</string>
+    <string name="exam_time_left">How much time is left?</string>
+    <string name="exam_time_up">Time is up</string>
+    <string name="exam_review_title">Review your answers</string>
+    <string name="exam_st_answered">answered</string>
+    <string name="exam_st_draft">draft, not confirmed, will not count</string>
+    <string name="exam_st_skipped">skipped</string>
+    <string name="exam_st_none">not answered</string>
+    <string name="exam_st_flag">, flagged</string>
+    <string name="exam_submit">Submit and see results</string>
+    <string name="exam_keep">Keep working</string>
+    <string name="exam_discard">Discard this practice</string>
+    <string name="exam_submit_confirm">Submit</string>
+    <string name="exam_paused">Practice paused</string>
+    <string name="exam_resume">Resume practice</string>
+    <string name="exam_results">Results</string>
+    <string name="exam_correct">Correct.</string>
+    <string name="exam_incorrect">Not correct.</string>
+    <string name="exam_rubric">Teacher rubric</string>
+    <string name="saved_on_phone">Saved on this phone</string>
+    <string name="exam_save">Save this result</string>
+    <string name="exam_read_results">Read my results aloud</string>
+    <string name="exam_again">Practise again</string>
+    <string name="act_mode_practice">Supplied practice data. No measuring needed.</string>
+    <string name="act_mode_manual">Hands-on. You observe and record yourself.</string>
+    <string name="act_mode_partner">Needs a teacher or partner for the physical part. Supplied data works without one.</string>
+    <string name="act_mode_sensor">Uses a phone sensor.</string>
+    <string name="act_my_reflection">My reflection</string>
+    <string name="act_back_to_activities">Back to activities</string>
+    <string name="act_title">Activity sheets</string>
+    <string name="act_none">No activity sheets were found on this phone.</string>
+    <string name="act_search">Search activities</string>
+    <string name="act_subject">Subject</string>
+    <string name="act_all_subjects">All subjects</string>
+    <string name="act_level">Level</string>
+    <string name="act_all_levels">All levels</string>
+    <string name="act_only_marks">Only my bookmarks</string>
+    <string name="act_st_done">completed</string>
+    <string name="act_st_progress">in progress</string>
+    <string name="act_st_new">not started</string>
+    <string name="act_st_mark">, bookmarked</string>
+    <string name="act_nomatch">Nothing matches. Clear a filter or the search.</string>
+    <string name="act_what">What you will do</string>
+    <string name="act_materials">Materials</string>
+    <string name="act_safety">Safety</string>
+    <string name="act_begin">Begin</string>
+    <string name="act_unmark">Remove bookmark</string>
+    <string name="act_mark">Bookmark</string>
+    <string name="act_back_list">Back to list</string>
+    <string name="act_your_prediction">Your prediction</string>
+    <string name="act_my_prediction">My prediction</string>
+    <string name="act_save_prediction">Save prediction and start steps</string>
+    <string name="act_prediction_note">Write it before you do the steps. It is kept exactly as you wrote it.</string>
+    <string name="act_step_note">Note for this step</string>
+    <string name="act_noticed">What I noticed (optional)</string>
+    <string name="act_finish_steps">Finish steps</string>
+    <string name="act_next_step">Done, next step</string>
+    <string name="where_am_i">Where am I?</string>
+    <string name="act_partner_note">A partner or teacher does the physical part. Record what they tell you.</string>
+    <string name="act_your_evidence">Your evidence</string>
+    <string name="act_my_evidence">My evidence</string>
+    <string name="act_save_evidence">Save evidence</string>
+    <string name="act_back_steps">Back to the steps</string>
+    <string name="act_reflection">Reflection</string>
+    <string name="act_own_words">In my own words</string>
+    <string name="act_finish">Finish activity</string>
+    <string name="act_back_evidence">Back to my evidence</string>
+    <string name="act_complete">Activity complete</string>
+    <string name="act_save">Save this activity</string>
+    <string name="act_practise">Practise questions on this activity</string>
+    <string name="act_again">Do it again</string>
+    <string name="act_read_step">Read this step aloud</string>
+    <string name="exam_questions_count" formatted="true">%1$d questions · %2$s.</string>
+    <string name="exam_only_for" formatted="true">Only questions for: %1$s</string>
+    <string name="exam_minutes" formatted="true">%1$d minutes</string>
+    <string name="exam_q_of" formatted="true">Question %1$d of %2$d</string>
+    <string name="exam_saved_answer" formatted="true">Saved answer: %1$s</string>
+    <string name="exam_heard" formatted="true">I heard: %1$s</string>
+    <string name="exam_heard_hint" formatted="true">Choose confirm to keep it, say it again to replace it, or cancel.</string>
+    <string name="exam_chose" formatted="true">You chose: %1$s</string>
+    <string name="exam_replaces" formatted="true">Confirming replaces your saved answer: %1$s</string>
+    <string name="exam_review_count" formatted="true">%1$d of %2$d answered. Only confirmed answers count. You have not been shown any marks or answers yet.</string>
+    <string name="exam_review_q" formatted="true">Question %1$d: %2$s%3$s</string>
+    <string name="exam_submit_ask" formatted="true">Submit now? %1$d question(s) are not answered and will stay that way. You cannot change answers after this.</string>
+    <string name="exam_results_summary" formatted="true">%1$d of %2$d multiple-choice questions correct. %3$d written answer(s) for a teacher or you to check against the rubric. %4$d not answered.</string>
+    <string name="exam_result_q" formatted="true">Question %1$d</string>
+    <string name="exam_result_answer" formatted="true">Your answer: %1$s</string>
+    <string name="exam_result_nocount" formatted="true">Not counted, you did not confirm: %1$s</string>
+    <string name="exam_read_item" formatted="true">Question %1$d. %2$s.</string>
+    <string name="act_intro" formatted="true">%1$d activities. Each has a safety note, a prediction, spoken steps, your own evidence and a reflection. Practice questions for each are in Practise an exam.</string>
+    <string name="act_shown" formatted="true">%1$d shown.</string>
+    <string name="act_row" formatted="true">%1$s. %2$s, %3$s, %4$s, %5$s%6$s</string>
+    <string name="act_meta" formatted="true">%1$s · %2$s · %3$s</string>
+    <string name="act_source" formatted="true">Source: %1$s, %2$s.</string>
+    <string name="act_open_tool" formatted="true">Open the %1$s tool for real readings</string>
+    <string name="act_step_of" formatted="true">Step %1$d of %2$d</string>
+    <string name="act_where" formatted="true">Step %1$d of %2$d. Prediction: %3$s</string>
+    <string name="act_step_note_line" formatted="true">Step %1$d: %2$s</string>
+    <string name="act_saved_note" formatted="true">Student\'s own words. Activity text source: %1$s.</string>
+    <string name="page_home_title" formatted="true">PlotBack Lab</string>
+    <string name="page_home_desc" formatted="true">Measure with your phone, explore a data table or read a lab sheet.</string>
+    <string name="page_experiments_title" formatted="true">All experiments</string>
+    <string name="page_experiments_desc" formatted="true">Find every tool, including pendulum practice.</string>
+    <string name="page_evidence_title" formatted="true">Evidence Challenge</string>
+    <string name="page_evidence_desc" formatted="true">Check a light reading and defend your decision.</string>
+    <string name="page_data_title" formatted="true">Explore a data table</string>
+    <string name="page_data_desc" formatted="true">Plot rainfall and check your entries by ear.</string>
+    <string name="page_reader_title" formatted="true">Read a lab sheet</string>
+    <string name="page_reader_desc" formatted="true">Listen to printed English, line by line.</string>
+    <string name="page_light_title" formatted="true">Measure light</string>
+    <string name="page_light_desc" formatted="true">Room light versus shade · compare lux.</string>
+    <string name="page_tilt_title" formatted="true">Measure an angle</string>
+    <string name="page_tilt_desc" formatted="true">Ramp angle · compare flat and raised.</string>
+    <string name="page_sound_title" formatted="true">Pitch lab</string>
+    <string name="page_sound_desc" formatted="true">Compare two tones at your own pace.</string>
+    <string name="page_sim_title" formatted="true">Pendulum lab</string>
+    <string name="page_sim_desc" formatted="true">Simulate a swing and test a prediction.</string>
+    <string name="page_study_title" formatted="true">Pendulum study</string>
+    <string name="page_study_desc" formatted="true">Time real swings at several lengths. Plot T squared against length.</string>
+    <string name="page_dissolve_title" formatted="true">Dissolving study</string>
+    <string name="page_dissolve_desc" formatted="true">Compare dissolving times with and without stirring.</string>
+    <string name="page_camera_title" formatted="true">Motion tracker</string>
+    <string name="page_camera_desc" formatted="true">Practise counting or time a real pendulum. Experimental.</string>
+    <string name="page_duo_title" formatted="true">Two-phone pendulum</string>
+    <string name="page_duo_desc" formatted="true">One phone watches the pendulum, the other starts the run and hears the timing.</string>
+    <string name="page_faulty_title" formatted="true">Find the faulty trial</string>
+    <string name="page_faulty_desc" formatted="true">Time a pendulum, spot a recording error, decide whether to repeat and explain why.</string>
+    <string name="page_exam_title" formatted="true">Practise an exam</string>
+    <string name="page_exam_desc" formatted="true">Answer practice questions at your own pace. Untimed or timed, by touch, keyboard or voice.</string>
+    <string name="page_activities_title" formatted="true">Activity sheets</string>
+    <string name="page_activities_desc" formatted="true">Safe hands-on activities with setup, prediction, evidence and reflection.</string>
+    <string name="exam_notice" formatted="true">Practice only. Official assessment use depends on institutional approval.</string>
+    <string name="exam_option_desc" formatted="true">Option %1$s. %2$s</string>
+    <string name="mode_practice" formatted="true">Practice with supplied data</string>
+    <string name="mode_manual" formatted="true">Safe hands-on activity</string>
+    <string name="mode_partner" formatted="true">Needs a teacher or partner</string>
+    <string name="mode_sensor" formatted="true">Uses a phone sensor route</string>
+    <string name="origin_shipped" formatted="true">Curriculum assets</string>
+    <string name="origin_fallback" formatted="true">Built-in fallback practice bank</string>
+    <string name="origin_fixture" formatted="true">Test fixture</string>
+    <string name="origin_none" formatted="true">No content</string>
+    <string name="level_primary" formatted="true">Primary</string>
+    <string name="level_middle" formatted="true">Middle</string>
+    <string name="level_secondary" formatted="true">Secondary</string>
+    <string name="level_senior" formatted="true">Senior secondary</string>
+    <string name="subject_physics" formatted="true">Physics</string>
+    <string name="subject_chemistry" formatted="true">Chemistry</string>
+    <string name="subject_biology" formatted="true">Biology</string>
+    <string name="subject_maths" formatted="true">Maths</string>
+    <string name="subject_geography" formatted="true">Geography</string>
+    <string name="subject_science" formatted="true">Science</string>
+    <string name="voice_loading" formatted="true">Checking offline voices…</string>
+    <string name="voice_available_en" formatted="true">Offline English voice found. Test playback below.</string>
+    <string name="voice_available_hi" formatted="true">Offline Hindi voice found. Test playback below.</string>
+    <string name="voice_missing_en" formatted="true">Offline English speech unavailable. Use TalkBack or install an offline English voice.</string>
+    <string name="voice_missing_hi" formatted="true">No offline Hindi voice is installed. The Hindi text is still shown and works with TalkBack. To hear it from the app: Android Settings, System, Languages, Text-to-speech output, your engine, Install voice data, Hindi (India), then reopen PlotBack.</string>
+    <string name="voice_failed" formatted="true">Voice failed. Check the offline voice in Android settings and try again.</string>
+    <string name="set_language" formatted="true">Language</string>
+    <string name="set_language_note" formatted="true">Changing the language keeps your work and your place.</string>
+    <string name="set_text_size" formatted="true">Text size</string>
+    <string name="text_standard" formatted="true">Standard text</string>
+    <string name="text_large" formatted="true">Large text</string>
+    <string name="text_xlarge" formatted="true">Extra large text</string>
+    <string name="set_profiles" formatted="true">Starting points</string>
+    <string name="set_profiles_note" formatted="true">Optional. Each one only changes the settings below, and you can adjust or undo them.</string>
+    <string name="profile_standard" formatted="true">Standard</string>
+    <string name="profile_reader" formatted="true">Screen reader</string>
+    <string name="profile_low_vision" formatted="true">Low vision</string>
+    <string name="profile_contrast" formatted="true">High contrast</string>
+    <string name="profile_quiet" formatted="true">Quiet classroom</string>
+    <string name="profile_applied" formatted="true">Applied: %1$s. You can undo this.</string>
+    <string name="profile_undo" formatted="true">Undo</string>
+    <string name="set_restore" formatted="true">Restore default settings</string>
+    <string name="set_intro_again" formatted="true">Run the introduction again</string>
+    <string name="intro_skip" formatted="true">Skip the introduction</string>
+    <string name="intro_next" formatted="true">Next</string>
+    <string name="intro_start" formatted="true">Start using PlotBack Lab</string>
+    <string name="intro_title_1" formatted="true">Welcome to PlotBack Lab</string>
+    <string name="intro_body_1" formatted="true">PlotBack Lab helps you measure, graph and explain science, on your own, without internet. Choose your language first.</string>
+    <string name="intro_title_2" formatted="true">Reading and listening</string>
+    <string name="intro_body_2" formatted="true">Choose a text size and contrast. Then listen to a sample instruction and set the speed you like.</string>
+    <string name="intro_sample" formatted="true">Press Next when you are ready. You can hear any instruction again with Read this step.</string>
+    <string name="intro_play_sample" formatted="true">Hear a sample instruction</string>
+    <string name="intro_slow" formatted="true">Slower speech</string>
+    <string name="intro_title_3" formatted="true">Touch and graphs</string>
+    <string name="intro_body_3" formatted="true">Optional: feel one vibration cue, then move through three example graph points.</string>
+    <string name="intro_buzz" formatted="true">Feel a vibration cue</string>
+    <string name="intro_point" formatted="true">Point %1$d of %2$d. Length %3$s metres, T squared %4$s seconds squared.</string>
+    <string name="intro_prev_point" formatted="true">Previous point</string>
+    <string name="intro_next_point" formatted="true">Next point</string>
+    <string name="intro_title_4" formatted="true">Help is always here</string>
+    <string name="intro_body_4" formatted="true">Every screen has Where am I? and Read this step. The Accessibility button, top right, changes any of these choices. Nothing needs the internet, an account, the camera or the microphone until you choose a tool that does.</string>
+    <string name="intro_step" formatted="true">Introduction, step %1$d of %2$d</string>
+    <string name="home_continue" formatted="true">Continue where you stopped</string>
+    <string name="home_start" formatted="true">Start a practical</string>
+    <string name="home_practise" formatted="true">Practise</string>
+    <string name="home_data" formatted="true">Graphs, tables and sheets</string>
+    <string name="home_saved" formatted="true">Saved work</string>
+    <string name="home_none_saved" formatted="true">Nothing is saved yet. Finish a practical and choose Save.</string>
+    <string name="home_language" formatted="true">Language: %1$s</string>
+    <string name="home_what" formatted="true">What would you like to do?</string>
+    <string name="intro_read_point" formatted="true">Read this point aloud</string>
+    <string name="set_contrast" formatted="true">High contrast</string>
+</resources>

@@ -1,5 +1,6 @@
 package org.plotback.lab
 
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -45,71 +46,71 @@ internal fun ExamLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) 
     }
     if (a.message.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(a.message, a.stage == Stage.TIME_UP)
     if (hub.warning.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(hub.warning, true)
-    if (hub.discardAsked) ConfirmDialog("Discard this practice and every answer in it? This cannot be undone.", "Discard practice",
+    if (hub.discardAsked) ConfirmDialog(stringResource(R.string.exam_discard_ask), stringResource(R.string.exam_discard_confirm),
         { hub.discardAsked = false }) { audio.stop(); hub.discard() }
 }
 
 @Composable
 private fun Intro(hub: ExamHub, model: LabModel) {
-    Display("Practise an exam")
-    SourceLabel(EXAM_NOTICE)
-    Body("One question at a time, at your own pace. Nothing is timed unless you choose it. Help and the tutor are switched off " +
-        "until you submit. Questions and answers stay on this phone.")
+    Display(stringResource(R.string.exam_title))
+    SourceLabel(stringResource(R.string.exam_notice))
+    Body(stringResource(R.string.exam_intro))
     if (!hub.bank.usable) {
-        Notice("No practice questions were found on this phone.", true)
+        Notice(stringResource(R.string.exam_none), true)
         return
     }
-    Body("${hub.questionIds.size} questions · ${hub.bank.origin.label}.")
+    Body(stringResource(R.string.exam_questions_count, hub.questionIds.size, originText(hub.bank.origin)))
     hub.activityId?.let { id ->
         Panel {
-            Body("Only questions for: ${hub.bank.activity(id)?.title ?: id}")
-            LinkAction("Use all questions") { hub.activityId = null }
+            Body(stringResource(R.string.exam_only_for, hub.bank.activity(id)?.title ?: id))
+            LinkAction(stringResource(R.string.exam_all_questions)) { hub.activityId = null }
         }
     }
-    Toggle("Timed practice", hub.timed) { hub.timed = it }
+    Toggle(stringResource(R.string.exam_timed), hub.timed) { hub.timed = it }
     if (hub.timed) {
-        Label("Time allowed")
+        Label(stringResource(R.string.exam_time_allowed))
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(10, 20, 30, 45).forEach { m -> Option("$m minutes", hub.minutes == m) { hub.minutes = m } }
+            listOf(10, 20, 30, 45).forEach { m -> Option(stringResource(R.string.exam_minutes, m), hub.minutes == m) { hub.minutes = m } }
         }
-        Label("Extra time, if you need it")
+        Label(stringResource(R.string.exam_extra_title))
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(0 to "No extra time", 25 to "25 percent extra", 50 to "50 percent extra", 100 to "Double time").forEach { (p, t) ->
+            listOf(0 to stringResource(R.string.exam_extra_0), 25 to stringResource(R.string.exam_extra_25), 50 to stringResource(R.string.exam_extra_50), 100 to stringResource(R.string.exam_extra_100)).forEach { (p, t) ->
                 Option(t, hub.extra == p) { hub.extra = p }
             }
         }
-        Body("The clock stops while you are away from this screen. You will hear when five minutes and one minute are left, " +
-            "never while you are answering.")
-    } else Body("Untimed. Take as long as you need.")
-    Action("Begin practice", enabled = hub.questionIds.isNotEmpty()) { hub.begin() }
-    if (hub.hasSpoken) Body("Some questions are answered in words. You can type them, or dictate them if this phone has offline speech " +
-        "recognition. Whatever is heard is shown to you first, and you confirm it.")
+        Body(stringResource(R.string.exam_clock_note))
+    } else Body(stringResource(R.string.exam_untimed))
+    Action(stringResource(R.string.exam_begin), enabled = hub.questionIds.isNotEmpty()) { hub.begin() }
+    if (hub.hasSpoken) Body(stringResource(R.string.exam_spoken_note))
 }
 
 @Composable
 private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAudio) {
     val view = a.view
+    val questionOf = stringResource(R.string.exam_q_of, view.number, view.total)
+    val heardText = if (a.stage == Stage.CONFIRMING) a.answerText(a.index, forDraft = true).orEmpty() else ""
+    val heardLine = stringResource(R.string.exam_heard, heardText) + ". " + stringResource(R.string.exam_heard_hint)
     val spokenQuestion = view.type == QType.SPOKEN
     val canSpeak = !model.quiet && audio.voice == VoiceState.AVAILABLE
     // Read the question and each option, then allow an answer. Without speech, the screen text is enough.
     LaunchedEffect(a.index, a.generation, a.promptDone, a.stage == Stage.LISTENING) {
         if (!a.promptDone && a.stage != Stage.LISTENING) {
             val turn = a.generation
-            if (canSpeak) audio.readThen("Question ${view.number} of ${view.total}. " +
+            if (canSpeak) audio.readThen("$questionOf. " +
                 view.utterances.joinToString(". ") { it.trim().trimEnd('.', '?', '!') }) { hub.act { it.promptFinished(turn) } }
             else hub.act { it.promptFinished(turn) }
         }
     }
     LaunchedEffect(a.stage, hub.rev) {
-        if (a.stage == Stage.CONFIRMING && canSpeak) a.draftSpoken()?.let { audio.read(it) }
+        if (a.stage == Stage.CONFIRMING && canSpeak && a.draftSpoken() != null) audio.read(heardLine)
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) hub.dictate() else hub.permissionDenied()
     }
     var typed by remember(a.index) { mutableStateOf("") }
 
-    Display("Question ${view.number} of ${view.total}")
-    if (a.isFlagged(a.index)) SourceLabel("Flagged for review")
+    Display(questionOf)
+    if (a.isFlagged(a.index)) SourceLabel(stringResource(R.string.exam_flagged))
     Body(view.prompt, androidx.compose.material3.MaterialTheme.colorScheme.onSurface)
     val draft = a.answerText(a.index, forDraft = true)
     val saved = a.answerText(a.index)
@@ -118,44 +119,45 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             view.choices.forEachIndexed { i, text ->
                 val picked = draft?.startsWith("Option ${'A' + i}.") == true || (draft == null && saved?.startsWith("Option ${'A' + i}.") == true)
-                Option("${'A' + i}. $text", picked, "Option ${'A' + i}. ${org.plotback.lab.examcorner.MathSpeech.say(text)}") {
+                Option("${'A' + i}. $text", picked, stringResource(R.string.exam_option_desc, "${'A' + i}", org.plotback.lab.examcorner.MathSpeech.say(text))) {
                     audio.stop(); hub.act { it.chooseOption(i) }
                 }
             }
         }
     }
-    if (saved != null && draft == null) Notice("Saved answer: $saved")
+    if (saved != null && draft == null) Notice(stringResource(R.string.exam_saved_answer, saved))
     if (a.stage == Stage.LISTENING) {
-        Notice("Listening. Say your answer now. It will be shown to you before it is kept.")
-        Action("Stop listening") { hub.act { it.cancelListening() } }
+        Notice(stringResource(R.string.exam_listening))
+        Action(stringResource(R.string.exam_stop_listening)) { hub.act { it.cancelListening() } }
         return
     }
     if (a.stage == Stage.CONFIRMING && draft != null) {
         Panel {
-            Label("Draft, not saved yet")
-            Body(if (spokenQuestion) "I heard: $draft" else "You chose: $draft")
-            if (saved != null) Body("Confirming replaces your saved answer: $saved")
+            Label(stringResource(R.string.exam_draft))
+            Body(if (spokenQuestion) stringResource(R.string.exam_heard, draft) else stringResource(R.string.exam_chose, draft))
+            if (saved != null) Body(stringResource(R.string.exam_replaces, saved))
         }
-        Action("Confirm this answer") { audio.stop(); hub.act { it.confirm() } }
-        if (spokenQuestion) PairActions("Say it again", "Type instead", {
+        Action(stringResource(R.string.exam_confirm)) { audio.stop(); hub.act { it.confirm() } }
+        if (spokenQuestion) PairActions(stringResource(R.string.exam_say_again), stringResource(R.string.exam_type_instead), {
             audio.stop(); hub.act { it.cancelDraft() }; askToDictate(hub) { permission.launch(it) }
         }, { audio.stop(); hub.act { it.cancelDraft() } })
-        Action("Cancel this draft", false) { audio.stop(); hub.act { it.cancelDraft() } }
+        Action(stringResource(R.string.exam_cancel_draft), false) { audio.stop(); hub.act { it.cancelDraft() } }
     } else if (spokenQuestion) {
-        OutlinedTextField(typed, { typed = it.take(600) }, Modifier.fillMaxWidth().semantics { contentDescription = "Type your answer" },
-            label = { Text("Type your answer") }, minLines = 3, maxLines = 8)
-        Action("Check my typed answer", enabled = typed.isNotBlank()) { hub.act { it.typeAnswer(typed) } }
-        if (!a.promptDone) Body("Reading the question first. You can type now, or dictate when the reading ends.")
-        Action("Answer by voice", false, enabled = a.promptDone) { audio.stop(); askToDictate(hub) { permission.launch(it) } }
+        val desc1 = stringResource(R.string.exam_type_answer)
+        OutlinedTextField(typed, { typed = it.take(600) }, Modifier.fillMaxWidth().semantics { contentDescription = desc1 },
+            label = { Text(stringResource(R.string.exam_type_answer)) }, minLines = 3, maxLines = 8)
+        Action(stringResource(R.string.exam_check_typed), enabled = typed.isNotBlank()) { hub.act { it.typeAnswer(typed) } }
+        if (!a.promptDone) Body(stringResource(R.string.exam_reading_first))
+        Action(stringResource(R.string.exam_by_voice), false, enabled = a.promptDone) { audio.stop(); askToDictate(hub) { permission.launch(it) } }
         if (hub.voiceNote.isNotBlank()) Notice(hub.voiceNote, true)
     }
-    if (!a.promptDone) LinkAction("Skip the reading") { audio.stop(); hub.act { it.promptFinished() } }
-    PairActions("Repeat question", if (a.isFlagged(a.index)) "Remove flag" else "Flag for review",
+    if (!a.promptDone) LinkAction(stringResource(R.string.exam_skip_reading)) { audio.stop(); hub.act { it.promptFinished() } }
+    PairActions(stringResource(R.string.exam_repeat), if (a.isFlagged(a.index)) stringResource(R.string.exam_unflag) else stringResource(R.string.exam_flag),
         { audio.stop(); hub.act { it.repeat() } }, { hub.act { it.toggleFlag() } })
-    PairActions("Previous", "Next", { audio.stop(); hub.act { it.previous() } }, { audio.stop(); hub.act { it.next() } },
+    PairActions(stringResource(R.string.nav_previous), stringResource(R.string.nav_next), { audio.stop(); hub.act { it.previous() } }, { audio.stop(); hub.act { it.next() } },
         firstEnabled = a.index > 0)
-    PairActions("Skip", "Review all answers", { audio.stop(); hub.act { it.skip() } }, { audio.stop(); hub.act { it.review() } })
-    if (a.config.timed) LinkAction("How much time is left?") {
+    PairActions(stringResource(R.string.exam_skip), stringResource(R.string.exam_review_all), { audio.stop(); hub.act { it.skip() } }, { audio.stop(); hub.act { it.review() } })
+    if (a.config.timed) LinkAction(stringResource(R.string.exam_time_left)) {
         val say = a.timeLeftSpoken()
         hub.warning = say
         if (canSpeak) audio.read(say)
@@ -170,72 +172,72 @@ private fun askToDictate(hub: ExamHub, request: (String) -> Unit) {
 @Composable
 private fun ReviewScreen(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
     var asked by remember { mutableStateOf(false) }
-    Display(if (a.stage == Stage.TIME_UP) "Time is up" else "Review your answers")
-    Body("${a.total - a.unansweredCount()} of ${a.total} answered. Only confirmed answers count. " +
-        "You have not been shown any marks or answers yet.")
+    Display(if (a.stage == Stage.TIME_UP) stringResource(R.string.exam_time_up) else stringResource(R.string.exam_review_title))
+    Body(stringResource(R.string.exam_review_count, a.total - a.unansweredCount(), a.total))
     for (i in 0 until a.total) {
         val state = when (a.status(i)) {
-            Status.ANSWERED -> "answered"; Status.DRAFT -> "draft, not confirmed, will not count"
-            Status.SKIPPED -> "skipped"; Status.UNANSWERED -> "not answered"
+            Status.ANSWERED -> stringResource(R.string.exam_st_answered); Status.DRAFT -> stringResource(R.string.exam_st_draft)
+            Status.SKIPPED -> stringResource(R.string.exam_st_skipped); Status.UNANSWERED -> stringResource(R.string.exam_st_none)
         }
-        val flag = if (a.isFlagged(i)) ", flagged" else ""
-        if (a.stage == Stage.TIME_UP) Body("Question ${i + 1}: $state$flag")
-        else LinkAction("Question ${i + 1}: $state$flag") { audio.stop(); hub.act { it.goTo(i) } }
+        val flag = if (a.isFlagged(i)) stringResource(R.string.exam_st_flag) else ""
+        val rowText = stringResource(R.string.exam_review_q, i + 1, state, flag)
+        if (a.stage == Stage.TIME_UP) Body(rowText)
+        else LinkAction(rowText) { audio.stop(); hub.act { it.goTo(i) } }
     }
-    Action("Submit and see results") {
+    Action(stringResource(R.string.exam_submit)) {
         audio.stop()
         if (a.submit(false) == Outcome.NEEDS_CONFIRMATION) asked = true
     }
-    if (a.stage == Stage.REVIEW) Action("Keep working", false) { hub.act { it.goTo(a.index) } }
-    LinkAction("Discard this practice") { hub.discardAsked = true }
+    if (a.stage == Stage.REVIEW) Action(stringResource(R.string.exam_keep), false) { hub.act { it.goTo(a.index) } }
+    LinkAction(stringResource(R.string.exam_discard)) { hub.discardAsked = true }
     if (asked) ConfirmDialog(
-        "Submit now? ${a.unansweredCount()} question(s) are not answered and will stay that way. You cannot change answers after this.",
-        "Submit", { asked = false }) { asked = false; hub.act { it.submit(true) } }
+        stringResource(R.string.exam_submit_ask, a.unansweredCount()),
+        stringResource(R.string.exam_submit_confirm), { asked = false }) { asked = false; hub.act { it.submit(true) } }
 }
 
 @Composable
 private fun Paused(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
-    Display("Practice paused")
+    Display(stringResource(R.string.exam_paused))
     Body(a.interruptedNote)
-    Action("Resume practice") { hub.act { it.resume() } }
-    LinkAction("Discard this practice") { hub.discardAsked = true }
+    Action(stringResource(R.string.exam_resume)) { hub.act { it.resume() } }
+    LinkAction(stringResource(R.string.exam_discard)) { hub.discardAsked = true }
 }
 
 @Composable
 private fun Results(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAudio) {
     val r = a.result() ?: return
-    Display("Results")
-    SourceLabel(EXAM_NOTICE)
-    Body("${r.correct} of ${r.closed} multiple-choice questions correct. ${r.spoken} written answer(s) for a teacher or you to " +
-        "check against the rubric. ${r.unanswered} not answered.")
+    Display(stringResource(R.string.exam_results))
+    SourceLabel(stringResource(R.string.exam_notice))
+    Body(stringResource(R.string.exam_results_summary, r.correct, r.closed, r.spoken, r.unanswered))
     r.items.forEach { item ->
         Panel {
-            Label("Question ${item.view.number}")
+            Label(stringResource(R.string.exam_result_q, item.view.number))
             Body(item.view.prompt)
-            Body("Your answer: ${item.answerText}")
-            item.unconfirmedDraft?.let { Body("Not counted, you did not confirm: $it") }
+            Body(stringResource(R.string.exam_result_answer, item.answerText))
+            item.unconfirmedDraft?.let { Body(stringResource(R.string.exam_result_nocount, it)) }
             when (item.correct) {
-                true -> Body("Correct.")
-                false -> Body("Not correct.")
-                null -> if (item.rubric.isNotEmpty()) { Label("Teacher rubric"); item.rubric.forEach { Body("• $it") } }
+                true -> Body(stringResource(R.string.exam_correct))
+                false -> Body(stringResource(R.string.exam_incorrect))
+                null -> if (item.rubric.isNotEmpty()) { Label(stringResource(R.string.exam_rubric)); item.rubric.forEach { Body("• $it") } }
             }
             if (item.explanation.isNotBlank()) Body(item.explanation)
         }
     }
     var saved by remember { mutableStateOf(hub.savedId != null) }
-    Action(if (saved) "Saved on this phone" else "Save this result", enabled = !saved) {
+    Action(if (saved) stringResource(R.string.saved_on_phone) else stringResource(R.string.exam_save), enabled = !saved) {
         val doc = hub.toDoc()
         if (doc != null && model.persistStudy(doc)) { hub.savedId = doc.id; saved = true }
     }
-    LinkAction("Read my results aloud") { audio.read(r.items.joinToString(" ") { "Question ${it.view.number}. ${it.answerText}." }) }
-    Action("Practise again", false) { hub.discard() }
+    val readLines = r.items.map { stringResource(R.string.exam_read_item, it.view.number, it.answerText) }
+    LinkAction(stringResource(R.string.exam_read_results)) { audio.read(readLines.joinToString(" ")) }
+    Action(stringResource(R.string.exam_again), false) { hub.discard() }
 }
 
 @Composable
 private fun SavedExam(doc: InvestigationDoc, hub: ExamHub) {
     Display(doc.title)
-    SourceLabel(EXAM_NOTICE)
+    SourceLabel(stringResource(R.string.exam_notice))
     Body(doc.summaryLine)
     doc.rows.forEach { Panel { Label(it.label); Body(it.detail) } }
-    Action("Practise again", false) { hub.discard() }
+    Action(stringResource(R.string.exam_again), false) { hub.discard() }
 }

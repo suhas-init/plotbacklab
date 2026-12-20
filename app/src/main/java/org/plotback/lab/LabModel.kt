@@ -42,6 +42,13 @@ class LabModel : ViewModel() {
     var slowTones by mutableStateOf(false)
     var quiet by mutableStateOf(false)
     var touchCues by mutableStateOf(false)
+    var textScale by mutableStateOf(TextScale.STANDARD)
+    var language by mutableStateOf(AppLanguage.ENGLISH)
+    /** First-launch introduction step, or -1 when finished or skipped. */
+    var intro by mutableIntStateOf(-1)
+    var onIntroDone: () -> Unit = {}
+    internal var undoSettings by mutableStateOf<SettingsSnapshot?>(null)
+    internal var profileNote by mutableStateOf<Profile?>(null)
     var reduceMotion by mutableStateOf(false)
     var highContrast by mutableStateOf(true)
     var announceCycles by mutableStateOf(false)

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exam_discard_ask">इस अभ्यास और इसके सभी उत्तरों को हटाएँ? इसे वापस नहीं किया जा सकता।</string>
+    <string name="exam_discard_confirm">अभ्यास हटाएँ</string>
+    <string name="exam_title">परीक्षा का अभ्यास करें</string>
+    <string name="exam_intro">एक बार में एक प्रश्न, आपकी अपनी गति से। जब तक आप न चुनें, कुछ भी समयबद्ध नहीं होता। जमा करने तक सहायता और ट्यूटर बंद रहते हैं। प्रश्न और उत्तर इसी फ़ोन में रहते हैं।</string>
+    <string name="exam_none">इस फ़ोन में अभ्यास के प्रश्न नहीं मिले।</string>
+    <string name="exam_all_questions">सभी प्रश्न उपयोग करें</string>
+    <string name="exam_timed">समयबद्ध अभ्यास</string>
+    <string name="exam_time_allowed">दिया गया समय</string>
+    <string name="exam_extra_title">ज़रूरत हो तो अतिरिक्त समय</string>
+    <string name="exam_extra_0">अतिरिक्त समय नहीं</string>
+    <string name="exam_extra_25">25 प्रतिशत अतिरिक्त</string>
+    <string name="exam_extra_50">50 प्रतिशत अतिरिक्त</string>
+    <string name="exam_extra_100">दोगुना समय</string>
+    <string name="exam_clock_note">इस स्क्रीन से दूर होने पर घड़ी रुक जाती है। पाँच मिनट और एक मिनट बचने पर आपको सुनाई देगा, उत्तर देते समय कभी नहीं।</string>
+    <string name="exam_untimed">समय-सीमा नहीं। जितना चाहें उतना समय लें।</string>
+    <string name="exam_begin">अभ्यास शुरू करें</string>
+    <string name="exam_spoken_note">कुछ प्रश्नों के उत्तर शब्दों में देने होते हैं। आप टाइप कर सकते हैं, या यदि इस फ़ोन में ऑफ़लाइन वाक् पहचान है तो बोलकर लिखवा सकते हैं। जो सुना गया वह पहले आपको दिखाया जाता है और आप उसकी पुष्टि करते हैं।</string>
+    <string name="exam_flagged">समीक्षा के लिए चिह्नित</string>
+    <string name="exam_listening">सुन रहा हूँ। अब अपना उत्तर बोलें। रखने से पहले वह आपको दिखाया जाएगा।</string>
+    <string name="exam_stop_listening">सुनना बंद करें</string>
+    <string name="exam_draft">मसौदा, अभी सहेजा नहीं गया</string>
+    <string name="exam_confirm">इस उत्तर की पुष्टि करें</string>
+    <string name="exam_say_again">फिर से बोलें</string>
+    <string name="exam_type_instead">इसके बजाय टाइप करें</string>
+    <string name="exam_cancel_draft">यह मसौदा रद्द करें</string>
+    <string name="exam_type_answer">अपना उत्तर टाइप करें</string>
+    <string name="exam_check_typed">मेरा टाइप किया उत्तर जाँचें</string>
+    <string name="exam_reading_first">पहले प्रश्न पढ़ा जा रहा है। आप अभी टाइप कर सकते हैं, या पढ़ना खत्म होने पर बोलकर लिखवा सकते हैं।</string>
+    <string name="exam_by_voice">आवाज़ से उत्तर दें</string>
+    <string name="exam_skip_reading">पढ़ना छोड़ें</string>
+    <string name="exam_repeat">प्रश्न दोहराएँ</string>
+    <string name="exam_unflag">चिह्न हटाएँ</string>
+    <string name="exam_flag">समीक्षा के लिए चिह्नित करें</string>
+    <string name="nav_previous">पिछला</string>
+    <string name="nav_next">अगला</string>
+    <string name="exam_skip">छोड़ें</string>
+    <string name="exam_review_all">सभी उत्तरों की समीक्षा करें</string>
+    <string name="exam_time_left">कितना समय बचा है?</string>
+    <string name="exam_time_up">समय समाप्त</string>
+    <string name="exam_review_title">अपने उत्तरों की समीक्षा करें</string>
+    <string name="exam_st_answered">उत्तर दिया</string>
+    <string name="exam_st_draft">मसौदा, पुष्टि नहीं हुई, गिना नहीं जाएगा</string>
+    <string name="exam_st_skipped">छोड़ा गया</string>
+    <string name="exam_st_none">उत्तर नहीं दिया</string>
+    <string name="exam_st_flag">, चिह्नित</string>
+    <string name="exam_submit">जमा करें और परिणाम देखें</string>
+    <string name="exam_keep">काम जारी रखें</string>
+    <string name="exam_discard">यह अभ्यास हटाएँ</string>
+    <string name="exam_submit_confirm">जमा करें</string>
+    <string name="exam_paused">अभ्यास रुका हुआ है</string>
+    <string name="exam_resume">अभ्यास फिर शुरू करें</string>
+    <string name="exam_results">परिणाम</string>
+    <string name="exam_correct">सही।</string>
+    <string name="exam_incorrect">सही नहीं।</string>
+    <string name="exam_rubric">शिक्षक की मूल्यांकन-रूपरेखा</string>
+    <string name="saved_on_phone">इस फ़ोन में सहेजा गया</string>
+    <string name="exam_save">यह परिणाम सहेजें</string>
+    <string name="exam_read_results">मेरे परिणाम पढ़कर सुनाएँ</string>
+    <string name="exam_again">फिर से अभ्यास करें</string>
+    <string name="act_mode_practice">दिया गया अभ्यास डेटा। मापने की ज़रूरत नहीं।</string>
+    <string name="act_mode_manual">हाथ से करने वाली गतिविधि। आप स्वयं देखते और दर्ज करते हैं।</string>
+    <string name="act_mode_partner">भौतिक भाग के लिए शिक्षक या साथी चाहिए। दिया गया डेटा उनके बिना भी काम करता है।</string>
+    <string name="act_mode_sensor">फ़ोन के सेंसर का उपयोग करता है।</string>
+    <string name="act_my_reflection">मेरा चिंतन</string>
+    <string name="act_back_to_activities">गतिविधियों पर वापस</string>
+    <string name="act_title">गतिविधि पत्रक</string>
+    <string name="act_none">इस फ़ोन में गतिविधि पत्रक नहीं मिले।</string>
+    <string name="act_search">गतिविधियाँ खोजें</string>
+    <string name="act_subject">विषय</string>
+    <string name="act_all_subjects">सभी विषय</string>
+    <string name="act_level">स्तर</string>
+    <string name="act_all_levels">सभी स्तर</string>
+    <string name="act_only_marks">केवल मेरे बुकमार्क</string>
+    <string name="act_st_done">पूर्ण</string>
+    <string name="act_st_progress">जारी</string>
+    <string name="act_st_new">शुरू नहीं हुआ</string>
+    <string name="act_st_mark">, बुकमार्क किया</string>
+    <string name="act_nomatch">कुछ नहीं मिला। कोई फ़िल्टर या खोज हटाएँ।</string>
+    <string name="act_what">आप क्या करेंगे</string>
+    <string name="act_materials">सामग्री</string>
+    <string name="act_safety">सुरक्षा</string>
+    <string name="act_begin">शुरू करें</string>
+    <string name="act_unmark">बुकमार्क हटाएँ</string>
+    <string name="act_mark">बुकमार्क करें</string>
+    <string name="act_back_list">सूची पर वापस</string>
+    <string name="act_your_prediction">आपका पूर्वानुमान</string>
+    <string name="act_my_prediction">मेरा पूर्वानुमान</string>
+    <string name="act_save_prediction">पूर्वानुमान सहेजें और चरण शुरू करें</string>
+    <string name="act_prediction_note">चरण करने से पहले इसे लिखें। यह ठीक वैसा ही रखा जाता है जैसा आपने लिखा।</string>
+    <string name="act_step_note">इस चरण का नोट</string>
+    <string name="act_noticed">मैंने क्या देखा (वैकल्पिक)</string>
+    <string name="act_finish_steps">चरण पूरे करें</string>
+    <string name="act_next_step">हो गया, अगला चरण</string>
+    <string name="where_am_i">मैं कहाँ हूँ?</string>
+    <string name="act_partner_note">भौतिक भाग साथी या शिक्षक करते हैं। वे जो बताएँ वह दर्ज करें।</string>
+    <string name="act_your_evidence">आपके प्रमाण</string>
+    <string name="act_my_evidence">मेरे प्रमाण</string>
+    <string name="act_save_evidence">प्रमाण सहेजें</string>
+    <string name="act_back_steps">चरणों पर वापस</string>
+    <string name="act_reflection">चिंतन</string>
+    <string name="act_own_words">अपने शब्दों में</string>
+    <string name="act_finish">गतिविधि पूरी करें</string>
+    <string name="act_back_evidence">मेरे प्रमाणों पर वापस</string>
+    <string name="act_complete">गतिविधि पूरी हुई</string>
+    <string name="act_save">यह गतिविधि सहेजें</string>
+    <string name="act_practise">इस गतिविधि के प्रश्नों का अभ्यास करें</string>
+    <string name="act_again">फिर से करें</string>
+    <string name="act_read_step">यह चरण पढ़कर सुनाएँ</string>
+    <string name="exam_questions_count" formatted="true">%1$d प्रश्न · %2$s।</string>
+    <string name="exam_only_for" formatted="true">केवल इस गतिविधि के प्रश्न: %1$s</string>
+    <string name="exam_minutes" formatted="true">%1$d मिनट</string>
+    <string name="exam_q_of" formatted="true">प्रश्न %1$d / %2$d</string>
+    <string name="exam_saved_answer" formatted="true">सहेजा गया उत्तर: %1$s</string>
+    <string name="exam_heard" formatted="true">मैंने सुना: %1$s</string>
+    <string name="exam_heard_hint" formatted="true">रखने के लिए पुष्टि करें, बदलने के लिए फिर से बोलें, या रद्द करें।</string>
+    <string name="exam_chose" formatted="true">आपने चुना: %1$s</string>
+    <string name="exam_replaces" formatted="true">पुष्टि करने पर आपका सहेजा हुआ उत्तर बदल जाएगा: %1$s</string>
+    <string name="exam_review_count" formatted="true">%2$d में से %1$d के उत्तर दिए गए। केवल पुष्टि किए गए उत्तर गिने जाते हैं। आपको अभी तक कोई अंक या सही उत्तर नहीं दिखाए गए हैं।</string>
+    <string name="exam_review_q" formatted="true">प्रश्न %1$d: %2$s%3$s</string>
+    <string name="exam_submit_ask" formatted="true">अभी जमा करें? %1$d प्रश्नों का उत्तर नहीं दिया गया है और वे वैसे ही रहेंगे। इसके बाद उत्तर बदले नहीं जा सकते।</string>
+    <string name="exam_results_summary" formatted="true">%2$d बहुविकल्पीय प्रश्नों में से %1$d सही। %3$d लिखित उत्तर शिक्षक या आपके द्वारा रूपरेखा से जाँचने के लिए। %4$d का उत्तर नहीं दिया।</string>
+    <string name="exam_result_q" formatted="true">प्रश्न %1$d</string>
+    <string name="exam_result_answer" formatted="true">आपका उत्तर: %1$s</string>
+    <string name="exam_result_nocount" formatted="true">गिना नहीं गया, आपने पुष्टि नहीं की: %1$s</string>
+    <string name="exam_read_item" formatted="true">प्रश्न %1$d। %2$s।</string>
+    <string name="act_intro" formatted="true">%1$d गतिविधियाँ। हर एक में सुरक्षा-नोट, पूर्वानुमान, बोले जाने वाले चरण, आपके अपने प्रमाण और चिंतन हैं। हर गतिविधि के अभ्यास-प्रश्न \'परीक्षा का अभ्यास करें\' में हैं।</string>
+    <string name="act_shown" formatted="true">%1$d दिखाए गए।</string>
+    <string name="act_row" formatted="true">%1$s। %2$s, %3$s, %4$s, %5$s%6$s</string>
+    <string name="act_meta" formatted="true">%1$s · %2$s · %3$s</string>
+    <string name="act_source" formatted="true">स्रोत: %1$s, %2$s।</string>
+    <string name="act_open_tool" formatted="true">असली मापों के लिए %1$s उपकरण खोलें</string>
+    <string name="act_step_of" formatted="true">चरण %1$d / %2$d</string>
+    <string name="act_where" formatted="true">चरण %1$d / %2$d। पूर्वानुमान: %3$s</string>
+    <string name="act_step_note_line" formatted="true">चरण %1$d: %2$s</string>
+    <string name="act_saved_note" formatted="true">विद्यार्थी के अपने शब्द। गतिविधि पाठ का स्रोत: %1$s।</string>
+    <string name="page_home_title" formatted="true">PlotBack Lab</string>
+    <string name="page_home_desc" formatted="true">अपने फ़ोन से मापें, डेटा तालिका खोजें या लैब शीट पढ़ें।</string>
+    <string name="page_experiments_title" formatted="true">सभी प्रयोग</string>
+    <string name="page_experiments_desc" formatted="true">हर उपकरण खोजें, लोलक अभ्यास सहित।</string>
+    <string name="page_evidence_title" formatted="true">प्रमाण चुनौती</string>
+    <string name="page_evidence_desc" formatted="true">प्रकाश का माप जाँचें और अपने निर्णय का बचाव करें।</string>
+    <string name="page_data_title" formatted="true">डेटा तालिका खोजें</string>
+    <string name="page_data_desc" formatted="true">वर्षा का ग्राफ़ बनाएँ और अपनी प्रविष्टियाँ सुनकर जाँचें।</string>
+    <string name="page_reader_title" formatted="true">लैब शीट पढ़ें</string>
+    <string name="page_reader_desc" formatted="true">छपी अंग्रेज़ी को पंक्ति-दर-पंक्ति सुनें।</string>
+    <string name="page_light_title" formatted="true">प्रकाश मापें</string>
+    <string name="page_light_desc" formatted="true">कमरे की रोशनी बनाम छाया · लक्स की तुलना।</string>
+    <string name="page_tilt_title" formatted="true">कोण मापें</string>
+    <string name="page_tilt_desc" formatted="true">ढलान का कोण · समतल और ऊँचे की तुलना।</string>
+    <string name="page_sound_title" formatted="true">सुर प्रयोगशाला</string>
+    <string name="page_sound_desc" formatted="true">अपनी गति से दो स्वरों की तुलना करें।</string>
+    <string name="page_sim_title" formatted="true">लोलक प्रयोगशाला</string>
+    <string name="page_sim_desc" formatted="true">झूले का अनुकरण करें और अपना पूर्वानुमान परखें।</string>
+    <string name="page_study_title" formatted="true">लोलक अध्ययन</string>
+    <string name="page_study_desc" formatted="true">कई लंबाइयों पर असली झूलों का समय नापें। T का वर्ग बनाम लंबाई का ग्राफ़ बनाएँ।</string>
+    <string name="page_dissolve_title" formatted="true">घुलने का अध्ययन</string>
+    <string name="page_dissolve_desc" formatted="true">हिलाने और न हिलाने पर घुलने का समय तुलना करें।</string>
+    <string name="page_camera_title" formatted="true">गति ट्रैकर</string>
+    <string name="page_camera_desc" formatted="true">असली लोलक की गिनती का अभ्यास करें या समय नापें। प्रायोगिक।</string>
+    <string name="page_duo_title" formatted="true">दो-फ़ोन लोलक</string>
+    <string name="page_duo_desc" formatted="true">एक फ़ोन लोलक को देखता है, दूसरा प्रयोग शुरू करता है और समय सुनाता है।</string>
+    <string name="page_faulty_title" formatted="true">गलत माप खोजें</string>
+    <string name="page_faulty_desc" formatted="true">लोलक का समय नापें, दर्ज की गई गलती पहचानें, तय करें कि दोहराना है या नहीं, और कारण समझाएँ।</string>
+    <string name="page_exam_title" formatted="true">परीक्षा का अभ्यास करें</string>
+    <string name="page_exam_desc" formatted="true">अपनी गति से अभ्यास-प्रश्न हल करें। समयबद्ध या बिना समय, स्पर्श, कीबोर्ड या आवाज़ से।</string>
+    <string name="page_activities_title" formatted="true">गतिविधि पत्रक</string>
+    <string name="page_activities_desc" formatted="true">सुरक्षित हाथ से करने वाली गतिविधियाँ: तैयारी, पूर्वानुमान, प्रमाण और चिंतन सहित।</string>
+    <string name="exam_notice" formatted="true">केवल अभ्यास के लिए। आधिकारिक मूल्यांकन में उपयोग संस्थागत अनुमोदन पर निर्भर है।</string>
+    <string name="exam_option_desc" formatted="true">विकल्प %1$s। %2$s</string>
+    <string name="mode_practice" formatted="true">दिए गए डेटा से अभ्यास</string>
+    <string name="mode_manual" formatted="true">सुरक्षित हाथ से करने वाली गतिविधि</string>
+    <string name="mode_partner" formatted="true">शिक्षक या साथी चाहिए</string>
+    <string name="mode_sensor" formatted="true">फ़ोन के सेंसर से</string>
+    <string name="origin_shipped" formatted="true">पाठ्यचर्या सामग्री</string>
+    <string name="origin_fallback" formatted="true">अंतर्निहित अभ्यास बैंक</string>
+    <string name="origin_fixture" formatted="true">परीक्षण का नमूना</string>
+    <string name="origin_none" formatted="true">कोई सामग्री नहीं</string>
+    <string name="level_primary" formatted="true">प्राथमिक</string>
+    <string name="level_middle" formatted="true">मध्य स्तर</string>
+    <string name="level_secondary" formatted="true">माध्यमिक</string>
+    <string name="level_senior" formatted="true">उच्चतर माध्यमिक</string>
+    <string name="subject_physics" formatted="true">भौतिकी</string>
+    <string name="subject_chemistry" formatted="true">रसायन विज्ञान</string>
+    <string name="subject_biology" formatted="true">जीव विज्ञान</string>
+    <string name="subject_maths" formatted="true">गणित</string>
+    <string name="subject_geography" formatted="true">भूगोल</string>
+    <string name="subject_science" formatted="true">विज्ञान</string>
+    <string name="voice_loading" formatted="true">ऑफ़लाइन आवाज़ें जाँची जा रही हैं…</string>
+    <string name="voice_available_en" formatted="true">ऑफ़लाइन अंग्रेज़ी आवाज़ मिली। नीचे जाँचकर सुनें।</string>
+    <string name="voice_available_hi" formatted="true">ऑफ़लाइन हिन्दी आवाज़ मिली। नीचे जाँचकर सुनें।</string>
+    <string name="voice_missing_en" formatted="true">ऑफ़लाइन अंग्रेज़ी आवाज़ उपलब्ध नहीं है। TalkBack उपयोग करें या ऑफ़लाइन अंग्रेज़ी आवाज़ इंस्टॉल करें।</string>
+    <string name="voice_missing_hi" formatted="true">ऑफ़लाइन हिन्दी आवाज़ इंस्टॉल नहीं है। हिन्दी पाठ फिर भी दिखता है और TalkBack के साथ काम करता है। ऐप से सुनने के लिए: Android सेटिंग्स, सिस्टम, भाषाएँ, टेक्स्ट-टू-स्पीच आउटपुट, अपना इंजन, वॉइस डेटा इंस्टॉल करें, हिन्दी (भारत), फिर PlotBack दोबारा खोलें।</string>
+    <string name="voice_failed" formatted="true">आवाज़ विफल रही। Android सेटिंग्स में ऑफ़लाइन आवाज़ जाँचें और फिर कोशिश करें।</string>
+    <string name="set_language" formatted="true">भाषा</string>
+    <string name="set_language_note" formatted="true">भाषा बदलने पर आपका काम और आपकी जगह बनी रहती है।</string>
+    <string name="set_text_size" formatted="true">अक्षरों का आकार</string>
+    <string name="text_standard" formatted="true">सामान्य अक्षर</string>
+    <string name="text_large" formatted="true">बड़े अक्षर</string>
+    <string name="text_xlarge" formatted="true">बहुत बड़े अक्षर</string>
+    <string name="set_profiles" formatted="true">शुरुआती सेटिंग</string>
+    <string name="set_profiles_note" formatted="true">वैकल्पिक। हर एक केवल नीचे की सेटिंग बदलता है, और आप उन्हें बदल या वापस ला सकते हैं।</string>
+    <string name="profile_standard" formatted="true">सामान्य</string>
+    <string name="profile_reader" formatted="true">स्क्रीन रीडर</string>
+    <string name="profile_low_vision" formatted="true">कम दृष्टि</string>
+    <string name="profile_contrast" formatted="true">उच्च कंट्रास्ट</string>
+    <string name="profile_quiet" formatted="true">शांत कक्षा</string>
+    <string name="profile_applied" formatted="true">लागू किया: %1$s। इसे वापस किया जा सकता है।</string>
+    <string name="profile_undo" formatted="true">वापस करें</string>
+    <string name="set_restore" formatted="true">डिफ़ॉल्ट सेटिंग वापस लाएँ</string>
+    <string name="set_intro_again" formatted="true">परिचय फिर से चलाएँ</string>
+    <string name="intro_skip" formatted="true">परिचय छोड़ें</string>
+    <string name="intro_next" formatted="true">अगला</string>
+    <string name="intro_start" formatted="true">PlotBack Lab का उपयोग शुरू करें</string>
+    <string name="intro_title_1" formatted="true">PlotBack Lab में आपका स्वागत है</string>
+    <string name="intro_body_1" formatted="true">PlotBack Lab आपको बिना इंटरनेट के, अपने आप विज्ञान को मापने, ग्राफ़ बनाने और समझाने में मदद करता है। पहले अपनी भाषा चुनें।</string>
+    <string name="intro_title_2" formatted="true">पढ़ना और सुनना</string>
+    <string name="intro_body_2" formatted="true">अक्षरों का आकार और कंट्रास्ट चुनें। फिर एक नमूना निर्देश सुनें और अपनी पसंद की गति तय करें।</string>
+    <string name="intro_sample" formatted="true">तैयार होने पर अगला दबाएँ। किसी भी निर्देश को \'यह चरण पढ़ें\' से फिर सुन सकते हैं।</string>
+    <string name="intro_play_sample" formatted="true">नमूना निर्देश सुनें</string>
+    <string name="intro_slow" formatted="true">धीमी आवाज़</string>
+    <string name="intro_title_3" formatted="true">स्पर्श और ग्राफ़</string>
+    <string name="intro_body_3" formatted="true">वैकल्पिक: एक कंपन संकेत महसूस करें, फिर तीन उदाहरण ग्राफ़ बिंदुओं पर चलें।</string>
+    <string name="intro_buzz" formatted="true">कंपन संकेत महसूस करें</string>
+    <string name="intro_point" formatted="true">बिंदु %1$d / %2$d। लंबाई %3$s मीटर, T का वर्ग %4$s सेकंड वर्ग।</string>
+    <string name="intro_prev_point" formatted="true">पिछला बिंदु</string>
+    <string name="intro_next_point" formatted="true">अगला बिंदु</string>
+    <string name="intro_title_4" formatted="true">मदद हमेशा यहाँ है</string>
+    <string name="intro_body_4" formatted="true">हर स्क्रीन पर \'मैं कहाँ हूँ?\' और \'यह चरण पढ़ें\' है। ऊपर दाईं ओर \'सुगम्यता\' बटन इनमें से कोई भी चुनाव बदल सकता है। जब तक आप ऐसा उपकरण न चुनें, इंटरनेट, खाता, कैमरा या माइक्रोफ़ोन की ज़रूरत नहीं।</string>
+    <string name="intro_step" formatted="true">परिचय, चरण %1$d / %2$d</string>
+    <string name="home_continue" formatted="true">जहाँ रुके थे वहीं से जारी रखें</string>
+    <string name="home_start" formatted="true">प्रयोग शुरू करें</string>
+    <string name="home_practise" formatted="true">अभ्यास</string>
+    <string name="home_data" formatted="true">ग्राफ़, तालिकाएँ और शीट</string>
+    <string name="home_saved" formatted="true">सहेजा हुआ काम</string>
+    <string name="home_none_saved" formatted="true">अभी कुछ सहेजा नहीं गया। कोई प्रयोग पूरा करें और सहेजें चुनें।</string>
+    <string name="home_language" formatted="true">भाषा: %1$s</string>
+    <string name="home_what" formatted="true">आप क्या करना चाहेंगे?</string>
+    <string name="intro_read_point" formatted="true">यह बिंदु पढ़कर सुनाएँ</string>
+    <string name="set_contrast" formatted="true">उच्च कंट्रास्ट</string>
+</resources>

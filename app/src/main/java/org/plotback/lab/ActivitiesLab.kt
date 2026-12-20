@@ -1,5 +1,6 @@
 package org.plotback.lab
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
@@ -20,23 +21,24 @@ internal val relatedTool: Map<String, LabPage> = mapOf(
     "dissolve-fair" to LabPage.DISSOLVE, "graph-authoring" to LabPage.DATA, "cooling-data" to LabPage.DATA
 )
 
+@Composable
 private fun Activity.dataLabel() = when (mode) {
-    Mode.PRACTICE -> "Supplied practice data. No measuring needed."
-    Mode.MANUAL -> "Hands-on. You observe and record yourself."
-    Mode.PARTNER -> "Needs a teacher or partner for the physical part. Supplied data works without one."
-    Mode.SENSOR -> "Uses a phone sensor."
+    Mode.PRACTICE -> stringResource(R.string.act_mode_practice)
+    Mode.MANUAL -> stringResource(R.string.act_mode_manual)
+    Mode.PARTNER -> stringResource(R.string.act_mode_partner)
+    Mode.SENSOR -> stringResource(R.string.act_mode_sensor)
 }
 
 @Composable
 internal fun ActivitiesLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     model.activityDoc?.let { doc ->
         Display(doc.title)
-        SourceLabel("Student's own words. The activity text is from ${doc.summaryLine.substringAfterLast(" · ")}.")
+        SourceLabel(stringResource(R.string.act_saved_note, doc.summaryLine.substringAfterLast(" · ")))
         Body(doc.summaryLine)
         doc.rows.forEach { Panel { Label(it.label); Body(it.detail) } }
-        if (doc.explanation.isNotBlank()) Panel { Label("My reflection"); Body(doc.explanation) }
+        if (doc.explanation.isNotBlank()) Panel { Label(stringResource(R.string.act_my_reflection)); Body(doc.explanation) }
         ExportAction(doc) { }
-        Action("Back to activities", false) { model.activityDoc = null }
+        Action(stringResource(R.string.act_back_to_activities), false) { model.activityDoc = null }
         return
     }
     val bank = model.exam.bank
@@ -52,38 +54,37 @@ private fun Library(model: LabModel, bank: Bank, open: (LabPage) -> Unit) {
     var level by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     var marked by rememberSaveable { mutableStateOf(false) }
-    Display("Activity sheets")
-    SourceLabel(bank.origin.label)
-    if (bank.activities.isEmpty()) { Notice("No activity sheets were found on this phone.", true); return }
-    Body("${bank.activities.size} activities. Each has a safety note, a prediction, spoken steps, your own evidence and a reflection. " +
-        "Practice questions for each are in Practise an exam.")
-    OutlinedTextField(query, { query = it.take(60) }, Modifier.fillMaxWidth(), label = { Text("Search activities") }, singleLine = true)
-    Label("Subject")
+    Display(stringResource(R.string.act_title))
+    SourceLabel(originText(bank.origin))
+    if (bank.activities.isEmpty()) { Notice(stringResource(R.string.act_none), true); return }
+    Body(stringResource(R.string.act_intro, bank.activities.size))
+    OutlinedTextField(query, { query = it.take(60) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.act_search)) }, singleLine = true)
+    Label(stringResource(R.string.act_subject))
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Option("All subjects", subject == null) { subject = null }
-        bank.activities.map { it.subject }.distinct().forEach { s -> Option(s, subject == s) { subject = s } }
+        Option(stringResource(R.string.act_all_subjects), subject == null) { subject = null }
+        bank.activities.map { it.subject }.distinct().forEach { s -> Option(subjectText(s), subject == s) { subject = s } }
     }
-    Label("Level")
+    Label(stringResource(R.string.act_level))
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Option("All levels", level == null) { level = null }
-        LEVELS.filter { l -> bank.activities.any { it.level == l } }.forEach { l -> Option(l, level == l) { level = l } }
+        Option(stringResource(R.string.act_all_levels), level == null) { level = null }
+        LEVELS.filter { l -> bank.activities.any { it.level == l } }.forEach { l -> Option(levelText(l), level == l) { level = l } }
     }
-    Toggle("Only my bookmarks", marked) { marked = it }
+    Toggle(stringResource(R.string.act_only_marks), marked) { marked = it }
     val shown = bank.activities.filter { a ->
         (subject == null || a.subject == subject) && (level == null || a.level == level) &&
             (!marked || book.bookmarked(a.id)) &&
             (query.isBlank() || listOf(a.title, a.objective, a.subject).any { it.contains(query.trim(), ignoreCase = true) })
     }
-    Body("${shown.size} shown.")
+    Body(stringResource(R.string.act_shown, shown.size))
     shown.forEach { a ->
         val p = book.peek(a.id)
-        val status = when { p?.completed == true -> "completed"; p?.started == true -> "in progress"; else -> "not started" }
-        val mark = if (book.bookmarked(a.id)) ", bookmarked" else ""
-        LinkAction("${a.title}. ${a.subject}, ${a.level}, ${a.mode.label}, $status$mark", card = null) {
-            model.activity = a.id; model.focus.name = "Activity sheets"
+        val status = when { p?.completed == true -> stringResource(R.string.act_st_done); p?.started == true -> stringResource(R.string.act_st_progress); else -> stringResource(R.string.act_st_new) }
+        val mark = if (book.bookmarked(a.id)) stringResource(R.string.act_st_mark) else ""
+        LinkAction(stringResource(R.string.act_row, a.title, subjectText(a.subject), levelText(a.level), modeText(a.mode), status, mark), card = null) {
+            model.activity = a.id; model.focus.name = LabPage.ACTIVITIES.name
         }
     }
-    if (shown.isEmpty()) Body("Nothing matches. Clear a filter or the search.")
+    if (shown.isEmpty()) Body(stringResource(R.string.act_nomatch))
 }
 
 @Composable
@@ -97,74 +98,81 @@ private fun Sheet(model: LabModel, audio: LabAudio, a: Activity, bank: Bank, ope
             AStage.EVIDENCE -> p.evidence; AStage.REFLECT -> p.reflection; else -> "" }) }
     val speak = !model.quiet
     Display(a.title)
-    SourceLabel("${a.subject} · ${a.level} · $origin")
+    SourceLabel(stringResource(R.string.act_meta, subjectText(a.subject), levelText(a.level), originText(bank.origin)))
     Body(a.dataLabel())
     when (p.stage) {
         AStage.OVERVIEW -> {
-            Panel { Label("What you will do"); Body(a.objective) }
-            Panel { Label("Materials"); a.materials.forEach { Body("• $it") } }
-            Panel { Label("Safety"); Body(a.safety) }
-            if (a.source.url.isNotEmpty()) Body("Source: ${a.source.label}, ${a.source.section}.")
-            Action("Begin") { book.begin(a.id) }
-            PairActions(if (book.bookmarked(a.id)) "Remove bookmark" else "Bookmark", "Back to list",
+            Panel { Label(stringResource(R.string.act_what)); Body(a.objective) }
+            Panel { Label(stringResource(R.string.act_materials)); a.materials.forEach { Body("• $it") } }
+            Panel { Label(stringResource(R.string.act_safety)); Body(a.safety) }
+            if (a.source.url.isNotEmpty()) Body(stringResource(R.string.act_source, a.source.label, a.source.section))
+            Action(stringResource(R.string.act_begin)) { book.begin(a.id) }
+            PairActions(if (book.bookmarked(a.id)) stringResource(R.string.act_unmark) else stringResource(R.string.act_mark), stringResource(R.string.act_back_list),
                 { book.toggleBookmark(a.id) }, { model.activity = null })
-            relatedTool[a.id]?.let { page -> LinkAction("Open the ${page.title} tool for real readings") { open(page) } }
+            relatedTool[a.id]?.let { page -> LinkAction(stringResource(R.string.act_open_tool, pageTitle(page))) { open(page) } }
         }
         AStage.PREDICT -> {
-            Label("Your prediction")
+            Label(stringResource(R.string.act_your_prediction))
             Body(a.prediction)
-            OutlinedTextField(text, { text = it.take(300) }, Modifier.fillMaxWidth().semantics { contentDescription = "My prediction" },
-                label = { Text("My prediction") }, minLines = 2, maxLines = 6)
-            Action("Save prediction and start steps", enabled = text.isNotBlank()) { book.storePrediction(a.id, text, a) }
-            Body("Write it before you do the steps. It is kept exactly as you wrote it.")
+            val desc1 = stringResource(R.string.act_my_prediction)
+            OutlinedTextField(text, { text = it.take(300) }, Modifier.fillMaxWidth().semantics { contentDescription = desc1 },
+                label = { Text(stringResource(R.string.act_my_prediction)) }, minLines = 2, maxLines = 6)
+            Action(stringResource(R.string.act_save_prediction), enabled = text.isNotBlank()) { book.storePrediction(a.id, text, a) }
+            Body(stringResource(R.string.act_prediction_note))
         }
         AStage.STEPS -> {
             val i = p.step.coerceIn(0, a.steps.lastIndex)
-            Label("Step ${i + 1} of ${a.steps.size}")
+            val stepOf = stringResource(R.string.act_step_of, i + 1, a.steps.size)
+            val whereText = stringResource(R.string.act_where, i + 1, a.steps.size, p.prediction)
+            var where by remember(a.id, i) { mutableStateOf("") }
+            Label(stepOf)
             Panel { Body(a.steps[i], MaterialTheme.colorScheme.onSurface) }
-            OutlinedTextField(text, { text = it.take(200) }, Modifier.fillMaxWidth().semantics { contentDescription = "Note for this step" },
-                label = { Text("What I noticed (optional)") }, minLines = 2, maxLines = 5)
-            Action(if (i == a.steps.lastIndex) "Finish steps" else "Done, next step") { book.finishStep(a.id, text, a) }
-            PairActions("Previous", "Where am I?", { book.previousStep(a.id) }, {
-                p.let { model.notice = "Step ${i + 1} of ${a.steps.size}. Prediction: ${p.prediction}" }
+            val desc2 = stringResource(R.string.act_step_note)
+            OutlinedTextField(text, { text = it.take(200) }, Modifier.fillMaxWidth().semantics { contentDescription = desc2 },
+                label = { Text(stringResource(R.string.act_noticed)) }, minLines = 2, maxLines = 5)
+            Action(if (i == a.steps.lastIndex) stringResource(R.string.act_finish_steps) else stringResource(R.string.act_next_step)) { book.finishStep(a.id, text, a) }
+            PairActions(stringResource(R.string.nav_previous), stringResource(R.string.where_am_i), { book.previousStep(a.id) }, {
+                where = whereText
             })
-            if (model.notice.startsWith("Step ")) Notice(model.notice)
-            if (a.mode == Mode.PARTNER) Body("A partner or teacher does the physical part. Record what they tell you.")
-            relatedTool[a.id]?.let { page -> LinkAction("Open the ${page.title} tool for real readings") { open(page) } }
+            if (where.isNotEmpty()) Notice(where)
+            if (a.mode == Mode.PARTNER) Body(stringResource(R.string.act_partner_note))
+            relatedTool[a.id]?.let { page -> LinkAction(stringResource(R.string.act_open_tool, pageTitle(page))) { open(page) } }
         }
         AStage.EVIDENCE -> {
-            Label("Your evidence")
+            Label(stringResource(R.string.act_your_evidence))
             Body(a.evidence)
-            p.notes.forEachIndexed { i, n -> if (n.isNotBlank()) Body("Step ${i + 1}: $n") }
-            OutlinedTextField(text, { text = it.take(400) }, Modifier.fillMaxWidth().semantics { contentDescription = "My evidence" },
-                label = { Text("My evidence") }, minLines = 3, maxLines = 8)
-            Action("Save evidence", enabled = text.isNotBlank()) { book.storeEvidence(a.id, text) }
-            LinkAction("Back to the steps") { book.reopen(a.id, AStage.STEPS) }
+            p.notes.forEachIndexed { i, n -> if (n.isNotBlank()) Body(stringResource(R.string.act_step_note_line, i + 1, n)) }
+            val desc3 = stringResource(R.string.act_my_evidence)
+            OutlinedTextField(text, { text = it.take(400) }, Modifier.fillMaxWidth().semantics { contentDescription = desc3 },
+                label = { Text(stringResource(R.string.act_my_evidence)) }, minLines = 3, maxLines = 8)
+            Action(stringResource(R.string.act_save_evidence), enabled = text.isNotBlank()) { book.storeEvidence(a.id, text) }
+            LinkAction(stringResource(R.string.act_back_steps)) { book.reopen(a.id, AStage.STEPS) }
         }
         AStage.REFLECT -> {
-            Label("Reflection")
+            Label(stringResource(R.string.act_reflection))
             Body(a.reflection)
-            OutlinedTextField(text, { text = it.take(450) }, Modifier.fillMaxWidth().semantics { contentDescription = "My reflection" },
-                label = { Text("In my own words") }, minLines = 3, maxLines = 8)
-            Action("Finish activity", enabled = text.isNotBlank()) { book.storeReflection(a.id, text) }
-            LinkAction("Back to my evidence") { book.reopen(a.id, AStage.EVIDENCE) }
+            val desc4 = stringResource(R.string.act_my_reflection)
+            OutlinedTextField(text, { text = it.take(450) }, Modifier.fillMaxWidth().semantics { contentDescription = desc4 },
+                label = { Text(stringResource(R.string.act_own_words)) }, minLines = 3, maxLines = 8)
+            Action(stringResource(R.string.act_finish), enabled = text.isNotBlank()) { book.storeReflection(a.id, text) }
+            LinkAction(stringResource(R.string.act_back_evidence)) { book.reopen(a.id, AStage.EVIDENCE) }
         }
         AStage.DONE -> {
-            Display("Activity complete")
-            Panel { Label("My prediction"); Body(p.prediction) }
-            Panel { Label("My evidence"); Body(p.evidence) }
-            Panel { Label("My reflection"); Body(p.reflection) }
+            Display(stringResource(R.string.act_complete))
+            Panel { Label(stringResource(R.string.act_my_prediction)); Body(p.prediction) }
+            Panel { Label(stringResource(R.string.act_my_evidence)); Body(p.evidence) }
+            Panel { Label(stringResource(R.string.act_my_reflection)); Body(p.reflection) }
             var saved by remember { mutableStateOf(p.savedId != null) }
-            Action(if (saved) "Saved on this phone" else "Save this activity", enabled = !saved) {
+            Action(if (saved) stringResource(R.string.saved_on_phone) else stringResource(R.string.act_save), enabled = !saved) {
                 val doc = book.toDoc(a, origin)
                 if (model.persistStudy(doc)) { book.change { p.savedId = doc.id }; saved = true }
             }
-            Action("Practise questions on this activity", false) { model.exam.activityId = a.id; open(LabPage.EXAM) }
-            LinkAction("Do it again") { book.change { p.stage = AStage.OVERVIEW; p.step = 0; p.notes.clear(); p.savedId = null } }
-            LinkAction("Back to list") { model.activity = null }
+            Action(stringResource(R.string.act_practise), false) { model.exam.activityId = a.id; open(LabPage.EXAM) }
+            LinkAction(stringResource(R.string.act_again)) { book.change { p.stage = AStage.OVERVIEW; p.step = 0; p.notes.clear(); p.savedId = null } }
+            LinkAction(stringResource(R.string.act_back_list)) { model.activity = null }
         }
     }
-    if (speak && p.stage != AStage.OVERVIEW && p.stage != AStage.DONE) LinkAction("Read this step aloud", icon = Glyph.Read) {
+    if (speak && p.stage != AStage.OVERVIEW && p.stage != AStage.DONE) LinkAction(stringResource(R.string.act_read_step), icon = Glyph.Read) {
         audio.read(when (p.stage) {
             AStage.PREDICT -> a.prediction
             AStage.STEPS -> a.steps[p.step.coerceIn(0, a.steps.lastIndex)]

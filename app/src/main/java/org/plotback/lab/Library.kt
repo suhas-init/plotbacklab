@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -54,12 +55,22 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     if (resume != null) {
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
-    Display("What would you like to do?")
-    for (item in listOf(LabPage.FAULTY, LabPage.STUDY, LabPage.EVIDENCE, LabPage.DATA, LabPage.EXAM, LabPage.ACTIVITIES, measure, LabPage.EXPERIMENTS)) {
+    val activity = androidx.activity.compose.LocalActivity.current
+    val other = if (model.language == AppLanguage.ENGLISH) AppLanguage.HINDI else AppLanguage.ENGLISH
+    LinkAction(other.nativeName) { (activity as? MainActivity)?.switchLanguage(other) }
+    Display(stringResource(R.string.home_what))
+    // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
+    Label(stringResource(R.string.home_start))
+    for (item in listOf(LabPage.FAULTY, LabPage.STUDY, measure, LabPage.DUO)) {
         TaskRow(item, open, featured = item == LabPage.FAULTY)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
-    LinkAction("Read a lab sheet", card = LabPage.READER) { open(LabPage.READER) }
+    Label(stringResource(R.string.home_practise))
+    for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.EVIDENCE)) TaskRow(item, open)
+    Label(stringResource(R.string.home_data))
+    TaskRow(LabPage.DATA, open)
+    LinkAction(pageTitle(LabPage.READER), card = LabPage.READER) { open(LabPage.READER) }
+    TaskRow(LabPage.EXPERIMENTS, open)
     SavedInvestigations(model)
 }
 
@@ -135,10 +146,10 @@ private fun TaskRow(page: LabPage, open: (LabPage) -> Unit, featured: Boolean = 
         val stacked = maxWidth < (if (featured) 276.dp else 184.dp) * LocalDensity.current.fontScale
         val copy = @Composable {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(page.title, fontSize = if (featured) 24.sp else 20.sp,
+                Text(pageTitle(page), fontSize = if (featured) 24.sp else 20.sp,
                     lineHeight = if (featured) 30.sp else 26.sp, fontWeight = FontWeight.Bold,
                     letterSpacing = (-.3).sp)
-                Text(page.description, fontSize = 16.sp, lineHeight = 22.sp,
+                Text(pageDescription(page), fontSize = 16.sp, lineHeight = 22.sp,
                     color = c.onSurfaceVariant, letterSpacing = 0.sp)
             }
         }

@@ -84,6 +84,8 @@ class Feedback(context: Context) : LabAudio {
         private set
     override var playing by mutableStateOf(false)
         private set
+    /** Language tag of the voice we look for: the student's app language, never a silent fallback to another one. */
+    val wanted: String = AppLanguage.saved(app)?.tag ?: "en"
     private var track: AudioTrack? = null
     private var speech: TextToSpeech? = null
     private var focus: AudioFocusRequest? = null
@@ -147,7 +149,7 @@ class Feedback(context: Context) : LabAudio {
     private fun initialize(status: Int) {
         val engine = speech ?: return
         voice = try {
-            val local = engine.voices.orEmpty().filter { it.locale.language == "en" &&
+            val local = engine.voices.orEmpty().filter { it.locale.language == wanted &&
                 !it.isNetworkConnectionRequired && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
                 .sortedWith(compareBy({ it.locale != Locale.getDefault() },
                     { it.locale.country != Locale.getDefault().country }, { it.name }))

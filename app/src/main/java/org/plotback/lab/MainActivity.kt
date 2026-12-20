@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,14 +56,33 @@ class MainActivity : ComponentActivity() {
             model.appearance = Appearance.entries.firstOrNull { it.name == prefs.getString("theme", "") }
                 ?: Appearance.SYSTEM
         }
+        if (savedInstanceState == null || lastNonConfigurationInstance == null) {
+            model.language = AppLanguage.saved(this) ?: AppLanguage.ENGLISH
+            model.textScale = TextScale.entries.firstOrNull { it.name == prefs.getString("textScale", "") } ?: TextScale.STANDARD
+            if (!prefs.getBoolean("onboarded", false) && model.intro == -1) model.intro = 0
+        }
+        model.language = AppLanguage.saved(this) ?: model.language
+        model.onIntroDone = { prefs.edit { putBoolean("onboarded", true) } }
         model.bootMarker = {
             android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
         }
-        model.exam.bank = org.plotback.lab.curriculum.CurriculumReader.fromAssets(this)
+        model.exam.useBank(org.plotback.lab.curriculum.CurriculumReader.fromAssets(this, (AppLanguage.saved(this) ?: AppLanguage.ENGLISH).tag))
         model.exam.recognizer = org.plotback.lab.examcorner.OnDeviceRecognizer(this)
         model.attachStore(NotebookStore(this))
         model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        val saved = AppLanguage.saved(newBase)
+        super.attachBaseContext(if (saved == null) newBase else newBase.withLanguage(saved))
+    }
+
+    /** Applies and remembers the language, then rebuilds the screen. Saved work and the open step are kept by the model. */
+    internal fun switchLanguage(language: AppLanguage) {
+        getSharedPreferences(AppLanguage.PREFS, MODE_PRIVATE).edit { putString(AppLanguage.KEY, language.tag) }
+        feedback.stop()
+        recreate()
     }
 
     override fun onPause() {
@@ -121,7 +142,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
         if (audio is Feedback) audio.pitch = model.voicePitch.multiplier
     }
     LaunchedEffect(model.slowSpeech, model.touchCues, model.highContrast, model.reduceMotion,
-        model.announceCycles, model.appearance, model.slowTones, model.quiet, model.voicePitch, model.autoPlayRain) {
+        model.announceCycles, model.appearance, model.slowTones, model.quiet, model.voicePitch, model.autoPlayRain, model.textScale) {
         context.getSharedPreferences("accessibility", Context.MODE_PRIVATE).edit {
             putBoolean("contrast", model.highContrast)
             putBoolean("motion", model.reduceMotion)
@@ -132,6 +153,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
             putBoolean("quiet", model.quiet)
             putBoolean("autoPlayRain", model.autoPlayRain)
             putString("voicePitch", model.voicePitch.name)
+            putString("textScale", model.textScale.name)
             putString("theme", model.appearance.name)
         }
     }
@@ -164,8 +186,10 @@ fun Lab(model: LabModel, audio: LabAudio) {
         }
     }
 
+    val density = LocalDensity.current
+    val scaled = remember(density, model.textScale) { Density(density.density, density.fontScale * model.textScale.factor) }
     MaterialTheme(colorScheme = colors) {
-        CompositionLocalProvider(LocalReturnFocus provides model.focus,
+        CompositionLocalProvider(LocalDensity provides scaled, LocalReturnFocus provides model.focus,
             LocalTextSelectionColors provides TextSelectionColors(colors.primary, colors.primary.copy(alpha = .22f))) {
             Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
                 BoxWithConstraints(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
@@ -197,7 +221,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 if (compact) header()
                                 if (clearedSession) Notice("Session data cleared. Accessibility settings kept.")
-                                if (model.settings) Settings(model, audio, ::back) {
+                                if (model.intro >= 0 && !model.settings) Onboarding(model, audio)
+                                else if (model.settings) Settings(model, audio, ::back) {
                                     audio.stop()
                                     model.clearSessionData()
                                     clearedSession = true
@@ -227,7 +252,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
-                                if (!model.settings && org.plotback.lab.tutor.helpAllowed(model, page)) {
+                                if (!model.settings && model.intro < 0 && org.plotback.lab.tutor.helpAllowed(model, page)) {
                                     LabHelp(page, audio, model.quiet, facts = org.plotback.lab.tutor.tutorFacts(model, page))
                                 }
                                 if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
@@ -323,6 +348,44 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     var checking by remember { mutableStateOf(false) }
     var testPoint by remember { mutableIntStateOf(0) }
     Display("Accessibility")
+    val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
+    Panel {
+        Label(stringResource(R.string.set_language), MaterialTheme.colorScheme.primary)
+        Column(Modifier.selectableGroup()) {
+            AppLanguage.entries.forEach { l -> Option(l.nativeName, model.language == l) { activity?.switchLanguage(l) } }
+        }
+        Body(stringResource(R.string.set_language_note))
+        Label(stringResource(R.string.set_text_size), MaterialTheme.colorScheme.primary)
+        Column(Modifier.selectableGroup()) {
+            Option(stringResource(R.string.text_standard), model.textScale == TextScale.STANDARD) { model.textScale = TextScale.STANDARD }
+            Option(stringResource(R.string.text_large), model.textScale == TextScale.LARGE) { model.textScale = TextScale.LARGE }
+            Option(stringResource(R.string.text_xlarge), model.textScale == TextScale.EXTRA) { model.textScale = TextScale.EXTRA }
+        }
+    }
+    Panel {
+        Label(stringResource(R.string.set_profiles), MaterialTheme.colorScheme.primary)
+        Body(stringResource(R.string.set_profiles_note))
+        val names = mapOf(Profile.STANDARD to R.string.profile_standard, Profile.READER to R.string.profile_reader,
+            Profile.LOW_VISION to R.string.profile_low_vision, Profile.CONTRAST to R.string.profile_contrast,
+            Profile.QUIET to R.string.profile_quiet)
+        names.forEach { (profile, label) ->
+            Action(stringResource(label), false) {
+                audio.stop()
+                model.undoSettings = model.snapshotSettings()
+                model.profileNote = profile
+                model.applyProfile(profile)
+            }
+        }
+        model.profileNote?.let { p ->
+            Notice(stringResource(R.string.profile_applied, stringResource(names.getValue(p))))
+            Action(stringResource(R.string.profile_undo), false) {
+                model.undoSettings?.let { model.restoreSettings(it) }
+                model.undoSettings = null; model.profileNote = null
+            }
+        }
+        Action(stringResource(R.string.set_restore), false) { model.restoreSettings(DEFAULT_SETTINGS); model.profileNote = null; model.undoSettings = null }
+        Action(stringResource(R.string.set_intro_again), false) { model.settings = false; model.intro = 0 }
+    }
     Panel {
         Label("Appearance", MaterialTheme.colorScheme.primary)
         Column(Modifier.selectableGroup()) {
@@ -348,7 +411,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
         }
         Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
         Body("Automatic counts pause during touch exploration.")
-        Body(audio.voice.label)
+        Body(voiceStatusText(audio.voice, model.language))
         Action("Test voice", false, !model.quiet && audio.voice == VoiceState.AVAILABLE) {
             audio.read("This is your reading speed. The reading is forty five millimetres.")
         }

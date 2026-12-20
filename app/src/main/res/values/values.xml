@@ -1,7 +1,7 @@
 <resources>
     <color name="page">#FBFAF6</color>
     <color name="trace">#006954</color>
-    <string name="app_name">PlotBack Lab</string>
+    <string name="app_name" translatable="false">PlotBack Lab</string>
     <style name="Theme.PlotBack" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/page</item>
         <item name="android:fontFamily">sans</item>

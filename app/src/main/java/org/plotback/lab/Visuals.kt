@@ -25,27 +25,29 @@ enum class Appearance(val label: String) { SYSTEM("System"), PAPER("Paper"), NIG
 
 fun palette(contrast: Boolean, night: Boolean): ColorScheme {
     fun tone(light: Long, dark: Long) = Color(if (night) dark else light)
-    val ink = if (contrast) tone(0xFF000000, 0xFFFFFFFF) else tone(0xFF12203E, 0xFFF3F7FF)
-    val paper = if (contrast) tone(0xFFFFFFFF, 0xFF000000) else tone(0xFFF5F8FC, 0xFF091325)
-    val surface = if (contrast) paper else tone(0xFFFFFFFF, 0xFF13223A)
-    val blue = if (contrast) tone(0xFF103BAF, 0xFFBBD5FF) else tone(0xFF2059DF, 0xFF98BFFF)
-    val teal = if (contrast) tone(0xFF004F48, 0xFF95F8E4) else tone(0xFF066F65, 0xFF68E0CA)
+    // Dark: instrument-panel navy with a teal primary and a periwinkle secondary. Light: paper with deep teal and blue.
+    val ink = if (contrast) tone(0xFF000000, 0xFFFFFFFF) else tone(0xFF101D2C, 0xFFF5F8FC)
+    val paper = if (contrast) tone(0xFFFFFFFF, 0xFF000000) else tone(0xFFF5F8FC, 0xFF080F18)
+    val surface = if (contrast) paper else tone(0xFFFFFFFF, 0xFF111D2B)
+    val teal = if (contrast) tone(0xFF004F48, 0xFF95F8E4) else tone(0xFF006B60, 0xFF59E1CE)
+    val blue = if (contrast) tone(0xFF103BAF, 0xFFBBD5FF) else tone(0xFF244F9D, 0xFF9DBBFF)
     val violet = if (contrast) tone(0xFF481A98, 0xFFE0CEFF) else tone(0xFF6536B9, 0xFFCCB2FF)
-    val quiet = tone(0xFFEAF2FF, 0xFF192F52)
-    val muted = if (contrast) ink else tone(0xFF475569, 0xFFBFCDE3)
-    val axis = if (contrast) ink else tone(0xFF738299, 0xFF91A6C7)
-    val edge = if (contrast) tone(0xFF364764, 0xFFD8E6FF) else tone(0xFFDBE5F2, 0xFF304766)
+    val quiet = tone(0xFFEAF2FF, 0xFF19293A)
+    val muted = if (contrast) ink else tone(0xFF394C60, 0xFFC2CEDC)
+    val axis = if (contrast) ink else tone(0xFF6B7C90, 0xFF8EA3BD)
+    val edge = if (contrast) tone(0xFF364764, 0xFFD8E6FF) else tone(0xFFDBE5F2, 0xFF2B4058)
     val inverse = if (night) Color.Black else Color.White
     return (if (night) darkColorScheme() else lightColorScheme()).copy(
         background = paper, onBackground = ink, surface = surface, onSurface = ink,
         surfaceVariant = quiet, onSurfaceVariant = muted, surfaceContainerHigh = surface,
         surfaceContainer = surface, surfaceContainerHighest = quiet, surfaceTint = Color.Transparent,
-        primary = blue, onPrimary = inverse, primaryContainer = quiet, onPrimaryContainer = ink,
-        secondary = teal, onSecondary = inverse, secondaryContainer = tone(0xFFDCF7F1, 0xFF103C3E),
+        primary = teal, onPrimary = inverse, primaryContainer = tone(0xFFDDF4EF, 0xFF0F3A3A), onPrimaryContainer = ink,
+        secondary = blue, onSecondary = inverse, secondaryContainer = tone(0xFFE3EBFB, 0xFF1B3157),
+        onSecondaryContainer = ink,
         tertiary = violet, onTertiary = inverse, tertiaryContainer = tone(0xFFF1EBFF, 0xFF30264E),
         outline = axis, outlineVariant = edge,
-        error = if (contrast) tone(0xFF8C1722, 0xFFFFC5BC) else tone(0xFFA72130, 0xFFFFABA9),
-        errorContainer = tone(0xFFFFEDEE, 0xFF431D2A)
+        error = if (contrast) tone(0xFF8C1722, 0xFFFFC5BC) else tone(0xFFA72130, 0xFFFF9B9B),
+        errorContainer = tone(0xFFFFEDEE, 0xFF3A1C26)
     )
 }
 

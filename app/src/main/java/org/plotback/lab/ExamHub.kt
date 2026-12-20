@@ -63,6 +63,14 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
         return result
     }
 
+    /** Swaps the question text when the language changes. Answers are keyed by question id, so they carry over. */
+    fun useBank(next: Bank) {
+        val a = attempt
+        val json = if (a != null && a.stage != Stage.SUBMITTED) { interrupt(); attempt?.snapshot().orEmpty() } else ""
+        bank = next
+        if (json.isNotEmpty()) ExamAttempt.restore(json, next, clock, boot)?.let { attempt = it; bump() }
+    }
+
     fun begin(): Boolean {
         viewing = null
         val a = ExamAttempt.newAttempt(bank, ExamConfig(timed, minutes, if (timed) extra else 0), questionIds, clock, boot) ?: return false
