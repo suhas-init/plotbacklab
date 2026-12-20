@@ -25,3 +25,5 @@ A test on a model or synthetic sample covers the named computation only. Phone b
 | Separate generative runtime and accelerator evidence | Missing | No additional local weights or verified GPU or NPU execution. |
 | Sensor, audio, peer and notebook regression | Implemented but device verification pending | Host pages preserved. Session and synthetic evidence only for physical inputs. |
 | Physical validation | Blocked with evidence | No USB handset or paired classroom devices in the build machine. See PHYSICAL_DEVICE_CHECKLIST.md. |
+| Android automated release checks | Complete and tested | 399 passed in 63 suites, no skips, lint 0 errors and 52 warnings, assembleDebug passed. |
+| Curriculum validation and circuit oracle | Complete and tested | Both language validators, 37 Python tests and 6,959 comparisons across 1,000 circuits. |

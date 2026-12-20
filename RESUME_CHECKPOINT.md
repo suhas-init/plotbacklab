@@ -1,0 +1,11 @@
+# Resume from the Round 2 candidate
+
+Use the Git branch sprint/round2-rc. The app and tests are at 4533e80d6df2ed7c409f8109a7b891e7c6753f12. Later checkpoint commits record verification only. The branch contains all four pinned inputs. Do not reapply GLM. The last combined merge before integration-specific adapters is 265e003. No change to main, contributor branches or contest submission.
+
+1. Check the repository status and upstream SHA. Read ROUND2_INTEGRATION.md, FINAL_FEATURE_MATRIX.md and VOICE_COVERAGE.md first. Historical assignments in handoffs do not override this checkpoint.
+2. Use the delivered APK hashes and signer records to identify the candidate. Preserve local notebooks and signing continuity. Use the physical checklist on a spare Redmi and a second phone. Prioritize on-device speech, exam lock, live readings, private persistence and optical switch safety.
+3. Record failures with exact device and reproduction evidence before further changes. REMAINING_ENGINEERING_TASKS.md maps code locations to open work. No new feature development is required to resume validation. Never infer physical success from fixture or desktop speech results.
+
+The local cloud checkout is /workspace/rc. Standalone evidence and the three variant files are under /workspace/delivery. A separate preservation copy under checkpoint-64a5d69 holds the earlier APKs, tests and screenshots from before the wording update. Rebuild from Git if the workspace is unavailable. No process or running server is required.
+
+Final gate passed on the synchronized source. The unfiltered Gradle run executed 399 tests across 63 suites with zero failed, errored or skipped. Lint reported 0 errors and 52 warnings. Debug packaging passed. The evidence archive includes the final XML, lint reports, 53 native renderings, model checks and APK inspection records. No new feature work is in progress.
