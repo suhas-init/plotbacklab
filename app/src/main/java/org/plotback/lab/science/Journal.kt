@@ -34,8 +34,19 @@ internal data class Journal(
         Source.SAVED -> bi("Saved observations","सहेजे अवलोकन")
         Source.MANUAL -> bi("Student measurements","विद्यार्थी के माप")
     }
-    val puzzle get() = puzzles()[this["case"].toIntOrNull() ?: 0]
-    val a get() = sample(this["a"], model)
+    val puzzle get() = puzzles(id.hashCode())[this["case"].toIntOrNull() ?: when (model) {
+        Model.PERIOD, Model.SQUARED -> 4
+        Model.TIME, Model.FREQUENCY -> 2
+        Model.SPEED, Model.RAMP -> 5
+        Model.PROPORTION -> 1
+        Model.LIGHT -> 0
+    }]
+    // Only the count-case reveal invalidates A3. Keep the original in the report and
+    // the gap in the graph, regardless of whether the learner agreed with the clue.
+    val lostCount get() = practice && this["case"] == "2" && stage >= Step.REPEAT
+    val a get() = sample(this["a"], model)?.mapIndexed { i, entry ->
+        if (lostCount && i == 2) entry.copy(quality = "count") else entry
+    }
     val b get() = sample(this["b"], model)
     val step get() = this["step"].reading()
     val theory get() = this["to"].reading()?.let { model.theory(it, this["k"].reading()) }
@@ -52,12 +63,16 @@ internal data class Journal(
         val first = Uncertainty.analyze(a.orEmpty(), step)
         val next = Uncertainty.analyze(b.orEmpty(), step)
         return buildList {
+            if (lostCount) add(bi("Run A3 is preserved but excluded from calculations. Its swing count is unknown.",
+                "ए का तीसरा माप सुरक्षित है। गिनती अज्ञात होने से उसे गणना में नहीं लिया।"))
             add("A. " + Uncertainty.explain(first, model.unit))
             add("B. " + Uncertainty.explain(next, model.unit))
             if (!fair) add(bi("Controls missing or changed. Repeat before drawing conclusions.", "नियंत्रण अधूरे या बदले। निष्कर्ष से पहले दोहराएँ।"))
             if (first.mean != null && next.mean != null) {
                 add(bi("Comparing means. Association alone cannot show cause.", "औसतों की तुलना। केवल संबंध से कारण सिद्ध नहीं होता।"))
                 add(Uncertainty.compare(next.mean, first.mean, model.unit))
+            }
+            if (next.mean != null) {
                 theory?.let {
                     add(bi("B versus theory.", "सिद्धांत से बी की तुलना।"))
                     add(Uncertainty.compare(next.mean, it, model.unit))
@@ -69,6 +84,12 @@ internal data class Journal(
             }
         }.joinToString(" ")
     }
+    fun appendRepeat(text: String): Journal? {
+        if (stage != Step.COMPARE || practice || text.contains(',') || sample(text,model) == null) return null
+        val next = edit("b", this["b"] + "," + text.trim())
+        return next.takeIf { it.b != null }
+    }
+
     fun encode(): String {
         val writer = StringWriter()
         Properties().apply {
@@ -128,12 +149,15 @@ internal fun Journal.sections(): List<Section> = buildList {
     item("Prediction", "पूर्वानुमान", "${get("from")} → ${get("to")} ${model.input}. ${get("prediction")} ${model.unit}")
     item("Original A", "मूल ए", "$sourceLabel · ${get("a")} ${model.unit}")
     item("Original notebook copy", "मूल कॉपी", get("copy"))
+    item("Value to inspect", "जाँचने का मान", get("inspect"))
     item("Practice evidence", "अभ्यास प्रमाण", puzzle.claim)
     item("First decision", "पहला निर्णय", decision("initial")?.word().orEmpty())
     item("New evidence", "नया प्रमाण", puzzle.extra)
     item("Revised decision", "नया निर्णय", decision("revised")?.word().orEmpty() + " · " + get("why"))
+    item("Revised practice copy","सुधारी अभ्यास प्रति",get("revision"))
     item("Correction and reason", "सुधार और कारण", get("correction"))
     item("What if", "क्या होगा", theoryText)
+    item("Required evidence", "आवश्यक प्रमाण", get("required"))
     item("Fair test", "निष्पक्ष परीक्षण", get("risk") + " " + if (fair) bi("Controls held","नियंत्रण समान") else bi("Check controls","नियंत्रण जाँचें"))
     item("Repeat B", "दोहराव बी", (if (practice) sourceLabel else bi("Student measurements","विद्यार्थी के माप")) + " · " + get("b") + " " + model.unit)
     item("Comparison", "तुलना", summary())

@@ -3,6 +3,8 @@ package org.plotback.lab.science
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -22,12 +24,31 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
+/** Host installs a lifecycle-bound registrar for hands-free commands. No automatic export. */
+internal fun interface ScienceCommands {
+    fun register(id: String, action: () -> Unit): () -> Unit
+}
+
+internal val LocalScienceCommands = staticCompositionLocalOf<ScienceCommands?> { null }
+
+@Composable
+private fun Command(id: String, enabled: Boolean = true, action: () -> Unit) {
+    val registrar = LocalScienceCommands.current ?: return
+    val latest by rememberUpdatedState(action)
+    DisposableEffect(registrar, id, enabled) {
+        val unregister = if (enabled) registrar.register(id) { latest() } else null
+        onDispose { unregister?.invoke() }
+    }
+}
+
 private fun title() = bi("Science challenge", "विज्ञान चुनौती")
 
 @Composable
 internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
     var open by rememberSaveable { mutableStateOf(false) }
-    Action(title(), false, focusKey = "science.open") { audio.stop(); open = true }
+    fun launch() { audio.stop(); open = true }
+    Command("science.open", !open, ::launch)
+    Action(title(), false, focusKey = "science.open", onClick = ::launch)
     if (!open) return
     val context = LocalContext.current
     val directory = remember { File(context.filesDir, "science-v1") }
@@ -35,6 +56,9 @@ internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
     var record by rememberSaveable { mutableStateOf<String?>(null) }
     var current by remember(record) { mutableStateOf(record?.let { store.read(it)?.let(Journal::decode) }) }
     var failed by remember { mutableStateOf(false) }
+    var abandon by remember { mutableStateOf(false) }
+    if (abandon) ConfirmDialog(bi("Discard unsaved changes?", "बिना सहेजे बदलाव छोड़ें?"),
+        bi("Discard","छोड़ें"), { abandon = false }) { audio.stop(); open = false }
     fun change(next: Journal) {
         current = next
         failed = !store.write(next.id, next.encode())
@@ -56,6 +80,9 @@ internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     LinkAction(if (failed) bi("Retry saving", "फिर सहेजें") else if (j == null) bi("Close challenge","चुनौती बंद करें")
                         else bi("Back to investigations","जाँच सूची में लौटें")) { back() }
+                    if (failed) LinkAction(bi("Leave without unsaved changes","बिना सहेजे बदलाव छोड़ें")) {
+                        abandon = true
+                    }
                     if (failed) Notice(bi("Storage unavailable. Changes are not saved.", "संग्रह उपलब्ध नहीं। बदलाव नहीं सहेजे गए।"), true)
                     when {
                         record != null && j == null -> Notice(bi("Cannot open this record.", "रिकॉर्ड नहीं खुला।"),true)
@@ -81,6 +108,7 @@ internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
 @Composable
 private fun Shelf(model: LabModel, directory: File, store: DraftStore, choose: (Journal) -> Unit) {
     Display(title())
+    Command("science.practice") { choose(Journal.example(2)) }
     Body(bi("Predict, question a reading and defend your result. Progress saves privately on this device.",
         "अनुमान लगाएँ, माप जाँचें और निष्कर्ष समझाएँ। काम इसी उपकरण पर निजी रूप से सहेजते हैं।"))
     Action(bi("Practice · pendulum mystery", "अभ्यास · लोलक की पहेली"), focusKey = "science.practice") { choose(Journal.example(2)) }
@@ -112,7 +140,8 @@ private fun Shelf(model: LabModel, directory: File, store: DraftStore, choose: (
         Action(puzzle.claim, false) { choose(Journal.example(index)) }
     }
     Label(bi("My investigations and teacher replay", "मेरी जाँच और शिक्षक समीक्षा"))
-    val files = remember { directory.listFiles().orEmpty().filter { it.extension == "json" }.sortedByDescending { it.lastModified() } }
+    var refresh by remember { mutableIntStateOf(0) }
+    val files = remember(refresh) { directory.listFiles().orEmpty().filter { it.extension == "json" }.sortedByDescending { it.lastModified() } }
     if (files.isEmpty()) Body(bi("Your saved steps will appear here.", "सहेजे चरण यहाँ मिलेंगे।"))
     files.forEach { file ->
         val item = remember(file) { store.read(file.nameWithoutExtension)?.let(Journal::decode) }
@@ -120,12 +149,14 @@ private fun Shelf(model: LabModel, directory: File, store: DraftStore, choose: (
             val date = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(file.lastModified()))
             Action("${item.stage.heading()} · ${item.model.nameText} · ${item.sourceLabel} · $date", false) { choose(item) }
             var deleting by remember { mutableStateOf(false) }
-            var removed by remember { mutableStateOf(false) }
-            if (!removed) LinkAction(bi("Delete investigation $date","जाँच हटाएँ $date")) { deleting = true }
+            var deleteFailed by remember(file) { mutableStateOf(false) }
+            if (deleteFailed) Notice(bi("Could not delete","हटाया नहीं जा सका"),true)
+            LinkAction(bi("Delete investigation $date","जाँच हटाएँ $date")) { deleting = true }
             if (deleting) ConfirmDialog(bi("Delete this record permanently?", "यह रिकॉर्ड हमेशा के लिए हटाएँ?"),
                 bi("Delete","हटाएँ"), { deleting = false }) {
                 store.delete(item.id)
-                removed = store.read(item.id) == null
+                deleteFailed = file.exists()
+                refresh++
                 deleting = false
             }
         }
@@ -153,10 +184,12 @@ private fun Workout(j: Journal, model: LabModel, audio: LabAudio, change: (Journ
             Modifier.fillMaxWidth(), label = { Text(prompt) }, maxLines = 6)
     }
     @Composable fun advance(label: String, enabled: Boolean = true) {
-        Action(label, enabled = enabled, focusKey = "science.next") {
+        fun next() {
             audio.stop()
             change(j.copy(stage = Step.entries[j.stage.ordinal+1]))
         }
+        Command("science.next",enabled,::next)
+        Action(label,enabled = enabled,focusKey = "science.next",onClick = ::next)
     }
     @Composable fun decide(key: String) {
         Decision.entries.forEach { d -> Option(d.word(), j.decision(key) == d) { change(j.edit(key,d.name)) } }
@@ -219,8 +252,14 @@ private fun Workout(j: Journal, model: LabModel, audio: LabAudio, change: (Journ
         Step.REPEAT -> {
             Notice((if (j.supported) bi("Decisions fit the evidence. ", "निर्णय प्रमाण से मेल खाते हैं। ") else bi("Review the decisions. ", "निर्णय फिर जाँचें। ")) + j.puzzle.reason)
             Body(j.theoryText)
+            if (j.lostCount) Body(bi("A3 stays on record as a gap in the graph. Its swing count is unknown.",
+                "ए का तीसरा माप सुरक्षित है। गिनती अज्ञात है, इसलिए ग्राफ़ में स्थान खाली है।"))
             Body("A · ${j["from"]} → B · ${j["to"]} ${m.input}")
-            if (j.practice) Body(j["controls"])
+            if (j.practice) {
+                Body(j["controls"])
+                Body(bi("Check repeated timings at the new length. A changed release angle could bias the comparison.",
+                    "नई लंबाई पर समय दोहराएँ। कोण बदलने से तुलना प्रभावित हो सकती है।"))
+            }
             else {
                 field("controls",bi("Apparatus and constants", "साधन और स्थिर कारक"))
                 field("risk",bi("What could make this unfair?", "तुलना कब अनुचित होगी?"))
@@ -239,6 +278,15 @@ private fun Workout(j: Journal, model: LabModel, audio: LabAudio, change: (Journ
             Body(j.theoryText)
             Listen(Comparison(j.a.orEmpty(),j.b.orEmpty()),m.unit,audio,model)
             Body(j.summary())
+            if (!j.practice) {
+                var extra by rememberSaveable { mutableStateOf("") }
+                OutlinedTextField(extra, { extra = it.take(24) }, Modifier.fillMaxWidth(),
+                    label = { Text(bi("Another B under identical controls", "समान नियंत्रण में एक और बी") + " · " + m.unit) })
+                val next = j.appendRepeat(extra)
+                Action(bi("Append repeat", "दोहराव जोड़ें"),false,next != null) {
+                    next?.let { change(it); extra = "" }
+                }
+            }
             Action(bi("Read comparison","तुलना सुनें"),false) { audio.read(j.summary()) }
             field("correction",bi("Notebook correction and reason, if any", "कॉपी में सुधार और कारण, यदि हो"))
             advance(bi("Explain my findings","अपने निष्कर्ष समझाएँ"))
@@ -265,6 +313,16 @@ private fun Workout(j: Journal, model: LabModel, audio: LabAudio, change: (Journ
 }
 
 @Composable
+private fun Toggle(label: String, on: Boolean, click: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(on, role = Role.Checkbox) { click() },
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Checkbox(on,null)
+        Spacer(Modifier.width(12.dp))
+        Text(label)
+    }
+}
+
+@Composable
 private fun Rehearsal(model: LabModel, audio: LabAudio) {
     val touch = LocalHapticFeedback.current
     val prefs = LocalContext.current.getSharedPreferences("science-access", 0)
@@ -281,7 +339,7 @@ private fun Rehearsal(model: LabModel, audio: LabAudio) {
     listOf("points" to bi("Point order","बिंदु क्रम"),"pitch" to bi("Pitch","सुर"),"speech" to bi("Spoken values","बोले मान"),
         "touch" to bi("Touch","कंपन")).forEach { (key,label) ->
         var clear by remember { mutableStateOf(prefs.getBoolean(key,false)) }
-        Option(label, clear) {
+        Toggle(label, clear) {
             clear = !clear
             prefs.edit().putBoolean(key,clear).apply()
             if (key == "touch") model.touchCues = clear
@@ -292,7 +350,7 @@ private fun Rehearsal(model: LabModel, audio: LabAudio) {
         "pitch" to bi("Tones only","केवल सुर")).forEach { (key,label) ->
         Option(label, mode == key) { mode = key; prefs.edit().putString("mode",key).apply() }
     }
-    Option(bi("Slow tones","धीमे सुर"), model.slowTones) { model.slowTones = !model.slowTones }
+    Toggle(bi("Slow tones","धीमे सुर"), model.slowTones) { model.slowTones = !model.slowTones }
 }
 
 @Composable
@@ -330,6 +388,11 @@ private fun Listen(c: Comparison, unit: String, audio: LabAudio, model: LabModel
                 else -> audio.readThen(text) { if (tones.isNotEmpty()) audio.playTones(tones) }
             }
         }
+        c.nextGap(i,single)?.let { gap ->
+            Action(bi("Jump to gap at point ${gap+1}", "बिंदु ${gap+1} पर खाली स्थान जाँचें"),false) { move(gap) }
+        }
+        Command("science.point.previous", i > 0) { move(i-1) }
+        Command("science.point.next", i < c.points.lastIndex) { move(i+1) }
         Action(bi("Previous point","पिछला बिंदु"),false,i > 0) { move(i-1) }
         Action(bi("Next point","अगला बिंदु"),false,i < c.points.lastIndex) { move(i+1) }
         val complete = (i..c.points.lastIndex).takeWhile { c.points[it].a != null && (single || c.points[it].b != null) }
@@ -339,7 +402,7 @@ private fun Listen(c: Comparison, unit: String, audio: LabAudio, model: LabModel
         Action(bi("Pause at this pair","इस जोड़ी पर रोकें"),false) {
             move((i + (audio.cursor ?: 0) / (if (single) 1 else 2)).coerceAtMost(c.points.lastIndex))
         }
-        Option(bi("Slow tones","धीमे सुर"),model.slowTones) { model.slowTones = !model.slowTones }
+        Toggle(bi("Slow tones","धीमे सुर"),model.slowTones) { model.slowTones = !model.slowTones }
     }
 }
 
@@ -363,18 +426,20 @@ private fun Replay(j: Journal, audio: LabAudio) {
     Panel {
         Label("${position+1} / ${sections.size} · ${section.title}")
         Text(section.content,Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        Command("science.section.read") { audio.read(section.toString()) }
+        Command("science.section.next",position < sections.lastIndex) { audio.stop(); position++ }
         Action(bi("Read section","भाग सुनें")) { audio.read(section.toString()) }
         Action(bi("Previous section","पिछला भाग"),false,position > 0) { audio.stop(); position-- }
         Action(bi("Next section","अगला भाग"),false,position < sections.lastIndex) { audio.stop(); position++ }
-        Option(bi("Include in export","निर्यात में जोड़ें"), position in selected) {
+        Toggle(bi("Include in export","निर्यात में जोड़ें"), position in selected) {
             selected = if (position in selected) selected - position else selected + position
         }
     }
     Action(bi("Read entire investigation","पूरी जाँच सुनें"),false) { audio.read(sections.joinToString(". ")) }
-    Body(bi("Remove personal details by excluding those sections.", "निजी जानकारी वाले भाग न चुनें।"))
+    Body(bi("The export includes the investigation type and source. Remove personal details by excluding those sections.", "निर्यात में जाँच का प्रकार और स्रोत भी होंगे। निजी जानकारी वाले भाग न चुनें।"))
     if (selected.isNotEmpty()) Body(selected.sorted().joinToString { sections[it].title })
     Action(bi("Export selected","चुने भाग निर्यात करें") + " (${selected.size})",false,selected.isNotEmpty()) {
-        pending = sections.export(selected)
+        pending = j.sourceLabel + "\n" + j.model.nameText + "\n\n" + sections.export(selected)
         runCatching { launcher.launch("PlotBack-science.txt") }.onFailure { notice = bi("No file picker","फ़ाइल चयन उपलब्ध नहीं") }
     }
     Notice(notice)

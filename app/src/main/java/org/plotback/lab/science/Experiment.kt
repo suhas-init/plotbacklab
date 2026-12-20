@@ -97,6 +97,10 @@ internal class Comparison(first: List<Uncertainty.Entry>, second: List<Uncertain
     val points = List(max(first.size, second.size)) { PairPoint(first.at(it), second.at(it)) }
     val unequal = first.size != second.size
     private val values = points.flatMap { listOfNotNull(it.a, it.b) }
+    fun nextGap(after: Int, single: Boolean): Int? =
+        (points.indices.drop(after + 1) + points.indices.take(after)).firstOrNull {
+            points[it].a == null || (!single && points[it].b == null)
+        }
     val scale = Scale.covering(values, values.maxOrNull()?.takeIf { it > 0 } ?: 1.0)
     fun tones(index: Int) = listOfNotNull(points[index].a, points[index].b).map(scale::hz)
 }
@@ -109,7 +113,10 @@ internal data class Puzzle(
     fun supported(first: Decision, last: Decision) = first == initial && last in revised
 }
 
-internal fun puzzles(): List<Puzzle> {
+internal fun puzzles(variant: Int = 0): List<Puzzle> {
+    val swings = 6 + Math.floorMod(variant, 5)
+    val start = 80 + 4 * Math.floorMod(variant, 5)
+    val end = start * 3 / 4
     val keep = Decision.KEEP
     val fix = Decision.CORRECT
     val redo = Decision.REPEAT
@@ -122,14 +129,14 @@ internal fun puzzles(): List<Puzzle> {
             bi("The timestamp is valid. A friend says the graph looks smoother at 102.", "समय सही है। मित्र के अनुसार 102 पर ग्राफ़ बेहतर दिखता है।"),
             bi("Correct the copy to 120. Graph shape cannot replace a source.", "कॉपी में 120 करें। ग्राफ़ स्रोत की जगह नहीं लेता।"), fix, setOf(fix),
             bi("Fresh source 46 grams. Copy 64 grams.", "नया स्रोत 46 ग्राम। कॉपी 64 ग्राम।"), fix),
-        Puzzle(bi("Ten swings in 15 seconds. Period recorded as 1.5 seconds.", "15 सेकंड में दस दोलन। काल 1.5 सेकंड लिखा।"),
-            bi("The counter stopped. The actual count is missing.", "गिनती रुक गई। वास्तविक संख्या गायब है।"),
+        Puzzle(bi("Run 3 logs 10 swings in 19.1 seconds. Is the recorded period of 1.91 seconds sound?", "तीसरे माप में 19.1 सेकंड में 10 दोलन। क्या दर्ज काल 1.91 सेकंड सही है?"),
+            bi("The counter stopped. The actual count is missing. A friend suggests rounding down to match the graph.", "गिनती रुक गई। वास्तविक संख्या गायब है। मित्र कहता है कि ग्राफ़ से मिलाने के लिए मान घटाएँ।"),
             bi("Without the count we cannot divide elapsed time reliably.", "गिनती बिना समय को सही बाँट नहीं सकते।"), keep, setOf(redo),
-            bi("Six verified swings in 12 seconds. Period 2 seconds.", "12 सेकंड में छह पुष्ट दोलन। काल 2 सेकंड।"), keep),
+            bi("$swings verified swings in ${swings*2} seconds. Period 2 seconds.", "${swings*2} सेकंड में $swings पुष्ट दोलन। काल 2 सेकंड।"), keep),
         Puzzle(bi("Light falls from 100 to 80 lux. Report says 20 percent.", "प्रकाश 100 से 80 लक्स। रिपोर्ट में 20 प्रतिशत।"),
             bi("Compare another drop of 20, from 200 to 180. A friend also writes 20 percent.", "दूसरी गिरावट भी 20, पर 200 से 180। मित्र ने फिर 20 प्रतिशत लिखा।"),
             bi("Divide by the starting value. The second drop is 10 percent.", "शुरुआती मान से भाग दें। दूसरी गिरावट 10 प्रतिशत है।"), keep, setOf(fix),
-            bi("From 80 to 60 lux, a drop of 25 percent.", "80 से 60 लक्स, गिरावट 25 प्रतिशत।"), keep),
+            bi("From $start to $end lux, a drop of 25 percent.", "$start से $end लक्स, गिरावट 25 प्रतिशत।"), keep),
         Puzzle(bi("A longer pendulum took longer. One trial proves length alone caused it.", "लंबे लोलक ने अधिक समय लिया। एक माप से केवल लंबाई का असर सिद्ध हुआ।"),
             bi("The release angle also changed. The graph still rises.", "छोड़ने का कोण भी बदला। ग्राफ़ फिर भी बढ़ता है।"),
             bi("Limit the claim to the observation or repeat with a fixed angle.", "केवल अवलोकन लिखें या कोण स्थिर रखकर दोहराएँ।"), redo, setOf(redo, fix),

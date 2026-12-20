@@ -95,4 +95,32 @@ class RecoveryTest {
             messages.forEach { s -> assertTrue(s, s.any { it.code in 0x900..0x97f }) }
         } finally { Spoken.hindi = false }
     }
+
+    @Test fun appendAndNavigateWithoutReindexingGaps() {
+        val initial = Journal(stage = Step.COMPARE, fields = mapOf("a" to "1,?,3", "b" to "1,2"))
+        val next = initial.appendRepeat("4")!!
+        assertEquals("1,2",initial["b"])
+        assertEquals("1,2,4",next["b"])
+        assertNull(next.appendRepeat("-1"))
+        val graph = Comparison(next.a!!,next.b!!)
+        assertEquals(1,graph.nextGap(2,false))
+        assertNull(graph.nextGap(1,false))
+        assertEquals(1.0,graph.points[2].difference!!,0.0)
+        assertTrue(next.sections().any { "1,2,4" in it.content })
+    }
+
+    @Test fun equivalentTransferPreservesPrinciple() {
+        assertNotEquals(puzzles(1)[2].transfer,puzzles(2)[2].transfer)
+        assertEquals(puzzles(1)[2].answer,puzzles(2)[2].answer)
+    }
+
+    @Test fun revealedLostCountCreatesGapAndKeepsOriginal() {
+        val before = Journal.example(2)
+        val after = before.copy(stage = Step.REPEAT)
+        assertTrue(before.a!!.last().usable)
+        assertFalse(after.a!!.last().usable)
+        assertEquals(before["a"],after["a"])
+        assertEquals(2,Uncertainty.analyze(after.a!!).usableCount)
+        assertEquals(1.91,after.a!!.last().value!!,0.0)
+    }
 }
