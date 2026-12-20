@@ -10,7 +10,7 @@
 
 **[Download the offline challenge](docs/media/pendulum.html?raw=true)** · [Hear three readings · 3 s WAV](docs/media/trial-a.wav?raw=true) · [How the sound works](docs/media/)
 
-Open the saved HTML file in a browser. Choose English or हिन्दी. No login, connection or APK is needed after download. [Download instructions and source archive](https://github.com/suhas-init/plotbacklab/releases/tag/pendulum-v1.0)
+Open the saved HTML file in a browser. Choose English or हिन्दी. No login, connection or APK is needed after download. [Download instructions and source archive](https://github.com/suhas-init/plotbacklab/releases/latest)
 
 A student times a pendulum. The first two notes sound almost alike. The third jumps higher. A higher note means a longer time per swing.
 
@@ -91,4 +91,4 @@ Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install of
 
 The [0.9.0 verification record](docs/release/VERIFICATION.md) reports **403 Android tests across 63 suites**, one additional command journey and **37 curriculum tests**. Real-device speech, TalkBack, sensor accuracy and classroom outcomes need separate evaluation.
 
-Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk models and licences](https://alphacephei.com/vosk/models) · [Release guides](docs/release/) · [Project history](docs/history/)
+Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk models and licences](https://alphacephei.com/vosk/models) · [Release guides](docs/release/) · [Sources and development credits](docs/CREDITS.md)

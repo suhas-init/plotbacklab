@@ -2,7 +2,7 @@
 
 Open **Home → Virtual STEM** in the Android app. The studio includes offline simulations, diagrams, mathematics and teacher-authored lessons. The captured numbers are model outputs. All frames are synthetic Robolectric or Android canvas renders, with no pupil data.
 
-[Current verification](../release/VERIFICATION.md) · [Circuit walkthrough](../release/EVALUATOR_GUIDE.md) · [Design history](../history/VIRTUAL_STEM_RESEARCH.md)
+[Current verification](../release/VERIFICATION.md) · [Circuit walkthrough](../release/EVALUATOR_GUIDE.md) · [Sources and design decisions](SOURCES.md)
 
 ## Sample lessons
 

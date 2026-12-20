@@ -1,10 +1,6 @@
-# Accessible STEM on a shared Android phone
+# Virtual STEM · Sources and design decisions
 
-> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
-
-Research check on 20 December 2026 for the [iQOO Builders Cup India terms](https://iqoobuilderscup.reskilll.com/terms/). The terms list the online prototype build on 16–20 December. They require original work and attribution. The code, classroom examples and figures here are original. No external illustration, simulation code, textbook extract or new binary library ships with this feature.
-
-## Design decisions and tests
+[Virtual STEM guide](README.md) · [Verification](../release/VERIFICATION.md)
 
 | Evidence checked | Barrier and adaptation | Acceptance check |
 | --- | --- | --- |
@@ -23,6 +19,6 @@ Research check on 20 December 2026 for the [iQOO Builders Cup India terms](https
 
 ## Evidence limits
 
-The PhET published HTML was inspected for interface strings. The ACM and IEEE references were checked via Crossref metadata, not by reproducing their experiments. The direct Perkins Accessible Science page returned HTTP 403 and NCERT textbook and practical PDFs returned HTTP 503 here. The baseline [laboratory references](PlotBack_v1.2_MASTER.md#physics-and-numerical-sources) identify pendulum and helical spring work. Current NCERT edition mapping and Perkins-specific recommendations remain unverified. The local curriculum validators check the host bank separately. No claim of full curriculum coverage, novelty, national availability, classroom effectiveness or learner testing follows from these checks.
+The PhET published HTML was inspected for interface strings. The ACM and IEEE references were checked via Crossref metadata, not by reproducing their experiments. The direct Perkins Accessible Science page returned HTTP 403 and NCERT textbook and practical PDFs returned HTTP 503 here. The NCERT manuals cover [pendulum timing](https://ncert.nic.in/division/dek/pdf/Manual_Secondary_Stage_Physics_Laboratory_Kit-11%2612_EN.pdf#page=51) and [helical springs](https://www.ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm111.pdf#page=1). Current NCERT edition mapping and Perkins-specific recommendations remain unverified. The local curriculum validators check the host bank separately. No claim of full curriculum coverage, novelty, national availability, classroom effectiveness or learner testing follows from these checks.
 
 For a pilot, record success, help at each step, errors, time and recovery independently. Include a blind or low-vision learner and an educator with consent. Compare silent controls, requested speech and preferred optional cues. Separate a failed navigation attempt from a wrong science answer. Keep the lesson text anonymous. Hindi translations are machine-produced and need review by a Hindi-speaking science teacher and screen reader users.

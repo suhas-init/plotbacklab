@@ -63,7 +63,7 @@ In the cloud Android 11 emulator, the Android settings, storage and package serv
 
 ## GitHub checks
 
-- [Android workflow on e1be787](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) passed both curriculum validators, the Python curriculum suite, `:app:testDebugUnitTest`, `:app:lintDebug` and `:app:assembleDebug`. This run used the standard build. The Android sources and Gradle inputs match the [exercise release](https://github.com/suhas-init/plotbacklab/releases/tag/pendulum-v1.0).
+- [Android workflow on e1be787](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) passed both curriculum validators, the Python curriculum suite, `:app:testDebugUnitTest`, `:app:lintDebug` and `:app:assembleDebug`. This run used the standard build. The Android sources and Gradle inputs match the [exercise release](https://github.com/suhas-init/plotbacklab/releases/latest).
 - [Offline challenge on 26ebdec](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) passed all 54 combinations of language and decisions in Chrome. The [test](../../tools/demo/check_pendulum.py) compared 72,000 PCM samples with the Kotlin-generated WAV, allowing one quantization step. It also checked keyboard navigation, language switching, restart, text preservation and the fallback without audio.
 
 These runs are independent of the earlier measurements below. They do not establish the identity of a locally signed competition APK or physical-device performance.

@@ -18,4 +18,4 @@
 | How does the prototype meet Round 2 criteria? | [Evidence and open questions](ROUND2_REVIEW.md) |
 | What comes next? | [Grand Finale roadmap](../roadmap/) · [Engineering priorities](REMAINING_ENGINEERING_TASKS.md) |
 
-[Development checkpoint](RESUME_CHECKPOINT.md) · [Sprint log](FINAL_PROGRESS.md) · [Earlier integration report](ROUND2_INTEGRATION.md) · [Archive](../history/)
+[Development checkpoint](RESUME_CHECKPOINT.md) · [Sprint log](FINAL_PROGRESS.md) · [Earlier integration report](ROUND2_INTEGRATION.md) · [Sources and development credits](../CREDITS.md)

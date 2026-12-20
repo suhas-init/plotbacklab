@@ -1,4 +1,4 @@
-# Engineering handoff
+# Engineering priorities
 
 Start with the latest verified main revision in the [checkpoint](RESUME_CHECKPOINT.md). Reproduce the [build checks](VERIFICATION.md) before making changes. Use disposable records on two phones and retain the original signing key separately. Kotlin paths below are relative to app/src/main/java/org/plotback/lab.
 
