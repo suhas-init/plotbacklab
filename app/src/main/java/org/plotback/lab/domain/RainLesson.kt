@@ -4,12 +4,12 @@ data class RainRow(val month: String, val mm: Int)
 
 val months = listOf("June", "July", "August")
 const val TIE = 3
-const val rainQuestion = "According to the source table, which month had the most rain?"
-fun answerName(index: Int) = if (index == TIE) "Tie for highest" else months[index]
+val rainQuestion: String get() = tx("According to the source table, which month had the most rain?")
+fun answerName(index: Int) = if (index == TIE) tx("Tie for highest") else months[index]
 
 data class RainSource(val june: Int, val july: Int, val august: Int, val scanned: Boolean) {
     val rows = months.zip(listOf(june, july, august), ::RainRow)
-    val description get() = if (scanned) "Teacher table · scanned and confirmed" else "Example · fictional rainfall"
+    val description get() = if (scanned) tx("Teacher table · scanned and confirmed") else tx("Example · fictional rainfall")
     init { require(rows.all { it.mm in 0..9999 }) }
     companion object {
         val example = RainSource(45, 80, 65, false)
@@ -23,14 +23,14 @@ data class RainAttempt(val source: RainSource, val entries: List<Int>, val answe
         val maximum = source.rows.maxOf { it.mm }
         val leaders = source.rows.filter { it.mm == maximum }
         val best = leaders.singleOrNull()?.let { source.rows.indexOf(it) } ?: TIE
-        val result = if (best == TIE) "Tie for highest. ${leaders.joinToString(" and ") { it.month }} each had $maximum millimetres."
-            else "${answerName(best)} has the highest rainfall in the source table at $maximum millimetres."
+        val result = if (best == TIE) tx("Tie for highest. %s each had %s millimetres.", leaders.joinToString(" and ") { it.month }, maximum)
+            else tx("%s has the highest rainfall in the source table at %s millimetres.", answerName(best), maximum)
         val differences = source.rows.mapIndexedNotNull { i, row ->
-            if (row.mm == entries[i]) null else "${row.month} was ${row.mm} mm in the table and ${entries[i]} mm on your graph."
+            if (row.mm == entries[i]) null else tx("%s was %s mm in the table and %s mm on your graph.", row.month, row.mm, entries[i])
         }
-        val recording = if (differences.isEmpty()) "All three entries match the source."
-            else "Check your entry. ${differences.joinToString(" ")}"
-        return (if (answer == best) "Your choice matches the table. " else "Compare your choice with the source. ") +
+        val recording = if (differences.isEmpty()) tx("All three entries match the source.")
+            else tx("Check your entry. %s", differences.joinToString(" "))
+        return (if (answer == best) tx("Your choice matches the table. ") else tx("Compare your choice with the source. ")) +
             result + " " + recording
     }
 }

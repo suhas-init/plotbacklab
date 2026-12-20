@@ -438,5 +438,42 @@ object HindiText {
         "The notebook matches a reliable source." to "नोटबुक भरोसेमंद स्रोत से मेल खाती है।",
         "The shape of the graph proves the value." to "ग्राफ़ का आकार मान साबित करता है।",
         "The source is missing or stale." to "स्रोत नहीं मिला या पुराना है।",
+        // RainLesson.kt
+        "According to the source table, which month had the most rain?" to
+            "स्रोत तालिका के अनुसार, किस महीने में सबसे ज़्यादा वर्षा हुई?",
+        "All three entries match the source." to "तीनों प्रविष्टियाँ स्रोत से मेल खाती हैं।",
+        "Check your entry. %s" to "अपनी प्रविष्टि जाँचें। %s",
+        "Compare your choice with the source. " to "अपना चुनाव स्रोत से मिलाएँ। ",
+        "Example · fictional rainfall" to "उदाहरण · काल्पनिक वर्षा",
+        "%s has the highest rainfall in the source table at %s millimetres." to
+            "स्रोत तालिका में सबसे ज़्यादा वर्षा %s में है, %s मिलीमीटर।",
+        "%s was %s mm in the table and %s mm on your graph." to
+            "तालिका में %s %s मिमी था और आपके ग्राफ़ पर %s मिमी।",
+        "Teacher table · scanned and confirmed" to "शिक्षक की तालिका · स्कैन कर पक्का की गई",
+        "Tie for highest" to "सबसे ज़्यादा में बराबरी",
+        "Tie for highest. %s each had %s millimetres." to
+            "सबसे ज़्यादा में बराबरी। %s में से प्रत्येक में %s मिलीमीटर।",
+        "Your choice matches the table. " to "आपका चुनाव तालिका से मेल खाता है। ",
+        // DataLab.kt
+        "Answer locked. Reveal the solution when ready." to "उत्तर लॉक हुआ। तैयार होने पर समाधान देखें।",
+        " Your entry." to " आपकी प्रविष्टि।",
+        "Answer question" to "प्रश्न का उत्तर दें",
+        " Chosen %s." to " चुना हुआ %s।",
+        "Enter rainfall in millimetres." to "वर्षा मिलीमीटर में लिखें।",
+        "Lock answer" to "उत्तर लॉक करें",
+        " Plot one point for each month." to " हर महीने के लिए एक बिंदु आरेखित करें।",
+        "Read solution" to "समाधान पढ़ें",
+        "Reveal solution" to "समाधान देखें",
+        "Review graph" to "ग्राफ़ समीक्षा",
+        "Revisit graph" to "ग्राफ़ फिर देखें",
+        "Save %s" to "%s सहेजें",
+        "%s is now %s millimetres. Graph updated." to "%s अब %s मिलीमीटर है। ग्राफ़ बदल गया।",
+        "Source %s, %s millimetres. " to "स्रोत %s, %s मिलीमीटर। ",
+        "%s, %s millimetres." to "%s, %s मिलीमीटर।",
+        "Start plotting" to "आरेखण शुरू करें",
+        "Undo last save" to "आख़िरी सहेजना वापस करें",
+        "You chose %s. %s" to "आपने %s चुना। %s",
+        "You locked %s. Reveal the solution when ready." to "आपने %s लॉक किया। तैयार होने पर समाधान देखें।",
+        "Your draft %s millimetres." to "आपका प्रारूप %s मिलीमीटर।",
     )
 }
