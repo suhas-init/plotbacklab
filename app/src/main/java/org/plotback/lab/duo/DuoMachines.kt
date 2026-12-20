@@ -5,15 +5,18 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.plotback.lab.domain.MonotonicClock
+import org.plotback.lab.domain.en
+import org.plotback.lab.domain.tx
 
 internal enum class Link { DOWN, HANDSHAKE, UP }
 
-internal enum class RunPhase(val terminal: Boolean, val text: String) {
-    NONE(true, "No run"), STARTING(false, "Waiting for the camera station to accept"), ARMED(false, "Camera starting"),
-    READY(false, "Camera ready. Press Go, then release the bob"),
-    GOING(false, "Starting the timing"), TIMING(false, "Timing on the camera station"),
-    CANCELLING(false, "Cancelling"), CANCELLED(true, "Cancelled"), DONE(true, "Timing received"),
-    INTERRUPTED(true, "Interrupted. This run is not used"), FAILED(true, "No answer from the camera station")
+internal enum class RunPhase(val terminal: Boolean, private val english: String) {
+    NONE(true, en("No run")), STARTING(false, en("Waiting for the camera station to accept")), ARMED(false, en("Camera starting")),
+    READY(false, en("Camera ready. Press Go, then release the bob")),
+    GOING(false, en("Starting the timing")), TIMING(false, en("Timing on the camera station")),
+    CANCELLING(false, en("Cancelling")), CANCELLED(true, en("Cancelled")), DONE(true, en("Timing received")),
+    INTERRUPTED(true, en("Interrupted. This run is not used")), FAILED(true, en("No answer from the camera station"));
+    val text: String get() = tx(english)
 }
 
 /**
@@ -29,7 +32,7 @@ internal class DuoController(
         private set
     var phase by mutableStateOf(RunPhase.NONE)
         private set
-    var message by mutableStateOf("Not connected.")
+    var message by mutableStateOf(tx("Not connected."))
         private set
     var results by mutableStateOf(emptyList<DuoResult>())
         private set
@@ -59,7 +62,7 @@ internal class DuoController(
     val ageSeconds: Long? get() = if (lastConfirmedAt < 0) null else (clock.elapsedMs() - lastConfirmedAt) / 1000
     val statusLine: String get() = buildString {
         append(message)
-        if (lastConfirmed.isNotEmpty()) append(" Last confirmed: $lastConfirmed, ${ageSeconds ?: 0} seconds ago.")
+        if (lastConfirmed.isNotEmpty()) append(tx(" Last confirmed: %s, %s seconds ago.", lastConfirmed, ageSeconds ?: 0))
     }
     val busy get() = !phase.terminal
 
@@ -73,16 +76,16 @@ internal class DuoController(
         seq = 0; remoteSeq = 0
         link = Link.HANDSHAKE
         handshakeAt = clock.elapsedMs(); lastRx = handshakeAt
-        message = "Connected. Waiting for the camera station to confirm."
+        message = tx("Connected. Waiting for the camera station to confirm.")
         emit("HELLO")
     }
 
-    fun linkDown(reason: String = "The connection was lost.") {
+    fun linkDown(reason: String = tx("The connection was lost.")) {
         link = Link.DOWN
         if (busy) {
             invalid += run
             phase = RunPhase.INTERRUPTED
-            message = "$reason The run in progress is not used. Reconnect and start a new run."
+            message = tx("%s The run in progress is not used. Reconnect and start a new run.", reason)
         } else message = reason
     }
 
@@ -92,7 +95,7 @@ internal class DuoController(
         requestedCycles = cycles
         phase = RunPhase.STARTING
         attempts = 1; sentAt = clock.elapsedMs(); cyclesSoFar = 0
-        message = "Asking the camera station to start a $cycles swing run."
+        message = tx("Asking the camera station to start a %s swing run.", cycles)
         return emit("START", run, cycles)
     }
 
@@ -101,7 +104,7 @@ internal class DuoController(
         if (link != Link.UP || phase != RunPhase.READY) return false
         phase = RunPhase.GOING
         attempts = 1; sentAt = clock.elapsedMs()
-        message = "Starting the timing. Release the bob."
+        message = tx("Starting the timing. Release the bob.")
         return emit("GO", run)
     }
 
@@ -109,7 +112,7 @@ internal class DuoController(
         if (!busy || link != Link.UP || phase == RunPhase.CANCELLING) return
         phase = RunPhase.CANCELLING
         attempts = 1; sentAt = clock.elapsedMs()
-        message = "Cancelling this run."
+        message = tx("Cancelling this run.")
         emit("CANCEL", run)
     }
 
@@ -118,20 +121,20 @@ internal class DuoController(
         val now = clock.elapsedMs()
         when {
             link == Link.HANDSHAKE && now - handshakeAt > 45_000 -> {
-                link = Link.DOWN; message = "The camera station did not confirm in time."
+                link = Link.DOWN; message = tx("The camera station did not confirm in time.")
             }
             link == Link.UP && now - lastRx > 7_000 && !stale -> {
                 stale = true
-                message = "No news from the camera station."
+                message = tx("No news from the camera station.")
             }
-            link == Link.UP && now - lastRx > 20_000 -> linkDown("The camera station stopped answering.")
+            link == Link.UP && now - lastRx > 20_000 -> linkDown(tx("The camera station stopped answering."))
         }
         if (link != Link.UP) return
         if ((phase == RunPhase.STARTING || phase == RunPhase.GOING || phase == RunPhase.CANCELLING) && now - sentAt >= RETRY_MS) {
             if (attempts >= MAX_ATTEMPTS) {
                 invalid += run
                 phase = RunPhase.FAILED
-                message = "The camera station did not answer. This run is not used."
+                message = tx("The camera station did not answer. This run is not used.")
             } else {
                 attempts++; sentAt = now
                 when (phase) {
@@ -151,18 +154,18 @@ internal class DuoController(
         lastRx = clock.elapsedMs()
         stale = false
         when (f.t) {
-            "HELLO_ACK" -> if (link == Link.HANDSHAKE) { link = Link.UP; message = "Camera station connected." }
+            "HELLO_ACK" -> if (link == Link.HANDSHAKE) { link = Link.UP; message = tx("Camera station connected.") }
             "START_ACK" -> if (f.run == run && phase == RunPhase.STARTING) {
-                phase = RunPhase.ARMED; message = "Camera station accepted. Camera starting."
+                phase = RunPhase.ARMED; message = tx("Camera station accepted. Camera starting.")
                 confirmed("accepted")
             }
             "GO_ACK" -> if (f.run == run && phase == RunPhase.GOING) {
-                phase = RunPhase.TIMING; message = "Timing. Release the bob."
-                confirmed("timing started")
+                phase = RunPhase.TIMING; message = tx("Timing. Release the bob.")
+                confirmed(tx("timing started"))
             }
             "START_REJECT" -> if (f.run == run && (phase == RunPhase.STARTING || phase == RunPhase.GOING)) {
                 phase = RunPhase.FAILED
-                message = "The camera station could not continue: ${f.text.replace('_', ' ')}."
+                message = tx("The camera station could not continue: %s.", f.text.replace('_', ' '))
             }
             "STATE" -> if (f.run == run && busy && f.text in setOf("READY", "TIMING")) {
                 val next = RunPhase.valueOf(f.text)
@@ -174,10 +177,10 @@ internal class DuoController(
             "INTERRUPTED" -> if (f.run == run && busy) {
                 invalid += run
                 phase = RunPhase.INTERRUPTED
-                message = "The camera station was interrupted (${f.text.replace('_', ' ')}). This run is not used."
+                message = tx("The camera station was interrupted (%s). This run is not used.", f.text.replace('_', ' '))
             }
             "CANCEL_ACK" -> if (f.run == run && phase == RunPhase.CANCELLING) {
-                phase = RunPhase.CANCELLED; message = "Run cancelled."
+                phase = RunPhase.CANCELLED; message = tx("Run cancelled.")
             }
             "RESULT" -> onResult(f)
         }
@@ -189,13 +192,13 @@ internal class DuoController(
         when {
             results.any { it.run == f.run } -> Unit
             f.run in invalid || phase == RunPhase.CANCELLING || phase == RunPhase.CANCELLED && f.run == run -> {
-                message = "A timing arrived for a run that was already cancelled or interrupted. It was not used."
+                message = tx("A timing arrived for a run that was already cancelled or interrupted. It was not used.")
             }
             f.run == run && busy && f.n == requestedCycles -> {
                 results = results + DuoResult(f.run, f.n, f.ms)
                 phase = RunPhase.DONE
-                message = "Timing received: ${f.n} swings in ${"%.2f".format(java.util.Locale.US, f.ms / 1000.0)} seconds."
-                confirmed("timing received")
+                message = tx("Timing received: %s swings in %s seconds.", f.n, "%.2f".format(java.util.Locale.US, f.ms / 1000.0))
+                confirmed(tx("timing received"))
             }
             else -> rejected++
         }
@@ -236,7 +239,7 @@ internal class DuoStation(
         private set
     var phase by mutableStateOf("IDLE")
         private set
-    var message by mutableStateOf("Waiting for the learner's phone.")
+    var message by mutableStateOf(tx("Waiting for the learner's phone."))
         private set
     var run = 0
         private set
@@ -262,13 +265,13 @@ internal class DuoStation(
     fun linkUp() {
         link = Link.HANDSHAKE
         seq = 0; remoteSeq = 0
-        message = "Connected. Waiting for the learner's phone."
+        message = tx("Connected. Waiting for the learner's phone.")
     }
 
     fun linkDown() {
         link = Link.DOWN
         if (inFlight) abort("link_lost")
-        message = "The learner's phone disconnected."
+        message = tx("The learner's phone disconnected.")
     }
 
     private fun abort(why: String) {
@@ -281,13 +284,13 @@ internal class DuoStation(
     fun confirmPeer() {
         if (!awaitingConfirm) return
         awaitingConfirm = false; confirmed = true; link = Link.UP
-        message = "Learner's phone allowed."
+        message = tx("Learner's phone allowed.")
         emit("HELLO_ACK"); announce()
     }
 
     fun rejectPeer() {
         awaitingConfirm = false; confirmed = false; peerSid = null; link = Link.DOWN
-        message = "Learner's phone was not allowed."
+        message = tx("Learner's phone was not allowed.")
     }
 
     private fun announce() { emit("STATE", run, cycles, text = phase); lastState = clock.elapsedMs() }
@@ -303,16 +306,16 @@ internal class DuoStation(
             "GO" -> when {
                 f.run == run && (phase == "TIMING" || went == run) -> emit("GO_ACK", run)
                 f.run == run && phase == "READY" ->
-                    if (camera.go()) { went = run; emit("GO_ACK", run); message = "Timing run $run." }
+                    if (camera.go()) { went = run; emit("GO_ACK", run); message = tx("Timing run %s.", run) }
                     else emit("START_REJECT", run, text = "not_ready")
                 else -> rejected++
             }
             "CANCEL" -> if (f.run == run) {
                 if (inFlight) { camera.cancel(); phase = "IDLE"; cycles = 0 }
                 pending = null
-                emit("CANCEL_ACK", run); message = "Run cancelled."
+                emit("CANCEL_ACK", run); message = tx("Run cancelled.")
             } else rejected++
-            "RESULT_ACK" -> if (pending?.run == f.run) { pending = null; message = "Timing delivered." }
+            "RESULT_ACK" -> if (pending?.run == f.run) { pending = null; message = tx("Timing delivered.") }
             else -> rejected++
         }
     }
@@ -330,7 +333,7 @@ internal class DuoStation(
             pending?.let { emit("RESULT", it.run, it.n, it.ms); pendingSentAt = clock.elapsedMs() }
         } else {
             awaitingConfirm = true
-            message = "A learner's phone wants to use this camera. Allow it?"
+            message = tx("A learner's phone wants to use this camera. Allow it?")
         }
     }
 
@@ -344,7 +347,7 @@ internal class DuoStation(
                 if (why != null) { emit("START_REJECT", f.run, text = why); lastRun = f.run; return }
                 run = f.run; lastRun = f.run; cycles = 0; phase = "ARMED"; pending = null
                 emit("START_ACK", run)
-                message = "Run $run started. Waiting for the bob."
+                message = tx("Run %s started. Waiting for the bob.", run)
             }
         }
     }
@@ -369,16 +372,16 @@ internal class DuoStation(
         phase = "IDLE"
         if (!total.isFinite() || n !in Frame.CYCLES || ms / n !in 300..10_000) {
             if (link == Link.UP) emit("INTERRUPTED", run, text = "implausible_timing")
-            message = "The timing was not plausible and was discarded."
+            message = tx("The timing was not plausible and was discarded.")
             return
         }
         pending = Frame("RESULT", peerSid ?: return, 0, run, n, ms)
-        message = "Run $run complete. Sending the timing."
+        message = tx("Run %s complete. Sending the timing.", run)
         if (link == Link.UP) { emit("RESULT", run, n, ms); pendingSentAt = clock.elapsedMs() }
     }
 
     fun cameraStopped(why: String = "camera_stopped") {
-        if (inFlight) { phase = "IDLE"; if (link == Link.UP) emit("INTERRUPTED", run, text = why); message = "The camera stopped. The run was not used." }
+        if (inFlight) { phase = "IDLE"; if (link == Link.UP) emit("INTERRUPTED", run, text = why); message = tx("The camera stopped. The run was not used.") }
     }
 
     fun tick() {

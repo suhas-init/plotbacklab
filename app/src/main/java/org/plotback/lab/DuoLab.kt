@@ -52,8 +52,8 @@ private fun RoleChoice(model: LabModel, hub: DuoHub) {
         Body(stringResource(R.string.du_step1))
         Body(stringResource(R.string.du_step2))
     }
-    Action(stringResource(R.string.du_learner), focusKey = "This phone is the learner's phone") { hub.chooseLearner() }
-    Action(stringResource(R.string.du_station), false, focusKey = "This phone is the camera station") { hub.chooseStation(model.camera) }
+    Action(stringResource(R.string.du_learner), focusKey = tx("This phone is the learner's phone")) { hub.chooseLearner() }
+    Action(stringResource(R.string.du_station), false, focusKey = tx("This phone is the camera station")) { hub.chooseStation(model.camera) }
 }
 
 @Composable
@@ -67,11 +67,11 @@ private fun BluetoothGate(hub: DuoHub, content: @Composable (BluetoothDuo) -> Un
         !bt.supported -> Notice(stringResource(R.string.du_no_bt), true)
         !permitted -> {
             Body(stringResource(R.string.du_perm))
-            Action(stringResource(R.string.du_allow_nearby), focusKey = "Allow nearby devices") { if (Build.VERSION.SDK_INT >= 31) ask.launch(Manifest.permission.BLUETOOTH_CONNECT) }
+            Action(stringResource(R.string.du_allow_nearby), focusKey = tx("Allow nearby devices")) { if (Build.VERSION.SDK_INT >= 31) ask.launch(Manifest.permission.BLUETOOTH_CONNECT) }
         }
         !bt.enabled -> {
             Notice(stringResource(R.string.du_bt_off), true)
-            Action(stringResource(R.string.du_open_bt), focusKey = "Open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+            Action(stringResource(R.string.du_open_bt), focusKey = tx("Open Bluetooth settings")) { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
         }
         else -> content(bt)
     }
@@ -100,9 +100,9 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                 val devices = remember(controller.link) { bt.bonded() }
                 if (devices.isEmpty()) {
                     Body(stringResource(R.string.du_none_paired))
-                    Action(stringResource(R.string.du_open_bt), false, focusKey = "Open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                    Action(stringResource(R.string.du_open_bt), false, focusKey = tx("Open Bluetooth settings")) { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
                 }
-                devices.forEach { device -> Action(stringResource(R.string.du_use_peer, bt.peerName(device)), false, focusKey = "Use ${bt.peerName(device)}") { chosen = device } }
+                devices.forEach { device -> Action(stringResource(R.string.du_use_peer, bt.peerName(device)), false, focusKey = tx("Use %s", bt.peerName(device))) { chosen = device } }
                 chosen?.let { device ->
                     ConfirmDialog(stringResource(R.string.du_connect_ask, bt.peerName(device)),
                         stringResource(R.string.du_connect), { chosen = null }) {
@@ -127,7 +127,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                     Option(stringResource(R.string.du_3), hub.cycles == 3) { hub.cycles = 3 }
                 }
                 val length = if (fromFaulty) model.faulty.metres else Strict.decimal(hub.lengthDraft.text)
-                Action(stringResource(R.string.du_start_run), enabled = length != null, focusKey = "Start a run") {
+                Action(stringResource(R.string.du_start_run), enabled = length != null, focusKey = tx("Start a run")) {
                     hub.metres = length
                     audio.stop()
                     controller.startRun(hub.cycles)
@@ -135,17 +135,17 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
             }
             RunPhase.STARTING, RunPhase.ARMED -> {
                 Body(stringResource(R.string.du_wait_cam))
-                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = tx("Cancel this run")) { controller.cancelRun() }
             }
             RunPhase.READY -> {
                 Display(stringResource(R.string.du_cam_ready))
                 Body(stringResource(R.string.du_press_go))
-                Action(stringResource(R.string.du_go), focusKey = "Go, then release the bob") { audio.stop(); controller.goRun() }
-                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
+                Action(stringResource(R.string.du_go), focusKey = tx("Go, then release the bob")) { audio.stop(); controller.goRun() }
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = tx("Cancel this run")) { controller.cancelRun() }
             }
             RunPhase.GOING, RunPhase.TIMING -> {
                 Body(stringResource(R.string.du_timing))
-                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = tx("Cancel this run")) { controller.cancelRun() }
             }
             RunPhase.CANCELLING -> Body(stringResource(R.string.du_cancelling))
             RunPhase.DONE -> {
@@ -154,7 +154,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                 ReadingValue(stringResource(R.string.du_s, "%.2f".format(java.util.Locale.US, result.seconds)))
                 Body(stringResource(R.string.du_timed_on, "%.2f".format(java.util.Locale.US, result.seconds / result.cycles)))
                 if (fromFaulty) {
-                    Action(stringResource(R.string.du_use_timing), focusKey = "Use this timing in my investigation") {
+                    Action(stringResource(R.string.du_use_timing), focusKey = tx("Use this timing in my investigation")) {
                         val observation = hub.accept(result, model.faulty.metres)
                         if (observation != null && model.faulty.acceptExternal(result.seconds, result.cycles, Provenance.DUO)) {
                             hub.returnToFaulty = false
@@ -162,9 +162,9 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                         } else hub.notice = context.resources.getString(R.string.du_could_not_use)
                     }
                 } else {
-                    Action(stringResource(R.string.du_keep_timing), focusKey = "Keep this timing in the list") { hub.accept(result, hub.metres) }
+                    Action(stringResource(R.string.du_keep_timing), focusKey = tx("Keep this timing in the list")) { hub.accept(result, hub.metres) }
                 }
-                Action(stringResource(R.string.du_run_again), false, focusKey = "Run again") { controller.startRun(hub.cycles) }
+                Action(stringResource(R.string.du_run_again), false, focusKey = tx("Run again")) { controller.startRun(hub.cycles) }
             }
         }
         if (hub.accepted.isNotEmpty()) {
@@ -175,7 +175,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
         }
         LinkAction(stringResource(R.string.du_disconnect)) { hub.disconnect() }
     }
-    if (controller.link == Link.DOWN && controller.message.contains("not used")) {
+    if (controller.link == Link.DOWN && controller.message.contains(tx("not used"))) {
         Body(stringResource(R.string.du_broken))
     }
     LinkAction(stringResource(R.string.du_change_role)) { hub.changeRole() }
@@ -198,15 +198,15 @@ private fun StationView(model: LabModel, hub: DuoHub, audio: LabAudio) {
         DisposableEffect(listening) { onDispose { if (listening) bt.stop() } }
         if (!listening && !hub.connected) {
             Body(stringResource(R.string.du_still))
-            Action(stringResource(R.string.du_wait_learner), focusKey = "Wait for the learner's phone") {
+            Action(stringResource(R.string.du_wait_learner), focusKey = tx("Wait for the learner's phone")) {
                 listening = true; error = ""
                 bt.listen({ link, name -> hub.attach(link, name) }, { message -> listening = false; error = message })
             }
         } else if (station.awaitingConfirm) {
             Label(stringResource(R.string.du_allow_ask, hub.peerName))
             Body(stringResource(R.string.du_allow_only))
-            Action(stringResource(R.string.du_allow_phone), focusKey = "Allow this phone") { station.confirmPeer() }
-            Action(stringResource(R.string.du_do_not), false, focusKey = "Do not allow") { station.rejectPeer(); hub.disconnect(); listening = false }
+            Action(stringResource(R.string.du_allow_phone), focusKey = tx("Allow this phone")) { station.confirmPeer() }
+            Action(stringResource(R.string.du_do_not), false, focusKey = tx("Do not allow")) { station.rejectPeer(); hub.disconnect(); listening = false }
         }
     }
     if (station.confirmed && station.link == Link.UP) {
