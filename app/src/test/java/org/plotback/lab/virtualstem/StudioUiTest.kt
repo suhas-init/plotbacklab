@@ -31,6 +31,19 @@ class StudioUiTest {
             bitmap.recycle()
         }
     }
+    @Test fun mapNavigation() {
+        click("Virtual STEM")
+        click("Explore a diagram")
+        click("Directional map")
+        click("Next region")
+        click("Right")
+        click("Up")
+        ui.onNodeWithText("3. Library, centre, upper. The northern stop.").performScrollTo()
+        frame("map")
+        click("Overview")
+        click("Follow process · 1 / 3")
+        ui.onNodeWithText("1. School, left, lower. Start at the western end.").assertExists()
+    }
     @Test fun switchAndReopen() {
         ui.runOnIdle { ui.activity.model.appearance=Appearance.NIGHT; ui.activity.model.highContrast=false }
         click("Virtual STEM")

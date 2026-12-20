@@ -143,12 +143,14 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                     audio.error?.let { Notice(it,true) }
                     when (route) {
                         "hub" -> Landing()
+                        "diagram" -> atlas().forEachIndexed { i,fig -> Action(fig.title,false) { go("diagram:$i") } }
                         "saved" -> Saved()
                         "circuit" -> circuits().forEachIndexed { i,label ->
                             Action(label,i==0) { go("circuit:$i") }
                         }
                         else -> when (page) {
                             "circuit" -> CircuitLab()
+                            "diagram" -> Diagram()
                         }
                     }
                     Spacer(Modifier.height(24.dp))
@@ -163,6 +165,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
 
 internal fun Studio.title(r: String) = when (r.substringBefore(':')) {
     "circuit" -> if (':' in r) circuits()[r.substringAfter(':').toInt()] else s(R.string.vstem_build_a_circuit)
+    "diagram" -> if (':' in r) atlas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_explore_a_diagram)
     "saved" -> s(R.string.vstem_saved_work)
     else -> s(R.string.vstem_virtual_stem)
 }
@@ -176,6 +179,7 @@ private fun Studio.Landing() {
         Action(title("circuit")) { go("circuit") }
         Body(s(R.string.vstem_wire_a_loop_predict_the_current_and_test_your_reasonin))
     }
+    Action(title("diagram"),false) { go("diagram") }
     Action(title("saved"),false) { go("saved") }
 }
 

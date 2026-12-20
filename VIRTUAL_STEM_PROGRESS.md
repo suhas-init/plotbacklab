@@ -11,3 +11,7 @@ One ideal DC source, at most 12 parts and 18 links. Collapsed equipotential node
 Toolchain in this workspace uses JDK 21, SDK 36, build tools 36 and the project wrapper. No app dependency or permission change. Physical TalkBack, actual Hindi voices, keyboard focus, haptics, process death and performance on a budget phone remain device checks.
 
 Seven focused tests passed on the first milestone, including the API 35 Compose switch, record, save, edit and reopen journey. Inspected two native-rendered frames.
+
+## Diagram milestone
+
+Seventeen original illustrated schematics, stable numbered keys, direction cones, explicit structure and related links, ordered processes where meaningful, search, region bookmarks and independent questions. Diagrams simplify proportions. Functional relationships and labels are in the nonvisual key. Nine focused tests passed including the map path, boundary and circuit workflows. Human review of Hindi terminology and classroom diagrams is pending.
