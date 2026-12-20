@@ -91,29 +91,29 @@ class Retriever(val passages: List<Passage>, private val thresholds: Thresholds 
         val top = ranked.firstOrNull()
         val queryMass = terms.sumOf { idf(it.second) * it.third } + unknown * AVERAGE_UNKNOWN_IDF
         val distinct = terms.map { it.second }.toSet()
-        if (top == null || top.score <= 0.0 || queryMass <= 0.0) return other(terms, a, lab, otherLabs)
+        if (top == null || top.score <= 0.0 || queryMass <= 0.0) return other(terms, a, lab, otherLabs, distinct.size + unknown)
         val coverage = top.matched / queryMass
         val share = top.hits.toDouble() / (distinct.size + unknown)
-        if (share < thresholds.minTermShare) return other(terms, a, lab, otherLabs)
-        if (top.score < thresholds.minScore || coverage < thresholds.clarifyCoverage) return other(terms, a, lab, otherLabs)
+        if (share <= thresholds.minTermShare) return other(terms, a, lab, otherLabs, distinct.size + unknown)
+        if (top.score < thresholds.minScore || coverage < thresholds.clarifyCoverage) return other(terms, a, lab, otherLabs, distinct.size + unknown)
         val bad = unitConflict(a, top.doc.passage)
         if (bad != null) return Retrieval.Abstain(Retrieval.Reason.WRONG_UNIT, bad)
         val second = ranked.getOrNull(1)
         if (second != null && second.score >= top.score * thresholds.marginRatio && second.doc.passage.id != top.doc.passage.id) {
             return Retrieval.Clarify("Which do you mean?", listOf(top.doc.passage, second.doc.passage))
         }
-        if (coverage < thresholds.minCoverage) return other(terms, a, lab, otherLabs).let {
+        if (coverage < thresholds.minCoverage) return other(terms, a, lab, otherLabs, distinct.size + unknown).let {
             if (it is Retrieval.Abstain && it.reason == Retrieval.Reason.OTHER_LAB) it else Retrieval.Abstain(Retrieval.Reason.LOW_CONFIDENCE)
         }
         return Retrieval.Answer(top.doc.passage, top.score, coverage, second?.doc?.passage)
     }
 
-    private fun other(terms: List<Triple<String, String, Double>>, a: Lexicon.Analysis, lab: String?, otherLabs: Boolean): Retrieval {
+    private fun other(terms: List<Triple<String, String, Double>>, a: Lexicon.Analysis, lab: String?, otherLabs: Boolean, denominator: Int): Retrieval {
         if (lab != null && otherLabs) {
             val all = rank(terms, a, docs.filter { lab !in it.passage.labs })
             val t = all.firstOrNull()
             val mass = terms.sumOf { idf(it.second) * it.third }
-            if (t != null && t.score >= thresholds.minScore && t.matched / mass >= thresholds.clarifyCoverage + 0.05) {
+            if (t != null && t.hits.toDouble() / denominator > thresholds.minTermShare && t.score >= thresholds.minScore && t.matched / mass >= thresholds.clarifyCoverage + 0.05) {
                 return Retrieval.Abstain(Retrieval.Reason.OTHER_LAB, t.doc.passage.topic)
             }
         }
