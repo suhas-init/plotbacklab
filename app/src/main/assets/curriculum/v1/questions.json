@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "period-transfer",
+      "activityId": "pendulum-count",
+      "type": "choice",
+      "prompt": "Twelve complete cycles take eighteen seconds. What is one period?",
+      "choices": [
+        "Eighteen seconds",
+        "One point five seconds",
+        "Twelve seconds"
+      ],
+      "correctIndex": 1,
+      "explanation": "Divide the total time of eighteen seconds by the twelve complete cycles.",
+      "rubric": [
+        "Separate total time from one period.",
+        "Divide total by cycles.",
+        "Include seconds in the answer."
+      ]
+    },
+    {
+      "id": "period-justify",
+      "activityId": "pendulum-count",
+      "type": "spoken",
+      "prompt": "Explain in your own words why the cycle count matters when you use a total time.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Total time covers every counted cycle, so the count sets the division; a missing or partial count is insufficient evidence for one period.",
+      "rubric": [
+        "Name total time and cycle count.",
+        "State the division between them.",
+        "Say what a missing count would mean."
+      ]
+    },
+    {
+      "id": "period-missing-count",
+      "activityId": "pendulum-count",
+      "type": "choice",
+      "prompt": "A note says total time twenty seconds but the cycle count is missing. What can you conclude about one period?",
+      "choices": [
+        "One period is two seconds because ten cycles is typical",
+        "The evidence is insufficient to state one period",
+        "One period is twenty seconds"
+      ],
+      "correctIndex": 1,
+      "explanation": "Without the count, the total time alone cannot give one period; treat the unknown count as insufficient evidence and measure again.",
+      "rubric": [
+        "Treat the missing count as insufficient evidence.",
+        "Avoid inventing a count.",
+        "Say what should be measured again."
+      ]
+    },
+    {
+      "id": "period-second-opportunity",
+      "activityId": "pendulum-count",
+      "type": "spoken",
+      "prompt": "A friend times fifteen complete cycles and gets twenty two point five seconds. Say how you would check the period and what unit it carries.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Twenty two point five divided by fifteen cycles gives one point five seconds per cycle, the same period, showing the result does not depend on the number of cycles.",
+      "rubric": [
+        "Divide the new total by fifteen.",
+        "Report one point five seconds.",
+        "Compare with the earlier result."
+      ]
+    },
+    {
+      "id": "light-dip-claim",
+      "activityId": "light-control",
+      "type": "choice",
+      "prompt": "A trace starts at four hundred lux, dips to fifty lux, then recovers to four hundred. What can the dip alone establish?",
+      "choices": [
+        "The sensor was definitely covered by a hand",
+        "The light level fell at that moment",
+        "The room lights were switched off"
+      ],
+      "correctIndex": 1,
+      "explanation": "The dip shows only that the measured light level fell at that time; its cause needs a reference or a second reading.",
+      "rubric": [
+        "Claim only what the trace shows.",
+        "Avoid naming an unverified cause.",
+        "Note that recovery suggests a temporary change."
+      ]
+    },
+    {
+      "id": "light-second-reference",
+      "activityId": "light-control",
+      "type": "spoken",
+      "prompt": "The first reference reading was four hundred lux. A later item gives a second reference of four hundred two lux. Explain what checking two references adds.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "A second reference close to the first shows the sensor still reads a stable baseline, so the dip is a real temporary change and not a slow drift.",
+      "rubric": [
+        "Compare the two reference values.",
+        "Say what closeness means for drift.",
+        "Link the check to the dip conclusion."
+      ]
+    },
+    {
+      "id": "light-stale-sample",
+      "activityId": "light-control",
+      "type": "choice",
+      "prompt": "One sample in the trace is missing and the next is old. Why is a second phone optional here?",
+      "choices": [
+        "A second phone is the only way to measure light",
+        "The app can compare the recovered level with references already recorded",
+        "Missing samples must always be filled with the last value"
+      ],
+      "correctIndex": 1,
+      "explanation": "The recovered level and the recorded references already test whether the dip was temporary; a second phone would add independent confirmation but is not required.",
+      "rubric": [
+        "Name the existing evidence.",
+        "Say what a second phone would add.",
+        "Reject inventing values for missing samples."
+      ]
+    },
+    {
+      "id": "light-explain-missing",
+      "activityId": "light-control",
+      "type": "spoken",
+      "prompt": "Say what a missing or stale sample could do to a conclusion about a dip, and one safe response.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "A missing or stale sample can hide the size or timing of the dip, so the safe response is to re-read or wait for a fresh sample before concluding.",
+      "rubric": [
+        "State the risk of stale data.",
+        "Choose re-reading over guessing.",
+        "Keep the conclusion tied to fresh evidence."
+      ]
+    },
+    {
+      "id": "dissolve-rate-compare",
+      "activityId": "dissolve-fair",
+      "type": "choice",
+      "prompt": "Two samples with equal water volume, temperature, sugar mass and grain size took forty seconds and eighty seconds to reach the same endpoint. Which statement is supported?",
+      "choices": [
+        "The first sample dissolved faster",
+        "The first sample could dissolve more sugar",
+        "The two samples had different sugar masses"
+      ],
+      "correctIndex": 0,
+      "explanation": "Equal conditions and the same endpoint mean the shorter time is a faster rate; nothing here shows a difference in how much could dissolve.",
+      "rubric": [
+        "Use the equal-conditions rule.",
+        "Read the shorter time as faster rate.",
+        "Separate rate from amount."
+      ]
+    },
+    {
+      "id": "dissolve-partner-role",
+      "activityId": "dissolve-fair",
+      "type": "spoken",
+      "prompt": "Explain why a partner confirms the physical endpoint, and what rule they apply.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Dissolving ends when no solid remains at the agreed endpoint, so a partner confirms the same visible rule for both samples and the endpoint stays objective.",
+      "rubric": [
+        "Name the endpoint rule.",
+        "Say why a second person helps fairness.",
+        "Keep the rule identical for both samples."
+      ]
+    },
+    {
+      "id": "dissolve-rate-vs-amount",
+      "activityId": "dissolve-fair",
+      "type": "choice",
+      "prompt": "Stirring made sample A dissolve faster than unstirred sample B. What does this show?",
+      "choices": [
+        "Stirring increased how much sugar the water could hold",
+        "Stirring changed only how fast the sugar dissolved",
+        "Sample B was a different substance"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stirring speeds the rate of dissolving; it does not change the amount that can dissolve at the same temperature.",
+      "rubric": [
+        "Separate speed from capacity.",
+        "Keep the substance identical.",
+        "Attribute the change to stirring only."
+      ]
+    },
+    {
+      "id": "dissolve-second-opportunity",
+      "activityId": "dissolve-fair",
+      "type": "spoken",
+      "prompt": "A second pair of supplied times is thirty seconds and sixty seconds under the same fixed conditions. Say what you compute and what changes from the first pair.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The second pair again gives a faster first sample, now with a thirty second difference instead of forty, showing the rate gap persists though its size changed.",
+      "rubric": [
+        "Compute the new difference.",
+        "Compare it with the first pair.",
+        "Keep conditions fixed in the comparison."
+      ]
+    },
+    {
+      "id": "seedling-total-vs-rate",
+      "activityId": "seedling-rate",
+      "type": "choice",
+      "prompt": "Plant P grew from six centimetres to fourteen centimetres in two days. Plant Q grew from six centimetres to nine centimetres in one day. Which grew faster per day?",
+      "choices": [
+        "Plant P, because it gained eight centimetres",
+        "Plant Q, because it gained three centimetres in one day",
+        "They grew equally fast"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plant P gained eight centimetres in two days, which is four centimetres per day; Plant Q gained three centimetres in one day, three per day, so Q is slower per day.",
+      "rubric": [
+        "Compute growth per day for both plants.",
+        "Divide growth by the actual days.",
+        "Compare the per-day rates, not totals."
+      ]
+    },
+    {
+      "id": "seedling-unequal-gaps",
+      "activityId": "seedling-rate",
+      "type": "spoken",
+      "prompt": "The readings were on day one, day three and day seven. Explain how you handle the unequal gaps when judging growth.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Each interval's growth is divided by its own number of days, so day one to day three is a two day gap and day three to day seven is a four day gap.",
+      "rubric": [
+        "Recognise the unequal day gaps.",
+        "Divide each interval by its own days.",
+        "Avoid dividing the total by one number of days."
+      ]
+    },
+    {
+      "id": "seedling-correlation-cause",
+      "activityId": "seedling-rate",
+      "type": "choice",
+      "prompt": "The plant that got more water also grew fastest per day. What can you safely conclude?",
+      "choices": [
+        "Water caused the faster growth",
+        "The two facts occurred together; cause needs a controlled comparison",
+        "More water always means faster growth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Two things occurring together is not cause; only a controlled comparison holding other conditions fixed could support it.",
+      "rubric": [
+        "Separate correlation from cause.",
+        "Name what a controlled test needs.",
+        "Avoid generalising beyond the data."
+      ]
+    },
+    {
+      "id": "seedling-second-opportunity",
+      "activityId": "seedling-rate",
+      "type": "spoken",
+      "prompt": "A second record has heights six, eight and twelve centimetres on days one, two and five. Say which interval grew fastest and why.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Day one to day two grew two centimetres in one day, while day two to day five grew four centimetres in three days, about one point three per day, so the first interval is fastest.",
+      "rubric": [
+        "Compute both intervals per day.",
+        "State the faster interval.",
+        "Show the division for each gap."
+      ]
+    }
+  ]
+}

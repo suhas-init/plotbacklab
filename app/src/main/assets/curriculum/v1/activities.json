@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "activities": [
+    {
+      "id": "pendulum-count",
+      "title": "What does the stopwatch measure?",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Distinguish total time from one period.",
+      "materials": [
+        "Supplied example readings"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would doubling the number of cycles change one period?",
+      "steps": [
+        "Read the count of complete cycles and the example total time.",
+        "Calculate the time per cycle and give the unit.",
+        "Say what you would measure again if the count was missing."
+      ],
+      "evidence": "Record total time, cycle count and one period separately.",
+      "reflection": "What makes a count of cycles incomplete?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Cycle timing"
+      }
+    },
+    {
+      "id": "light-control",
+      "title": "Reading a light trace",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Interpret an example light-level trace with a dip and recovery.",
+      "materials": [
+        "Supplied example trace"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would one low reading alone prove the light was covered?",
+      "steps": [
+        "Read the initial level, the dip value and the recovered value.",
+        "Decide what the dip alone can establish.",
+        "Compare with a second reference reading before concluding."
+      ],
+      "evidence": "Record the initial level, dip, recovery and the second reference.",
+      "reflection": "When would a stale sample mislead you?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Light traces"
+      }
+    },
+    {
+      "id": "dissolve-fair",
+      "title": "Fair dissolving comparison",
+      "subject": "Chemistry",
+      "level": "Middle",
+      "mode": "partner",
+      "objective": "Compare two supplied dissolving times that keep volume, temperature, sugar mass and grain size equal.",
+      "materials": [
+        "Supplied example times",
+        "A partner to confirm the physical endpoint"
+      ],
+      "safety": "Never taste any sample. Hot water only with an adult.",
+      "prediction": "Would stirring more change how much sugar can dissolve?",
+      "steps": [
+        "Read the two labelled supplied times for the same endpoint.",
+        "Have your partner confirm the endpoint rule for both samples.",
+        "State the rate difference and what it does not tell you."
+      ],
+      "evidence": "Record both times, the fixed conditions and the partner confirmation.",
+      "reflection": "Why is amount that can dissolve different from rate?",
+      "source": {
+        "label": "PlotBack original practice (dissolution concepts reviewed against OpenStax Chemistry 2e 11.1 and 11.3)",
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process",
+        "section": "Rate and amount of dissolving"
+      }
+    },
+    {
+      "id": "seedling-rate",
+      "title": "Growth per day",
+      "subject": "Biology",
+      "level": "Middle",
+      "mode": "practice",
+      "objective": "Contrast total growth with growth per day from supplied readings.",
+      "materials": [
+        "Supplied example day and height pairs"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would the tallest plant always be the fastest grower?",
+      "steps": [
+        "Read the supplied day and height pairs, noting unequal day gaps.",
+        "Compute the growth for each interval and divide by the days in it.",
+        "Compare growth per day and name the fastest interval."
+      ],
+      "evidence": "Record each interval's growth, its days and the growth per day.",
+      "reflection": "What does total height hide that per-day growth shows?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Growth rates"
+      }
+    }
+  ]
+}

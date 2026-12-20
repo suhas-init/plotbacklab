@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Build curriculum JSON assets from inline Python data (single source of truth).
+
+Writes app/src/main/assets/curriculum/v1/activities.json and questions.json.
+Keeps all numerical results independently recomputed here; see SOURCES.md.
+Run from repository root: python3 tools/curriculum/build_assets.py
+"""
+
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parents[2] / "app/src/main/assets/curriculum/v1"
+
+ORIG = "PlotBack original practice"
+
+
+def a(id, title, subject, level, mode, objective, materials, safety, prediction, steps, evidence, reflection, source_label, source_url, source_section):
+    return {
+        "id": id, "title": title, "subject": subject, "level": level, "mode": mode,
+        "objective": objective, "materials": materials, "safety": safety,
+        "prediction": prediction, "steps": steps, "evidence": evidence,
+        "reflection": reflection,
+        "source": {"label": source_label, "url": source_url, "section": source_section},
+    }
+
+
+def choice(id, activityId, prompt, options, correct, explanation, rubric):
+    return {
+        "id": id, "activityId": activityId, "type": "choice", "prompt": prompt,
+        "choices": options, "correctIndex": correct, "explanation": explanation,
+        "rubric": rubric,
+    }
+
+
+def spoken(id, activityId, prompt, explanation, rubric):
+    return {
+        "id": id, "activityId": activityId, "type": "spoken", "prompt": prompt,
+        "choices": [], "correctIndex": None, "explanation": explanation,
+        "rubric": rubric,
+    }
+
+
+ACTIVITIES = [
+    a("pendulum-count",
+      "What does the stopwatch measure?",
+      "Physics", "Secondary", "practice",
+      "Distinguish total time from one period.",
+      ["Supplied example readings"],
+      "Use the supplied data only.",
+      "Would doubling the number of cycles change one period?",
+      ["Read the count of complete cycles and the example total time.",
+       "Calculate the time per cycle and give the unit.",
+       "Say what you would measure again if the count was missing."],
+      "Record total time, cycle count and one period separately.",
+      "What makes a count of cycles incomplete?",
+      ORIG, "", "Cycle timing"),
+    a("light-control",
+      "Reading a light trace",
+      "Physics", "Secondary", "practice",
+      "Interpret an example light-level trace with a dip and recovery.",
+      ["Supplied example trace"],
+      "Use the supplied data only.",
+      "Would one low reading alone prove the light was covered?",
+      ["Read the initial level, the dip value and the recovered value.",
+       "Decide what the dip alone can establish.",
+       "Compare with a second reference reading before concluding."],
+      "Record the initial level, dip, recovery and the second reference.",
+      "When would a stale sample mislead you?",
+      ORIG, "", "Light traces"),
+    a("dissolve-fair",
+      "Fair dissolving comparison",
+      "Chemistry", "Middle", "partner",
+      "Compare two supplied dissolving times that keep volume, temperature, sugar mass and grain size equal.",
+      ["Supplied example times", "A partner to confirm the physical endpoint"],
+      "Never taste any sample. Hot water only with an adult.",
+      "Would stirring more change how much sugar can dissolve?",
+      ["Read the two labelled supplied times for the same endpoint.",
+       "Have your partner confirm the endpoint rule for both samples.",
+       "State the rate difference and what it does not tell you."],
+      "Record both times, the fixed conditions and the partner confirmation.",
+      "Why is amount that can dissolve different from rate?",
+      "PlotBack original practice (dissolution concepts reviewed against OpenStax Chemistry 2e 11.1 and 11.3)",
+      "https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process",
+      "Rate and amount of dissolving"),
+    a("seedling-rate",
+      "Growth per day",
+      "Biology", "Middle", "practice",
+      "Contrast total growth with growth per day from supplied readings.",
+      ["Supplied example day and height pairs"],
+      "Use the supplied data only.",
+      "Would the tallest plant always be the fastest grower?",
+      ["Read the supplied day and height pairs, noting unequal day gaps.",
+       "Compute the growth for each interval and divide by the days in it.",
+       "Compare growth per day and name the fastest interval."],
+      "Record each interval's growth, its days and the growth per day.",
+      "What does total height hide that per-day growth shows?",
+      ORIG, "", "Growth rates"),
+]
+
+QUESTIONS = [
+    # pendulum-count
+    choice("period-transfer",
+          "pendulum-count",
+          "Twelve complete cycles take eighteen seconds. What is one period?",
+          ["Eighteen seconds", "One point five seconds", "Twelve seconds"],
+          1,
+          "Divide the total time of eighteen seconds by the twelve complete cycles.",
+          ["Separate total time from one period.",
+           "Divide total by cycles.",
+           "Include seconds in the answer."]),
+    spoken("period-justify",
+           "pendulum-count",
+           "Explain in your own words why the cycle count matters when you use a total time.",
+           "Total time covers every counted cycle, so the count sets the division; a missing or partial count is insufficient evidence for one period.",
+           ["Name total time and cycle count.",
+            "State the division between them.",
+            "Say what a missing count would mean."]),
+    choice("period-missing-count",
+           "pendulum-count",
+           "A note says total time twenty seconds but the cycle count is missing. What can you conclude about one period?",
+           ["One period is two seconds because ten cycles is typical",
+            "The evidence is insufficient to state one period",
+            "One period is twenty seconds"],
+           1,
+           "Without the count, the total time alone cannot give one period; treat the unknown count as insufficient evidence and measure again.",
+           ["Treat the missing count as insufficient evidence.",
+            "Avoid inventing a count.",
+            "Say what should be measured again."]),
+    spoken("period-second-opportunity",
+           "pendulum-count",
+           "A friend times fifteen complete cycles and gets twenty two point five seconds. Say how you would check the period and what unit it carries.",
+           "Twenty two point five divided by fifteen cycles gives one point five seconds per cycle, the same period, showing the result does not depend on the number of cycles.",
+           ["Divide the new total by fifteen.",
+            "Report one point five seconds.",
+            "Compare with the earlier result."]),
+
+    # light-control
+    choice("light-dip-claim",
+           "light-control",
+           "A trace starts at four hundred lux, dips to fifty lux, then recovers to four hundred. What can the dip alone establish?",
+           ["The sensor was definitely covered by a hand",
+            "The light level fell at that moment",
+            "The room lights were switched off"],
+           1,
+           "The dip shows only that the measured light level fell at that time; its cause needs a reference or a second reading.",
+           ["Claim only what the trace shows.",
+            "Avoid naming an unverified cause.",
+            "Note that recovery suggests a temporary change."]),
+    spoken("light-second-reference",
+           "light-control",
+           "The first reference reading was four hundred lux. A later item gives a second reference of four hundred two lux. Explain what checking two references adds.",
+           "A second reference close to the first shows the sensor still reads a stable baseline, so the dip is a real temporary change and not a slow drift.",
+           ["Compare the two reference values.",
+            "Say what closeness means for drift.",
+            "Link the check to the dip conclusion."]),
+    choice("light-stale-sample",
+           "light-control",
+           "One sample in the trace is missing and the next is old. Why is a second phone optional here?",
+           ["A second phone is the only way to measure light",
+            "The app can compare the recovered level with references already recorded",
+            "Missing samples must always be filled with the last value"],
+           1,
+           "The recovered level and the recorded references already test whether the dip was temporary; a second phone would add independent confirmation but is not required.",
+           ["Name the existing evidence.",
+            "Say what a second phone would add.",
+            "Reject inventing values for missing samples."]),
+    spoken("light-explain-missing",
+           "light-control",
+           "Say what a missing or stale sample could do to a conclusion about a dip, and one safe response.",
+           "A missing or stale sample can hide the size or timing of the dip, so the safe response is to re-read or wait for a fresh sample before concluding.",
+           ["State the risk of stale data.",
+            "Choose re-reading over guessing.",
+            "Keep the conclusion tied to fresh evidence."]),
+
+    # dissolve-fair
+    choice("dissolve-rate-compare",
+           "dissolve-fair",
+           "Two samples with equal water volume, temperature, sugar mass and grain size took forty seconds and eighty seconds to reach the same endpoint. Which statement is supported?",
+           ["The first sample dissolved faster",
+            "The first sample could dissolve more sugar",
+            "The two samples had different sugar masses"],
+           0,
+           "Equal conditions and the same endpoint mean the shorter time is a faster rate; nothing here shows a difference in how much could dissolve.",
+           ["Use the equal-conditions rule.",
+            "Read the shorter time as faster rate.",
+            "Separate rate from amount."]),
+    spoken("dissolve-partner-role",
+           "dissolve-fair",
+           "Explain why a partner confirms the physical endpoint, and what rule they apply.",
+           "Dissolving ends when no solid remains at the agreed endpoint, so a partner confirms the same visible rule for both samples and the endpoint stays objective.",
+           ["Name the endpoint rule.",
+            "Say why a second person helps fairness.",
+            "Keep the rule identical for both samples."]),
+    choice("dissolve-rate-vs-amount",
+           "dissolve-fair",
+           "Stirring made sample A dissolve faster than unstirred sample B. What does this show?",
+           ["Stirring increased how much sugar the water could hold",
+            "Stirring changed only how fast the sugar dissolved",
+            "Sample B was a different substance"],
+           1,
+           "Stirring speeds the rate of dissolving; it does not change the amount that can dissolve at the same temperature.",
+           ["Separate speed from capacity.",
+            "Keep the substance identical.",
+            "Attribute the change to stirring only."]),
+    spoken("dissolve-second-opportunity",
+           "dissolve-fair",
+           "A second pair of supplied times is thirty seconds and sixty seconds under the same fixed conditions. Say what you compute and what changes from the first pair.",
+           "The second pair again gives a faster first sample, now with a thirty second difference instead of forty, showing the rate gap persists though its size changed.",
+           ["Compute the new difference.",
+            "Compare it with the first pair.",
+            "Keep conditions fixed in the comparison."]),
+
+    # seedling-rate
+    choice("seedling-total-vs-rate",
+           "seedling-rate",
+           "Plant P grew from six centimetres to fourteen centimetres in two days. Plant Q grew from six centimetres to nine centimetres in one day. Which grew faster per day?",
+           ["Plant P, because it gained eight centimetres",
+            "Plant Q, because it gained three centimetres in one day",
+            "They grew equally fast"],
+           1,
+           "Plant P gained eight centimetres in two days, which is four centimetres per day; Plant Q gained three centimetres in one day, three per day, so Q is slower per day.",
+           ["Compute growth per day for both plants.",
+            "Divide growth by the actual days.",
+            "Compare the per-day rates, not totals."]),
+    spoken("seedling-unequal-gaps",
+           "seedling-rate",
+           "The readings were on day one, day three and day seven. Explain how you handle the unequal gaps when judging growth.",
+           "Each interval's growth is divided by its own number of days, so day one to day three is a two day gap and day three to day seven is a four day gap.",
+           ["Recognise the unequal day gaps.",
+            "Divide each interval by its own days.",
+            "Avoid dividing the total by one number of days."]),
+    choice("seedling-correlation-cause",
+           "seedling-rate",
+           "The plant that got more water also grew fastest per day. What can you safely conclude?",
+           ["Water caused the faster growth",
+            "The two facts occurred together; cause needs a controlled comparison",
+            "More water always means faster growth"],
+           1,
+           "Two things occurring together is not cause; only a controlled comparison holding other conditions fixed could support it.",
+           ["Separate correlation from cause.",
+            "Name what a controlled test needs.",
+            "Avoid generalising beyond the data."]),
+    spoken("seedling-second-opportunity",
+           "seedling-rate",
+           "A second record has heights six, eight and twelve centimetres on days one, two and five. Say which interval grew fastest and why.",
+           "Day one to day two grew two centimetres in one day, while day two to day five grew four centimetres in three days, about one point three per day, so the first interval is fastest.",
+           ["Compute both intervals per day.",
+            "State the faster interval.",
+            "Show the division for each gap."]),
+]
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "activities.json").write_text(
+        json.dumps({"version": 1, "activities": ACTIVITIES}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    (OUT / "questions.json").write_text(
+        json.dumps({"version": 1, "questions": QUESTIONS}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8")
+    print(f"Wrote {len(ACTIVITIES)} activities and {len(QUESTIONS)} questions to {OUT}")
