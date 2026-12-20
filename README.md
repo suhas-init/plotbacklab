@@ -55,6 +55,7 @@ Android updates require the same signing key. If installation reports a signatur
 [Development roadmap](docs/roadmap/) · [On-device AI](docs/roadmap/local-inference.md) · [Camera and Duo proposals](docs/roadmap/camera-input.md)
 
 The roadmap separates working features, device-dependent behavior and proposed experiments.
+[21 proposed classroom extensions](docs/roadmap/classroom-extensions.md) · [Standalone design experiments outside the APK](experiments/future/)
 
 ## Engineering and evidence
 

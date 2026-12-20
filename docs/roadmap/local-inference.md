@@ -25,3 +25,17 @@ Use the same source revision, offline questions and input lengths on each phone.
 | What happens offline? | Missing model, unavailable service, timeout and invalid output should all leave the cited answer usable. |
 
 No accelerator result is claimed. A requested delegate or a phone specification cannot establish where inference executed.
+
+## Proposed routing checks
+
+The [decision example](../../experiments/future/tutor_policy.py) accepts a supplied model state. Start by comparing its choices with the Android tutor on identical questions.
+
+| Prompt or condition | Expected behavior |
+|---|---|
+| “What is a period?” with a matching note | Offer the cited note immediately. Generate only when requested and available. |
+| “How much did trial B change?” with a zero baseline | Use the calculation path. Explain why percentage change is undefined. |
+| Question about an unsupported apparatus | Abstain and identify the limits of the notes. |
+| An exam begins during inference | Cancel the pending turn and suppress late speech. |
+| Model fails after the learner switches language | Discard the old response and retain the selected language. |
+
+For future retrieval packs, index subject, level, language and source edition. Keep citations stable across translations. Evaluate a smaller context budget by dropping duplicate passages first. Record whether the necessary source remains visible, especially for Hindi questions containing English unit symbols.

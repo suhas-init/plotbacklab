@@ -23,3 +23,5 @@ Standard debug assembly, signature, Home rendering and contrast checks passed. T
 ## Future scope review
 
 The [roadmap](../roadmap/) records remaining work against e7ecb68. This documentation revision leaves the APK and validation results unchanged.
+
+The follow-up roadmap adds 21 proposed classroom tasks and standalone Python design examples. Six example tests passed. No Android source changed.

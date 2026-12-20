@@ -29,3 +29,13 @@ A Redmi K20 Pro and an iQOO 16 are candidate comparison devices. No comparative 
 - **Broader access.** Evaluate refreshable Braille displays and additional Indian language packs with learners and teachers. Record barriers by task rather than assigning an overall accessibility score.
 
 [Voice coverage](../release/VOICE_COVERAGE.md) · [Engineering handoff](../release/REMAINING_ENGINEERING_TASKS.md) · [Phone checklist](../release/PHYSICAL_DEVICE_CHECKLIST.md)
+
+## 4. From an idea to a classroom trial
+
+The [21 classroom extensions](classroom-extensions.md) link earlier design references to concrete learning tasks. The [experimental folder](../../experiments/future/) contains standalone Python examples for four decisions. No Android feature requires these files.
+
+**Suggested first trial.** A learner checks a ramp against a level reference, hears the original and corrected readings, bookmarks a point and shares only the evidence they select. Start with synthetic values. Move to a real ramp only after the learner can tell which value was measured and which was calculated.
+
+**Constraints.** The Round 2 deadline limited implementation and testing time. The team has yet to measure model availability, sustained performance, memory pressure and camera reliability across the proposed phones. Low-power operation remains a design goal. Hardware upgrades alone cannot complete the open software work.
+
+**If selected for the offline event**, first confirm the permitted build window and rules for existing code. Record the starting commit, model licences and checksums. Run the examples, then port one decision at a time to Kotlin with equivalent tests. Rebuild, check permissions, and rehearse in airplane mode before demonstrating. A source archive alone cannot activate these proposals.
