@@ -13,3 +13,9 @@ Final gate passed on the synchronized source. The unfiltered Gradle run executed
 ## Repository presentation update
 
 The Round 2 candidate supersedes the earlier main snapshot. Its app sources are unchanged. Current verification guides live in docs/release and prior sprint materials in docs/history. The Linux phone helper now supports PLOTBACK_HINDI=1 and checks both packaged acoustic models before installation. Use the README for current paths. Keep the pinned RC for comparison.
+
+## Home and controls refresh
+
+Home uses illustrated lab entry buttons, section markers and a wrapping voice toolbar. Offline command details are under “What can I say?”. Secondary actions, links and answer options have distinct surfaces. Navigation keys and command labels are unchanged.
+
+Standard debug assembly, signature, Home rendering and contrast checks passed. The unfiltered rerun reported 323 passes, one skipped screenshot probe and six class initialization failures (Android 16 Robolectric download HTTP 403). In an isolated API 35 run, 65 tests from the five default-SDK classes and five Studio UI tests passed. The API 36 extra-large wave case remains pending. Recheck on a bilingual phone with TalkBack.

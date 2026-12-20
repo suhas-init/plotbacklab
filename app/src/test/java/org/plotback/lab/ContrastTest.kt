@@ -24,6 +24,7 @@ class ContrastTest {
                 "secondary text on background" to (c.onSurfaceVariant to c.background),
                 "secondary text on surface" to (c.onSurfaceVariant to c.surface),
                 "secondary text on quiet" to (c.onSurfaceVariant to c.surfaceVariant),
+                "tinted link" to (c.primary to c.primaryContainer),
                 "teal link on background" to (c.primary to c.background), "teal on surface" to (c.primary to c.surface),
                 "button label" to (c.onPrimary to c.primary), "blue on background" to (c.secondary to c.background),
                 "source label" to (c.secondary to c.secondaryContainer), "chosen option" to (c.onPrimaryContainer to c.primaryContainer),

@@ -180,8 +180,8 @@ private fun LabButton(text: String, modifier: Modifier, primary: Boolean, enable
                 disabledContentColor = c.onSurfaceVariant)) { label() }
     } else {
         OutlinedButton(onClick, base, enabled, shape, contentPadding = padding,
-            border = BorderStroke(1.dp, if (enabled) c.outline else c.outlineVariant),
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = c.surface, disabledContainerColor = disabled,
+            border = BorderStroke(1.dp, if (enabled) c.secondary else c.outlineVariant),
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = c.secondaryContainer, contentColor = c.secondary, disabledContainerColor = disabled,
                 disabledContentColor = c.onSurfaceVariant)) { label() }
     }
 }
@@ -192,7 +192,10 @@ fun LinkAction(text: String, enabled: Boolean = true, card: LabPage? = null,
     if (enabled) RegisterVoice(text, run = onClick)
     val base = if (card == null) Modifier else Modifier.fillMaxWidth().labCard()
     TextButton(onClick, base.sizeIn(minWidth = 48.dp, minHeight = 48.dp).anchor(text), enabled, shape = controlShape,
-        colors = ButtonDefaults.textButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+        colors = ButtonDefaults.textButtonColors(
+            containerColor = if (card == null) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
         if (card != null) {
             LabIcon(card)
             Spacer(Modifier.width(12.dp))
@@ -212,8 +215,8 @@ fun Option(text: String, chosen: Boolean, spoken: String? = null, onClick: () ->
     RegisterVoice(text, choice = true, run = onClick)
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(text)
-        .background(if (chosen) c.primaryContainer else Color.Transparent, controlShape)
-        .then(if (chosen) Modifier.border(2.dp, c.primary, controlShape) else Modifier)
+        .background(if (chosen) c.primaryContainer else c.surface, controlShape)
+        .border(if (chosen) 2.dp else 1.dp, if (chosen) c.primary else c.outline, controlShape)
         .selectable(selected = chosen, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {

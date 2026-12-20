@@ -15,6 +15,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -54,25 +58,25 @@ fun StartScreen(model: LabModel, audio: LabAudio, studio: () -> Unit, open: (Lab
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
     val resume = resumeText(model)
     if (resume != null) {
-        Label(stringResource(R.string.home_continue))
+        HomeSection(stringResource(R.string.home_continue))
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     val activity = androidx.activity.compose.LocalActivity.current
     val other = if (model.language == AppLanguage.ENGLISH) AppLanguage.HINDI else AppLanguage.ENGLISH
     LinkAction(stringResource(R.string.set_language_link, other.nativeName)) { (activity as? MainActivity)?.switchLanguage(other) }
-    Display(stringResource(R.string.home_what))
+    HomeBanner()
     // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
-    Label(tr("Investigate and build", "जाँचें और बनाएँ"))
-    org.plotback.lab.science.ScienceEntry(model, audio)
-    Action(stringResource(R.string.vstem_virtual_stem), false, onClick = studio)
-    Label(stringResource(R.string.home_start))
+    HomeSection(tr("Investigate and build", "जाँचें और बनाएँ"))
+    org.plotback.lab.science.ScienceEntry(model, audio, featured = true)
+    StudioButton(stringResource(R.string.vstem_virtual_stem), science = false, onClick = studio)
+    HomeSection(stringResource(R.string.home_start))
     for (item in listOf(LabPage.FAULTY, LabPage.STUDY, measure, LabPage.DUO)) {
         TaskRow(item, open, featured = item == LabPage.FAULTY)
     }
     if (measure == LabPage.TILT) Body(tr("No light sensor detected. Try tilt or pendulum practice.", "प्रकाश सेंसर नहीं मिला। झुकाव या लोलक का अभ्यास करें।"))
-    Label(stringResource(R.string.home_practise))
+    HomeSection(stringResource(R.string.home_practise))
     for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.EVIDENCE)) TaskRow(item, open)
-    Label(stringResource(R.string.home_data))
+    HomeSection(stringResource(R.string.home_data))
     TaskRow(LabPage.DATA, open)
     LinkAction(pageTitle(LabPage.READER), card = LabPage.READER) { open(LabPage.READER) }
     TaskRow(LabPage.EXPERIMENTS, open)
@@ -82,7 +86,7 @@ fun StartScreen(model: LabModel, audio: LabAudio, studio: () -> Unit, open: (Lab
 @Composable
 private fun SavedInvestigations(model: LabModel) {
     if (model.saved.isEmpty() && model.storeNotice.isEmpty()) return
-    Label(stringResource(R.string.home_saved))
+    HomeSection(stringResource(R.string.home_saved))
     Body(tr("These stay on this phone when you clear session data. They are excluded from backups.",
         "सत्र मिटाने पर भी ये इस फ़ोन में रहेंगे। बैकअप में शामिल नहीं होंगे।"))
     Notice(model.storeNotice, model.storeNotice.contains("Could not") ||
@@ -191,8 +195,8 @@ private fun TaskRow(page: LabPage, open: (LabPage) -> Unit, featured: Boolean = 
 internal fun LabIcon(page: LabPage) {
     val scheme = MaterialTheme.colorScheme
     val (c, tint) = when (page) {
-        LabPage.TILT, LabPage.LIGHT, LabPage.CAMERA -> scheme.secondary to scheme.secondaryContainer
-        LabPage.EXPERIMENTS, LabPage.SOUND -> scheme.tertiary to scheme.tertiaryContainer
+        LabPage.TILT, LabPage.LIGHT, LabPage.CAMERA, LabPage.DUO, LabPage.DATA -> scheme.secondary to scheme.secondaryContainer
+        LabPage.EXPERIMENTS, LabPage.SOUND, LabPage.EXAM, LabPage.SHEET -> scheme.tertiary to scheme.tertiaryContainer
         else -> scheme.primary to scheme.primaryContainer
     }
     val selected = scheme.secondary
@@ -295,5 +299,78 @@ internal fun LabIcon(page: LabPage) {
             }
             LabPage.HOME -> Unit
         }
+    }
+}
+
+@Composable
+private fun HomeSection(title: String) {
+    Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Spacer(Modifier.size(5.dp, 23.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(4.dp)))
+        Label(title)
+    }
+}
+
+@Composable
+private fun HomeBanner() {
+    val c = MaterialTheme.colorScheme
+    val contrast = c.background == Color.Black || c.background == Color.White
+    val ink = if (contrast) c.onPrimary else Color.White
+    val tones = if (contrast) listOf(c.primary, c.primary)
+        else listOf(Color(0xFF102442), Color(0xFF114F62))
+    Row(Modifier.fillMaxWidth().background(Brush.linearGradient(tones), cardShape).padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.home_what), Modifier.weight(1f).semantics { heading() },
+            color = ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
+        if (LocalDensity.current.fontScale <= 1.25f) {
+            Spacer(Modifier.width(10.dp))
+            Canvas(Modifier.size(82.dp, 64.dp)) {
+                val accent = if (contrast) ink else Color(0xFF6DF4D0)
+                val points = listOf(.71f, .43f, .57f, .19f, .33f)
+                var last: Offset? = null
+                points.forEachIndexed { i, h ->
+                    val p = Offset(size.width * (.06f + i * .22f), h * size.height)
+                    drawLine(ink.copy(alpha = .24f), p, p.copy(y = size.height * .92f),
+                        6.dp.toPx(), StrokeCap.Round)
+                    last?.let { drawLine(accent, it, p, 2.5.dp.toPx()) }
+                    drawCircle(ink, 4.dp.toPx(), p)
+                    last = p
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun StudioButton(title: String, science: Boolean, onClick: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    val key = if (science) "science.open" else title
+    RegisterVoice(title, key, run = onClick)
+    val fill = if (science) c.primary else c.tertiary
+    val ink = if (science) c.onPrimary else c.onTertiary
+    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 68.dp).anchor(key),
+        shape = cardShape, colors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = ink),
+        contentPadding = PaddingValues(14.dp)) {
+        Canvas(Modifier.size(40.dp).background(ink.copy(alpha = .14f), controlShape)) {
+            val u = size.width / 40
+            fun p(x: Int, y: Int) = Offset(x*u, y*u)
+            fun line(a: Offset, b: Offset) = drawLine(ink, a, b, 2*u, StrokeCap.Round)
+            if (science) {
+                line(p(15,9),p(25,9))
+                line(p(13,24),p(27,24))
+                for (d in listOf(-1,1)) {
+                    line(p(20+d*3,9),p(20+d*3,17))
+                    line(p(20+d*3,17),p(20+d*11,30))
+                }
+                line(p(9,30),p(31,30))
+            } else {
+                val nodes = listOf(p(11,11),p(29,11),p(29,29),p(11,29))
+                nodes.zipWithNext().forEach { (a,b) -> line(a,b) }
+                nodes.forEach { drawCircle(ink, 3.5f*u, it) }
+            }
+        }
+        Text(title, Modifier.weight(1f).padding(horizontal = 12.dp), fontWeight = FontWeight.Bold,
+            fontSize = 19.sp, lineHeight = 25.sp)
+        LabGlyph(Glyph.Next, ink)
     }
 }

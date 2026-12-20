@@ -44,7 +44,7 @@ private fun Command(id: String, enabled: Boolean = true, action: () -> Unit) {
 private fun title() = bi("Science challenge", "विज्ञान चुनौती")
 
 @Composable
-internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
+internal fun ScienceEntry(model: LabModel, audio: LabAudio, featured: Boolean = false) {
     var open by rememberSaveable { mutableStateOf(false) }
     val host = LocalActions.current
     fun launch() {
@@ -53,7 +53,8 @@ internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
         open = true
     }
     Command("science.open", !open, ::launch)
-    Action(title(), false, focusKey = "science.open", onClick = ::launch)
+    if (featured) StudioButton(title(), science = true, onClick = ::launch)
+    else Action(title(), false, focusKey = "science.open", onClick = ::launch)
     if (!open) return
     val child = remember(host) { VoiceActions(host?.session ?: VoiceSession()).also { it.recognizer = host?.recognizer } }
     DisposableEffect(host, child) {

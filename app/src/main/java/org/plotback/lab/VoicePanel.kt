@@ -1,5 +1,8 @@
 package org.plotback.lab
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.unit.dp
 import android.Manifest
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -228,21 +231,24 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
             audio.stop()
         } else {
             var directory by remember { mutableStateOf(false) }
-            LinkAction(tr("What can I say?", "क्या बोलूँ?")) { directory = !directory }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LinkAction(tr("What can I say?", "क्या बोलूँ?")) { directory = !directory }
+                LinkAction(tr("Hands-free · say Help", "बिना छुए · मदद बोलें"), !busy) {
+                    session.stop()
+                    when (engine.support()) {
+                        VoiceSupport.NEEDS_PERMISSION -> permission.launch(Manifest.permission.RECORD_AUDIO)
+                        VoiceSupport.READY -> session.active = true
+                        else -> session.stop(unavailable)
+                    }
+                }
+            }
             if (directory) {
                 Body(tr("Say Help for current options, then Option one, Next, Back, Home or Stop listening. Commands pause during playback.",
                     "मौजूदा विकल्पों के लिए मदद बोलें। फिर विकल्प एक, अगला, वापस, होम या सुनना बंद करें बोलें। ऑडियो के दौरान सुनना रुकता है।"))
                 Body(registry.snapshot().joinToString(" · ") { it.label })
-            }
-            if (registry.recognizer != null) Body(tr("Offline English commands only. Say Help for numbered options. Dictation needs Android support.",
-                "केवल ऑफ़लाइन हिंदी कमांड। विकल्पों के लिए मदद बोलें। बोले हुए उत्तर के लिए Android का समर्थन चाहिए।"))
-            LinkAction(tr("Hands-free · say Help", "बिना छुए · मदद बोलें"), !busy) {
-                session.stop()
-                when (engine.support()) {
-                    VoiceSupport.NEEDS_PERMISSION -> permission.launch(Manifest.permission.RECORD_AUDIO)
-                    VoiceSupport.READY -> session.active = true
-                    else -> session.stop(unavailable)
-                }
+                if (registry.recognizer != null) Body(tr("Offline English commands only. Say Help for numbered options. Dictation needs Android support.",
+                    "केवल ऑफ़लाइन हिंदी कमांड। विकल्पों के लिए मदद बोलें। बोले हुए उत्तर के लिए Android का समर्थन चाहिए।"))
             }
             if (session.note.isNotEmpty()) Body(session.note)
         }

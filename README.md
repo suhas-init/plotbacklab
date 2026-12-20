@@ -9,11 +9,11 @@ Can you catch a recording error by ear? In PlotBack, a student can listen to a g
 
 <p align="center">
   <img src="docs/virtualstem/frames/vstem-circuit.png" width="30%" alt="Virtual STEM circuit construction workspace">
-  <img src="docs/virtualstem/frames/vstem-lever.png" width="30%" alt="Virtual lever experiment with accessible controls">
+  <img src="docs/release/home.png" width="30%" alt="Home with voice controls, Science challenge, Virtual STEM and practicals">
   <img src="docs/virtualstem/frames/vstem-math.png" width="30%" alt="Mathematics workspace for exploring expressions">
 </p>
 
-*Virtual STEM test renders* · [More layouts and Hindi examples](docs/virtualstem/frames/)
+*Virtual STEM and Home test renders* · [More layouts and Hindi examples](docs/virtualstem/frames/)
 
 ## On the phone
 
