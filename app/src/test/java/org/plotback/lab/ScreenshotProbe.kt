@@ -44,6 +44,13 @@ class ScreenshotProbe {
         ui.runOnUiThread { model.highContrast = false }
         ui.waitForIdle()
         shot("home-light")
+        ui.runOnUiThread { model.highContrast = true }; shot("contrast")
+        ui.runOnUiThread { model.highContrast = false }
+        ui.onNodeWithText("Voice help").performClick(); shot("voice")
+        ui.onNodeWithText("Voice help").performClick()
+        ui.runOnUiThread { model.navigate(LabPage.DUO) }; shot("duo")
+        ui.runOnUiThread { model.navigate(LabPage.READER) }; shot("reader")
+        ui.runOnUiThread { model.navigate(LabPage.HOME) }
         ui.runOnUiThread { model.appearance = Appearance.NIGHT }; shot("home-night")
         ui.runOnUiThread { model.navigate(LabPage.EXAM) }; shot("exam-intro-night")
         ui.onNodeWithText("Begin practice").performScrollTo().performClick(); shot("exam-question-night")
@@ -59,7 +66,8 @@ class ScreenshotProbe {
         ui.activityRule.scenario.onActivity { it.getSharedPreferences(AppLanguage.PREFS, 0).edit().putString(AppLanguage.KEY, "hi").commit() }
         ui.activityRule.scenario.recreate(); ui.waitForIdle()
         ui.runOnUiThread { model.exam.discard(); model.navigate(LabPage.HOME) }; shot("home-hindi-large")
-        ui.runOnUiThread { model.navigate(LabPage.EXAM) }
+        ui.runOnUiThread { model.textScale = TextScale.STANDARD }; shot("hindi")
+        ui.runOnUiThread { model.textScale = TextScale.EXTRA; model.navigate(LabPage.EXAM) }
         shot("exam-hindi-large")
         ui.onNodeWithText("अभ्यास शुरू करें").performScrollTo().performClick(); shot("exam-question-hindi-large")
         ui.runOnUiThread { model.navigate(LabPage.SHEET) }; shot("sheet-checklist-hindi-large")

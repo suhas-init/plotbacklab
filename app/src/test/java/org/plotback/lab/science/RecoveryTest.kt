@@ -123,4 +123,24 @@ class RecoveryTest {
         assertEquals(2,Uncertainty.analyze(after.a!!).usableCount)
         assertEquals(1.91,after.a!!.last().value!!,0.0)
     }
+
+    @Test fun identicalOutlierDifferentSources() {
+        val lost = Journal.example(2).copy(stage = Step.COMPARE)
+        val confirmed = Journal.example(6).copy(stage = Step.COMPARE)
+        assertEquals(lost["a"],confirmed["a"])
+        assertEquals(Decision.KEEP, confirmed.puzzle.revised.single())
+        assertEquals(Decision.REPEAT, lost.puzzle.revised.single())
+        assertTrue(confirmed.a!!.last().usable)
+        assertFalse(lost.a!!.last().usable)
+    }
+
+    @Test fun compareOnlyValidBReadingsAndPreserveQualitativePredictions() {
+        val j = Journal.example(2).edit("b","!9,2,?,4").edit("prediction","Longer period")
+        assertEquals(3.0, j.observed!!, 0.0)
+        assertFalse(j.predictionText.endsWith(" seconds"))
+        assertTrue(j.overview().contains("1.91"))
+        assertTrue(j.edit("prediction","2").differenceText().contains("50"))
+        assertNull(j.edit("b","!,?").observed)
+        assertNull(Journal.decode(j.edit("case","100").encode()))
+    }
 }

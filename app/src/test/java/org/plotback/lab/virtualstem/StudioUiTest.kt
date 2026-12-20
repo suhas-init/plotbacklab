@@ -130,7 +130,7 @@ class StudioUiTest {
     }
 
     private fun frame(name: String) {
-        val folder = System.getProperty("demoFrames") ?: return
+        val folder = System.getProperty("demoFrames") ?: System.getenv("PLOTBACK_SCREENSHOTS") ?: return
         ui.runOnIdle {
             val view = ui.activity.window.decorView
             val bitmap =

@@ -130,7 +130,7 @@ internal fun puzzles(variant: Int = 0): List<Puzzle> {
             bi("Correct the copy to 120. Graph shape cannot replace a source.", "कॉपी में 120 करें। ग्राफ़ स्रोत की जगह नहीं लेता।"), fix, setOf(fix),
             bi("Fresh source 46 grams. Copy 64 grams.", "नया स्रोत 46 ग्राम। कॉपी 64 ग्राम।"), fix),
         Puzzle(bi("Run 3 logs 10 swings in 19.1 seconds. Is the recorded period of 1.91 seconds sound?", "तीसरे माप में 19.1 सेकंड में 10 दोलन। क्या दर्ज काल 1.91 सेकंड सही है?"),
-            bi("The counter stopped. The actual count is missing. A friend suggests rounding down to match the graph.", "गिनती रुक गई। वास्तविक संख्या गायब है। मित्र कहता है कि ग्राफ़ से मिलाने के लिए मान घटाएँ।"),
+            bi("The counter stopped. The actual count is missing.", "गिनती रुक गई। वास्तविक संख्या गायब है।"),
             bi("Without the count we cannot divide elapsed time reliably.", "गिनती बिना समय को सही बाँट नहीं सकते।"), keep, setOf(redo),
             bi("$swings verified swings in ${swings*2} seconds. Period 2 seconds.", "${swings*2} सेकंड में $swings पुष्ट दोलन। काल 2 सेकंड।"), keep),
         Puzzle(bi("Light falls from 100 to 80 lux. Report says 20 percent.", "प्रकाश 100 से 80 लक्स। रिपोर्ट में 20 प्रतिशत।"),
@@ -144,6 +144,13 @@ internal fun puzzles(variant: Int = 0): List<Puzzle> {
         Puzzle(bi("Source 1.49 seconds. Notebook 1.49 seconds.", "स्रोत 1.49 सेकंड। कॉपी 1.49 सेकंड।"),
             bi("For the mean a friend uses 1 minute, rounding before converting.", "औसत के लिए मित्र इकाई बदलने से पहले पूर्णांक लेकर 1 मिनट लिखता है।"),
             bi("Keep seconds consistent and round only the final result.", "सेकंड की इकाई रखें और केवल अंतिम मान को पूर्णांकित करें।"), keep, setOf(fix),
-            bi("Source 2.25 metres. Copy 2.25 centimetres.", "स्रोत 2.25 मीटर। कॉपी 2.25 सेंटीमीटर।"), fix)
+            bi("Source 2.25 metres. Copy 2.25 centimetres.", "स्रोत 2.25 मीटर। कॉपी 2.25 सेंटीमीटर।"), fix),
+        Puzzle(bi("A3 is 1.91 seconds. The source and copy match.", "ए का तीसरा माप 1.91 सेकंड है। स्रोत और प्रति मिलते हैं।"),
+            bi("An independent counter verifies ten swings in 19.1 seconds. Judge the copy alone.",
+                "स्वतंत्र गिनती ने 19.1 सेकंड में दस दोलन सत्यापित किए। केवल प्रति जाँचें।"),
+            bi("Keep the verified observation. Check conditions before explaining the difference.",
+                "सत्यापित माप रखें। अंतर समझाने से पहले परिस्थितियाँ जाँचें।"), keep, setOf(keep),
+            bi("Eight verified swings in 16 seconds. Copy says 2 seconds per swing.",
+                "16 सेकंड में आठ पुष्ट दोलन। प्रति में प्रति दोलन 2 सेकंड।"), keep)
     )
 }

@@ -316,14 +316,14 @@ private fun HomeSection(title: String) {
 }
 
 @Composable
-internal fun ChallengeCard(audio: LabAudio, launch: () -> Unit) {
+internal fun ChallengeCard(audio: LabAudio, launch: () -> Unit, practice: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val name = tr("Science challenge","विज्ञान चुनौती")
-    val brief = tr("Listen to three pendulum readings. Check the source and defend your decision.",
-        "लोलक के तीन माप सुनें। स्रोत जाँचें और अपने निर्णय का कारण बताएँ।")
-    val question = tr("Can you spot an unusual reading by ear?", "क्या आप सुनकर असामान्य माप पहचान सकते हैं?")
-    val help = tr("Start the challenge and choose the pendulum mystery. Predict first. Higher tones mean longer periods. Check the count before you decide to keep, correct or repeat.",
-        "चुनौती शुरू कर लोलक की पहेली चुनें। पहले अनुमान दें। ऊँचा सुर अधिक समय बताता है। रखने, सुधारने या दोहराने से पहले गिनती जाँचें।")
+    val brief = tr("Practice · Listen to three pendulum readings, check the source and defend your decision.",
+        "अभ्यास · लोलक के तीन माप सुनें। स्रोत जाँचें और अपने निर्णय का कारण बताएँ।")
+    val question = tr("Can you catch a scientific mistake by ear?", "क्या आप सुनकर वैज्ञानिक गलती पकड़ सकते हैं?")
+    val help = tr("Start the pendulum mystery with supplied readings. Predict first. Higher tones mean longer periods. Check the count before you decide to keep, correct or repeat.",
+        "दिए मापों से लोलक की पहेली शुरू करें। पहले अनुमान दें। ऊँचा सुर अधिक समय बताता है। रखने, सुधारने या दोहराने से पहले गिनती जाँचें।")
     var show by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().background(c.primaryContainer, cardShape).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -348,10 +348,11 @@ internal fun ChallengeCard(audio: LabAudio, launch: () -> Unit) {
         }
         Text(question, color = c.onPrimaryContainer, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
         Body(brief, c.onPrimaryContainer)
-        Action(tr("Start the challenge","चुनौती शुरू करें"), focusKey = "science.open", icon = Glyph.Next, onClick = launch)
+        Action(tr("Start the challenge","चुनौती शुरू करें"), focusKey = "science.practice", icon = Glyph.Next, onClick = practice)
         Action(tr("Hear how it works","तरीका सुनें"), false, icon = Glyph.Read) { show = true; audio.read(help) }
         if (show) Body(help,c.onPrimaryContainer)
     }
+    Action(tr("Science investigations and replay","विज्ञान जाँच और समीक्षा"),false,focusKey = "science.open",onClick = launch)
 }
 
 @Composable

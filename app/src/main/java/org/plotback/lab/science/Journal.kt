@@ -34,13 +34,23 @@ internal data class Journal(
         Source.SAVED -> bi("Saved observations","सहेजे अवलोकन")
         Source.MANUAL -> bi("Student measurements","विद्यार्थी के माप")
     }
-    val puzzle get() = puzzles(id.hashCode())[this["case"].toIntOrNull() ?: when (model) {
+    private val caseIndex get() = this["case"].toIntOrNull() ?: when (model) {
         Model.PERIOD, Model.SQUARED -> 4
         Model.TIME, Model.FREQUENCY -> 2
         Model.SPEED, Model.RAMP -> 5
         Model.PROPORTION -> 1
         Model.LIGHT -> 0
-    }]
+    }
+    val puzzle get() = puzzles(id.hashCode())[caseIndex]
+    val suggestion get() = when (caseIndex) {
+        0 -> bi("Keep it. The digits match.","रखें। अंक मिलते हैं।")
+        1 -> bi("Correct the copy using the source.","स्रोत देखकर प्रति सुधारें।")
+        2 -> bi("The third period is high. Change it to the average of the first two.","तीसरा काल अधिक है। इसे पहले दो के औसत से बदलें।")
+        3 -> bi("Both drops have the same percentage.","दोनों गिरावट का प्रतिशत समान है।")
+        4 -> bi("Repeat with the same release angle.","एक ही कोण से छोड़कर दोहराएँ।")
+        5 -> bi("Round before calculating the mean.","औसत से पहले पूर्णांक लें।")
+        else -> bi("Replace the unusual period with the first reading.","असामान्य काल को पहले माप से बदलें।")
+    }
     // Only the count-case reveal invalidates A3. Keep the original in the report and
     // the gap in the graph, regardless of whether the learner agreed with the clue.
     val lostCount get() = practice && this["case"] == "2" && stage >= Step.REPEAT
@@ -59,6 +69,7 @@ internal data class Journal(
     val theoryText get() = listOfNotNull(model.law, theory?.let {
         bi("Theory","सिद्धांत") + " ≈ ${it.show()} ${model.unit}"
     }).joinToString(" ")
+    val predictionText get() = this["prediction"] + if (this["prediction"].reading() == null) "" else " " + model.unit
     fun summary(): String {
         val first = Uncertainty.analyze(a.orEmpty(), step)
         val next = Uncertainty.analyze(b.orEmpty(), step)
@@ -107,6 +118,7 @@ internal data class Journal(
         fun decode(raw: String): Journal? = runCatching {
             val p = Properties().apply { load(raw.reader()) }
             require(p.getProperty("_v") == "1")
+            if (p.containsKey("case")) require(p.getProperty("case").toInt() in puzzles().indices)
             Journal(UUID.fromString(p.getProperty("_id")).toString(), Model.valueOf(p.getProperty("_model")),
                 Source.valueOf(p.getProperty("_source")), Step.valueOf(p.getProperty("_stage")),
                 p.stringPropertyNames().filterNot { it.startsWith("_") }.associateWith { p.getProperty(it) })
@@ -146,12 +158,13 @@ internal fun Journal.sections(): List<Section> = buildList {
     }
     item("Objective", "उद्देश्य", model.nameText + " · " + get("objective"))
     item("Apparatus and controls", "साधन और नियंत्रण", get("controls") + " " + model.fixed + " " + get("k"))
-    item("Prediction", "पूर्वानुमान", "${get("from")} → ${get("to")} ${model.input}. ${get("prediction")} ${model.unit}")
+    item("Prediction", "पूर्वानुमान", "${get("from")} → ${get("to")} ${model.input}. $predictionText")
     item("Original A", "मूल ए", "$sourceLabel · ${get("a")} ${model.unit}")
     item("Original notebook copy", "मूल कॉपी", get("copy"))
     item("Value to inspect", "जाँचने का मान", get("inspect"))
     item("Practice evidence", "अभ्यास प्रमाण", puzzle.claim)
     item("First decision", "पहला निर्णय", decision("initial")?.word().orEmpty())
+    item("Rule-based suggestion", "नियम आधारित सुझाव", suggestion.takeIf { get("shownRule") == "1" }.orEmpty())
     item("New evidence", "नया प्रमाण", puzzle.extra)
     item("Revised decision", "नया निर्णय", decision("revised")?.word().orEmpty() + " · " + get("why"))
     item("Revised practice copy","सुधारी अभ्यास प्रति",get("revision"))

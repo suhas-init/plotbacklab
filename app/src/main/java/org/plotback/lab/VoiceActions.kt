@@ -38,7 +38,7 @@ private val numbers = listOf("one first एक पहला पहली पह�
     "sixteen सोलह", "seventeen सत्रह", "eighteen अठारह", "nineteen उन्नीस", "twenty बीस")
 private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
 private val aliases = listOf(
-    "open science|open science challenge|start the challenge|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
+    "open science|open science challenge|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
     "open virtual|आभासी प्रयोगशाला खोलें|open virtual stem|virtual stem|वर्चुअल स्टेम खोलें|वर्चुअल स्टेम",
     "open circuit|build a circuit|परिपथ बनाएँ|परिपथ खोलें",
     "open diagrams|explore a diagram|आरेख खोजें|आरेख खोलें",
@@ -72,7 +72,7 @@ private val aliases = listOf(
     "open study|pendulum study|लोलक अध्ययन खोलें", "open camera|motion tracker|कैमरा खोलें",
     "open data|explore a data table|तालिका खोलें", "next point|अगला बिंदु", "previous point|पिछला बिंदु",
     "open pitch|pitch|पिच खोलें|pitch lab", "open examination|open exam|परीक्षा खोलें|practise an exam",
-    "start practice|science practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair|start simulation|next pair",
+    "start practice|start the challenge|science practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair|start simulation|next pair",
     "review|समीक्षा|समीक्षा करें|review all answers|सभी उत्तरों की समीक्षा करें|read result",
     "next|science next|next region|next section|अगला भाग|next step|अगला चरण|आगे|अगला", "previous|previous region|previous section|पिछला भाग|पीछे|पिछला",
     "highest point|jump to highest|सबसे ऊँचा बिंदु|सबसे ऊँचे पर जाएँ",
