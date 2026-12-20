@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PlotBack Lab · Pendulum challenge</title>
+<style>
+*{box-sizing:border-box}
+:root{font:100%/1.5 system-ui,sans-serif;color:#122738;background:#f2f6f5;--teal:#006356;--mint:#75f0d3}
+body{margin:0 auto;width:min(70rem,93%);padding:0 0 2rem}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;font-weight:650;background:white;border:1px solid #8aa39f;padding:.75rem 1.1rem;border-radius:.75rem;min-height:3rem}
+button:hover{box-shadow:0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #2b54da;outline-offset:4px}
+button:focus-visible{box-shadow:0 0 0 2px white}
+header,.row,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding:1.25rem 0;border-bottom:1px solid #c6d6d3}
+.brand{display:flex;align-items:center;gap:.7rem;font-size:1.32rem;letter-spacing:-.04em}
+#language{padding:.4rem 1rem}
+main{margin-top:2rem}
+small,.eyebrow{font-size:.82rem;font-weight:750;color:var(--teal);letter-spacing:.09em;text-transform:uppercase}
+:lang(hi){letter-spacing:normal}
+h1{font-size:clamp(1.85rem,4vw,3.1rem);letter-spacing:-.045em;line-height:1.16;margin:.55rem 0 .75rem}
+h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.025em;margin:.25rem 0 1rem}
+h2:focus{outline:none}
+h1:lang(hi),h2:lang(hi){letter-spacing:0;line-height:1.45}
+p{margin:0 0 1.1rem}
+#intro{font-size:1.08rem;color:#405865;max-width:65ch}
+.grid{display:grid;grid-template-columns:1.03fr 1fr;gap:1.3rem;margin:1.7rem 0}
+section,figure{min-width:0;margin:0;border-radius:1.4rem;padding:clamp(1.15rem,3vw,2rem)}
+section{background:white;border:1px solid #ceddd9}
+figure{background:radial-gradient(ellipse at 90% 0,#12464c,transparent 65%),#0a1e2f;color:#fff;align-self:start}
+figcaption{font-weight:700;font-size:1.2rem}
+figcaption+div{color:#c5d9e0;margin-top:.4rem}
+.plot{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:2rem 0 1.2rem;background:linear-gradient(#53707a 1px,transparent 1px) 0 0/100% 4.5rem}
+.point{padding:0;display:flex;align-items:center;flex-direction:column;gap:.45rem;background:none;border:0;border-radius:.45rem;color:#dcf6f6}
+.track{height:13.5rem;width:100%;display:flex;align-items:end;justify-content:center;border-bottom:2px solid #8aa7b2}
+.bar{display:flex;align-items:center;flex-direction:column;justify-content:flex-start;padding-top:.5rem;width:min(100%,6.6rem);background:var(--mint);border-radius:.55rem .55rem 0 0;color:#0b2734;font-weight:750;font-size:1.1rem}
+.point:last-child .bar{background:#ffd393}
+.point.active{outline:3px dashed #fff;outline-offset:2px}
+.point.active .bar{background:white}
+.controls{justify-content:start}
+#play{display:flex;background:var(--mint);border:0;color:#092d32;gap:.75rem;align-items:center;justify-content:center}
+#play:hover{box-shadow:0 0 0 2px white}
+#status{font-size:.94rem;color:#d2e4e9}
+#step{margin-bottom:1rem;display:flex;gap:.35rem;align-items:center}
+#step span{height:.35rem;flex:1;background:#dee9e8;border-radius:4px}
+#step span.done{background:var(--teal)}
+#step small{margin-right:.7rem}
+.note{border-left:4px solid #dd8c2c;background:#fff4e1;padding:.85rem 1rem;border-radius:0 .6rem .6rem 0}
+.evidence{background:#e8f6f2;border-color:#008878}
+label{font-weight:650}
+textarea{display:block;margin:.55rem 0 1rem;width:100%;resize:vertical;background:#fcfdfd;min-height:5rem;border:1px solid #78938d;border-radius:.6rem;padding:.7rem}
+.actions{display:grid;gap:.6rem}
+.actions button{text-align:left;display:flex;gap:.75rem;align-items:center;justify-content:space-between;color:var(--teal)}
+.actions button::after{content:"";width:.55rem;height:.55rem;flex:none;border-right:2px solid;border-top:2px solid;transform:rotate(45deg)}
+.actions button:hover{background:#effbf8}
+#again{background:var(--teal);color:white;border:none}
+#back{margin-top:.7rem;background:transparent;border-color:transparent;color:var(--teal);text-decoration:underline}
+dt{font-weight:700;color:var(--teal)}
+dd{margin:0 0 .85rem;overflow-wrap:anywhere;white-space:pre-wrap}
+footer{color:#465e69;font-size:.94rem}
+footer span{max-width:65ch}
+@media(max-width:48rem){.grid{grid-template-columns:1fr} main{margin-top:1rem}.plot{margin-top:1.1rem;background-size:100% 3rem}.track{height:9rem}.bar{font-size:1rem}.grid{margin:1rem 0}header{padding:.85rem 0}.brand{font-size:1.1rem}}
+@media(max-width:23rem){.bar{font-size:.86rem}.plot{gap:.5rem}.brand svg{display:none}}
+@media(forced-colors:active){.bar,.track,.point.active{border:2px solid ButtonText}.point.active{outline:3px dashed Highlight}#step span.done{border:2px solid Highlight}}
+@media print{header button,.controls,.actions,#back,#again,footer{display:none}.grid{display:block}figure{color:black;background:none}.bar,figcaption+div,.point{color:black}.track{height:8rem}.bar{border:1px solid}}
+</style>
+</head>
+<body>
+<header>
+<strong class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#006356"/><path d="M7 17v4m6-10v16m6-21v26m6-19v12m6-9v6" stroke="#95ffe5" stroke-width="3" stroke-linecap="round"/></svg>PlotBack Lab</strong>
+<button id="language" lang="hi">हिन्दी</button>
+</header>
+<main>
+<noscript>Enable JavaScript to try the exercise. / अभ्यास के लिए जावास्क्रिप्ट चालू करें।</noscript>
+<div class="eyebrow" id="context"></div>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="grid">
+<figure>
+<figcaption id="caption"></figcaption>
+<div id="hint"></div>
+<div class="plot" id="plot"></div>
+<div class="controls">
+<button id="play"><span id="symbol" aria-hidden="true">▶︎</span><span id="playlabel"></span></button>
+<span id="status" aria-live="off"></span>
+</div>
+</figure>
+<section aria-labelledby="question">
+<div id="step"></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="case"></div>
+</section>
+</div>
+</main>
+<footer><span id="privacy"></span><strong>PIRATEHUNTERS</strong></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+let hindi = false, stage = 0, reason = '';
+const choices = [];
+const readings = [1.42, 1.45, 1.91];
+const t = (en, hi) => hindi ? hi : en;
+const actions = () => [
+  t('Keep 1.91 s','1.91 सेकंड रखें'),
+  t('Replace it with 1.435 s','इसकी जगह 1.435 सेकंड लिखें'),
+  t('Repeat the trial','माप दोहराएँ')
+];
+function node(tag, text, cls = '') {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  n.className = cls;
+  return n;
+}
+
+// Same 24 kHz scale and envelope as the Android practice graph with Slow tones.
+let context, source, frame, generation = 0;
+function stop() {
+  generation++;
+  cancelAnimationFrame(frame);
+  if (source) {
+    source.onended = null;
+    source.stop();
+    source.disconnect();
+    source = null;
+  }
+  for (const point of el('plot').children) point.classList.remove('active');
+  el('symbol').textContent = '▶︎';
+  el('playlabel').textContent = t('Play all three','तीनों सुर सुनें');
+  el('status').setAttribute('aria-live', 'off');
+  el('status').textContent = t('3 seconds','3 सेकंड');
+}
+async function play(indices) {
+  stop();
+  const token = generation;
+  try {
+    context ??= new AudioContext();
+    await context.resume();
+    if (generation !== token) return;
+    const rate = 24000;
+    const buffer = context.createBuffer(1, indices.length * rate, rate);
+    const samples = buffer.getChannelData(0);
+    indices.forEach((index, slot) => {
+      const hz = 330 + 330 * readings[index] / Math.max(...readings);
+      const length = rate * 0.8;
+      for (let i = 0; i < length; i++) {
+        const wave = Math.sin(2 * Math.PI * hz * i / rate);
+        const envelope = Math.min(1, i / 250, (length - i) / 500);
+        samples[slot * rate + i] = Math.trunc(wave * 7000 * envelope) / 32768;
+      }
+    });
+    source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.onended = () => { if (token === generation) stop(); };
+    el('symbol').textContent = '■︎';
+    el('playlabel').textContent = t('Stop','रोकें');
+    const start = context.currentTime;
+    source.start(start);
+    let last = -1;
+    function highlight() {
+      const slot = Math.floor(context.currentTime - start);
+      if (slot >= indices.length || token !== generation) return;
+      if (slot !== last) {
+        last = slot;
+        const index = indices[slot];
+        Array.from(el('plot').children).forEach((p,i) => p.classList.toggle('active',i === index));
+        el('status').textContent = 'A' + (index + 1) + ' · ' + readings[index] + t(' seconds',' सेकंड');
+      }
+      frame = requestAnimationFrame(highlight);
+    }
+    highlight();
+  } catch {
+    stop();
+    el('status').setAttribute('aria-live', 'polite');
+    el('status').textContent = t('Audio unavailable. Use the values above.','ध्वनि उपलब्ध नहीं है। ऊपर के मान पढ़ें।');
+  }
+}
+el('play').onclick = () => source ? stop() : play([0, 1, 2]);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+function render(focus = true) {
+  stop();
+  document.documentElement.lang = t('en','hi');
+  document.title = t('PlotBack Lab · Pendulum challenge','PlotBack Lab · लोलक की चुनौती');
+  el('language').textContent = t('हिन्दी','English');
+  el('language').lang = t('hi','en');
+  el('context').textContent = t('Physics   /   Pendulum   /   Practice data','भौतिकी   /   लोलक   /   अभ्यास के आँकड़े');
+  el('title').textContent = t('Would you trust the third reading?','क्या आप तीसरे माप पर भरोसा करेंगे?');
+  el('intro').textContent = t('A student timed three sets of swings. Listen to the graph and decide what belongs in the lab notebook.','एक विद्यार्थी ने तीन बार दोलनों का समय मापा। ग्राफ़ सुनें और तय करें कि प्रयोग की कॉपी में क्या लिखना चाहिए।');
+  el('caption').textContent = t('Time per swing · seconds','एक दोलन का समय · सेकंड');
+  el('hint').textContent = t('Higher notes mean longer periods. Select any bar to hear it.','ऊँचे सुर का मतलब है अधिक समय। कोई भी स्तंभ चुनकर उसका सुर सुनें।');
+  el('plot').replaceChildren();
+  readings.forEach((value, i) => {
+    const name = 'A' + (i + 1);
+    const point = node('button','','point');
+    point.setAttribute('aria-label', name + ' · ' + value + t(' seconds. Play note',' सेकंड। सुर सुनें'));
+    const track = node('span','','track');
+    const bar = node('span',value + t(' s',''),'bar');
+    bar.style.height = (value / 2 * 100) + '%';
+    track.append(bar);
+    point.append(track, name);
+    point.onclick = () => play([i]);
+    el('plot').append(point);
+  });
+  el('privacy').textContent = t('Offline browser exercise · Your choices stay in this tab. Reload to clear them.','ऑफ़लाइन अभ्यास · आपके उत्तर इसी टैब में रहते हैं। उन्हें मिटाने के लिए पेज फिर से खोलें।');
+  el('step').replaceChildren(node('small',t('Step ','चरण ') + (stage + 1) + ' / 4'));
+  for (let i = 0; i < 4; i++) el('step').append(node('span','',i <= stage ? 'done' : ''));
+  const panel = el('case');
+  panel.replaceChildren();
+  const question = el('question');
+  if (stage === 0) {
+    question.textContent = t('What would you record?','आप क्या दर्ज करेंगे?');
+    panel.append(node('p',t('The log says 10 swings in 19.1 seconds. That gives 1.91 seconds per swing.','रिकॉर्ड में 19.1 सेकंड में 10 दोलन लिखे हैं। यानी एक दोलन में 1.91 सेकंड।')),
+      node('p',t('The rule-based assistant suggests replacing the high value with the average of the first two readings.','नियमों पर आधारित सहायक ने तीसरे माप की जगह पहले दो मापों का औसत लिखने का सुझाव दिया है।'),'note'),
+      node('p',t('Choose once to reveal the counter log.','गिनती का रिकॉर्ड देखने के लिए एक विकल्प चुनें।')));
+  } else if (stage === 1) {
+    question.textContent = t('The counter stopped. Now what?','गिनती बीच में रुक गई। अब क्या करेंगे?');
+    panel.append(node('p',t('Your first choice — ','पहला निर्णय — ') + actions()[choices[0]]),
+      node('p',t('The stopwatch ran for 19.1 seconds. The swing counter stopped early. The actual count is missing.','घड़ी में 19.1 सेकंड दर्ज हैं। दोलनों की गिनती बीच में रुक गई। सही संख्या पता नहीं है।'),'note'));
+    const label = node('label',t('What matters most here? (optional)','इस निर्णय का कारण क्या है? (वैकल्पिक)'));
+    label.htmlFor = 'why';
+    const why = node('textarea','');
+    why.id = 'why';
+    why.maxLength = 500;
+    why.autocomplete = 'off';
+    why.value = reason;
+    why.oninput = () => { reason = why.value; };
+    panel.append(label,why);
+  } else if (stage === 2) {
+    question.textContent = t('One fact changes. Same decision?','एक तथ्य बदलता है। क्या निर्णय भी बदलेगा?');
+    panel.append(node('p',t('Try a separate case with exactly the same graph.','अब इसी ग्राफ़ के साथ एक अलग उदाहरण देखें।')),
+      node('p',t('An independent counter confirms all 10 swings in 19.1 seconds. The notebook matches the source.','एक अन्य यंत्र ने 19.1 सेकंड में पूरे 10 दोलनों की पुष्टि की। कॉपी और स्रोत के आँकड़े एक जैसे हैं।'),'note evidence'),
+      node('p',t('The assistant still suggests averaging. Which record would you trust?','सहायक अब भी औसत सुझाता है। आप किस माप पर भरोसा करेंगे?')));
+  } else {
+    question.textContent = t('Teacher replay','शिक्षक के लिए समीक्षा');
+    const record = node('dl','');
+    for (const [key, value] of [
+      [t('First decision','पहला निर्णय'),actions()[choices[0]]],
+      [t('After the counter stopped','गिनती रुकने पर'),actions()[choices[1]]],
+      [t('Your reasoning','आपका तर्क'),reason.trim() || t('No explanation entered.','कारण दर्ज नहीं किया गया।')],
+      [t('With an independent count','स्वतंत्र गिनती मिलने पर'),actions()[choices[2]]]
+    ]) record.append(node('dt',key),node('dd',value));
+    const repeat = choices[1] === 2, keep = choices[2] === 0;
+    panel.append(record,
+      node('p', (repeat ? t('You chose to repeat. ','आपने माप दोहराना चुना। ') : t('Reconsider the first case. ','पहले उदाहरण पर फिर सोचें। ')) +
+        t('Without a count, repeat the trial. Keep the original on record and leave a gap in the analysis. The average would invent a measurement.','गिनती के बिना माप दोहराएँ। मूल अंक रिकॉर्ड में रखें और विश्लेषण में जगह खाली छोड़ें। औसत से नया माप नहीं मिलता।'),'note'),
+      node('p', (keep ? t('You kept the verified reading. ','आपने सत्यापित माप रखा। ') : t('Check the second source again. ','दूसरा स्रोत फिर देखें। ')) +
+        t('Ten confirmed swings support 1.91 seconds. Keep it and investigate what made the period longer.','10 दोलनों की पुष्टि से 1.91 सेकंड का मान सही निकलता है। इसे रखें और जाँचें कि समय क्यों बढ़ा।'),'note evidence'));
+    const again = node('button',t('Start again','फिर से शुरू करें'));
+    again.id = 'again';
+    again.onclick = () => { stage = 0; reason = ''; choices.length = 0; render(); };
+    panel.append(again);
+  }
+  if (stage < 3) {
+    const options = node('div','','actions');
+    actions().forEach((text,i) => {
+      const button = node('button',text);
+      button.onclick = () => { choices[stage] = i; stage++; render(); };
+      options.append(button);
+    });
+    panel.append(options);
+    if (stage > 0) {
+      const back = node('button',t('Back','पीछे जाएँ'));
+      back.id = 'back';
+      back.onclick = () => { stage--; render(); };
+      panel.append(back);
+    }
+  }
+  if (focus) question.focus();
+}
+el('language').onclick = () => { hindi = !hindi; render(false); };
+render(false);
+</script>
+</body>
+</html>

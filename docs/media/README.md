@@ -1,22 +1,14 @@
 # A pendulum by ear
 
-The [team demonstration on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc) is a separate recording. This transcript covers the short practice example below.
+[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc) · [Download the exercise](pendulum.html?raw=true) · [Hear the graph](trial-a.wav?raw=true) · [Android walkthrough](../release/EVALUATOR_GUIDE.md)
 
-[Watch the 35-second preview with English captions](pendulum.mp4?raw=true) · [Hear the three tones only](trial-a.wav?raw=true) · [Open the Android walkthrough](../release/EVALUATOR_GUIDE.md)
+Open `pendulum.html` in a browser. If GitHub shows the source, choose **Download raw file**. The exercise is a standalone adaptation of two Android practice cases. It runs offline in English or Hindi and keeps answers in memory until you restart or reload. It does not use a microphone, camera or sensors.
 
-If GitHub downloads the media, open the file in a local player. The MP4 includes a selectable English subtitle track. This narrated example uses practice data and [Android UI test renders](../release/frames/). It illustrates two separate cases. The final case is under **Science investigations and replay → More evidence puzzles**.
+1. Choose **Play all three**, or select a bar to hear just that point. Two similar tones are followed by a higher one. The values are 1.42, 1.45 and 1.91 seconds per swing.
+2. Make a decision before the counter log is revealed. Write a reason if you like. Use **Tab** to move between controls and **Enter** or **Space** to activate a button.
+3. Judge the same number with a different source. **Teacher replay** shows both decisions and your own explanation. Use **Start again** before handing the device to someone else.
 
-## Descriptive transcript
-
-| Time | Narration and sound | What changes on screen |
-|---|---|---|
-| 0:00 | In PlotBack Lab, you can hear a pendulum graph. A higher note means a longer swing. | Trial A contains periods of 1.42, 1.45 and 1.91 seconds per swing. |
-| 0:06 | Two similar tones, then a higher one. | Each bar lights up in order for one second. |
-| 0:09 | Which reading would you check? | The third bar stays highlighted. |
-| 0:11 | The third. 19.1 seconds for ten swings gives 1.91 seconds per swing. | The calculation appears beside the graph. |
-| 0:18 | But the counter stopped. How many swings actually happened? | The source check contradicts the recorded count. A rule suggests averaging the other two readings. |
-| 0:22 | Repeat the trial. Leave a gap in the graph, and keep the original reading. | The third bar becomes an outline labelled Gap. Teacher replay preserves the original decision and the revision. |
-| 0:28 | An independent counter confirms ten swings in the next case. Same high note. This time, keep it. | A separate puzzle restores the third bar. All three readings now have a valid count. |
+**हिन्दी में अभ्यास** — फ़ाइल खोलें और **हिन्दी** चुनें। **तीनों सुर सुनें**, अपना निर्णय दें और गिनती का रिकॉर्ड जाँचें। दूसरे उदाहरण के बाद अपने दोनों निर्णयों की समीक्षा करें। किसी और को फ़ोन देने से पहले **फिर से शुरू करें** चुनें।
 
 ## Where the sound comes from
 
@@ -24,4 +16,6 @@ The [practice journal](../../app/src/main/java/org/plotback/lab/science/Journal.
 
 The WAV uses the app’s [toneSamples](../../app/src/main/java/org/plotback/lab/Feedback.kt) function with **Slow tones** enabled. It plays 575.34, 580.52 and 660.00 Hz in 24 kHz mono PCM. Each note sounds for 0.8 seconds followed by 0.2 seconds of silence. This is a mapping of recorded values to sound. A pendulum’s mechanical frequency is a different quantity.
 
-The preview combines the WAV, an explanatory chart, the [graph](../release/frames/challenge-graph.png), [source](../release/frames/challenge-evidence.png) and [teacher replay](../release/frames/challenge-summary.png) renders, and synthetic English narration from FFmpeg’s Flite voice `slt`. The voice is external to the Android app. The preview does not measure phone audio, accessibility or learner performance.
+## Check the exercise
+
+From the repository root, run `python3 tools/demo/check_pendulum.py` with Python Playwright and Chromium installed. The [browser test](../../tools/demo/check_pendulum.py) loads the document in memory with networking disabled, compares the audio samples against the WAV and checks all 27 decision paths in both languages. It exercises keyboard input, text preservation, language switching and restarting at desktop and narrow widths. Use the [phone trial sheet](../release/PHONE_TRIAL.md) to record an actual Android session separately.

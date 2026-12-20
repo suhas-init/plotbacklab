@@ -4,7 +4,7 @@
 
 A blind or low-vision learner predicts a result, hears a series of readings, challenges a suggestion and defends a conclusion. The phone keeps the source, first decision and revision together so a teacher can review the reasoning. Start with supplied data, then try a physical reading. The time windows below are presentation cues. Learners control the pace.
 
-[Hear trial A](../media/trial-a.wav?raw=true) · [Watch the 35-second example](../media/pendulum.mp4?raw=true) · [Read the descriptive transcript](../media/)
+[Hear trial A](../media/trial-a.wav?raw=true) · [Download the offline exercise](../media/pendulum.html?raw=true) · [Instructions](../media/)
 
 ## Prepare the phone
 
