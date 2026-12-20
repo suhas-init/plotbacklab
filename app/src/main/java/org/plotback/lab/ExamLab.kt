@@ -57,6 +57,7 @@ internal fun ExamLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) 
 @Composable
 private fun Intro(hub: ExamHub, model: LabModel) {
     Display(stringResource(R.string.exam_title))
+    if (hub.warning.isNotBlank()) Notice(hub.warning, true)
     SourceLabel(stringResource(R.string.exam_notice))
     Body(stringResource(R.string.exam_intro))
     if (!hub.bank.usable) {
@@ -116,15 +117,15 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
             else hub.act { it.promptFinished(turn) }
         }
     }
-    LaunchedEffect(a.stage, hub.rev) {
-        if (a.stage == Stage.CONFIRMING && canSpeak && a.draftSpoken() != null) audio.read(heardLine)
+    LaunchedEffect(a.stage, heardText) {
+        if (a.stage == Stage.CONFIRMING && canSpeak && heardText.isNotBlank()) audio.read(heardLine)
     }
     var wantCommand by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) hub.permissionDenied() else if (wantCommand) hub.listenForCommand() else hub.dictate()
         wantCommand = false
     }
-    var typed by remember(a.index) { mutableStateOf("") }
+    var typed by androidx.compose.runtime.saveable.rememberSaveable(a.index) { mutableStateOf("") }
 
     Display(questionOf)
     if (a.isFlagged(a.index)) SourceLabel(stringResource(R.string.exam_flagged))
@@ -219,6 +220,10 @@ private fun ReviewScreen(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
         if (a.stage == Stage.TIME_UP) Body(rowText)
         else LinkAction(rowText) { audio.stop(); hub.act { it.goTo(i) } }
     }
+    if (LocalActions.current?.session?.active == true) {
+        Body(tr("Say submit exam, then confirm submission. Say cancel to keep reviewing.",
+            "परीक्षा जमा करें बोलें, फिर जमा करने की पुष्टि करें। समीक्षा जारी रखने के लिए रद्द करें बोलें।"))
+    }
     // Neither submission step belongs to the command registry, even by option number.
     CompositionLocalProvider(LocalActions provides null) {
         Action(stringResource(R.string.exam_submit)) {
@@ -251,6 +256,12 @@ private fun Results(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAud
     val weak = r.items.filter { it.correct != true && hub.bank.questions.firstOrNull { q -> q.id == it.view.id }?.type == QType.CHOICE }
         .mapNotNull { item -> hub.bank.questions.firstOrNull { it.id == item.view.id }?.activityId }.distinct()
         .mapNotNull { hub.bank.activity(it) }
+    val summary = stringResource(R.string.exam_results_summary, r.correct, r.closed, r.spoken, r.unanswered) +
+        if (weak.isEmpty()) "" else ". " + stringResource(R.string.exam_revise) + ". " + weak.joinToString { it.title }
+    val voice = LocalActions.current?.session
+    LaunchedEffect(a.attemptId) {
+        if (voice?.active == true && !audio.touchExploration) audio.read(summary)
+    }
     if (weak.isNotEmpty()) {
         Label(stringResource(R.string.exam_revise))
         Body(stringResource(R.string.exam_revise_note))
@@ -276,7 +287,7 @@ private fun Results(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAud
         if (doc != null && model.persistStudy(doc)) { hub.savedId = doc.id; saved = true }
     }
     val readLines = r.items.map { stringResource(R.string.exam_read_item, it.view.number, it.answerText) }
-    LinkAction(stringResource(R.string.exam_read_results)) { audio.read(readLines.joinToString(" ")) }
+    LinkAction(stringResource(R.string.exam_read_results)) { audio.read(summary + ". " + readLines.joinToString(" ")) }
     Action(stringResource(R.string.exam_again), false) { hub.discard() }
 }
 

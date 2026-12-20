@@ -29,7 +29,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
     var returnToFaulty by mutableStateOf(false)
     val accepted = mutableStateListOf<TimedObservation>()
     private val acceptedRuns = mutableSetOf<Int>()
-    private var link: DuoLink? = null
+    private var link by mutableStateOf<DuoLink?>(null)
     private var camera: CameraSession? = null
     private var lastCompleted: List<Double>? = null
 

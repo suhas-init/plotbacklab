@@ -400,6 +400,10 @@ class LabModel : ViewModel() {
             storeNotice = tx("That investigation could not be reopened. The saved copy stays listed.")
             return
         }
+        if (doc.kind == EXAM_KIND && exam.inProgress) {
+            storeNotice = tr("Finish practice before opening earlier answers.", "पुराने उत्तर देखने से पहले अभ्यास पूरा करें।")
+            return
+        }
         lastSavedDoc = doc
         when (doc.kind) {
             InvestigationDoc.LIGHT, InvestigationDoc.PEER -> {

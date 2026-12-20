@@ -208,7 +208,7 @@ class Feedback(context: Context) : LabAudio {
             return
         }
         if (message.isBlank() || !begin()) return
-        queue.addAll(speechChunks(message, TextToSpeech.getMaxSpeechInputLength() - 1))
+        queue.addAll(speechChunks(spokenQuantities(message, wanted == "hi"), TextToSpeech.getMaxSpeechInputLength() - 1))
         speakNext()
     }
 

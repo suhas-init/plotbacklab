@@ -106,7 +106,10 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
         if (attempt != null) return
         val json = store?.read(EXAM_DRAFT) ?: return
         val restored = ExamAttempt.restore(json, bank, clock, boot)
-        if (restored == null) { store?.delete(EXAM_DRAFT); return }
+        if (restored == null) {
+            warning = tr("Could not restore practice. Its file was kept.", "अभ्यास नहीं खुला। फ़ाइल सुरक्षित है।")
+            return
+        }
         attempt = restored
         bump()
     }

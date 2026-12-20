@@ -11,6 +11,8 @@ internal enum class Cue(val en: String, val hi: String, vararg val gaps: Long) {
     SELECT("Selection", "चयन"), CONFIRM("Confirmed", "पुष्टि", 100),
     SAVED("Reading saved", "माप सहेजा", 260), WARNING("Warning", "चेतावनी", 90, 90),
     END("Graph boundary", "ग्राफ़ की सीमा", 280, 280), LOST("Tracking lost", "ट्रैकिंग रुकी", 100, 100, 100),
+    ERROR("Try again", "फिर कोशिश करें", 320, 90),
+    DISCONNECTED("Connection lost", "संपर्क टूटा", 300, 120, 300),
     DONE("Complete", "पूर्ण", 100, 300)
 }
 

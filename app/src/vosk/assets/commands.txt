@@ -84,3 +84,46 @@ option seventeen
 option eighteen
 option nineteen
 option twenty
+go home
+go back
+open saved work
+open accessibility settings
+read this screen
+repeat instructions
+what can i say
+start measurement
+capture reading
+read observations
+stop graph
+compare readings
+save investigation
+pause listening
+submit exam
+confirm submission
+time left
+skip
+timed practice
+ten minutes
+twenty minutes
+thirty minutes
+forty five minutes
+read results
+open science
+open virtual
+open circuit
+open diagrams
+open math
+open simulations
+open lessons
+exit
+read section
+next section
+previous section
+read comparison
+mark step done
+read step
+example sheet
+make checklist
+finish checklist
+save checklist
+review steps

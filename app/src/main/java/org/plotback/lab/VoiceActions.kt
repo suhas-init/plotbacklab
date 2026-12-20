@@ -36,6 +36,13 @@ private val numbers = listOf("one first एक पहला पहली पह�
     "sixteen सोलह", "seventeen सत्रह", "eighteen अठारह", "nineteen उन्नीस", "twenty बीस")
 private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
 private val aliases = listOf(
+    "time left|remaining time|how much time is left|कितना समय बचा है|समय बताओ",
+    "dictate answer|answer by voice|आवाज़ से उत्तर दें|उत्तर बोलें",
+    "skip|skip question|छोड़ें", "timed practice|समयबद्ध अभ्यास",
+    "read results|read my results aloud|मेरे परिणाम पढ़कर सुनाएँ|परिणाम सुनाएँ",
+    "ten minutes|10 minutes|10 मिनट", "twenty minutes|20 minutes|20 मिनट",
+    "thirty minutes|30 minutes|30 मिनट", "forty five minutes|45 minutes|45 मिनट",
+    "compare readings|compare points|रीडिंग की तुलना करें|बिंदुओं की तुलना करें",
     "open experiments|experiments|प्रयोग खोलें|सभी प्रयोग|all experiments",
     "open pendulum|pendulum|लोलक खोलें|पेंडुलम खोलें|pendulum lab",
     "open light|measure light|प्रकाश खोलें", "open angle|measure an angle|कोण खोलें",
@@ -46,12 +53,12 @@ private val aliases = listOf(
     "open pitch|pitch|पिच खोलें|pitch lab", "open examination|open exam|परीक्षा खोलें|practise an exam",
     "start practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair|start simulation|next pair",
     "review|समीक्षा|समीक्षा करें|review all answers|सभी उत्तरों की समीक्षा करें|read result",
-    "next|आगे|अगला", "previous|पीछे|पिछला",
+    "next|next step|अगला चरण|आगे|अगला", "previous|पीछे|पिछला",
     "highest point|jump to highest|सबसे ऊँचा बिंदु|सबसे ऊँचे पर जाएँ",
     "lowest point|jump to lowest|सबसे नीचा बिंदु|सबसे नीचे पर जाएँ",
     "play graph|read graph|ग्राफ पढ़ें|ग्राफ़ बजाएँ|ग्राफ़ पढ़ें",
     "change answer|cancel this draft|उत्तर बदलें|यह मसौदा रद्द करें",
-    "save reading|माप सहेजें|रीडिंग सहेजें", "repeat measurement|start measuring|माप दोहराएँ",
+    "capture reading|save reading|माप सहेजें|रीडिंग सहेजें", "start measurement|repeat measurement|start measuring|माप दोहराएँ",
     "open tutor|ask about this experiment|सहायक खोलें|इस प्रयोग के बारे में पूछें", "the same|same|समान|वैसा ही",
     "higher|ऊँचा|ऊंचा", "lower|नीचा", "resume|जारी रखें|resume practice|अभ्यास फिर शुरू करें|start measuring",
     "pause|रोकें|pause simulation|pause measuring|माप रोकें", "confirm|confirm this answer|इस उत्तर की पुष्टि करें"
@@ -66,7 +73,7 @@ internal fun resolveVoice(raw: String, actions: List<SpokenAction>): SpokenActio
         val index = n.toIntOrNull()?.minus(1) ?: numbers.indexOfFirst { n in it.split(' ') }
         if (index >= 0) return actions.filter { it.choice }.ifEmpty { actions }.getOrNull(index)
     }
-    if (q == "open saved" || q == "सहेजा काम खोलें") return actions.filter { it.key == "saved" }.singleOrNull()
+    if (q == "open saved work" || q == "open saved" || q == "सहेजा काम खोलें") return actions.filter { it.key == "saved" }.singleOrNull()
     if (q == "graph tools") return actions.singleOrNull { it.label.startsWith("Graph tools:") }
     val terms = aliases.firstOrNull { q in it } ?: listOf(q, q.removePrefix("open ").removeSuffix(" खोलें"))
     val exact = actions.filter { words(it.label) == q || words(it.key) == q }

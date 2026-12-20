@@ -27,6 +27,16 @@ internal object DuoTransport {
 @Composable
 internal fun DuoLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val hub = model.duo
+    val cue = LocalCue.current
+    var wasConnected by remember { mutableStateOf(false) }
+    LaunchedEffect(hub.connected) {
+        if (wasConnected && !hub.connected) {
+            cue(Cue.DISCONNECTED)
+            if (!audio.playing && !model.quiet && !audio.touchExploration)
+                audio.read(tr("Connection ended", "संपर्क समाप्त"))
+        }
+        wasConnected = hub.connected
+    }
     val context = LocalContext.current
     hub.savedLight?.let { doc ->
         Display(doc.title)
