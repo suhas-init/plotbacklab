@@ -1,0 +1,681 @@
+# PlotBack tutor corpus, version 1. Original summaries only; external pages were read as data.
+# Fields: id, topic, labs, level, kind, units, aliases, question, text, source, url, locator, provenance, checked
+# provenance: curricular = external reference fact | app = PlotBack behaviour | original = PlotBack teaching example
+# checked: opened 2026-12-20 | carried = reference kept from Build 2, page not reopened in this session | none
+
+version: 1
+
+id: B2-LGT-01
+topic: light
+labs: LIGHT,EVIDENCE
+level: school
+kind: fact
+units: lux,lx
+aliases: lux unit illuminance units brightness light level
+question: What does lux measure?
+text: Lux measures illuminance, the light arriving per unit area. The phone reports ambient light at its sensor in lux.
+source: Android Developers, Environment sensors, Monitor light levels
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment
+locator: Table 1, TYPE_LIGHT, units lx
+provenance: curricular
+checked: opened 2026-12-20
+
+id: B2-LGT-02
+topic: light
+labs: LIGHT,EVIDENCE
+level: school
+kind: fact
+units: lux
+aliases: shade shadow cover covered shading darker decrease drop lowers reduce reduced dim dimmer block blocked hand torch
+question: Why can shade lower the reading?
+text: Your hand blocks some of the light reaching the sensor. Light from other directions can still reach it. Keep the phone in the same position to compare.
+source: NCERT Science, Class 6, Light, Shadows and Reflections, What exactly are shadows?
+url: https://ncert.nic.in/textbook.php
+locator: Class 6 Science chapter Light, Shadows and Reflections
+provenance: curricular
+checked: carried
+
+id: B2-LGT-03
+topic: measurement
+labs: LIGHT,EVIDENCE
+level: school
+kind: app
+units: lux
+aliases: repeat stale fresh reused timestamp old same event again
+question: Why repeat a stale reading?
+text: PlotBack flags a reused sensor event, a missing sensor time or a sample over five seconds old at capture. Restore the conditions and wait for a new event before saving.
+source: PlotBack Lab, Evidence Challenge capture rules
+url:
+locator: LightCapture quality rules
+provenance: app
+checked: none
+
+id: LGT-04
+topic: light
+labs: LIGHT,EVIDENCE
+level: school
+kind: fact
+units: lux,lx
+aliases: light sensor phone have every phone available missing no sensor brightness sensor screen brightness
+question: Does every phone have a light sensor?
+text: Most phones have an ambient light sensor because it adjusts screen brightness, but other environment sensors are not always present. An app must check at run time. The sensor gives one value in lux for each event.
+source: Android Developers, Environment sensors
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_environment
+locator: Introduction and Table 1
+provenance: curricular
+checked: opened 2026-12-20
+
+id: LGT-05
+topic: light
+labs: LIGHT,EVIDENCE
+level: school
+kind: teaching
+units: lux
+aliases: where sensor located position place phone near screen top front face direction pointing
+question: Where on the phone is the light sensor?
+text: The light sensor is a small window, usually near the front camera or earpiece. Shading that spot changes the reading more than dimming the far side of the room. Place the phone the same way every time and note which way the screen faces.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original; sensor placement differs between phone models
+provenance: original
+checked: none
+
+id: LGT-06
+topic: light
+labs: LIGHT,EVIDENCE
+level: school
+kind: teaching
+units: lux
+aliases: shadow form formed opaque object blocks straight line behind
+question: How does a shadow form?
+text: Light travels in straight lines. An opaque object stops some of it, so the region behind the object receives less light and appears darker. That region is the shadow.
+source: NCERT Science, Class 6, Light, Shadows and Reflections
+url: https://ncert.nic.in/textbook.php
+locator: Class 6 Science chapter Light, Shadows and Reflections
+provenance: curricular
+checked: carried
+
+id: LGT-07
+topic: controls
+labs: LIGHT,EVIDENCE
+level: school
+kind: teaching
+units: lux
+aliases: fair test controlled change one thing light shade same position distance time repeat
+question: How do I test whether shade changes the light reading?
+text: Change only the shade. Keep the phone position, the screen direction and the room lights the same. Take a reference reading, shade the sensor, take another, then remove the shade and read again. If the third reading returns near the first, the shade is a likely explanation.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original controlled-repeat procedure
+provenance: original
+checked: none
+
+id: B2-TLT-01
+topic: tilt
+labs: TILT
+level: school
+kind: fact
+units: degree,degrees
+aliases: raising raise raised higher height steep steeper slope incline change changes changed ramp rise lift lifting board
+question: Why does raising the ramp change its angle?
+text: The angle is measured from horizontal. With the same board length, lifting one end while the other stays on the table increases the vertical rise and the angle. Keep the phone flush against the board.
+source: OpenStax, Algebra and Trigonometry 2e, 7.2 Right Triangle Trigonometry
+url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry
+locator: Section 7.2
+provenance: curricular
+checked: carried
+
+id: B2-TLT-02
+topic: tilt
+labs: TILT
+level: school
+kind: app
+units: degree,degrees
+aliases: gravity accelerometer sensor tilt measure degrees zero flat still steady how phone measures
+question: How does the phone measure tilt?
+text: PlotBack uses gravity or the accelerometer to estimate tilt. Face up and level is near zero degrees. Movement can disturb the estimate. Hold still for five consistent samples.
+source: Android Developers, Motion sensors, Use the gravity sensor. PlotBack Lab, angle measurement
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+locator: Use the gravity sensor; Use the accelerometer
+provenance: app
+checked: opened 2026-12-20
+
+id: TLT-03
+topic: tilt
+labs: TILT
+level: school
+kind: fact
+units: m/s2
+aliases: accelerometer table rest 9.81 gravity acceleration reads still phone lying free fall zero
+question: What does the accelerometer read when the phone is still?
+text: A phone resting on a table is not accelerating, yet its accelerometer reads about 9.81 metres per second squared, because the sensor includes gravity. In free fall it would read about zero.
+source: Android Developers, Motion sensors, Use the accelerometer
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+locator: Use the accelerometer
+provenance: curricular
+checked: opened 2026-12-20
+
+id: TLT-04
+topic: tilt
+labs: TILT
+level: school
+kind: fact
+units: m/s2
+aliases: gravity sensor accelerometer difference same which sensor
+question: What is the difference between the gravity sensor and the accelerometer?
+text: The accelerometer measures all forces on the phone, including gravity. The gravity sensor isolates the direction and size of gravity. When the phone is at rest the two should read the same.
+source: Android Developers, Motion sensors, Use the gravity sensor
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+locator: Use the gravity sensor, note
+provenance: curricular
+checked: opened 2026-12-20
+
+id: TLT-05
+topic: tilt
+labs: TILT
+level: school
+kind: app
+units: degree,degrees
+aliases: zero angle flat level why zero degrees nothing zero reading valid
+question: Is an angle of zero degrees a real reading?
+text: Yes. Zero degrees means the phone is flat and level. PlotBack treats it as a valid reading, not a missing one. A percentage change from a zero starting angle cannot be worked out, so only the change in degrees is reported.
+source: PlotBack Lab, angle measurement
+url:
+locator: Angle reading rules
+provenance: app
+checked: none
+
+id: TLT-06
+topic: tilt
+labs: TILT
+level: school
+kind: fact
+units: degree,degrees
+aliases: shake shaking moving movement noise disturb jitter unsteady wobble angle changes while holding
+question: Why does the angle wobble when I move the phone?
+text: A moving phone adds its own acceleration to gravity, so the tilt estimate shifts. Rest the phone flush on the board and wait until the reading is steady before you save.
+source: Android Developers, Motion sensors, Use the accelerometer
+url: https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+locator: Use the accelerometer
+provenance: curricular
+checked: opened 2026-12-20
+
+id: TLT-07
+topic: tilt
+labs: TILT
+level: school
+kind: teaching
+units: degree,degrees
+aliases: steeper ramp faster speed roll slide down acceleration slope effect
+question: What happens to something rolling down a steeper ramp?
+text: A steeper ramp makes more of gravity act along the slope, so a ball or trolley normally speeds up faster. Test it by timing the same ball over the same distance at two angles, and repeat each timing.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original; check friction and release method in the real experiment
+provenance: original
+checked: none
+
+id: TLT-08
+topic: tilt
+labs: TILT
+level: school
+kind: teaching
+units: degree,degrees,cm
+aliases: sine rise length angle calculate height trigonometry find angle from height
+question: How can I check the angle from the height of the ramp?
+text: For a straight board, the sine of the angle equals the rise divided by the board length. Measure both in the same unit, such as centimetres. Compare the result with the phone reading to see how close they are.
+source: OpenStax, Algebra and Trigonometry 2e, 7.2 Right Triangle Trigonometry
+url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry
+locator: Section 7.2
+provenance: curricular
+checked: carried
+
+id: GRV-01
+topic: gravity
+labs: SIM,CAMERA,TILT
+level: school
+kind: fact
+units: m/s2
+aliases: gravity free fall falling acceleration due to gravity g 9.8 drop dropped
+question: What is free fall?
+text: An object is in free fall when only gravity acts on it, with no air resistance or friction. Its acceleration is the acceleration due to gravity, about 9.8 metres per second squared near Earth's surface.
+source: OpenStax, University Physics Volume 1, 3.5 Free Fall
+url: https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall
+locator: Section 3.5
+provenance: curricular
+checked: opened 2026-12-20
+
+id: GRV-02
+topic: gravity
+labs: SIM,CAMERA,TILT
+level: school
+kind: fact
+units: m/s2
+aliases: g vary varies different places latitude altitude 9.78 9.83 constant
+question: Is g the same everywhere?
+text: The value of g changes a little with latitude, altitude and local geology, from about 9.78 to 9.83 metres per second squared. Textbooks usually use 9.8.
+source: OpenStax, University Physics Volume 1, 3.5 Free Fall
+url: https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall
+locator: Section 3.5
+provenance: curricular
+checked: opened 2026-12-20
+
+id: B2-PEN-01
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: s,seconds
+aliases: period swing swings cycle oscillation time timing complete back and forth
+question: What is one period?
+text: One period is the time for a complete back and forth swing. Return to the same position moving in the same direction. Divide the time for ten complete cycles by ten.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4
+provenance: curricular
+checked: opened 2026-12-20
+
+id: B2-PEN-02
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: cm,m,s
+aliases: length change longer shorter string slow faster square root double four times affect
+question: How does length affect the period?
+text: For small swings under the same gravity, the period grows with the square root of length. Four times the length gives about twice the period.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4
+provenance: curricular
+checked: opened 2026-12-20
+
+id: B2-PEN-03
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: kg,g
+aliases: mass change weight heavier lighter bob heavy light affect independent
+question: Does bob mass change the period?
+text: For an ideal simple pendulum at small angles, changing only the bob mass leaves the period unchanged. Keep the length and starting angle fixed.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4
+provenance: curricular
+checked: opened 2026-12-20
+
+id: PEN-04
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: degree,degrees
+aliases: small angle amplitude angle start release how far swing wide large amplitude
+question: How far can I pull the pendulum back?
+text: The simple formula works for small swings. The textbook says sine of the angle is within one percent of the angle for swings under about 15 degrees. Release from a small angle and keep it the same for every run.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4, simple pendulum
+provenance: curricular
+checked: opened 2026-12-20
+
+id: PEN-05
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: s,m,m/s2
+aliases: formula equation period length gravity 2 pi square root T L g
+question: What is the formula for the period of a pendulum?
+text: For a simple pendulum, the period is two pi times the square root of the length divided by g. Length and g are the only things that matter; mass and swing size do not enter the formula.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4, simple pendulum
+provenance: curricular
+checked: opened 2026-12-20
+
+id: PEN-06
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: teaching
+units: s
+aliases: ten swings count cycles why time many average reaction error stopwatch timing accuracy
+question: Why time ten swings instead of one?
+text: A stopwatch start and stop each add a small error of a fraction of a second. Timing ten complete swings and dividing by ten shares that error across ten periods, so each period is more reliable.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original; compare with the timing method in OpenStax 15.4 Example 15.3
+provenance: original
+checked: none
+
+id: PEN-07
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: cm,m
+aliases: measure length where pivot centre center bob string from where to where
+question: Where do I measure the pendulum length?
+text: Measure from the pivot, where the string is fixed, to the centre of the bob. Measuring to the bob's bottom or top gives a length that is too long or too short.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4, physical pendulum, pivot to centre of mass
+provenance: curricular
+checked: opened 2026-12-20
+
+id: PEN-08
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: s2,cm,m
+aliases: graph square period t squared straight line slope plot lengths linear gradient
+question: Why plot period squared against length?
+text: Squaring the period formula gives T squared equal to four pi squared over g, times L. So a graph of T squared against length is a straight line through the origin, and its slope is four pi squared divided by g.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4, measuring g, derived from the period formula
+provenance: curricular
+checked: opened 2026-12-20
+
+id: PEN-09
+topic: pendulum
+labs: SIM,CAMERA
+level: school
+kind: fact
+units: m/s2
+aliases: find g measure gravity from pendulum calculate acceleration
+question: Can a pendulum measure g?
+text: Yes. Rearranging the period formula gives g equal to four pi squared times the length, divided by the period squared. Use length in metres and period in seconds to get metres per second squared.
+source: OpenStax, University Physics Volume 1, 15.4 Pendulums
+url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+locator: Section 15.4, Example 15.3
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-01
+topic: sound
+labs: SOUND
+level: school
+kind: fact
+units: hz
+aliases: sound wave what is sound vibration compression rarefaction pressure longitudinal air
+question: What is a sound wave?
+text: A vibrating object pushes and pulls on the air, making regions of higher and lower pressure that travel outward. In air these are longitudinal pressure waves.
+source: OpenStax, University Physics Volume 1, 17.1 Sound Waves
+url: https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves
+locator: Section 17.1
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-02
+topic: sound
+labs: SOUND
+level: school
+kind: fact
+units:
+aliases: vacuum space medium travel need air empty
+question: Can sound travel through empty space?
+text: Sound is a disturbance of matter that moves outward from its source, so it needs matter such as air, water or a solid to travel through. It cannot cross a vacuum.
+source: OpenStax, University Physics Volume 1, 17.1 Sound Waves
+url: https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves
+locator: Section 17.1
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-03
+topic: sound
+labs: SOUND
+level: school
+kind: fact
+units: m/s
+aliases: speed of sound how fast travel air temperature 343 331 water steel
+question: How fast does sound travel in air?
+text: At 20 degrees Celsius the speed of sound in air is about 343 metres per second. At 0 degrees Celsius it is about 331. Sound moves much faster in water and steel.
+source: OpenStax, University Physics Volume 1, 17.2 Speed of Sound
+url: https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound
+locator: Section 17.2
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-04
+topic: sound
+labs: SOUND
+level: school
+kind: fact
+units: hz
+aliases: pitch frequency high low tone higher lower note loudness loud volume difference
+question: What is the difference between pitch and loudness?
+text: Pitch is how we perceive frequency: a higher frequency sounds higher. Loudness is how we perceive intensity. Changing the volume does not change the pitch.
+source: OpenStax, University Physics Volume 1, 17.3 Sound Intensity
+url: https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity
+locator: Section 17.3
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-05
+topic: sound
+labs: SOUND
+level: school
+kind: fact
+units: m
+aliases: distance far away quieter fainter intensity inverse square spreads
+question: Why does sound get quieter far away?
+text: A sound spreads its energy over a larger area as it travels, so its intensity falls with distance. For a source spreading evenly in all directions, doubling the distance leaves a quarter of the intensity.
+source: OpenStax, University Physics Volume 1, 17.3 Sound Intensity
+url: https://openstax.org/books/university-physics-volume-1/pages/17-3-sound-intensity
+locator: Section 17.3
+provenance: curricular
+checked: opened 2026-12-20
+
+id: SND-06
+topic: sound
+labs: SOUND,LIGHT,TILT,SIM
+level: school
+kind: app
+units: hz
+aliases: hertz hz tone frequency pitch lab graph playback sound graph high value higher tone
+question: How does PlotBack turn a graph into sound?
+text: Each value becomes a tone whose pitch rises with the value. Hertz means cycles per second, so a higher number of hertz is a higher pitch. Graph playback uses one scale for all points, so you can compare tones directly.
+source: PlotBack Lab, graph playback and Pitch lab
+url:
+locator: Graph playback scale; Pitch lab 220 to 880 hertz
+provenance: app
+checked: none
+
+id: GRF-01
+topic: graphs
+labs: LIGHT,TILT,SIM,EVIDENCE
+level: school
+kind: teaching
+units:
+aliases: change percent percentage difference calculate how much increase decrease fall rise ratio
+question: How do I work out a change and a percentage change?
+text: Change is the later value minus the earlier value. Percentage change is that change divided by the earlier value, times one hundred. If the earlier value is zero, the percentage is undefined, so report only the change.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original
+provenance: original
+checked: none
+
+id: GRF-02
+topic: graphs
+labs: LIGHT,TILT,SIM,EVIDENCE
+level: school
+kind: teaching
+units:
+aliases: dip drop one point cause trend pattern conclude explain why enough evidence single reading
+question: Can one low reading prove why it dropped?
+text: One dip shows that the reading changed, not why. Several explanations could fit. Name the change you observed, pick one possible cause, and design a repeat that changes only that cause.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original
+provenance: original
+checked: none
+
+id: GRF-03
+topic: graphs
+labs: LIGHT,TILT,SIM,EVIDENCE
+level: school
+kind: teaching
+units:
+aliases: slope gradient steep line graph flat straight line mean meaning
+question: What does the slope of a graph line tell me?
+text: The slope is how much the up-and-down value changes for each step along the bottom. A steep line means a fast change, a flat line means little change, and a straight line means a steady rate.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original
+provenance: original
+checked: none
+
+id: CTL-01
+topic: controls
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: teaching
+units:
+aliases: fair test control variable controlled change only one thing independent dependent same conditions variables keep
+question: What makes an experiment a fair test?
+text: In a fair test you change one thing, measure its effect, and keep everything else the same. The thing you change is the independent variable. The thing you measure is the dependent variable.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original
+provenance: original
+checked: none
+
+id: CTL-02
+topic: uncertainty
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: fact
+units:
+aliases: repeat why repeat again several times agree consistent precision spread reliable repeatable
+question: Why repeat a measurement?
+text: Repeated measurements show how closely your results agree. If they agree closely, the measurement is precise. If they spread out, one reading alone is not reliable enough to support a conclusion.
+source: OpenStax, University Physics Volume 1, 1.6 Significant Figures
+url: https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures
+locator: Section 1.6, Accuracy and Precision
+provenance: curricular
+checked: opened 2026-12-20
+
+id: UNC-01
+topic: uncertainty
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: fact
+units:
+aliases: accuracy precision difference accurate precise reference value close true value
+question: What is the difference between accuracy and precision?
+text: Accuracy is how close a measurement is to an accepted reference value. Precision is how close repeated measurements are to each other. A set of readings can be precise but not accurate.
+source: OpenStax, University Physics Volume 1, 1.6 Significant Figures
+url: https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures
+locator: Section 1.6, Accuracy and Precision
+provenance: curricular
+checked: opened 2026-12-20
+
+id: UNC-02
+topic: uncertainty
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: fact
+units:
+aliases: uncertainty plus minus percent uncertainty error bar range how sure
+question: What is uncertainty and how do I give it as a percentage?
+text: Uncertainty says how much repeated readings differ. Write a result as the value plus or minus its uncertainty. Percent uncertainty is the uncertainty divided by the value, times one hundred.
+source: OpenStax, University Physics Volume 1, 1.6 Significant Figures
+url: https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures
+locator: Section 1.6, Uncertainty
+provenance: curricular
+checked: opened 2026-12-20
+
+id: UNC-03
+topic: uncertainty
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: fact
+units:
+aliases: significant figures decimals digits round rounding two decimals how many digits precision displayed
+question: How many digits should I write down?
+text: The last digit you write is the first one with some uncertainty. When you add or subtract, keep no more decimal places than the least precise value. PlotBack displays and compares readings to two decimal places.
+source: OpenStax, University Physics Volume 1, 1.6 Significant Figures
+url: https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures
+locator: Section 1.6, Significant Figures
+provenance: curricular
+checked: opened 2026-12-20
+
+id: ERR-01
+topic: errors
+labs: LIGHT,TILT,SIM,CAMERA,EVIDENCE
+level: school
+kind: teaching
+units:
+aliases: error mistake sources systematic random reaction time zero error calibration bias measurement errors
+question: What kinds of measurement error are there?
+text: Random errors scatter readings both above and below the true value, and repeating helps. Systematic errors push every reading the same way, such as a stopwatch that starts late, and repeating does not remove them. Name the likely error and plan a check.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original
+provenance: original
+checked: none
+
+id: ERR-02
+topic: errors
+labs: LIGHT,EVIDENCE
+level: school
+kind: app
+units: lux
+aliases: copy copied notebook source typed wrong entry mismatch differs correct check transcription evidence
+question: How do I check that I copied a reading correctly?
+text: Compare each notebook entry with the saved sensor value at the same two decimal places. If they differ, correct the copy and keep the original source unchanged. If the source is missing or stale, repeat the measurement instead.
+source: PlotBack Lab, Evidence Challenge
+url:
+locator: Notebook copy and source comparison
+provenance: app
+checked: none
+
+id: DIS-01
+topic: dissolving
+labs: DISSOLVE
+level: school
+kind: fact
+units:
+aliases: dissolve dissolving solute solvent solution sugar water mix what
+question: What do solute and solvent mean?
+text: In a solution the substance present in the larger amount is the solvent, and the smaller part is the solute. In sugar dissolved in water, water is the solvent and sugar is the solute.
+source: OpenStax, Chemistry 2e, 11.1 The Dissolution Process
+url: https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process
+locator: Section 11.1
+provenance: curricular
+checked: opened 2026-12-20
+
+id: DIS-02
+topic: dissolving
+labs: DISSOLVE
+level: school
+kind: fact
+units:
+aliases: stirring stir speed dissolving faster rate mixture
+question: Does stirring make sugar dissolve faster?
+text: The textbook notes that a mixture is sometimes stirred to speed up dissolving, though dissolving can happen without it. In a test, stir the same way every time so stirring does not hide the effect you are studying.
+source: OpenStax, Chemistry 2e, 11.1 The Dissolution Process
+url: https://openstax.org/books/chemistry-2e/pages/11-1-the-dissolution-process
+locator: Section 11.1
+provenance: curricular
+checked: opened 2026-12-20
+
+id: DIS-03
+topic: dissolving
+labs: DISSOLVE
+level: school
+kind: teaching
+units: ml,g,s
+aliases: fair dissolving test equal portions same volume water temperature time dissolve experiment plan sugar
+question: How do I set up a fair dissolving test?
+text: Use equal portions of sugar in equal volumes of water at room temperature, and stir the same way each time. Have a partner confirm the moment no sugar can be seen, and record that time on every run.
+source: PlotBack Lab teaching note, original example
+url:
+locator: Original; supervised practical
+provenance: original
+checked: none
