@@ -95,6 +95,170 @@ ACTIVITIES = [
       "Record each interval's growth, its days and the growth per day.",
       "What does total height hide that per-day growth shows?",
       ORIG, "", "Growth rates"),
+
+    # ---- Expand in batches (section 4) ----
+    a("pendulum-length-square",
+      "Pendulum length and period squared",
+      "Physics", "Secondary", "practice",
+      "Relate three pendulum lengths to the square of the period.",
+      ["Supplied example timings for three lengths"],
+      "Use the supplied data only.",
+      "Would doubling the length double the period?",
+      ["Read the three example lengths in metres with their timings.",
+       "Compute one period and its square for each length.",
+       "Compare the period-squared values with the lengths in metres."],
+      "Record each length, its period and the squared period with units.",
+      "Why is the slope in seconds squared per metre?",
+      "Pendulum formula reviewed against OpenStax University Physics Volume 1, section 15.4",
+      "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "Period and length"),
+    a("ramp-zero",
+      "Ramp zero and raised end",
+      "Physics", "Secondary", "practice",
+      "Separate offset, change and absolute angle on one board.",
+      ["Supplied example angle readings", "The same board on a flat reference and a raised end"],
+      "Never stand or climb the board; an adult sets the raised end.",
+      "Would raising one end change the flat reference reading too?",
+      ["Read the flat reference angle before any change.",
+       "Read the raised-end angle with the same board and sensor place.",
+       "Separate the offset from the change and from the absolute angle."],
+      "Record the flat reference, the raised reading and the computed change.",
+      "What would a returning drift reading tell you?",
+      ORIG, "", "Ramp angles"),
+    a("rainfall-table",
+      "Reading a rainfall table",
+      "Geography", "Middle", "practice",
+      "Judge whether a total can be known when one entry is zero and one is missing.",
+      ["Supplied example rainfall table"],
+      "Use the supplied data only.",
+      "Would ignoring the missing day keep the total honest?",
+      ["Read the five labelled daily values, including the real zero.",
+       "Spot the missing entry and what it is not.",
+       "Decide whether the weekly total can be known, and say why."],
+      "Record each day's value, the zero and the missing entry status.",
+      "Why is a zero not the same as missing?",
+      ORIG, "", "Rainfall totals"),
+    a("quiet-pitch",
+      "Quiet pitch comparison",
+      "Physics", "Secondary", "practice",
+      "Separate pitch from loudness with two labelled quiet tones.",
+      ["Two supplied quiet tone descriptions with frequency labels", "Same duration for both"],
+      "Keep the volume low; stop if any tone feels uncomfortable.",
+      "Would the higher-frequency tone also sound louder?",
+      ["Read the two frequency labels and the matched duration.",
+       "Judge which tone is higher using the labels and a description.",
+       "State what stays the same so the pitch comparison is fair."],
+      "Record both frequencies, the equal duration and your pitch call.",
+      "What would change if durations differed?",
+      ORIG, "", "Pitch and loudness"),
+    a("ohm-teacher-data",
+      "Ohm's law from supplied readings",
+      "Physics", "Senior secondary", "practice",
+      "Compute resistance from teacher-supplied voltage and current at fixed temperature.",
+      ["Teacher-supplied voltage-current table"],
+      "No mains supply and no circuit building; data only.",
+      "Would doubling the voltage double the current here?",
+      ["Read the table with voltage in volts and current in milliamperes.",
+       "Convert milliamperes to amperes for the computation.",
+       "Compute resistance for each row and check the fixed-temperature rule."],
+      "Record each pair, the conversion and the computed resistance with units.",
+      "Why must current be in amperes for volts per ampere to be ohms?",
+      "Ohm's law context reviewed against the NCERT Class X laboratory manual",
+      "https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classX/science/jelm105.pdf",
+      "Ohm's law"),
+    a("measurement-resolution",
+      "Precision, accuracy and a suspect decimal",
+      "Physics", "Secondary", "practice",
+      "Distinguish precision from accuracy using repeated supplied lengths.",
+      ["Supplied repeated length readings", "A stated true value"],
+      "Use the supplied data only.",
+      "Would more decimal places alone make the readings more accurate?",
+      ["Read the four repeated example lengths and the true value.",
+       "Compute their mean and the spread of repeats.",
+       "Judge the suspect decimal and name precision versus accuracy."],
+      "Record the repeats, the mean, the spread and your judgement.",
+      "When is a precise set still inaccurate?",
+      ORIG, "", "Precision and accuracy"),
+    a("germination-fractions",
+      "Germination fractions with unequal groups",
+      "Biology", "Middle", "practice",
+      "Compare germination fairly when sample sizes differ.",
+      ["Supplied germination counts for two unequal groups"],
+      "Use the supplied data only.",
+      "Would the larger raw count alone name the better batch?",
+      ["Read the germinated counts and the group sizes.",
+       "Compute the fraction germinated for each group.",
+       "Compare fractions, not raw counts, and note the unequal samples."],
+      "Record both counts, both group sizes and both fractions.",
+      "Why can raw counts mislead here?",
+      ORIG, "", "Germination fractions"),
+    a("cooling-data",
+      "Cooling readings and rate",
+      "Physics", "Secondary", "practice",
+      "Distinguish temperature from rate of cooling using supplied observations.",
+      ["Supplied temperature-time pairs", "No heating or touching hot equipment"],
+      "Supplied data only; no hot equipment handled by the student.",
+      "Would the largest temperature drop happen at the end?",
+      ["Read the supplied temperature and time pairs.",
+       "Compute the temperature change per interval and its rate.",
+       "State where cooling is fastest and how it slows."],
+      "Record each interval's drop, its duration and the rate.",
+      "Why is rate of cooling not the same as temperature?",
+      ORIG, "", "Cooling rate"),
+    a("geometry-tactile",
+      "Perimeter and area from supplied lengths",
+      "Maths", "Primary", "practice",
+      "Distinguish perimeter from area using spoken lengths of one rectangle.",
+      ["Supplied side lengths", "Optional tactile string for the outline"],
+      "Use rounded example lengths only.",
+      "Would doubling both sides double the area?",
+      ["Hear the two side lengths in centimetres.",
+       "Trace the outline with string if available and state the perimeter.",
+       "Compute the area and name its squared units."],
+      "Record both lengths, the perimeter and the area with units.",
+      "Why does area carry squared units when perimeter does not?",
+      ORIG, "", "Perimeter and area"),
+    a("place-value-decimal",
+      "Place value and a misplaced decimal",
+      "Maths", "Primary", "practice",
+      "Confirm spoken decimal places and catch a misplaced decimal.",
+      ["Spoken number with tenths and hundredths", "A partner or the replay button to confirm"],
+      "Use the supplied numbers only.",
+      "Would one point five eight equal one hundred fifty eight tenths?",
+      ["Hear the number one point five eight and confirm what was heard.",
+       "Name the tenths digit and the hundredths digit.",
+       "Spot the misplaced decimal in the second reading and correct it."],
+      "Record the confirmed digits and the corrected number.",
+      "What does confirming the heard number protect against?",
+      ORIG, "", "Place value"),
+    a("mixture-separation",
+      "Reading a separation record",
+      "Chemistry", "Middle", "practice",
+      "Contrast suspended and dissolved material in a supplied separation record.",
+      ["Supplied filtration and dissolving record"],
+      "Never taste any sample; data only.",
+      "Would filtering remove the dissolved salt as well?",
+      ["Read the supplied record of the mixture before and after filtration.",
+       "State what stayed on the filter and what passed through.",
+       "Separate suspended material from dissolved material in your conclusion."],
+      "Record the filter residue, the filtrate clarity and the dissolved part.",
+      "Why does clear filtrate not mean pure water?",
+      "Filtration and dissolution reviewed against OpenStax Chemistry 2e, sections 11.1 and 11.3",
+      "https://openstax.org/books/chemistry-2e/pages/11-3-solubility",
+      "Mixtures and separation"),
+    a("graph-authoring",
+      "Reconstruct a graph by ear",
+      "Maths", "Middle", "practice",
+      "Reconstruct three coordinates from spoken values and judge a change.",
+      ["Spoken coordinates with two tied peaks"],
+      "Use the supplied numbers only.",
+      "Would two equal peaks mean the change was reversible?",
+      ["Hear the three x and y coordinate pairs.",
+       "Enter the y values and replay the spoken graph.",
+       "Defend whether the graph shows a reversible change."],
+      "Record all three pairs and the replayed order.",
+      "What would make a change clearly irreversible?",
+      ORIG, "", "Graph authoring"),
 ]
 
 QUESTIONS = [
@@ -248,6 +412,48 @@ QUESTIONS = [
             "State the faster interval.",
             "Show the division for each gap."]),
 ]
+
+# Second-batch questions for the section 4 topics; arithmetic self-checked in batch2_questions.py
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from batch2_questions import load_batch2
+
+QUESTIONS.extend(load_batch2())
+
+# Vary the correct option position across the bank (contract: vary the correct
+# option position). Deterministic rotation applied after both batches.
+_MOVE_TO_ZERO = {
+    "period-transfer", "ramp-zero-drift", "quiet-pitch-higher",
+    "geometry-double-sides", "mixture-salt-water", "graph-coordinates-by-ear",
+    "rainfall-total-known", "resolution-suspect-decimal",
+}
+_MOVE_TO_TWO = {
+    "period-missing-count", "light-dip-claim", "ohm-doubling",
+    "germination-fair-compare", "place-value-misplaced", "cooling-no-touch",
+    "pendulum-two-points", "geometry-perimeter",
+}
+
+
+def _rebalance(questions):
+    for q in questions:
+        if q["type"] != "choice":
+            continue
+        if q["id"] in _MOVE_TO_ZERO:
+            target = 0
+        elif q["id"] in _MOVE_TO_TWO:
+            target = 2
+        else:
+            continue
+        current = q["correctIndex"]
+        moving = q["choices"][current]
+        rest = [c for i, c in enumerate(q["choices"]) if i != current]
+        q["choices"] = rest[:target] + [moving] + rest[target:]
+        q["correctIndex"] = target
+    return questions
+
+
+QUESTIONS = _rebalance(QUESTIONS)
+
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

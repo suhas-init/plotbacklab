@@ -101,6 +101,312 @@
         "url": "",
         "section": "Growth rates"
       }
+    },
+    {
+      "id": "pendulum-length-square",
+      "title": "Pendulum length and period squared",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Relate three pendulum lengths to the square of the period.",
+      "materials": [
+        "Supplied example timings for three lengths"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would doubling the length double the period?",
+      "steps": [
+        "Read the three example lengths in metres with their timings.",
+        "Compute one period and its square for each length.",
+        "Compare the period-squared values with the lengths in metres."
+      ],
+      "evidence": "Record each length, its period and the squared period with units.",
+      "reflection": "Why is the slope in seconds squared per metre?",
+      "source": {
+        "label": "Pendulum formula reviewed against OpenStax University Physics Volume 1, section 15.4",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+        "section": "Period and length"
+      }
+    },
+    {
+      "id": "ramp-zero",
+      "title": "Ramp zero and raised end",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Separate offset, change and absolute angle on one board.",
+      "materials": [
+        "Supplied example angle readings",
+        "The same board on a flat reference and a raised end"
+      ],
+      "safety": "Never stand or climb the board; an adult sets the raised end.",
+      "prediction": "Would raising one end change the flat reference reading too?",
+      "steps": [
+        "Read the flat reference angle before any change.",
+        "Read the raised-end angle with the same board and sensor place.",
+        "Separate the offset from the change and from the absolute angle."
+      ],
+      "evidence": "Record the flat reference, the raised reading and the computed change.",
+      "reflection": "What would a returning drift reading tell you?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Ramp angles"
+      }
+    },
+    {
+      "id": "rainfall-table",
+      "title": "Reading a rainfall table",
+      "subject": "Geography",
+      "level": "Middle",
+      "mode": "practice",
+      "objective": "Judge whether a total can be known when one entry is zero and one is missing.",
+      "materials": [
+        "Supplied example rainfall table"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would ignoring the missing day keep the total honest?",
+      "steps": [
+        "Read the five labelled daily values, including the real zero.",
+        "Spot the missing entry and what it is not.",
+        "Decide whether the weekly total can be known, and say why."
+      ],
+      "evidence": "Record each day's value, the zero and the missing entry status.",
+      "reflection": "Why is a zero not the same as missing?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Rainfall totals"
+      }
+    },
+    {
+      "id": "quiet-pitch",
+      "title": "Quiet pitch comparison",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Separate pitch from loudness with two labelled quiet tones.",
+      "materials": [
+        "Two supplied quiet tone descriptions with frequency labels",
+        "Same duration for both"
+      ],
+      "safety": "Keep the volume low; stop if any tone feels uncomfortable.",
+      "prediction": "Would the higher-frequency tone also sound louder?",
+      "steps": [
+        "Read the two frequency labels and the matched duration.",
+        "Judge which tone is higher using the labels and a description.",
+        "State what stays the same so the pitch comparison is fair."
+      ],
+      "evidence": "Record both frequencies, the equal duration and your pitch call.",
+      "reflection": "What would change if durations differed?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Pitch and loudness"
+      }
+    },
+    {
+      "id": "ohm-teacher-data",
+      "title": "Ohm's law from supplied readings",
+      "subject": "Physics",
+      "level": "Senior secondary",
+      "mode": "practice",
+      "objective": "Compute resistance from teacher-supplied voltage and current at fixed temperature.",
+      "materials": [
+        "Teacher-supplied voltage-current table"
+      ],
+      "safety": "No mains supply and no circuit building; data only.",
+      "prediction": "Would doubling the voltage double the current here?",
+      "steps": [
+        "Read the table with voltage in volts and current in milliamperes.",
+        "Convert milliamperes to amperes for the computation.",
+        "Compute resistance for each row and check the fixed-temperature rule."
+      ],
+      "evidence": "Record each pair, the conversion and the computed resistance with units.",
+      "reflection": "Why must current be in amperes for volts per ampere to be ohms?",
+      "source": {
+        "label": "Ohm's law context reviewed against the NCERT Class X laboratory manual",
+        "url": "https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classX/science/jelm105.pdf",
+        "section": "Ohm's law"
+      }
+    },
+    {
+      "id": "measurement-resolution",
+      "title": "Precision, accuracy and a suspect decimal",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Distinguish precision from accuracy using repeated supplied lengths.",
+      "materials": [
+        "Supplied repeated length readings",
+        "A stated true value"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would more decimal places alone make the readings more accurate?",
+      "steps": [
+        "Read the four repeated example lengths and the true value.",
+        "Compute their mean and the spread of repeats.",
+        "Judge the suspect decimal and name precision versus accuracy."
+      ],
+      "evidence": "Record the repeats, the mean, the spread and your judgement.",
+      "reflection": "When is a precise set still inaccurate?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Precision and accuracy"
+      }
+    },
+    {
+      "id": "germination-fractions",
+      "title": "Germination fractions with unequal groups",
+      "subject": "Biology",
+      "level": "Middle",
+      "mode": "practice",
+      "objective": "Compare germination fairly when sample sizes differ.",
+      "materials": [
+        "Supplied germination counts for two unequal groups"
+      ],
+      "safety": "Use the supplied data only.",
+      "prediction": "Would the larger raw count alone name the better batch?",
+      "steps": [
+        "Read the germinated counts and the group sizes.",
+        "Compute the fraction germinated for each group.",
+        "Compare fractions, not raw counts, and note the unequal samples."
+      ],
+      "evidence": "Record both counts, both group sizes and both fractions.",
+      "reflection": "Why can raw counts mislead here?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Germination fractions"
+      }
+    },
+    {
+      "id": "cooling-data",
+      "title": "Cooling readings and rate",
+      "subject": "Physics",
+      "level": "Secondary",
+      "mode": "practice",
+      "objective": "Distinguish temperature from rate of cooling using supplied observations.",
+      "materials": [
+        "Supplied temperature-time pairs",
+        "No heating or touching hot equipment"
+      ],
+      "safety": "Supplied data only; no hot equipment handled by the student.",
+      "prediction": "Would the largest temperature drop happen at the end?",
+      "steps": [
+        "Read the supplied temperature and time pairs.",
+        "Compute the temperature change per interval and its rate.",
+        "State where cooling is fastest and how it slows."
+      ],
+      "evidence": "Record each interval's drop, its duration and the rate.",
+      "reflection": "Why is rate of cooling not the same as temperature?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Cooling rate"
+      }
+    },
+    {
+      "id": "geometry-tactile",
+      "title": "Perimeter and area from supplied lengths",
+      "subject": "Maths",
+      "level": "Primary",
+      "mode": "practice",
+      "objective": "Distinguish perimeter from area using spoken lengths of one rectangle.",
+      "materials": [
+        "Supplied side lengths",
+        "Optional tactile string for the outline"
+      ],
+      "safety": "Use rounded example lengths only.",
+      "prediction": "Would doubling both sides double the area?",
+      "steps": [
+        "Hear the two side lengths in centimetres.",
+        "Trace the outline with string if available and state the perimeter.",
+        "Compute the area and name its squared units."
+      ],
+      "evidence": "Record both lengths, the perimeter and the area with units.",
+      "reflection": "Why does area carry squared units when perimeter does not?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Perimeter and area"
+      }
+    },
+    {
+      "id": "place-value-decimal",
+      "title": "Place value and a misplaced decimal",
+      "subject": "Maths",
+      "level": "Primary",
+      "mode": "practice",
+      "objective": "Confirm spoken decimal places and catch a misplaced decimal.",
+      "materials": [
+        "Spoken number with tenths and hundredths",
+        "A partner or the replay button to confirm"
+      ],
+      "safety": "Use the supplied numbers only.",
+      "prediction": "Would one point five eight equal one hundred fifty eight tenths?",
+      "steps": [
+        "Hear the number one point five eight and confirm what was heard.",
+        "Name the tenths digit and the hundredths digit.",
+        "Spot the misplaced decimal in the second reading and correct it."
+      ],
+      "evidence": "Record the confirmed digits and the corrected number.",
+      "reflection": "What does confirming the heard number protect against?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Place value"
+      }
+    },
+    {
+      "id": "mixture-separation",
+      "title": "Reading a separation record",
+      "subject": "Chemistry",
+      "level": "Middle",
+      "mode": "practice",
+      "objective": "Contrast suspended and dissolved material in a supplied separation record.",
+      "materials": [
+        "Supplied filtration and dissolving record"
+      ],
+      "safety": "Never taste any sample; data only.",
+      "prediction": "Would filtering remove the dissolved salt as well?",
+      "steps": [
+        "Read the supplied record of the mixture before and after filtration.",
+        "State what stayed on the filter and what passed through.",
+        "Separate suspended material from dissolved material in your conclusion."
+      ],
+      "evidence": "Record the filter residue, the filtrate clarity and the dissolved part.",
+      "reflection": "Why does clear filtrate not mean pure water?",
+      "source": {
+        "label": "Filtration and dissolution reviewed against OpenStax Chemistry 2e, sections 11.1 and 11.3",
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-3-solubility",
+        "section": "Mixtures and separation"
+      }
+    },
+    {
+      "id": "graph-authoring",
+      "title": "Reconstruct a graph by ear",
+      "subject": "Maths",
+      "level": "Middle",
+      "mode": "practice",
+      "objective": "Reconstruct three coordinates from spoken values and judge a change.",
+      "materials": [
+        "Spoken coordinates with two tied peaks"
+      ],
+      "safety": "Use the supplied numbers only.",
+      "prediction": "Would two equal peaks mean the change was reversible?",
+      "steps": [
+        "Hear the three x and y coordinate pairs.",
+        "Enter the y values and replay the spoken graph.",
+        "Defend whether the graph shows a reversible change."
+      ],
+      "evidence": "Record all three pairs and the replayed order.",
+      "reflection": "What would make a change clearly irreversible?",
+      "source": {
+        "label": "PlotBack original practice",
+        "url": "",
+        "section": "Graph authoring"
+      }
     }
   ]
 }
