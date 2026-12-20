@@ -60,45 +60,23 @@ internal fun retrieve(notes: List<LabNote>, input: String): LabNote? {
 }
 
 @Composable
-internal fun LabHelp(page: LabPage, audio: LabAudio, quiet: Boolean) {
-    val notes = notesFor(page)
-    if (notes.isEmpty()) return
-    var open by rememberSaveable { mutableStateOf(false) }
-    LinkAction("Ask about this experiment") {
-        audio.stop()
-        open = true
-    }
-    if (!open) return
-    var input by rememberSaveable { mutableStateOf("") }
-    var query by rememberSaveable { mutableStateOf("") }
-    val note = retrieve(notes, query)
-    fun answerFor(match: LabNote?) = match?.let { "${it.passage} Source. ${it.source}." }
-        ?: "The offline notes do not cover that question. Try a suggested question."
-    val answer = answerFor(note)
-    fun ask(question: String) {
-        audio.stop()
-        query = question.trim()
-        input = query
-        if (!quiet && !audio.touchExploration) audio.read(answerFor(retrieve(notes, query)))
-    }
-    fun dismiss() {
-        audio.stop()
-        open = false
-    }
-    Panel {
-        Label("Offline lab help")
-        notes.forEach { Action(it.question, false) { ask(it.question) } }
-        OutlinedTextField(input, {
-            input = it.take(240)
-            query = ""
+internal fun LabHelp(
+    page: LabPage, audio: LabAudio, quiet: Boolean,
+    facts: org.plotback.lab.tutor.ExperimentFacts? = null,
+    model: org.plotback.lab.tutor.LocalModel = remember { org.plotback.lab.tutor.MlKitLocalModel() },
+    engine: org.plotback.lab.tutor.TutorEngine? = null
+) {
+    if (page !in org.plotback.lab.tutor.tutorPages) return
+    // All help state belongs to one lab. Moving to another lab starts clean, so no old answer can follow the student.
+    key(page) {
+        var open by rememberSaveable { mutableStateOf(false) }
+        LinkAction("Ask about this experiment") {
             audio.stop()
-        }, label = { Text("Your question") }, maxLines = 3)
-        Action("Search notes", enabled = input.isNotBlank()) { ask(input) }
-        if (query.isNotEmpty()) {
-            Notice(answer, note == null)
-            Action("Read answer", false, !quiet) { audio.read(answer) }
-            if (note != null) key(query) { LocalExplanation(note, audio, quiet) }
+            open = true
         }
-        Action("Close help", false) { dismiss() }
+        if (open) org.plotback.lab.tutor.TutorPanel(page, audio, quiet, facts, model, engine) {
+            audio.stop()
+            open = false
+        }
     }
 }
