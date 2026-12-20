@@ -7,15 +7,17 @@ import org.plotback.lab.domain.*
 
 internal enum class FaultMode { LIVE, PRACTICE }
 
-internal enum class FaultStage(val title: String) {
-    WELCOME("Start"), SETUP("Safe setup"), PREDICT("Prediction"), LENGTH("Length"), MEASURE("Measure"),
-    COUNT("Count"), WRITE("Notebook entry"), CASE("Check the record"), TRANSFER("New timer reading"),
-    GRAPH("Graph"), EXPLAIN("Your explanation"), DONE("Saved"), REVIEW("Review")
+internal enum class FaultStage(private val english: String) {
+    WELCOME(en("Start")), SETUP(en("Safe setup")), PREDICT(en("Prediction")), LENGTH(en("Length")), MEASURE(en("Measure")),
+    COUNT(en("Count")), WRITE(en("Notebook entry")), CASE(en("Check the record")), TRANSFER(en("New timer reading")),
+    GRAPH(en("Graph")), EXPLAIN(en("Your explanation")), DONE(en("Saved")), REVIEW(en("Review"));
+    val title: String get() = tx(english)
 }
 
-internal enum class CaseStep(val title: String) {
-    MEANING("What the number means"), DERIVE("Work out one period"), DECIDE("Your decision"),
-    REASON("Your reason"), CONFIDENCE("How sure are you"), FEEDBACK("Check against the evidence")
+internal enum class CaseStep(private val english: String) {
+    MEANING(en("What the number means")), DERIVE(en("Work out one period")), DECIDE(en("Your decision")),
+    REASON(en("Your reason")), CONFIDENCE(en("How sure are you")), FEEDBACK(en("Check against the evidence"));
+    val title: String get() = tx(english)
 }
 
 internal enum class MeasurePhase { READY, COUNTDOWN, TIMING }
@@ -142,7 +144,7 @@ internal class FaultySession(
         if (stage != FaultStage.LENGTH) return false
         val value = Strict.decimal(text)
         if (value == null || value < 0.05 || value > 2.5) {
-            notice = "Use a length from 0.05 to 2.5 metres, with one decimal point or comma."
+            notice = tx("Use a length from 0.05 to 2.5 metres, with one decimal point or comma.")
             return false
         }
         metres = value
@@ -169,7 +171,7 @@ internal class FaultySession(
         if (stage != FaultStage.MEASURE) return
         timer.cancel()
         phase = MeasurePhase.READY
-        notice = "That timing was cancelled and not saved. ${timer.cancelled} cancelled so far."
+        notice = tx("That timing was cancelled and not saved. %s cancelled so far.", timer.cancelled)
     }
 
     fun stopTiming(): Boolean {
@@ -178,7 +180,7 @@ internal class FaultySession(
         return when (val result = timer.stop()) {
             is Interval.Completed -> {
                 if (result.seconds < 1.0 || result.seconds > 600.0) {
-                    notice = "That timing was ${result.seconds.oneDp()} seconds. Too short or too long to use. Try again."
+                    notice = tx("That timing was %s seconds. Too short or too long to use. Try again.", result.seconds.oneDp())
                     false
                 } else {
                     pendingSeconds = result.seconds
@@ -189,7 +191,7 @@ internal class FaultySession(
                 }
             }
             Interval.Invalid -> {
-                notice = "That timing could not be trusted, so it was not saved. Time again."
+                notice = tx("That timing could not be trusted, so it was not saved. Time again.")
                 false
             }
         }
@@ -216,7 +218,7 @@ internal class FaultySession(
         val id = "live-${observations.size + 1}"
         val count = text?.let { Strict.count(it) }
         if (text != null && count == null) {
-            notice = "Enter the count as a whole number, for example 10."
+            notice = tx("Enter the count as a whole number, for example 10.")
             return false
         }
         observations += TimedObservation(id, length, seconds, count, count != null, Provenance.MANUAL)
@@ -234,13 +236,13 @@ internal class FaultySession(
         if (stage != FaultStage.WRITE) return false
         val value = Strict.decimal(text)
         if (value == null || value <= 0) {
-            notice = "Enter the period you would write, in seconds."
+            notice = tx("Enter the period you would write, in seconds.")
             return false
         }
         val last = observations.lastOrNull() ?: return false
         val total = last.totalSeconds
-        liveRecords += TrialRecord(last.id, "Your own timing",
-            "You timed ${last.totalSeconds.oneDp()} seconds at ${last.metres?.number()} metres and wrote period ${value.oneDp()} seconds.",
+        liveRecords += TrialRecord(last.id, tx("Your own timing"),
+            tx("You timed %s seconds at %s metres and wrote period %s seconds.", last.totalSeconds.oneDp(), last.metres?.number(), value.oneDp()),
             Column.PERIOD, value, total, last.cycles, last.countConfirmed, last.provenance, repeatSeconds = null)
         caseIndex = -1
         stage = FaultStage.CASE
@@ -265,7 +267,7 @@ internal class FaultySession(
     fun enterDerived(text: String): Boolean {
         if (stage != FaultStage.CASE || caseStep != CaseStep.DERIVE) return false
         val value = Strict.decimal(text)
-        if (value == null || value <= 0) { notice = "Enter one period in seconds, or choose that you cannot tell."; return false }
+        if (value == null || value <= 0) { notice = tx("Enter one period in seconds, or choose that you cannot tell."); return false }
         derivedText = text; cannotDerive = false; caseStep = CaseStep.DECIDE; notice = ""; changed()
         return true
     }
@@ -282,7 +284,7 @@ internal class FaultySession(
 
     fun giveReason(value: Fault?, words: String) {
         if (stage != FaultStage.CASE || caseStep != CaseStep.REASON) return
-        if (value == null && words.isBlank()) { notice = "Choose a reason or write your own."; return }
+        if (value == null && words.isBlank()) { notice = tx("Choose a reason or write your own."); return }
         reason = value; ownWords = words.trim().take(300); caseStep = CaseStep.CONFIDENCE; notice = ""; changed()
     }
 
@@ -297,8 +299,8 @@ internal class FaultySession(
         val graded = grade(record, response)
         val corrected = if (response.decision == TrialDecision.CORRECT) record.truePeriod else null
         val newTrial = if (response.decision == TrialDecision.REPEAT) {
-            record.repeatSeconds?.let { "Supplied practice retime: ${it.oneDp()} seconds for ten confirmed cycles, one period ${(it / 10).twoDp()} seconds." }
-                ?: "Time again, then enter the new timing."
+            record.repeatSeconds?.let { tx("Supplied practice retime: %s seconds for ten confirmed cycles, one period %s seconds.", it.oneDp(), (it / 10).twoDp()) }
+                ?: tx("Time again, then enter the new timing.")
         } else null
         attempts += TrialAttempt(record.id, number, response, graded, corrected, newTrial, attempts.size + 1)
         caseStep = CaseStep.FEEDBACK
@@ -311,7 +313,7 @@ internal class FaultySession(
     /** Another try at the same record. The earlier attempt stays in the log. */
     /** Recovery: discard the unfinished answer for this record and start it again. Committed attempts stay. */
     fun restartStep() {
-        if (stage == FaultStage.CASE && caseStep != CaseStep.FEEDBACK) { resetDraft(); notice = "This record was reset."; changed() }
+        if (stage == FaultStage.CASE && caseStep != CaseStep.FEEDBACK) { resetDraft(); notice = tx("This record was reset."); changed() }
     }
 
     fun tryAgain() {
@@ -349,7 +351,7 @@ internal class FaultySession(
         if (stage != FaultStage.GRAPH) return
         stage = FaultStage.LENGTH
         mode = mode ?: FaultMode.LIVE
-        notice = "Choose a different length and time again."
+        notice = tx("Choose a different length and time again.")
         changed()
     }
 
@@ -371,21 +373,21 @@ internal class FaultySession(
 
     fun summaryLines(): List<String> {
         val lines = ArrayList<String>()
-        lines += "Prediction: ${prediction ?: "none recorded"}."
+        lines += tx("Prediction: %s.", prediction ?: tx("none recorded"))
         if (includeData) {
             observations.forEach {
-                lines += "${it.provenance.label}: ${it.metres?.number() ?: "unknown"} metres, ${it.totalSeconds.oneDp()} seconds, " +
-                    (if (it.usable) "${it.cycles} confirmed cycles, period ${it.period!!.twoDp()} seconds." else "count not confirmed, excluded from the graph.")
+                lines += tx("%s: %s metres, %s seconds, ", it.provenance.label, it.metres?.number() ?: "unknown", it.totalSeconds.oneDp()) +
+                    (if (it.usable) tx("%s confirmed cycles, period %s seconds.", it.cycles, it.period!!.twoDp()) else tx("count not confirmed, excluded from the graph."))
             }
         }
         if (includeDecisions) {
             attempts.filter { it.number == 1 }.forEach {
-                lines += "First decision on ${it.recordId}: ${it.response.decision?.label}. " +
+                lines += tx("First decision on %s: %s. ", it.recordId, it.response.decision?.label) +
                     (it.response.reason?.label ?: it.response.ownWords) + "."
             }
         }
-        if (repeatNote.isNotBlank()) lines += "What I would repeat: ${repeatNote.trim()}"
-        lines += "My explanation: ${explanation.trim()}"
+        if (repeatNote.isNotBlank()) lines += tx("What I would repeat: %s", repeatNote.trim())
+        lines += tx("My explanation: %s", explanation.trim())
         return lines
     }
 
@@ -393,16 +395,15 @@ internal class FaultySession(
         val flow = if (mode == FaultMode.PRACTICE) practiceSteps else liveSteps
         val index = flow.indexOf(stage).let { if (it < 0) 0 else it }
         val detail = when (stage) {
-            FaultStage.CASE -> " Record ${if (caseIndex < 0) "from your own timing" else "${caseIndex + 1} of ${queue.size}"}, ${caseStep.title.lowercase()}."
+            FaultStage.CASE -> tx(" Record %s, %s.", if (caseIndex < 0) "from your own timing" else "${caseIndex + 1} of ${queue.size}", caseStep.title.lowercase())
             FaultStage.MEASURE -> when (phase) {
-                MeasurePhase.READY -> " Ready to start."
-                MeasurePhase.COUNTDOWN -> " Countdown running."
-                MeasurePhase.TIMING -> " Timing is running."
+                MeasurePhase.READY -> tx(" Ready to start.")
+                MeasurePhase.COUNTDOWN -> tx(" Countdown running.")
+                MeasurePhase.TIMING -> tx(" Timing is running.")
             }
             else -> ""
         }
-        return "Step ${index + 1} of ${flow.size}: ${stage.title}.$detail ${attempts.size} answers logged. " +
-            "Progress is saved on this phone." + if (interrupted) " An earlier timing was interrupted and must be repeated." else ""
+        return tx("Step %s of %s: %s.%s %s answers logged. Progress is saved on this phone.", index + 1, flow.size, stage.title, detail, attempts.size) + if (interrupted) tx(" An earlier timing was interrupted and must be repeated.") else ""
     }
 
     private val liveSteps = listOf(FaultStage.WELCOME, FaultStage.SETUP, FaultStage.PREDICT, FaultStage.LENGTH,
@@ -411,8 +412,8 @@ internal class FaultySession(
     private val practiceSteps = listOf(FaultStage.WELCOME, FaultStage.CASE, FaultStage.TRANSFER,
         FaultStage.GRAPH, FaultStage.EXPLAIN, FaultStage.DONE)
 
-    fun readback(): String = "Find the faulty trial. " + whereAmI() + " " + when (stage) {
-        FaultStage.CASE -> if (caseStep == CaseStep.FEEDBACK) "Read the check below." else currentRecord?.setting.orEmpty()
+    fun readback(): String = tx("Find the faulty trial. ") + whereAmI() + " " + when (stage) {
+        FaultStage.CASE -> if (caseStep == CaseStep.FEEDBACK) tx("Read the check below.") else currentRecord?.setting.orEmpty()
         FaultStage.TRANSFER -> Transfer.PROMPT
         else -> ""
     }
@@ -455,7 +456,7 @@ internal class FaultySession(
             timer.cancel()
             phase = MeasurePhase.READY
             interrupted = true
-            notice = "The timing was interrupted and not saved. Start the countdown again."
+            notice = tx("The timing was interrupted and not saved. Start the countdown again.")
         }
     }
 
@@ -526,7 +527,7 @@ internal class FaultySession(
             val recs = o.getJSONArray("records").let { a ->
                 (0 until minOf(a.length(), MAX_OBS)).map {
                     val r = a.getJSONObject(it)
-                    TrialRecord(r.getString("id"), "Your own timing", r.getString("s"), Column.PERIOD, r.getDouble("w"),
+                    TrialRecord(r.getString("id"), tx("Your own timing"), r.getString("s"), Column.PERIOD, r.getDouble("w"),
                         r.getDouble("t"), if (r.isNull("n")) null else r.getInt("n"), r.getBoolean("ok"),
                         Provenance.valueOf(r.getString("p")))
                 }
@@ -562,7 +563,7 @@ internal class FaultySession(
             attempts.addAll(restoredAttempts)
             phase = MeasurePhase.READY
             if (stage == FaultStage.MEASURE && interrupted) {
-                notice = "The timing in progress when the app closed was not saved. Start the countdown again."
+                notice = tx("The timing in progress when the app closed was not saved. Start the countdown again.")
             }
             if (stage == FaultStage.CASE && caseIndex < 0 && recs.isEmpty()) {
                 // Cannot rebuild the learner's own record: return to the notebook entry.

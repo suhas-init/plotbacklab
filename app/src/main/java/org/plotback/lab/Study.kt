@@ -8,10 +8,11 @@ import kotlin.math.max
 import kotlin.math.sqrt
 
 /** One guided investigation stage, shared by every study. */
-internal enum class StudyStage(val title: String) {
-    QUESTION("Question"), SETUP("Apparatus and safety"), PREDICT("Prediction"),
-    CAPTURE("Measure"), TABLE("Table"), GRAPH("Graph"), INFER("Inference"),
-    VIVA("Practice assessment"), REVIEW("Review")
+internal enum class StudyStage(private val english: String) {
+    QUESTION(en("Question")), SETUP(en("Apparatus and safety")), PREDICT(en("Prediction")),
+    CAPTURE(en("Measure")), TABLE(en("Table")), GRAPH(en("Graph")), INFER(en("Inference")),
+    VIVA(en("Practice assessment")), REVIEW(en("Review"));
+    val title: String get() = tx(english)
 }
 
 internal data class AssessmentQuestion(
@@ -24,10 +25,11 @@ internal data class RubricLine(val dimension: String, val met: Boolean, val feed
  * One stepwise practice assessment. Answers can be revised until the explicit final
  * submission; model answers and rubric feedback stay hidden until then.
  */
-internal class Assessment(questions: List<AssessmentQuestion>) {
-    private val items = questions.toList()
+internal class Assessment(private val supplier: () -> List<AssessmentQuestion>) {
+    /** Re-read on each use so the wording follows the selected language. The count never changes. */
+    private val items get() = supplier()
     val questions get() = items
-    var choices by mutableStateOf(List(items.size) { null as Int? })
+    var choices by mutableStateOf(List(supplier().size) { null as Int? })
         private set
     var explanation by mutableStateOf("")
     var submitted by mutableStateOf(false)
@@ -59,8 +61,11 @@ internal class Assessment(questions: List<AssessmentQuestion>) {
  * table, graph, inference and viva. Each study supplies its own measurement logic.
  */
 internal abstract class GuidedStudy(
-    val name: String, val question: String, val safety: List<String>, val units: String
+    private val nameEn: String, private val questionEn: String, private val safetyEn: List<String>, val units: String
 ) {
+    val name: String get() = tx(nameEn)
+    val question: String get() = tx(questionEn)
+    val safety: List<String> get() = safetyEn.map { tx(it) }
     var stage by mutableStateOf(StudyStage.QUESTION)
         protected set
     var prediction by mutableStateOf<String?>(null)
@@ -75,7 +80,7 @@ internal abstract class GuidedStudy(
     val view = Exploration()
 
     init {
-        assessment = Assessment(assessmentQuestions())
+        assessment = Assessment { assessmentQuestions() }
     }
 
     abstract val predictionOptions: List<String>
@@ -133,7 +138,7 @@ internal abstract class GuidedStudy(
         val index = order.indexOf(stage)
         if (index <= 0 || stage == StudyStage.REVIEW) return true
         if (stage == StudyStage.VIVA && !assessment.submitted && assessment.choices.any { it != null }) {
-            notice = "Answers stay as they are. Submit when you are sure."
+            notice = tx("Answers stay as they are. Submit when you are sure.")
             return false
         }
         stage = order[index - 1]
@@ -170,15 +175,15 @@ internal abstract class GuidedStudy(
 
     fun summary(): String = "$name. " + when (stage) {
         StudyStage.QUESTION -> question
-        StudyStage.SETUP -> "Apparatus and safety. ${safety.firstOrNull().orEmpty()}"
-        StudyStage.PREDICT -> "Prediction. ${prediction ?: "Choose your prediction."}"
+        StudyStage.SETUP -> tx("Apparatus and safety. %s", safety.firstOrNull().orEmpty())
+        StudyStage.PREDICT -> tx("Prediction. %s", prediction ?: tx("Choose your prediction."))
         StudyStage.TABLE -> "Table. " + tableLines().firstOrNull().orEmpty()
-        StudyStage.GRAPH -> "Graph. Play or step through the points."
+        StudyStage.GRAPH -> tx("Graph. Play or step through the points.")
         StudyStage.INFER -> "Inference. " + inference().firstOrNull().orEmpty()
-        StudyStage.VIVA -> if (assessment.submitted) "Assessment submitted. Read the rubric feedback."
-            else "Practice assessment. Answer every question, then submit."
+        StudyStage.VIVA -> if (assessment.submitted) tx("Assessment submitted. Read the rubric feedback.")
+            else tx("Practice assessment. Answer every question, then submit.")
         StudyStage.CAPTURE -> "Measurement."
-        StudyStage.REVIEW -> savedDoc?.let { "Saved investigation ${it.title} reopened." } ?: "Review."
+        StudyStage.REVIEW -> savedDoc?.let { tx("Saved investigation %s reopened.", it.title) } ?: tx("Review.")
     }
 
     protected fun number(value: Double) = value.number()
@@ -201,13 +206,13 @@ internal data class LengthRecord(
 
 /** Manual timing and clearly labelled simulation for a multi-length pendulum study. */
 internal class PendulumStudy : GuidedStudy(
-    name = "Pendulum length study",
-    question = "How does the length of the string change the time of one swing?",
-    safety = listOf(
-        "Use a stable support such as a table edge or doorway. Keep the knot tight and the bob light.",
-        "Keep every swing small, about a hand width to each side.",
-        "Keep the phone stationary and outside the swing. Nothing should strike the phone.",
-        "Measure from the pivot to the centre of the bob."
+    nameEn = en("Pendulum length study"),
+    questionEn = en("How does the length of the string change the time of one swing?"),
+    safetyEn = listOf(
+        en("Use a stable support such as a table edge or doorway. Keep the knot tight and the bob light."),
+        en("Keep every swing small, about a hand width to each side."),
+        en("Keep the phone stationary and outside the swing. Nothing should strike the phone."),
+        en("Measure from the pivot to the centre of the bob.")
     ),
     units = "seconds"
 ) {
@@ -222,28 +227,28 @@ internal class PendulumStudy : GuidedStudy(
     var activeMetres by mutableStateOf<Double?>(null)
         private set
 
-    override val predictionOptions = listOf(
-        "A longer string takes more time per swing.",
-        "A longer string takes less time per swing.",
-        "The length does not change the time per swing."
+    override val predictionOptions get() = listOf(
+        tx("A longer string takes more time per swing."),
+        tx("A longer string takes less time per swing."),
+        tx("The length does not change the time per swing.")
     )
 
     override fun assessmentQuestions() = listOf(
         AssessmentQuestion(
-            "When the string is longer, the time for one complete swing…",
-            listOf("Gets longer", "Gets shorter", "Stays about the same"), 0,
-            "The timings should take longer for longer strings, because the period grows with the square root of length."
+            tx("When the string is longer, the time for one complete swing…"),
+            listOf(tx("Gets longer"), tx("Gets shorter"), tx("Stays about the same")), 0,
+            tx("The timings should take longer for longer strings, because the period grows with the square root of length.")
         ),
         AssessmentQuestion(
-            "The graph of time squared against length should be…",
-            listOf("A straight line rising with length", "A flat line", "Random scatter"), 0,
-            "Time squared rises in a straight line with length for small swings, so T squared equals about 4.03 seconds squared per metre."
+            tx("The graph of time squared against length should be…"),
+            listOf(tx("A straight line rising with length"), tx("A flat line"), tx("Random scatter")), 0,
+            tx("Time squared rises in a straight line with length for small swings, so T squared equals about 4.03 seconds squared per metre.")
         ),
         AssessmentQuestion(
-            "How do you judge the uncertainty of one length?",
-            listOf("Compare repeated runs at the same length",
-                "Compare runs at different lengths", "Use the fastest run only"), 0,
-            "Repeated runs at the same length show how much your timing itself moves."
+            tx("How do you judge the uncertainty of one length?"),
+            listOf(tx("Compare repeated runs at the same length"),
+                tx("Compare runs at different lengths"), tx("Use the fastest run only")), 0,
+            tx("Repeated runs at the same length show how much your timing itself moves.")
         )
     )
 
@@ -277,7 +282,7 @@ internal class PendulumStudy : GuidedStudy(
         }
         activeMetres = metres
         lengthDraft.reset()
-        notice = "Timing runs at ${metres.number()} m. Count ${cycles} complete swings."
+        notice = tx("Timing runs at %s m. Count %s complete swings.", metres.number(), cycles)
         return true
     }
 
@@ -285,7 +290,7 @@ internal class PendulumStudy : GuidedStudy(
         if (stage != StudyStage.CAPTURE || timing || activeMetres == null) return
         timingStartMs = System.currentTimeMillis()
         timing = true
-        notice = "Timing. Count ${cycles} complete swings."
+        notice = tx("Timing. Count %s complete swings.", cycles)
     }
 
     fun stopTiming(): Boolean {
@@ -295,18 +300,18 @@ internal class PendulumStudy : GuidedStudy(
         val target = lengths.firstOrNull { it.metres == activeMetres } ?: return false
         val seconds = (System.currentTimeMillis() - start) / 1000.0
         if (seconds < 0.2 || seconds > 600) {
-            notice = "That timing was too long or too short. Try again."
+            notice = tx("That timing was too long or too short. Try again.")
             return false
         }
         val run = SwingRun(seconds, cycles, StoredReading.MANUAL)
         if (!plausiblePeriod(run.period, target.metres)) {
-            notice = "That time does not fit this length. Check the swing count and try again."
+            notice = tx("That time does not fit this length. Check the swing count and try again.")
             return false
         }
         val record = LengthRecord(target.metres, target.runs + run)
         lengths[lengths.indexOfFirst { it.metres == target.metres }] = record
         lastRun = run
-        notice = "Saved. T = ${run.period.measured()} seconds."
+        notice = tx("Saved. T = %s seconds.", run.period.measured())
         return true
     }
 
@@ -329,7 +334,7 @@ internal class PendulumStudy : GuidedStudy(
         val record = LengthRecord(target.metres, target.runs + run)
         lengths[lengths.indexOfFirst { it.metres == target.metres }] = record
         lastRun = run
-        notice = "Simulated. T = ${run.period.measured()} seconds. Clearly labelled simulation, not a measurement."
+        notice = tx("Simulated. T = %s seconds. Clearly labelled simulation, not a measurement.", run.period.measured())
         return true
     }
 
@@ -343,7 +348,7 @@ internal class PendulumStudy : GuidedStudy(
                 LengthRecord(target.metres, target.runs.dropLast(1))
         }
         lastRun = null
-        notice = "Last run removed."
+        notice = tx("Last run removed.")
     }
 
     val currentLength get() = activeMetres ?: lengths.lastOrNull()?.metres
@@ -353,15 +358,13 @@ internal class PendulumStudy : GuidedStudy(
         val lines = ArrayList<String>()
         lengths.forEach { record ->
             if (record.runs.isEmpty()) {
-                lines.add("Length ${record.metres.number()} m. No timing yet.")
+                lines.add(tx("Length %s m. No timing yet.", record.metres.number()))
                 return@forEach
             }
             val runs = record.runs.joinToString(", ") { it.period.measured() }
-            lines.add("Length ${record.metres.number()} m. Runs: ${runs.take(200)}. " +
-                "Mean T ${record.period.measured()} s. T squared ${record.squared.measured()} s². " +
-                "Spread ${record.spread.measured()} s. ${record.runs.size} run(s).")
+            lines.add(tx("Length %s m. Runs: %s. Mean T %s s. T squared %s s². Spread %s s. %s run(s).", record.metres.number(), runs.take(200), record.period.measured(), record.squared.measured(), record.spread.measured(), record.runs.size))
         }
-        if (lengths.isEmpty()) lines.add("No runs yet.")
+        if (lengths.isEmpty()) lines.add(tx("No runs yet."))
         return lines
     }
 
@@ -370,38 +373,31 @@ internal class PendulumStudy : GuidedStudy(
     override fun inference(): List<String> {
         val lines = ArrayList<String>()
         if (!enough) {
-            lines.add("Add timings at a second length before drawing an inference.")
+            lines.add(tx("Add timings at a second length before drawing an inference."))
             return lines
         }
         val first = measuredLengths.first()
         val last = measuredLengths.last()
         val slope = (last.squared - first.squared) / (last.metres - first.metres)
-        lines.add("From ${first.metres.number()} m to ${last.metres.number()} m, " +
-            "T squared changed by ${(last.squared - first.squared).measured()} s² per " +
-            "${(last.metres - first.metres).number()} m.")
+        lines.add(tx("From %s m to %s m, T squared changed by %s s² per %s m.", first.metres.number(), last.metres.number(), (last.squared - first.squared).measured(), (last.metres - first.metres).number()))
         if (slope <= 0) {
-            lines.add("Your timings do not rise with length, so there is no meaningful slope. " +
-                "Repeat runs at each length and check the swing count.")
+            lines.add(tx("Your timings do not rise with length, so there is no meaningful slope. Repeat runs at each length and check the swing count."))
             return lines
         }
-        lines.add("Your slope is ${slope.measured()} s² per metre. " +
-            "The expected slope for small swings is about ${expectedSlope.measured()} s² per metre.")
+        lines.add(tx("Your slope is %s s² per metre. The expected slope for small swings is about %s s² per metre.", slope.measured(), expectedSlope.measured()))
         val gEstimate = 4 * PI * PI / slope
-        lines.add("As practice, this slope would give g = ${gEstimate.measured()} m/s². " +
-            "The accepted value is about 9.81 m/s². This is a practice estimate, not a calibrated measurement.")
+        lines.add(tx("As practice, this slope would give g = %s m/s². The accepted value is about 9.81 m/s². This is a practice estimate, not a calibrated measurement.", gEstimate.measured()))
         val within = abs(slope - expectedSlope) <= 0.45 * expectedSlope
         val rising = last.period > first.period
         lines.add(when {
-            within && rising -> "Your timings support the expected pattern: longer strings, longer swings, " +
-                "and a straight line within your spread."
-            !rising -> "Your timings do not rise with length. Repeat runs at the same length and check the count."
-            else -> "Your slope is far from the expected line. Repeat each length and compare the spread."
+            within && rising -> tx("Your timings support the expected pattern: longer strings, longer swings, and a straight line within your spread.")
+            !rising -> tx("Your timings do not rise with length. Repeat runs at the same length and check the count.")
+            else -> tx("Your slope is far from the expected line. Repeat each length and compare the spread.")
         })
         val spreadLine = lengths.filter { it.runs.size >= 2 }
             .maxByOrNull { it.spread }
         spreadLine?.let { record ->
-            lines.add("Timing uncertainty: repeated runs at ${record.metres.number()} m differ by " +
-                "${record.spread.measured()} s. Judge conclusions against this spread.")
+            lines.add(tx("Timing uncertainty: repeated runs at %s m differ by %s s. Judge conclusions against this spread.", record.metres.number(), record.spread.measured()))
         }
         return lines
     }
@@ -412,36 +408,30 @@ internal class PendulumStudy : GuidedStudy(
         val evidence = enough && repeated
         return listOf(
             RubricLine("Process", process, if (process)
-                "Prediction made before measuring. Good practice."
-            else "Make a prediction before the next capture so you can test it."),
+                tx("Prediction made before measuring. Good practice.")
+            else tx("Make a prediction before the next capture so you can test it.")),
             RubricLine("Evidence", evidence, if (evidence)
-                "Two or more lengths measured, with a repeated run to show timing spread."
-            else "Add another length and repeat one length to show the timing spread."),
-            RubricLine("Reasoning", correct.all { it }, buildString {
-                append("Assessment answers: ")
-                append(correct.count { it })
-                append(" of ")
-                append(correct.size)
-                append(" supported by the data. ")
-                if (correct.all { it }) append("Model answers are shown with each question.")
-                else append("Read the model answers with each question and try the assessment again.")
-            })
+                tx("Two or more lengths measured, with a repeated run to show timing spread.")
+            else tx("Add another length and repeat one length to show the timing spread.")),
+            RubricLine("Reasoning", correct.all { it }, tx("Assessment answers: %s of %s supported by the data. ", correct.count { it }, correct.size) +
+                if (correct.all { it }) tx("Model answers are shown with each question.")
+                else tx("Read the model answers with each question and try the assessment again."))
         )
     }
 
     /** Readings as Marks so "my readings" questions can compute from them. */
     fun studyMarks(): List<Mark>? = measuredLengths.takeIf { it.isNotEmpty() }?.mapIndexed { index, record ->
-        Mark(index, "Length ${record.metres.number()} m",
+        Mark(index, tx("Length %s m", record.metres.number()),
             Point(record.metres, record.squared))
     }
 
     override fun rows(): List<StudyRow> = lengths.flatMap { record ->
         record.runs.map { run ->
             StudyRow(
-                "Length ${record.metres.number()} m, ${run.cycles} swings",
+                tx("Length %s m, %s swings", record.metres.number(), run.cycles),
                 record.metres, run.period,
                 "T = ${run.period.measured()} s, T² = ${(run.period * run.period).measured()} s², " +
-                    if (run.origin == StoredReading.SIMULATION) "simulation" else "manual timing",
+                    if (run.origin == StoredReading.SIMULATION) tx("simulation") else tx("manual timing"),
                 run.origin
             )
         }
@@ -456,7 +446,7 @@ internal class PendulumStudy : GuidedStudy(
         }
         val doc = InvestigationDoc.fromStudy(savedId, titleFor(), InvestigationDoc.PENDULUM,
             name, units, false, rows(), prediction, answers, assessment.explanation,
-            "${measuredLengths.size} lengths, ${lengths.sumOf { it.runs.size }} runs")
+            tx("%s lengths, %s runs", measuredLengths.size, lengths.sumOf { it.runs.size }))
         if (model.persistStudy(doc)) {
             savedId = doc.id
             markSaved(doc)
@@ -465,7 +455,7 @@ internal class PendulumStudy : GuidedStudy(
         return false
     }
 
-    private fun titleFor() = savedDoc?.title ?: "Pendulum lengths · ${measuredLengths.size} lengths"
+    private fun titleFor() = savedDoc?.title ?: tx("Pendulum lengths · %s lengths", measuredLengths.size)
 
     fun updateCycles(count: Int) {
         if (!timing && count in listOf(5, 10)) cycles = count
@@ -487,13 +477,13 @@ internal data class DissolveTrial(
 )
 
 internal class DissolveStudy : GuidedStudy(
-    name = "Dissolving study",
-    question = "Does stirring change how long equal portions of sugar take to dissolve in equal volumes of room-temperature water?",
-    safety = listOf(
-        "Use room-temperature water only. Never use hot water near the phone.",
-        "Keep water and the phone apart. The phone stays on the table, away from the glasses.",
-        "Use the same volume of water and the same portion of sugar in every trial.",
-        "Stir gently and at a steady rate for the whole stirred trial."
+    nameEn = en("Dissolving study"),
+    questionEn = en("Does stirring change how long equal portions of sugar take to dissolve in equal volumes of room-temperature water?"),
+    safetyEn = listOf(
+        en("Use room-temperature water only. Never use hot water near the phone."),
+        en("Keep water and the phone apart. The phone stays on the table, away from the glasses."),
+        en("Use the same volume of water and the same portion of sugar in every trial."),
+        en("Stir gently and at a steady rate for the whole stirred trial.")
     ),
     units = "seconds"
 ) {
@@ -505,30 +495,30 @@ internal class DissolveStudy : GuidedStudy(
     var observer by mutableStateOf<String?>(null)
     var observerDraft by mutableStateOf("")
 
-    override val predictionOptions = listOf(
-        "Stirring dissolves the sugar faster.",
-        "Stirring dissolves the sugar slower.",
-        "Stirring makes no difference."
+    override val predictionOptions get() = listOf(
+        tx("Stirring dissolves the sugar faster."),
+        tx("Stirring dissolves the sugar slower."),
+        tx("Stirring makes no difference.")
     )
 
     override fun assessmentQuestions() = listOf(
         AssessmentQuestion(
-            "What must stay the same between trials for a fair comparison?",
-            listOf("Water volume, sugar portion and temperature",
-                "The person who stirs", "Nothing, any trial is fair"), 0,
-            "Equal volumes, equal portions and the same water temperature let only the stirring differ."
+            tx("What must stay the same between trials for a fair comparison?"),
+            listOf(tx("Water volume, sugar portion and temperature"),
+                tx("The person who stirs"), tx("Nothing, any trial is fair")), 0,
+            tx("Equal volumes, equal portions and the same water temperature let only the stirring differ.")
         ),
         AssessmentQuestion(
-            "How should the endpoint be recorded?",
-            listOf("When a partner confirms no grains are visible",
-                "When the first grain disappears", "After a fixed time"), 0,
-            "A partner-confirmed endpoint, with who observed it recorded, avoids one person's guess."
+            tx("How should the endpoint be recorded?"),
+            listOf(tx("When a partner confirms no grains are visible"),
+                tx("When the first grain disappears"), tx("After a fixed time")), 0,
+            tx("A partner-confirmed endpoint, with who observed it recorded, avoids one person's guess.")
         ),
         AssessmentQuestion(
-            "Your two stirred trials took 40 and 48 seconds. The best statement is…",
-            listOf("The spread suggests timing uncertainty of several seconds",
-                "The first trial was wrong", "The sugar was different"), 0,
-            "The difference between repeated trials under the same conditions shows the uncertainty."
+            tx("Your two stirred trials took 40 and 48 seconds. The best statement is…"),
+            listOf(tx("The spread suggests timing uncertainty of several seconds"),
+                tx("The first trial was wrong"), tx("The sugar was different")), 0,
+            tx("The difference between repeated trials under the same conditions shows the uncertainty.")
         )
     )
 
@@ -551,8 +541,8 @@ internal class DissolveStudy : GuidedStudy(
         if (stage != StudyStage.CAPTURE || timing) return
         timingStartMs = System.currentTimeMillis()
         timing = true
-        notice = if (stirred) "Timing. Start the gentle stirring now and keep it steady."
-        else "Timing. Do not stir. Watch for the last grain."
+        notice = if (stirred) tx("Timing. Start the gentle stirring now and keep it steady.")
+        else tx("Timing. Do not stir. Watch for the last grain.")
     }
 
     fun stopTrial(): Boolean {
@@ -561,20 +551,19 @@ internal class DissolveStudy : GuidedStudy(
         timing = false
         val seconds = (System.currentTimeMillis() - start) / 1000.0
         if (seconds < 1 || seconds > 1800) {
-            notice = "That trial was too short or too long. Try again."
+            notice = tx("That trial was too short or too long. Try again.")
             return false
         }
         val who = observer ?: "Partner"
         trials.add(DissolveTrial(stirred, seconds, who, StoredReading.MANUAL))
-        notice = "Saved. ${if (stirred) "Stirred" else "Unstirred"} trial, ${seconds.measured()} seconds. " +
-            "Endpoint recorded by $who."
+        notice = tx("Saved. %s trial, %s seconds. Endpoint recorded by %s.", if (stirred) tx("Stirred") else tx("Unstirred"), seconds.measured(), who)
         return true
     }
 
     fun undoLast() {
         if (trials.isNotEmpty()) {
             trials.removeAt(trials.lastIndex)
-            notice = "Last trial removed."
+            notice = tx("Last trial removed.")
         }
     }
 
@@ -586,17 +575,16 @@ internal class DissolveStudy : GuidedStudy(
     override fun tableLines(): List<String> {
         val lines = ArrayList<String>()
         trials.forEachIndexed { index, trial ->
-            lines.add("Trial ${index + 1}. ${if (trial.stirred) "Stirred" else "Unstirred"}. " +
-                "${trial.seconds.measured()} seconds. Endpoint observed by ${trial.observer}.")
+            lines.add(tx("Trial %s. %s. %s seconds. Endpoint observed by %s.", index + 1, if (trial.stirred) tx("Stirred") else tx("Unstirred"), trial.seconds.measured(), trial.observer))
         }
-        if (trials.isEmpty()) lines.add("No trials yet.")
+        if (trials.isEmpty()) lines.add(tx("No trials yet."))
         return lines
     }
 
     override fun graphSeries(): Series? {
         if (trials.isEmpty()) return null
         return Series(Quantity.DISSOLVING, trials.mapIndexed { index, trial ->
-            Mark(index, "${if (trial.stirred) "Stirred" else "Unstirred"} trial ${index + 1}",
+            Mark(index, tx("%s trial %s", if (trial.stirred) tx("Stirred") else tx("Unstirred"), index + 1),
                 Point(index + 1.0, trial.seconds))
         })
     }
@@ -604,19 +592,17 @@ internal class DissolveStudy : GuidedStudy(
     override fun inference(): List<String> {
         val lines = ArrayList<String>()
         if (!enough) {
-            lines.add("Record at least one stirred and one unstirred trial before an inference.")
+            lines.add(tx("Record at least one stirred and one unstirred trial before an inference."))
             return lines
         }
         val stirredMean = mean(stirredTrials)
         val unstirredMean = mean(unstirredTrials)
-        lines.add("Stirred mean ${stirredMean.measured()} seconds over ${stirredTrials.size} trial(s). " +
-            "Unstirred mean ${unstirredMean.measured()} seconds over ${unstirredTrials.size} trial(s).")
+        lines.add(tx("Stirred mean %s seconds over %s trial(s). Unstirred mean %s seconds over %s trial(s).", stirredMean.measured(), stirredTrials.size, unstirredMean.measured(), unstirredTrials.size))
         val delta = stirredMean - unstirredMean
         val largestSpread = max(spread(stirredTrials), spread(unstirredTrials))
-        lines.add("Stirred trials were ${abs(delta).measured()} seconds " +
-            (if (delta < 0) "faster" else "slower") + " than unstirred trials.")
-        lines.add("Trial spread: ${largestSpread.measured()} seconds. " +
-            "If the difference is smaller than the spread, treat the result as uncertain and repeat.")
+        lines.add(if (delta < 0) tx("Stirred trials were %s seconds faster than unstirred trials.", abs(delta).measured())
+            else tx("Stirred trials were %s seconds slower than unstirred trials.", abs(delta).measured()))
+        lines.add(tx("Trial spread: %s seconds. If the difference is smaller than the spread, treat the result as uncertain and repeat.", largestSpread.measured()))
         return lines
     }
 
@@ -626,31 +612,25 @@ internal class DissolveStudy : GuidedStudy(
         val evidence = enough && repeated
         return listOf(
             RubricLine("Process", process, if (process)
-                "Prediction made before measuring. Good practice."
-            else "Make a prediction before the next trial so you can test it."),
+                tx("Prediction made before measuring. Good practice.")
+            else tx("Make a prediction before the next trial so you can test it.")),
             RubricLine("Evidence", evidence, if (evidence)
-                "Both conditions measured, with a repeated trial and recorded observer."
-            else "Measure both conditions, repeat one of them and record who observed the endpoint."),
-            RubricLine("Reasoning", correct.all { it }, buildString {
-                append("Assessment answers: ")
-                append(correct.count { it })
-                append(" of ")
-                append(correct.size)
-                append(" supported by the data. ")
-                if (correct.all { it }) append("Model answers are shown with each question.")
-                else append("Read the model answers with each question and try the assessment again.")
-            })
+                tx("Both conditions measured, with a repeated trial and recorded observer.")
+            else tx("Measure both conditions, repeat one of them and record who observed the endpoint.")),
+            RubricLine("Reasoning", correct.all { it }, tx("Assessment answers: %s of %s supported by the data. ", correct.count { it }, correct.size) +
+                if (correct.all { it }) tx("Model answers are shown with each question.")
+                else tx("Read the model answers with each question and try the assessment again."))
         )
     }
 
     /** Trials as Marks so "my readings" questions can compute from them. */
     fun dissolveMarks(): List<Mark>? = if (trials.isEmpty()) null else trials.mapIndexed { index, trial ->
-        Mark(index, "Trial ${index + 1}", Point(index + 1.0, trial.seconds))
+        Mark(index, tx("Trial %s", index + 1), Point(index + 1.0, trial.seconds))
     }
 
     override fun rows(): List<StudyRow> = trials.mapIndexed { index, trial ->
-        StudyRow("Trial ${index + 1} · ${if (trial.stirred) "stirred" else "unstirred"}",
-            index + 1.0, trial.seconds, "Endpoint observed by ${trial.observer}", trial.origin)
+        StudyRow(tx("Trial %s · %s", index + 1, if (trial.stirred) tx("stirred") else tx("unstirred")),
+            index + 1.0, trial.seconds, tx("Endpoint observed by %s", trial.observer), trial.origin)
     }
 
     override fun saveModel(model: LabModel): Boolean {
@@ -661,7 +641,7 @@ internal class DissolveStudy : GuidedStudy(
         }
         val doc = InvestigationDoc.fromStudy(savedId, titleFor(), InvestigationDoc.DISSOLVE,
             name, units, false, rows(), prediction, answers, assessment.explanation,
-            "${trials.size} trials")
+            tx("%s trials", trials.size))
         if (model.persistStudy(doc)) {
             savedId = doc.id
             markSaved(doc)
@@ -670,5 +650,5 @@ internal class DissolveStudy : GuidedStudy(
         return false
     }
 
-    private fun titleFor() = savedDoc?.title ?: "Dissolving · ${trials.size} trials"
+    private fun titleFor() = savedDoc?.title ?: tx("Dissolving · %s trials", trials.size)
 }

@@ -132,7 +132,7 @@ class LabModel : ViewModel() {
         page == LabPage.ACTIVITIES -> activityDoc?.let { "Saved activity · " + it.title } ?: activity?.let { id ->
             val a = exam.bank.activity(id)
             val p = book.of(id)
-            "Activity · " + (a?.title ?: "sheet") + " · " + p.stage.title.lowercase() +
+            "Activity · " + (a?.title ?: tx("sheet")) + " · " + p.stage.title.lowercase() +
                 (if (p.stage == AStage.STEPS && a != null) " ${p.step.coerceIn(0, a.steps.lastIndex) + 1} of ${a.steps.size}" else "")
         } ?: "Activity sheets"
         page == LabPage.SHEET -> sheetDoc?.let { "Saved lab sheet · " + it.title } ?: when (sheet.stage) {
@@ -156,24 +156,24 @@ class LabModel : ViewModel() {
             RainStage.TABLE -> "source table"
             else -> "${rain.rows[rain.selected].month}, point ${rain.selected + 1} of 3"
         } else null
-        LabPage.SIM -> "Continue pendulum · ${lesson.stage.name.lowercase()}"
-        LabPage.STUDY -> "Continue pendulum study · ${study.stage.title.lowercase()}"
-        LabPage.DISSOLVE -> "Continue dissolving study · ${dissolve.stage.title.lowercase()}"
-        LabPage.DUO -> if (duo.role != DuoRole.NONE) "Continue two-phone pendulum" else null
-        LabPage.EXAM -> if (exam.inProgress) "Continue practice exam" else null
-        LabPage.ACTIVITIES -> book.inProgress?.let { id -> "Continue activity · " + (exam.bank.activity(id)?.title ?: "sheet") }
-        LabPage.SHEET -> if (sheet.inProgress) "Continue lab sheet checklist" else null
-        LabPage.FAULTY -> if (faulty.inProgress) "Continue faulty trial · ${faulty.stage.title.lowercase()}" else null
+        LabPage.SIM -> tx("Continue pendulum · %s", lesson.stage.name.lowercase())
+        LabPage.STUDY -> tx("Continue pendulum study · %s", study.stage.title.lowercase())
+        LabPage.DISSOLVE -> tx("Continue dissolving study · %s", dissolve.stage.title.lowercase())
+        LabPage.DUO -> if (duo.role != DuoRole.NONE) tx("Continue two-phone pendulum") else null
+        LabPage.EXAM -> if (exam.inProgress) tx("Continue practice exam") else null
+        LabPage.ACTIVITIES -> book.inProgress?.let { id -> tx("Continue activity · ") + (exam.bank.activity(id)?.title ?: tx("sheet")) }
+        LabPage.SHEET -> if (sheet.inProgress) tx("Continue lab sheet checklist") else null
+        LabPage.FAULTY -> if (faulty.inProgress) tx("Continue faulty trial · %s", faulty.stage.title.lowercase()) else null
         LabPage.EVIDENCE -> when {
-            evidence.peer != null -> "Continue peer challenge"
-            else -> "Continue Evidence Challenge"
+            evidence.peer != null -> tx("Continue peer challenge")
+            else -> tx("Continue Evidence Challenge")
         }
-        LabPage.LIGHT -> "Continue light lab · ${light.countLabel()}"
-        LabPage.TILT -> "Continue angle lab · ${tilt.countLabel()}"
-        LabPage.SOUND -> "Continue pitch lab"
-        LabPage.CAMERA -> if (camera.practiceMode) "Continue camera practice · ${camera.practice.periods.size} kept"
-            else "Continue motion tracker · ${camera.goal} swings"
-        LabPage.READER -> "Return to sheet reader"
+        LabPage.LIGHT -> tx("Continue light lab · %s", light.countLabel())
+        LabPage.TILT -> tx("Continue angle lab · %s", tilt.countLabel())
+        LabPage.SOUND -> tx("Continue pitch lab")
+        LabPage.CAMERA -> if (camera.practiceMode) tx("Continue camera practice · %s kept", camera.practice.periods.size)
+            else tx("Continue motion tracker · %s swings", camera.goal)
+        LabPage.READER -> tx("Return to sheet reader")
         else -> null
     }
 
@@ -343,7 +343,7 @@ class LabModel : ViewModel() {
         storeNotice = when {
             result -> ""
             store == null -> ""
-            else -> store?.lastError ?: "Could not save. Try again."
+            else -> store?.lastError ?: tx("Could not save. Try again.")
         }
         refreshSaved()
         return result
@@ -355,10 +355,10 @@ class LabModel : ViewModel() {
     /** Saves the challenge notebook as one durable investigation. Idempotent per notebook. */
     internal fun saveInvestigation(book: EvidenceBook, explanation: String = ""): Boolean {
         if (book.practice) {
-            storeNotice = "Practice copies stay in this session. They are not saved."
+            storeNotice = tx("Practice copies stay in this session. They are not saved.")
             return false
         }
-        val title = book.savedTitle ?: "Light notebook · ${book.entries.size} readings"
+        val title = book.savedTitle ?: tx("Light notebook · %s readings", book.entries.size)
         val doc = InvestigationDoc.fromLight(book.savedId, title, book, light,
             evidence.peer?.stored().orEmpty(), explanation)
         if (persist(doc)) {
@@ -373,10 +373,10 @@ class LabModel : ViewModel() {
     /** Saves a completed pass-the-phone review with the readings it examined. */
     internal fun savePeerChallenge(peer: PeerBook): Boolean {
         if (peer.practice) {
-            storeNotice = "Practice copies stay in this session. They are not saved."
+            storeNotice = tx("Practice copies stay in this session. They are not saved.")
             return false
         }
-        val title = peer.notebook.savedTitle ?: "Peer review · ${peer.notebook.entries.size} readings"
+        val title = peer.notebook.savedTitle ?: tx("Peer review · %s readings", peer.notebook.entries.size)
         val doc = InvestigationDoc.fromPeer(peer.notebook.savedId, title, peer, light, "")
         if (persist(doc)) {
             peer.notebook.savedId = doc.id
@@ -390,7 +390,7 @@ class LabModel : ViewModel() {
     fun openSaved(id: String) {
         val doc = store?.load(id)
         if (doc == null) {
-            storeNotice = "That investigation could not be reopened. The saved copy stays listed."
+            storeNotice = tx("That investigation could not be reopened. The saved copy stays listed.")
             return
         }
         lastSavedDoc = doc
@@ -398,7 +398,7 @@ class LabModel : ViewModel() {
             InvestigationDoc.LIGHT, InvestigationDoc.PEER -> {
                 val book = doc.restoreBook()
                 if (book == null) {
-                    storeNotice = "That investigation could not be reopened. The saved copy stays listed."
+                    storeNotice = tx("That investigation could not be reopened. The saved copy stays listed.")
                     return
                 }
                 navigate(LabPage.EVIDENCE, resume = true)
@@ -430,7 +430,7 @@ class LabModel : ViewModel() {
                 navigate(LabPage.DISSOLVE, resume = true)
                 dissolve.openSaved(doc)
             }
-            else -> storeNotice = "That investigation could not be reopened."
+            else -> storeNotice = tx("That investigation could not be reopened.")
         }
     }
 
@@ -439,16 +439,16 @@ class LabModel : ViewModel() {
         drafts = store
         faulty.onChange = { json ->
             val ok = if (json.isEmpty()) { store?.delete(FAULTY_DRAFT); true } else store?.write(FAULTY_DRAFT, json) ?: true
-            if (!ok) storeNotice = "Progress could not be saved on this phone. Free some space."
+            if (!ok) storeNotice = tx("Progress could not be saved on this phone. Free some space.")
         }
         book.store = store
-        book.onSaveFailed = { storeNotice = "Activity progress could not be saved on this phone. Free some space." }
+        book.onSaveFailed = { storeNotice = tx("Activity progress could not be saved on this phone. Free some space.") }
         book.restore(exam.bank.activities.map { it.id }.toSet())
         sheet.store = store
-        sheet.onSaveFailed = { storeNotice = "Checklist progress could not be saved on this phone. Free some space." }
+        sheet.onSaveFailed = { storeNotice = tx("Checklist progress could not be saved on this phone. Free some space.") }
         if (sheet.restore()) lastTask = LabPage.SHEET
         exam.store = store
-        exam.onSaveFailed = { storeNotice = "Practice answers could not be saved on this phone. Free some space." }
+        exam.onSaveFailed = { storeNotice = tx("Practice answers could not be saved on this phone. Free some space.") }
         exam.restore()
         if (exam.inProgress) lastTask = LabPage.EXAM
         if (store != null && faulty.stage == FaultStage.WELCOME) {
@@ -470,18 +470,18 @@ class LabModel : ViewModel() {
     }
 
     fun renameSaved(id: String, title: String) {
-        if (store?.rename(id, title) == true) refreshSaved() else storeNotice = "Could not rename. Try again."
+        if (store?.rename(id, title) == true) refreshSaved() else storeNotice = tx("Could not rename. Try again.")
     }
 
     fun deleteSaved(id: String) {
-        if (store?.delete(id) == true) refreshSaved() else storeNotice = "Could not delete. Try again."
+        if (store?.delete(id) == true) refreshSaved() else storeNotice = tx("Could not delete. Try again.")
     }
 
     fun startPeerChallenge(): Boolean {
         if (light.values.size < 3) return false
         navigate(LabPage.EVIDENCE)
         evidence.peer = PeerBook(EvidenceBook.fromLight(light.values), practice = false)
-        evidence.peer?.notice = "Learner B, press Start when you have the phone."
+        evidence.peer?.notice = tx("Learner B, press Start when you have the phone.")
         focus.name = "Evidence Challenge"
         return true
     }

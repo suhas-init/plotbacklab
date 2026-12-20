@@ -1,0 +1,297 @@
+package org.plotback.lab.domain
+
+/**
+ * Hindi for the sentences that session models generate at run time (notices, read-backs, rubric
+ * lines). The English sentence is the key, so a missing entry falls back to English and nothing is
+ * ever blank. `%s` marks a value placeholder; every value must keep its position. Machine-drafted;
+ * scientific terms and safety instructions need a human reviewer. `HindiTextTest` checks that every
+ * wrapped sentence in the sources has an entry here and that placeholders match.
+ */
+object HindiText {
+    val map: Map<String, String> = mapOf(
+        // FaultySession.kt
+        "Use a length from 0.05 to 2.5 metres, with one decimal point or comma." to
+            "0.05 से 2.5 मीटर के बीच की लंबाई लिखें, दशमलव बिंदु या अल्पविराम के साथ।",
+        "That timing was cancelled and not saved. %s cancelled so far." to
+            "वह समय-माप रद्द हुआ और सहेजा नहीं गया। अब तक %s रद्द हुए।",
+        "That timing was %s seconds. Too short or too long to use. Try again." to
+            "वह समय %s सेकंड था। उपयोग के लिए बहुत छोटा या बहुत लंबा। फिर कोशिश करें।",
+        "That timing could not be trusted, so it was not saved. Time again." to
+            "वह समय-माप भरोसेमंद नहीं था, इसलिए सहेजा नहीं गया। समय दोबारा नापें।",
+        "Enter the count as a whole number, for example 10." to
+            "गिनती पूरी संख्या में लिखें, जैसे 10।",
+        "Enter the period you would write, in seconds." to
+            "जो आवर्तकाल आप लिखेंगे, वह सेकंड में लिखें।",
+        "Your own timing" to "आपका अपना समय-माप",
+        "You timed %s seconds at %s metres and wrote period %s seconds." to
+            "आपने %s सेकंड मापे, %s मीटर की लंबाई पर, और आवर्तकाल %s सेकंड लिखा।",
+        "Enter one period in seconds, or choose that you cannot tell." to
+            "एक आवर्तकाल सेकंड में लिखें, या चुनें कि आप नहीं बता सकते।",
+        "Choose a reason or write your own." to "कोई कारण चुनें या अपने शब्दों में लिखें।",
+        "Supplied practice retime: %s seconds for ten confirmed cycles, one period %s seconds." to
+            "दिया गया अभ्यास नया समय: %s सेकंड, दस पक्के चक्कर, एक आवर्तकाल %s सेकंड।",
+        "Time again, then enter the new timing." to "समय दोबारा नापें, फिर नया समय लिखें।",
+        "This record was reset." to "यह रिकॉर्ड फिर से शुरू हुआ।",
+        "Choose a different length and time again." to "दूसरी लंबाई चुनें और समय दोबारा नापें।",
+        "Prediction: %s." to "पूर्वानुमान: %s।",
+        "%s: %s metres, %s seconds, " to "%s: %s मीटर, %s सेकंड, ",
+        "%s confirmed cycles, period %s seconds." to "%s पक्के चक्कर, आवर्तकाल %s सेकंड।",
+        "count not confirmed, excluded from the graph." to "गिनती पक्की नहीं, ग्राफ़ से बाहर रखा गया।",
+        "First decision on %s: %s. " to "%s पर पहला निर्णय: %s। ",
+        "What I would repeat: %s" to "मैं क्या दोहराऊँगा: %s",
+        "My explanation: %s" to "मेरी समझ: %s",
+        " Record %s, %s." to " रिकॉर्ड %s, %s।",
+        " Ready to start." to " शुरू करने के लिए तैयार।",
+        " Countdown running." to " उलटी गिनती चल रही है।",
+        " Timing is running." to " समय-माप चल रहा है।",
+        "Step %s of %s: %s.%s %s answers logged. Progress is saved on this phone." to
+            "चरण %s / %s: %s।%s %s उत्तर दर्ज हैं। प्रगति इसी फ़ोन में सहेजी जाती है।",
+        " An earlier timing was interrupted and must be repeated." to
+            " पहले का एक समय-माप बाधित हुआ था, उसे दोहराना होगा।",
+        "Find the faulty trial. " to "गलत परीक्षण खोजें। ",
+        "Read the check below." to "नीचे दी जाँच पढ़ें।",
+        "The timing was interrupted and not saved. Start the countdown again." to
+            "समय-माप बाधित हुआ और सहेजा नहीं गया। उलटी गिनती फिर शुरू करें।",
+        "The timing in progress when the app closed was not saved. Start the countdown again." to
+            "ऐप बंद होने के समय चल रहा समय-माप सहेजा नहीं गया। उलटी गिनती फिर शुरू करें।",
+        "none recorded" to "कुछ दर्ज नहीं",
+        // FaultStage and CaseStep titles
+        "Start" to "शुरुआत",
+        "Safe setup" to "सुरक्षित व्यवस्था",
+        "Prediction" to "पूर्वानुमान",
+        "Length" to "लंबाई",
+        "Measure" to "मापन",
+        "Count" to "गिनती",
+        "Notebook entry" to "नोटबुक प्रविष्टि",
+        "Check the record" to "रिकॉर्ड जाँचें",
+        "New timer reading" to "नया टाइमर पाठ्यांक",
+        "Graph" to "ग्राफ़",
+        "Your explanation" to "आपकी समझ",
+        "Saved" to "सहेजा गया",
+        "Review" to "समीक्षा",
+        "What the number means" to "संख्या का अर्थ",
+        "Work out one period" to "एक आवर्तकाल निकालें",
+        "Your decision" to "आपका निर्णय",
+        "Your reason" to "आपका कारण",
+        "How sure are you" to "आप कितने आश्वस्त हैं",
+        "Check against the evidence" to "प्रमाण से मिलाकर जाँचें",
+        // StudyStage titles
+        "Question" to "प्रश्न",
+        "Apparatus and safety" to "उपकरण और सुरक्षा",
+        "Table" to "तालिका",
+        "Inference" to "निष्कर्ष",
+        "Practice assessment" to "अभ्यास मूल्यांकन",
+        // LabModel.kt
+        "Continue pendulum · %s" to "लोलक जारी रखें · %s",
+        "Continue pendulum study · %s" to "लोलक अध्ययन जारी रखें · %s",
+        "Continue dissolving study · %s" to "घुलने का अध्ययन जारी रखें · %s",
+        "Continue two-phone pendulum" to "दो-फ़ोन लोलक जारी रखें",
+        "Continue practice exam" to "परीक्षा का अभ्यास जारी रखें",
+        "Continue activity · " to "गतिविधि जारी रखें · ",
+        "sheet" to "शीट",
+        "Continue lab sheet checklist" to "लैब शीट जाँचसूची जारी रखें",
+        "Continue faulty trial · %s" to "गलत परीक्षण जारी रखें · %s",
+        "Continue peer challenge" to "साथी की चुनौती जारी रखें",
+        "Continue Evidence Challenge" to "प्रमाण चुनौती जारी रखें",
+        "Continue light lab · %s" to "प्रकाश लैब जारी रखें · %s",
+        "Continue angle lab · %s" to "कोण लैब जारी रखें · %s",
+        "Continue pitch lab" to "सुर लैब जारी रखें",
+        "Continue camera practice · %s kept" to "कैमरा अभ्यास जारी रखें · %s रखे",
+        "Continue motion tracker · %s swings" to "गति ट्रैकर जारी रखें · %s झूले",
+        "Return to sheet reader" to "शीट रीडर पर लौटें",
+        "Could not save. Try again." to "सहेजा नहीं जा सका। फिर कोशिश करें।",
+        "Practice copies stay in this session. They are not saved." to
+            "अभ्यास की प्रतियाँ इसी सत्र में रहती हैं। वे सहेजी नहीं जातीं।",
+        "Light notebook · %s readings" to "प्रकाश नोटबुक · %s माप",
+        "Peer review · %s readings" to "साथी की समीक्षा · %s माप",
+        "That investigation could not be reopened. The saved copy stays listed." to
+            "वह जाँच फिर नहीं खुली। सहेजी प्रति सूची में बनी रहती है।",
+        "That investigation could not be reopened." to "वह जाँच फिर नहीं खुली।",
+        "Progress could not be saved on this phone. Free some space." to
+            "प्रगति इस फ़ोन में सहेजी नहीं जा सकी। कुछ जगह खाली करें।",
+        "Activity progress could not be saved on this phone. Free some space." to
+            "गतिविधि की प्रगति इस फ़ोन में सहेजी नहीं जा सकी। कुछ जगह खाली करें।",
+        "Checklist progress could not be saved on this phone. Free some space." to
+            "जाँचसूची की प्रगति इस फ़ोन में सहेजी नहीं जा सकी। कुछ जगह खाली करें।",
+        "Practice answers could not be saved on this phone. Free some space." to
+            "अभ्यास के उत्तर इस फ़ोन में सहेजे नहीं जा सके। कुछ जगह खाली करें।",
+        "Could not rename. Try again." to "नाम बदला नहीं जा सका। फिर कोशिश करें।",
+        "Could not delete. Try again." to "हटाया नहीं जा सका। फिर कोशिश करें।",
+        "Learner B, press Start when you have the phone." to
+            "शिक्षार्थी B, फ़ोन मिलने पर शुरू दबाएँ।",
+        // Study.kt — guided stages
+        "Answers stay as they are. Submit when you are sure." to
+            "उत्तर वैसे ही रहेंगे। आश्वस्त होने पर जमा करें।",
+        "Apparatus and safety. %s" to "उपकरण और सुरक्षा। %s",
+        "Prediction. %s" to "पूर्वानुमान। %s",
+        "Choose your prediction." to "अपना पूर्वानुमान चुनें।",
+        "Graph. Play or step through the points." to "ग्राफ़। बिंदु बजाकर या एक-एक करके सुनें।",
+        "Assessment submitted. Read the rubric feedback." to "मूल्यांकन जमा हुआ। रूब्रिक फ़ीडबैक पढ़ें।",
+        "Practice assessment. Answer every question, then submit." to
+            "अभ्यास मूल्यांकन। हर प्रश्न का उत्तर दें, फिर जमा करें।",
+        "Saved investigation %s reopened." to "सहेजी गई जाँच %s फिर खुली।",
+        "Review." to "समीक्षा।",
+        // Study.kt — pendulum
+        "Pendulum length study" to "लोलक की लंबाई का अध्ययन",
+        "How does the length of the string change the time of one swing?" to
+            "धागे की लंबाई एक झूले के समय को कैसे बदलती है?",
+        "Use a stable support such as a table edge or doorway. Keep the knot tight and the bob light." to
+            "मेज़ के किनारे या दरवाज़े की चौखट जैसा मज़बूत आधार उपयोग करें। गाँठ कसकर रखें और गोलक हल्का रखें।",
+        "Keep every swing small, about a hand width to each side." to
+            "हर झूला छोटा रखें, दोनों ओर लगभग हथेली की चौड़ाई तक।",
+        "Keep the phone stationary and outside the swing. Nothing should strike the phone." to
+            "फ़ोन स्थिर रखें और झूले से बाहर रखें। फ़ोन से कुछ भी न टकराए।",
+        "Measure from the pivot to the centre of the bob." to
+            "टेक बिंदु से गोलक के केंद्र तक नापें।",
+        "A longer string takes more time per swing." to "लंबे धागे में एक झूले का समय ज़्यादा लगता है।",
+        "A longer string takes less time per swing." to "लंबे धागे में एक झूले का समय कम लगता है।",
+        "The length does not change the time per swing." to "लंबाई बदलने से एक झूले का समय नहीं बदलता।",
+        "When the string is longer, the time for one complete swing…" to
+            "जब धागा लंबा होता है, एक पूरे झूले का समय…",
+        "Gets longer" to "बढ़ जाता है",
+        "Gets shorter" to "घट जाता है",
+        "Stays about the same" to "लगभग वैसा ही रहता है",
+        "The timings should take longer for longer strings, because the period grows with the square root of length." to
+            "लंबे धागों पर समय ज़्यादा लगना चाहिए, क्योंकि आवर्तकाल लंबाई के वर्गमूल के साथ बढ़ता है।",
+        "The graph of time squared against length should be…" to
+            "लंबाई के मुक़ाबले समय के वर्ग का ग्राफ़ होना चाहिए…",
+        "A straight line rising with length" to "लंबाई के साथ बढ़ती सीधी रेखा",
+        "A flat line" to "सपाट रेखा",
+        "Random scatter" to "बिखरे बिंदु",
+        "Time squared rises in a straight line with length for small swings, so T squared equals about 4.03 seconds squared per metre." to
+            "छोटे झूलों पर समय का वर्ग लंबाई के साथ सीधी रेखा में बढ़ता है, इसलिए T वर्ग लगभग 4.03 सेकंड² प्रति मीटर होता है।",
+        "How do you judge the uncertainty of one length?" to "एक लंबाई की अनिश्चितता कैसे जाँचें?",
+        "Compare repeated runs at the same length" to "एक ही लंबाई पर दोहराए माप मिलाएँ",
+        "Compare runs at different lengths" to "अलग-अलग लंबाइयों के माप मिलाएँ",
+        "Use the fastest run only" to "केवल सबसे तेज़ माप उपयोग करें",
+        "Repeated runs at the same length show how much your timing itself moves." to
+            "एक ही लंबाई पर दोहराए माप बताते हैं कि आपका समय-माप अपने आप कितना बदलता है।",
+        "Timing runs at %s m. Count %s complete swings." to
+            "%s मीटर पर समय-माप चल रहा है। %s पूरे झूले गिनें।",
+        "Timing. Count %s complete swings." to "समय-माप चल रहा है। %s पूरे झूले गिनें।",
+        "That timing was too long or too short. Try again." to
+            "वह समय बहुत लंबा या बहुत छोटा था। फिर कोशिश करें।",
+        "That time does not fit this length. Check the swing count and try again." to
+            "वह समय इस लंबाई से मेल नहीं खाता। झूलों की गिनती जाँचें और फिर कोशिश करें।",
+        "Saved. T = %s seconds." to "सहेजा गया। T = %s सेकंड।",
+        "Simulated. T = %s seconds. Clearly labelled simulation, not a measurement." to
+            "सिमुलेशन। T = %s सेकंड। साफ़ तौर पर चिह्नित सिमुलेशन, माप नहीं।",
+        "Last run removed." to "आख़िरी माप हटाया गया।",
+        "Length %s m. No timing yet." to "लंबाई %s मीटर। अभी कोई समय-माप नहीं।",
+        "Length %s m. Runs: %s. Mean T %s s. T squared %s s². Spread %s s. %s run(s)." to
+            "लंबाई %s मीटर। माप: %s। औसत T %s सेकंड। T वर्ग %s सेकंड²। फैलाव %s सेकंड। %s माप।",
+        "No runs yet." to "अभी कोई माप नहीं।",
+        "Add timings at a second length before drawing an inference." to
+            "निष्कर्ष निकालने से पहले दूसरी लंबाई पर समय नापें।",
+        "From %s m to %s m, T squared changed by %s s² per %s m." to
+            "लंबाई %s मीटर से %s मीटर तक, T वर्ग प्रति %s मीटर %s सेकंड² बदला।",
+        "Your timings do not rise with length, so there is no meaningful slope. Repeat runs at each length and check the swing count." to
+            "आपके माप लंबाई के साथ नहीं बढ़ते, इसलिए कोई सार्थक ढाल नहीं है। हर लंबाई पर माप दोहराएँ और झूलों की गिनती जाँचें।",
+        "Your slope is %s s² per metre. The expected slope for small swings is about %s s² per metre." to
+            "आपकी ढाल %s सेकंड² प्रति मीटर है। छोटे झूलों के लिए अपेक्षित ढाल लगभग %s सेकंड² प्रति मीटर है।",
+        "As practice, this slope would give g = %s m/s². The accepted value is about 9.81 m/s². This is a practice estimate, not a calibrated measurement." to
+            "अभ्यास के तौर पर यह ढाल g = %s मी/से² देगी। स्वीकृत मान लगभग 9.81 मी/से² है। यह अभ्यास का अनुमान है, अंशांकित माप नहीं।",
+        "Your timings support the expected pattern: longer strings, longer swings, and a straight line within your spread." to
+            "आपके माप अपेक्षित पैटर्न को पुष्ट करते हैं: लंबे धागे, लंबे झूले, और आपके फैलाव के भीतर सीधी रेखा।",
+        "Your timings do not rise with length. Repeat runs at the same length and check the count." to
+            "आपके माप लंबाई के साथ नहीं बढ़ते। एक ही लंबाई पर माप दोहराएँ और गिनती जाँचें।",
+        "Your slope is far from the expected line. Repeat each length and compare the spread." to
+            "आपकी ढाल अपेक्षित रेखा से बहुत दूर है। हर लंबाई दोहराएँ और फैलाव मिलाएँ।",
+        "Timing uncertainty: repeated runs at %s m differ by %s s. Judge conclusions against this spread." to
+            "समय की अनिश्चितता: %s मीटर पर दोहराए माप %s सेकंड तक अलग हैं। निष्कर्ष इसी फैलाव से तौलें।",
+        "Length %s m" to "लंबाई %s मीटर",
+        "Length %s m, %s swings" to "लंबाई %s मीटर, %s झूले",
+        "simulation" to "सिमुलेशन",
+        "manual timing" to "हाथ से समय-माप",
+        "%s lengths, %s runs" to "%s लंबाइयाँ, %s माप",
+        "Pendulum lengths · %s lengths" to "लोलक की लंबाइयाँ · %s लंबाइयाँ",
+        // Study.kt — dissolving
+        "Dissolving study" to "घुलने का अध्ययन",
+        "Does stirring change how long equal portions of sugar take to dissolve in equal volumes of room-temperature water?" to
+            "क्या हिलाना बदलता है कि चीनी के बराबर हिस्से कमरे के तापमान के पानी की बराबर मात्रा में घुलने में कितना समय लेती हैं?",
+        "Use room-temperature water only. Never use hot water near the phone." to
+            "केवल कमरे के तापमान का पानी उपयोग करें। फ़ोन के पास कभी गरम पानी न रखें।",
+        "Keep water and the phone apart. The phone stays on the table, away from the glasses." to
+            "पानी और फ़ोन को अलग रखें। फ़ोन मेज़ पर, गिलासों से दूर रहता है।",
+        "Use the same volume of water and the same portion of sugar in every trial." to
+            "हर परीक्षण में उतनी ही मात्रा का पानी और उतना ही हिस्सा चीनी का उपयोग करें।",
+        "Stir gently and at a steady rate for the whole stirred trial." to
+            "पूरे हिलाए वाले परीक्षण में धीरे और एक-सी गति से हिलाएँ।",
+        "Stirring dissolves the sugar faster." to "हिलाने से चीनी जल्दी घुलती है।",
+        "Stirring dissolves the sugar slower." to "हिलाने से चीनी धीरे घुलती है।",
+        "Stirring makes no difference." to "हिलाने से कोई फ़र्क़ नहीं पड़ता।",
+        "What must stay the same between trials for a fair comparison?" to
+            "सही तुलना के लिए परीक्षणों के बीच क्या वैसा ही रहना चाहिए?",
+        "Water volume, sugar portion and temperature" to "पानी की मात्रा, चीनी का हिस्सा और तापमान",
+        "The person who stirs" to "जो हिलाता है वह व्यक्ति",
+        "Nothing, any trial is fair" to "कुछ नहीं, कोई भी परीक्षण सही है",
+        "Equal volumes, equal portions and the same water temperature let only the stirring differ." to
+            "बराबर मात्रा, बराबर हिस्से और एक-से पानी के तापमान से केवल हिलाना अलग रहता है।",
+        "How should the endpoint be recorded?" to "अंतिम बिंदु कैसे दर्ज करना चाहिए?",
+        "When a partner confirms no grains are visible" to "जब कोई साथी पक्का करे कि कोई कण नहीं दिखता",
+        "When the first grain disappears" to "जब पहला कण ओझल हो जाए",
+        "After a fixed time" to "एक तय समय बाद",
+        "A partner-confirmed endpoint, with who observed it recorded, avoids one person's guess." to
+            "साथी से पक्का किया हुआ अंतिम बिंदु, जिसने देखा वह दर्ज रहे, ताकि एक व्यक्ति का अंदाज़ा न चले।",
+        "Your two stirred trials took 40 and 48 seconds. The best statement is…" to
+            "आपके दो हिलाए परीक्षणों में 40 और 48 सेकंड लगे। सबसे सही कथन है…",
+        "The spread suggests timing uncertainty of several seconds" to
+            "फैलाव बताता है कि समय-माप में कई सेकंड की अनिश्चितता है",
+        "The first trial was wrong" to "पहला परीक्षण गलत था",
+        "The sugar was different" to "चीनी अलग थी",
+        "The difference between repeated trials under the same conditions shows the uncertainty." to
+            "एक-सी स्थितियों में दोहराए परीक्षणों का अंतर अनिश्चितता दिखाता है।",
+        "Timing. Start the gentle stirring now and keep it steady." to
+            "समय-माप चल रहा है। अब धीरे हिलाना शुरू करें और एक-सी गति रखें।",
+        "Timing. Do not stir. Watch for the last grain." to
+            "समय-माप चल रहा है। हिलाएँ नहीं। आख़िरी कण पर नज़र रखें।",
+        "That trial was too short or too long. Try again." to
+            "वह परीक्षण बहुत छोटा या बहुत लंबा था। फिर कोशिश करें।",
+        "Saved. %s trial, %s seconds. Endpoint recorded by %s." to
+            "सहेजा गया। %s परीक्षण, %s सेकंड। अंतिम बिंदु %s ने देखा।",
+        "Last trial removed." to "आख़िरी परीक्षण हटाया गया।",
+        "Trial %s. %s. %s seconds. Endpoint observed by %s." to
+            "परीक्षण %s। %s। %s सेकंड। अंतिम बिंदु %s ने देखा।",
+        "No trials yet." to "अभी कोई परीक्षण नहीं।",
+        "%s trial %s" to "%s परीक्षण %s",
+        "Record at least one stirred and one unstirred trial before an inference." to
+            "निष्कर्ष से पहले कम से कम एक हिलाया और एक बिना हिलाया परीक्षण दर्ज करें।",
+        "Stirred mean %s seconds over %s trial(s). Unstirred mean %s seconds over %s trial(s)." to
+            "हिलाए परीक्षणों का औसत %s सेकंड, %s परीक्षण। बिना हिलाए का औसत %s सेकंड, %s परीक्षण।",
+        "Stirred trials were %s seconds faster than unstirred trials." to
+            "हिलाए परीक्षण बिना हिलाए से %s सेकंड तेज़ थे।",
+        "Stirred trials were %s seconds slower than unstirred trials." to
+            "हिलाए परीक्षण बिना हिलाए से %s सेकंड धीमे थे।",
+        "Trial spread: %s seconds. If the difference is smaller than the spread, treat the result as uncertain and repeat." to
+            "परीक्षणों का फैलाव: %s सेकंड। यदि अंतर फैलाव से छोटा है, तो नतीजे को अनिश्चित मानें और दोहराएँ।",
+        "Both conditions measured, with a repeated trial and recorded observer." to
+            "दोनों स्थितियाँ मापी गईं, एक परीक्षण दोहराया गया और देखने वाला दर्ज है।",
+        "Measure both conditions, repeat one of them and record who observed the endpoint." to
+            "दोनों स्थितियाँ मापें, उनमें से एक दोहराएँ और अंतिम बिंदु किसने देखा, वह दर्ज करें।",
+        "Trial %s" to "परीक्षण %s",
+        "Trial %s · %s" to "परीक्षण %s · %s",
+        "Endpoint observed by %s" to "अंतिम बिंदु %s ने देखा",
+        "stirred" to "हिलाया",
+        "unstirred" to "बिना हिलाया",
+        "Stirred" to "हिलाया हुआ",
+        "Unstirred" to "बिना हिलाया",
+        "%s trials" to "%s परीक्षण",
+        "Dissolving · %s trials" to "घुलना · %s परीक्षण",
+        // Study.kt — shared rubric lines
+        "Prediction made before measuring. Good practice." to
+            "मापने से पहले पूर्वानुमान बनाया गया। अच्छा अभ्यास।",
+        "Make a prediction before the next capture so you can test it." to
+            "अगले माप से पहले पूर्वानुमान बनाएँ ताकि उसे जाँच सकें।",
+        "Make a prediction before the next trial so you can test it." to
+            "अगले परीक्षण से पहले पूर्वानुमान बनाएँ ताकि उसे जाँच सकें।",
+        "Two or more lengths measured, with a repeated run to show timing spread." to
+            "दो या ज़्यादा लंबाइयाँ मापी गईं, समय का फैलाव दिखाने के लिए एक माप दोहराया गया।",
+        "Add another length and repeat one length to show the timing spread." to
+            "एक और लंबाई जोड़ें और एक लंबाई दोहराएँ ताकि समय का फैलाव दिखे।",
+        "Assessment answers: %s of %s supported by the data. " to
+            "मूल्यांकन के उत्तर: %s में से %s आँकड़ों से पुष्ट। ",
+        "Model answers are shown with each question." to "हर प्रश्न के साथ नमूना उत्तर दिखता है।",
+        "Read the model answers with each question and try the assessment again." to
+            "हर प्रश्न के साथ नमूना उत्तर पढ़ें और मूल्यांकन फिर दें।",
+    )
+}
