@@ -49,7 +49,7 @@ val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTI
     LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
-fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
+fun StartScreen(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val sensors = LocalContext.current.getSystemService(SensorManager::class.java)
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
     val resume = resumeText(model)
@@ -63,6 +63,7 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     Display(stringResource(R.string.home_what))
     // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
     Label(stringResource(R.string.home_start))
+    org.plotback.lab.science.ScienceEntry(model, audio)
     for (item in listOf(LabPage.FAULTY, LabPage.STUDY, measure, LabPage.DUO)) {
         TaskRow(item, open, featured = item == LabPage.FAULTY)
     }

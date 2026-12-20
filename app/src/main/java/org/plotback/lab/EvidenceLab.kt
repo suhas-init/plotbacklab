@@ -37,6 +37,7 @@ internal fun EvidenceLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Un
     if (book == null) {
         Display(stringResource(R.string.sn_evidence))
         Body(stringResource(R.string.ev_intro))
+        org.plotback.lab.science.ScienceEntry(model, audio)
         Label(stringResource(R.string.ev_your_light))
         val readings = model.light.values
         session.live?.let { saved ->

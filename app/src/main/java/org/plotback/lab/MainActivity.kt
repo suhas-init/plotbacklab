@@ -253,7 +253,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     clearedSession = true
                                 }
                                 else when (page) {
-                                    LabPage.HOME -> StartScreen(model) {
+                                    LabPage.HOME -> StartScreen(model, audio) {
                                         clearedSession = false
                                         open(it)
                                     }
