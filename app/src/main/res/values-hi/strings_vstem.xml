@@ -191,6 +191,7 @@
     <string name="vstem_keep_for_comparison" formatted="false">तुलना के लिए रखें</string>
     <string name="vstem_keep_in_history" formatted="false">इतिहास में रखें</string>
     <string name="vstem_keep_lesson" formatted="false">पाठ रखें</string>
+    <string name="vstem_keep_the_original_values_and_fix_the_loop_to_record_un" formatted="false">दर्ज करने के लिए मूल मान रखते हुए परिपथ ठीक करें। पूर्ववत करें या फिर शुरू करें।</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">किलोग्राम प्रति घन मीटर</string>
     <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">लेबल और संख्याएँ हमेशा उपलब्ध हैं। फ़ोन की आवाज़ कम रखें। स्पर्श अन्वेषण, शांत मोड और ध्वनि बजने के दौरान स्वचालित स्वर बंद रहते हैं।</string>
     <string name="vstem_lamp" formatted="false">बल्ब</string>
@@ -353,7 +354,6 @@
     <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">प्रतिरोध विभवांतर और धारा का अनुपात है। 6 को 0.04 से भाग देने पर 150 ओम मिलते हैं।</string>
     <string name="vstem_resistor" formatted="false">प्रतिरोधक</string>
     <string name="vstem_restart" formatted="false">फिर शुरू करें</string>
-    <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">दर्ज करने के लिए चालक पथ और लक्ष्य पूरा करें।</string>
     <string name="vstem_review_explanation" formatted="false">व्याख्या की समीक्षा करें</string>
     <string name="vstem_review_imported_instructions_before_saving_virtual_act" formatted="false">सहेजने से पहले आयातित निर्देश जाँचें। केवल आभासी गतिविधियाँ।</string>
     <string name="vstem_right" formatted="false">दाएँ</string>
@@ -380,6 +380,7 @@
     <string name="vstem_school" formatted="false">विद्यालय</string>
     <string name="vstem_second" formatted="false">दूसरा</string>
     <string name="vstem_seconds" formatted="false">सेकंड</string>
+    <string name="vstem_select_each_resistor_and_compare_its_voltage_and_curre" formatted="false">दर्ज करने से पहले प्रत्येक प्रतिरोधक चुनकर विभवांतर और धारा की तुलना करें।</string>
     <string name="vstem_series_comparison" formatted="false">श्रेणीक्रम की तुलना</string>
     <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">श्रेणीक्रम में प्रतिरोध जुड़ते हैं। 0.02 ऐम्पियर पर विभवांतर 2 और 4 वोल्ट हैं।</string>
     <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">ऑक्सीजन से एक इलेक्ट्रॉन युग्म साझा करता है।</string>
@@ -431,6 +432,7 @@
     <string name="vstem_the_path_breaks_and_the_lamp_goes_out" formatted="false">पथ टूटता है और बल्ब बुझता है।</string>
     <string name="vstem_the_pattern_repeats" formatted="false">आकृति दोहराती है।</string>
     <string name="vstem_the_river_enters_the_lake" formatted="false">नदी झील में प्रवेश करती है।</string>
+    <string name="vstem_the_setup_changed_this_observation_is_from_the_earlier" formatted="false">व्यवस्था बदली है। यह अवलोकन पिछली व्यवस्था का है।</string>
     <string name="vstem_the_switch_is_closed_which_missing_connection_stops_th" formatted="false">स्विच बंद है। कौन सा जोड़ न होने से धारा रुकी है?</string>
     <string name="vstem_the_two_streams_join" formatted="false">दो धाराएँ मिलती हैं।</string>
     <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">वोल्टमीटर धारा रोकता है। इसे प्रतिरोधक के समांतर जोड़ें।</string>

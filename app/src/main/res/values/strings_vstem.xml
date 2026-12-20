@@ -191,6 +191,7 @@
     <string name="vstem_keep_for_comparison" formatted="false">Keep for comparison</string>
     <string name="vstem_keep_in_history" formatted="false">Keep in history</string>
     <string name="vstem_keep_lesson" formatted="false">Keep lesson</string>
+    <string name="vstem_keep_the_original_values_and_fix_the_loop_to_record_un" formatted="false">Keep the original values and fix the loop to record. Undo or restart to recover.</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">kilograms per cubic metre</string>
     <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">Labels and numbers always remain available. Use device volume at a low setting. Automatic notes pause for touch exploration, quiet mode and active playback.</string>
     <string name="vstem_lamp" formatted="false">Lamp</string>
@@ -353,7 +354,6 @@
     <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">Resistance is voltage divided by current. 6 divided by 0.04 gives 150 ohms.</string>
     <string name="vstem_resistor" formatted="false">Resistor</string>
     <string name="vstem_restart" formatted="false">Restart</string>
-    <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">Restore a working path and meet the objective to record.</string>
     <string name="vstem_review_explanation" formatted="false">Review explanation</string>
     <string name="vstem_review_imported_instructions_before_saving_virtual_act" formatted="false">Review imported instructions before saving. Virtual activities only.</string>
     <string name="vstem_right" formatted="false">Right</string>
@@ -380,6 +380,7 @@
     <string name="vstem_school" formatted="false">School</string>
     <string name="vstem_second" formatted="false">second</string>
     <string name="vstem_seconds" formatted="false">seconds</string>
+    <string name="vstem_select_each_resistor_and_compare_its_voltage_and_curre" formatted="false">Select each resistor and compare its voltage and current before recording.</string>
     <string name="vstem_series_comparison" formatted="false">Series comparison</string>
     <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">Series resistances add. At 0.02 A the drops are 2 and 4 volts.</string>
     <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">Shares an electron pair with oxygen.</string>
@@ -431,6 +432,7 @@
     <string name="vstem_the_path_breaks_and_the_lamp_goes_out" formatted="false">The path breaks and the lamp goes out.</string>
     <string name="vstem_the_pattern_repeats" formatted="false">The pattern repeats.</string>
     <string name="vstem_the_river_enters_the_lake" formatted="false">The river enters the lake.</string>
+    <string name="vstem_the_setup_changed_this_observation_is_from_the_earlier" formatted="false">The setup changed. This observation is from the earlier setup.</string>
     <string name="vstem_the_switch_is_closed_which_missing_connection_stops_th" formatted="false">The switch is closed. Which missing connection stops the current?</string>
     <string name="vstem_the_two_streams_join" formatted="false">The two streams join.</string>
     <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">The voltmeter blocks current. Rewire it across the resistor.</string>
