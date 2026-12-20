@@ -36,6 +36,8 @@ interface LabAudio {
     var slow: Boolean
     var slowTones: Boolean
     fun read(message: String)
+    /** Reads [message], then calls [done] once, only if the whole message finished (not if it was stopped or failed). */
+    fun readThen(message: String, done: () -> Unit) { read(message); done() }
     fun playTones(frequencies: List<Double>, highlight: Boolean = false)
     fun stop()
 }
@@ -90,6 +92,7 @@ class Feedback(context: Context) : LabAudio {
     private var utterance: String? = null
     private val queue = ArrayDeque<String>()
     private var serial = 0L
+    private var whenDone: (() -> Unit)? = null
     private val noisy = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = stop()
     }
@@ -98,7 +101,12 @@ class Feedback(context: Context) : LabAudio {
         override fun onDone(id: String) {
             main.post {
                 if (id == utterance) {
-                    if (queue.isEmpty()) stop() else speakNext()
+                    if (queue.isEmpty()) {
+                        val finished = whenDone
+                        whenDone = null
+                        stop()
+                        finished?.invoke()
+                    } else speakNext()
                 }
             }
         }
@@ -185,6 +193,12 @@ class Feedback(context: Context) : LabAudio {
         speakNext()
     }
 
+    override fun readThen(message: String, done: () -> Unit) {
+        read(message)
+        // read() calls stop() first, so any earlier callback is already gone. Only keep this one if speech began.
+        whenDone = if (playing) done else null
+    }
+
     private fun speakNext() {
         val id = "$generation-${++serial}"
         utterance = id
@@ -202,6 +216,7 @@ class Feedback(context: Context) : LabAudio {
     }
 
     override fun stop() {
+        whenDone = null
         generation++
         playing = false
         cursor = null

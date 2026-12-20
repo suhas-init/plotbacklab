@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import org.plotback.lab.domain.*
+import org.plotback.lab.curriculum.fromAssets
 
 class MainActivity : ComponentActivity() {
     internal val model by viewModels<LabModel>()
@@ -56,6 +57,8 @@ class MainActivity : ComponentActivity() {
         model.bootMarker = {
             android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
         }
+        model.exam.bank = org.plotback.lab.curriculum.CurriculumReader.fromAssets(this)
+        model.exam.recognizer = org.plotback.lab.examcorner.OnDeviceRecognizer(this)
         model.attachStore(NotebookStore(this))
         model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
@@ -82,6 +85,8 @@ internal fun LabModel.readback(): String = when (page) {
     } else lesson.summary()
     LabPage.STUDY -> study.summary()
     LabPage.FAULTY -> faulty.readback()
+    LabPage.EXAM -> exam.readback()
+    LabPage.ACTIVITIES -> activity?.let { id -> exam.bank.activity(id)?.let { "${it.title}. ${it.objective}" } } ?: "Activity sheets. Choose one."
     LabPage.DUO -> duo.statusSummary()
     LabPage.DISSOLVE -> dissolve.summary()
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")
@@ -211,6 +216,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     LabPage.STUDY -> StudyLab(model, audio, model.study, ::open)
                                     LabPage.DISSOLVE -> DissolveLab(model, audio, model.dissolve, ::open)
                                     LabPage.FAULTY -> FaultyLab(model, audio, ::open)
+                                    LabPage.EXAM -> ExamLab(model, audio, ::open)
+                                    LabPage.ACTIVITIES -> ActivitiesLab(model, audio, ::open)
                                     LabPage.DUO -> DuoLab(model, audio, ::open)
                                     LabPage.SOUND -> PitchLab(audio, model.pitch)
                                     LabPage.READER, LabPage.CAMERA -> CameraLab(model, audio)

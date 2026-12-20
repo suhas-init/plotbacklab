@@ -50,7 +50,7 @@ internal fun tutorFacts(model: LabModel, page: LabPage): ExperimentFacts? = when
 }
 
 // Remove the entire panel during assessments, including suggestions and local generation.
-internal fun helpAllowed(model: LabModel, page: LabPage): Boolean = when (page) {
+internal fun helpAllowed(model: LabModel, page: LabPage): Boolean = if (model.exam.inProgress) false else when (page) {
     LabPage.EVIDENCE -> model.evidence.peer == null && model.evidence.current?.step != EvidenceStep.VIVA
     LabPage.STUDY -> model.study.stage !in setOf(StudyStage.VIVA, StudyStage.REVIEW)
     LabPage.FAULTY -> !model.faulty.locked

@@ -38,10 +38,12 @@ enum class LabPage(val title: String, val description: String) {
     DISSOLVE("Dissolving study", "Compare dissolving times with and without stirring."),
     CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental."),
     DUO("Two-phone pendulum", "One phone watches the pendulum, the other starts the run and hears the timing."),
-    FAULTY("Find the faulty trial", "Time a pendulum, spot a recording error, decide whether to repeat and explain why.")
+    FAULTY("Find the faulty trial", "Time a pendulum, spot a recording error, decide whether to repeat and explain why."),
+    EXAM("Practise an exam", "Answer practice questions at your own pace. Untimed or timed, by touch, keyboard or voice."),
+    ACTIVITIES("Activity sheets", "Safe hands-on activities with setup, prediction, evidence and reflection.")
 }
 
-val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
+val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTIVITIES, LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
     LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
@@ -53,8 +55,8 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     Display("What would you like to do?")
-    for (item in listOf(LabPage.STUDY, LabPage.EVIDENCE, LabPage.DATA, measure, LabPage.EXPERIMENTS)) {
-        TaskRow(item, open, featured = item == LabPage.STUDY)
+    for (item in listOf(LabPage.FAULTY, LabPage.STUDY, LabPage.EVIDENCE, LabPage.DATA, LabPage.EXAM, LabPage.ACTIVITIES, measure, LabPage.EXPERIMENTS)) {
+        TaskRow(item, open, featured = item == LabPage.FAULTY)
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
     LinkAction("Read a lab sheet", card = LabPage.READER) { open(LabPage.READER) }
@@ -250,6 +252,15 @@ internal fun LabIcon(page: LabPage) {
                 drawCircle(selected, 6 * u, p(29, 40))
                 line(p(36, 24), p(46, 34))
                 line(p(46, 24), p(36, 34))
+            }
+            LabPage.EXAM -> {
+                drawRect(c, p(14, 10), Size(30 * u, 38 * u), style = Stroke(3 * u))
+                for (y in listOf(20, 29, 38)) { drawCircle(c, 2 * u, p(21, y)); line(p(27, y), p(38, y)) }
+            }
+            LabPage.ACTIVITIES -> {
+                drawRect(c, p(15, 12), Size(28 * u, 34 * u), style = Stroke(3 * u))
+                line(p(21, 22), p(24, 25)); line(p(24, 25), p(30, 18))
+                line(p(21, 35), p(24, 38)); line(p(24, 38), p(30, 31))
             }
             LabPage.DUO -> {
                 drawRect(c, p(8, 16), Size(18 * u, 26 * u), style = Stroke(3 * u))

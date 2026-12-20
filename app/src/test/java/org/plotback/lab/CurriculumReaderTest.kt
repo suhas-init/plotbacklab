@@ -26,8 +26,11 @@ class CurriculumReaderTest {
 
     @Test fun builtInFallbackBankIsValidAndCoversBothQuestionTypes() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val bank = CurriculumReader.load { path -> runCatching { context.assets.open(path).readBytes().toString(Charsets.UTF_8) }.getOrNull() }
-        assertEquals(Origin.FALLBACK, bank.origin)   // the shipped path is absent in this branch
+        val bank = CurriculumReader.load { path ->
+            if (path.startsWith("curriculum/")) null   // simulate a build without the shipped curriculum
+            else runCatching { context.assets.open(path).readBytes().toString(Charsets.UTF_8) }.getOrNull()
+        }
+        assertEquals(Origin.FALLBACK, bank.origin)
         assertTrue(bank.issues.toString(), bank.issues.all { it.startsWith("shipped:") })
         assertEquals(4, bank.activities.size)
         assertTrue(bank.questions.any { it.type == QType.SPOKEN })

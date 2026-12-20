@@ -71,6 +71,12 @@ class LabModel : ViewModel() {
     internal val faulty = FaultySession(DeviceClock) { bootMarker() }
     internal var drafts: DraftStore? = null
     internal val duo = DuoHub()
+    internal val exam = ExamHub(DeviceClock) { bootMarker() }
+    /** Activity sheet currently open, by curriculum id. */
+    var activity by mutableStateOf<String?>(null)
+    internal val book = ActivityBook()
+    /** Saved activity sheet being reviewed, read only. */
+    internal var activityDoc by mutableStateOf<InvestigationDoc?>(null)
     val pitch = PitchSession()
     val camera = CameraSession()
     val xDraft = Draft()
@@ -110,6 +116,8 @@ class LabModel : ViewModel() {
         page == LabPage.DISSOLVE -> "Dissolving study · ${dissolve.stage.title.lowercase()}"
         page == LabPage.EVIDENCE -> evidence.location
         page == LabPage.DUO -> "Two-phone pendulum · ${duo.role.name.lowercase()}"
+        page == LabPage.EXAM -> exam.location()
+        page == LabPage.ACTIVITIES -> activity?.let { id -> "Activity · " + (exam.bank.activity(id)?.title ?: "sheet") } ?: "Activity sheets"
         page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
             (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
         page == LabPage.LIGHT && light.exploring -> "Light readings"
@@ -129,6 +137,8 @@ class LabModel : ViewModel() {
         LabPage.STUDY -> "Continue pendulum study · ${study.stage.title.lowercase()}"
         LabPage.DISSOLVE -> "Continue dissolving study · ${dissolve.stage.title.lowercase()}"
         LabPage.DUO -> if (duo.role != DuoRole.NONE) "Continue two-phone pendulum" else null
+        LabPage.EXAM -> if (exam.inProgress) "Continue practice exam" else null
+        LabPage.ACTIVITIES -> book.inProgress?.let { id -> "Continue activity · " + (exam.bank.activity(id)?.title ?: "sheet") }
         LabPage.FAULTY -> if (faulty.inProgress) "Continue faulty trial · ${faulty.stage.title.lowercase()}" else null
         LabPage.EVIDENCE -> when {
             evidence.peer != null -> "Continue peer challenge"
@@ -151,6 +161,8 @@ class LabModel : ViewModel() {
         LabPage.SIM -> lesson.stage != Stage.INTRO
         LabPage.STUDY -> study.inProgress
         LabPage.FAULTY -> faulty.inProgress
+        LabPage.EXAM -> exam.inProgress
+        LabPage.ACTIVITIES -> book.inProgress != null
         LabPage.DUO -> duo.role != DuoRole.NONE
         LabPage.DISSOLVE -> dissolve.inProgress
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
@@ -163,6 +175,7 @@ class LabModel : ViewModel() {
         else if (lastTask == page) lastTask = null
         pause()
         faulty.interrupt()
+        exam.interrupt()
         light.deactivate()
         tilt.deactivate()
         camera.suspendCapture()
@@ -221,6 +234,11 @@ class LabModel : ViewModel() {
             page == LabPage.EXPERIMENTS -> navigate(LabPage.HOME)
             page == LabPage.STUDY -> if (study.back()) navigate(parent)
             page == LabPage.FAULTY -> navigate(parent)
+            page == LabPage.ACTIVITIES && activityDoc != null -> activityDoc = null
+            page == LabPage.ACTIVITIES && activity != null -> {
+                activity = null
+                focus.name = "Activity sheets"
+            }
             page == LabPage.DISSOLVE -> if (dissolve.back()) navigate(parent)
             else -> navigate(parent)
         }
@@ -268,6 +286,7 @@ class LabModel : ViewModel() {
     fun interrupt() {
         pause()
         faulty.interrupt()
+        exam.interrupt()
         light.deactivate()
         tilt.deactivate()
         camera.suspendCapture()
@@ -359,6 +378,15 @@ class LabModel : ViewModel() {
                 navigate(LabPage.FAULTY, resume = true)
                 faulty.openSaved(doc)
             }
+            ACTIVITY_KIND -> {
+                navigate(LabPage.ACTIVITIES, resume = true)
+                activity = null
+                activityDoc = doc
+            }
+            EXAM_KIND -> {
+                navigate(LabPage.EXAM, resume = true)
+                exam.viewing = doc
+            }
             InvestigationDoc.DISSOLVE -> {
                 navigate(LabPage.DISSOLVE, resume = true)
                 dissolve.openSaved(doc)
@@ -374,6 +402,13 @@ class LabModel : ViewModel() {
             val ok = if (json.isEmpty()) { store?.delete(FAULTY_DRAFT); true } else store?.write(FAULTY_DRAFT, json) ?: true
             if (!ok) storeNotice = "Progress could not be saved on this phone. Free some space."
         }
+        book.store = store
+        book.onSaveFailed = { storeNotice = "Activity progress could not be saved on this phone. Free some space." }
+        book.restore(exam.bank.activities.map { it.id }.toSet())
+        exam.store = store
+        exam.onSaveFailed = { storeNotice = "Practice answers could not be saved on this phone. Free some space." }
+        exam.restore()
+        if (exam.inProgress) lastTask = LabPage.EXAM
         if (store != null && faulty.stage == FaultStage.WELCOME) {
             store.read(FAULTY_DRAFT)?.let { json ->
                 if (faulty.restore(json)) lastTask = LabPage.FAULTY else store.delete(FAULTY_DRAFT)
