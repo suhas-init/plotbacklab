@@ -36,6 +36,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
     private val cameraBridge = object : StationCamera {
         override fun begin(cycles: Int): String? {
             val c = camera ?: return "camera_unavailable"
+            if (light?.active == true) return "light_in_progress"
             if (!screenOpen) return "station_screen_closed"
             if (!cameraAllowed()) return "camera_permission"
             c.chooseMotionMode(false)

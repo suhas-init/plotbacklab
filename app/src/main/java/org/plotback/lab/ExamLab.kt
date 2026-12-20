@@ -219,10 +219,13 @@ private fun ReviewScreen(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
         if (a.stage == Stage.TIME_UP) Body(rowText)
         else LinkAction(rowText) { audio.stop(); hub.act { it.goTo(i) } }
     }
-    CompositionLocalProvider(LocalActions provides null) { Action(stringResource(R.string.exam_submit)) {
-        audio.stop()
-        if (a.submit(false) == Outcome.NEEDS_CONFIRMATION) asked = true
-    } }
+    // Neither submission step belongs to the command registry, even by option number.
+    CompositionLocalProvider(LocalActions provides null) {
+        Action(stringResource(R.string.exam_submit)) {
+            audio.stop()
+            if (a.submit(false) == Outcome.NEEDS_CONFIRMATION) asked = true
+        }
+    }
     if (a.stage == Stage.REVIEW) Action(stringResource(R.string.exam_keep), false) { hub.act { it.goTo(a.index) } }
     LinkAction(stringResource(R.string.exam_discard)) { hub.discardAsked = true }
     if (asked) ConfirmDialog(

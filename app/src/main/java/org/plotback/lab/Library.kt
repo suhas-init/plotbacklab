@@ -54,6 +54,7 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
     val resume = resumeText(model)
     if (resume != null) {
+        Label(stringResource(R.string.home_continue))
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     val activity = androidx.activity.compose.LocalActivity.current
@@ -78,9 +79,9 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
 @Composable
 private fun SavedInvestigations(model: LabModel) {
     if (model.saved.isEmpty() && model.storeNotice.isEmpty()) return
-    Label("Saved investigations")
-    Body("These stay on this phone after you close the app and survive clearing session data. " +
-        "They are kept out of device backups.")
+    Label(stringResource(R.string.home_saved))
+    Body(tr("These stay on this phone when you clear session data. They are excluded from backups.",
+        "सत्र मिटाने पर भी ये इस फ़ोन में रहेंगे। बैकअप में शामिल नहीं होंगे।"))
     Notice(model.storeNotice, model.storeNotice.contains("Could not") ||
         model.storeNotice.contains("damaged"))
     model.saved.forEach { item ->
@@ -88,8 +89,8 @@ private fun SavedInvestigations(model: LabModel) {
             Body(item.title + " · " + item.readings + (if (item.readings == 1) " record" else " records"),
                 MaterialTheme.colorScheme.onSurface)
             Body(item.experiment, MaterialTheme.colorScheme.onSurfaceVariant)
-            Action("Open ${item.title.take(40)}", false) { model.openSaved(item.id) }
-            PairActions("Rename", "Delete",
+            Action(tr("Open ", "खोलें ") + item.title.take(40), false, focusKey = "saved") { model.openSaved(item.id) }
+            PairActions(tr("Rename", "नाम बदलें"), tr("Delete", "हटाएँ"),
                 { model.renamePrompt = item.id }, { model.deletePrompt = item.id })
         }
     }
@@ -130,7 +131,12 @@ fun Library(open: (LabPage) -> Unit) {
         "Use the camera" to listOf(LabPage.READER, LabPage.SHEET, LabPage.CAMERA, LabPage.DUO)
     )) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Label(title, MaterialTheme.colorScheme.primary)
+            Label(when (title) {
+                "Measure" -> tr(title, "मापें")
+                "Investigate" -> tr(title, "जाँचें")
+                "Practise" -> tr(title, "अभ्यास")
+                else -> tr(title, "कैमरा इस्तेमाल करें")
+            }, MaterialTheme.colorScheme.primary)
             HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
         }
         pages.forEach { TaskRow(it, open) }

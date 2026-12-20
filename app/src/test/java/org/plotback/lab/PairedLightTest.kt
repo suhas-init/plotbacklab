@@ -57,7 +57,7 @@ class PairedLightTest {
 
     @Test fun graphRoundTripPreservesSourceAndMissing() {
         val g = SheetGraph(listOf("1,1O"),listOf("1,10"),"OCR","t","h",
-            listOf(Observation(1.0,10.0),Observation(2.0,null)))
+            listOf(SheetPoint(1.0,10.0),SheetPoint(2.0,null)))
         val doc = InvestigationDoc.fromGraph(g, "sample")
         val copy = InvestigationDoc.fromJson(doc.toJson())!!
         assertEquals(g,SheetGraph.decode(copy.graphData!!))

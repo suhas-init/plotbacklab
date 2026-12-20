@@ -37,6 +37,8 @@ class LabModel : ViewModel() {
     private var parent = LabPage.HOME
     var settings by mutableStateOf(false)
     var appearance by mutableStateOf(Appearance.SYSTEM)
+    var boldReading by mutableStateOf(false)
+    var spacedReading by mutableStateOf(false)
     var slowSpeech by mutableStateOf(false)
     internal var voicePitch by mutableStateOf(VoicePitch.DEFAULT)
     var slowTones by mutableStateOf(false)

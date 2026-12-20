@@ -110,7 +110,7 @@ internal fun GraphPanel(model: LabModel, audio: LabAudio, graph: SheetGraph) {
         val b = coordinate(y.text)
         Action(tr("Apply coordinates", "निर्देशांक लगाएँ"), enabled = a != null && b != null) {
             undo = graph
-            model.graph = graph.copy(points = points.toMutableList().apply { set(index, Observation(requireNotNull(a), b)) })
+            model.graph = graph.copy(points = points.toMutableList().apply { set(index, SheetPoint(requireNotNull(a), b)) })
             edit = false
             notice = ""
         }
@@ -166,6 +166,48 @@ private fun Plot(graph: SheetGraph, selected: Int) {
                 drawCircle(if (i == selected) colors.tertiary else colors.primary, if (i == selected) 9.dp.toPx() else 5.dp.toPx(), at)
             }
             last = at
+        }
+    }
+}
+
+/** Build a real table using only focusable controls, without providing sample observations. */
+@Composable
+internal fun TableBuilder(model: LabModel) {
+    var expanded by remember { mutableStateOf(false) }
+    Toggle(tr("Build a table without typing", "बिना टाइप किए तालिका बनाएँ"), expanded) { expanded = it }
+    val headings = listOf(tr("Time(s)", "समय(s)"), tr("Length(cm)", "लंबाई(cm)"),
+        tr("Height(cm)", "ऊँचाई(cm)"), tr("Angle(°)", "कोण(°)"), tr("Light(lx)", "प्रकाश(lx)"))
+    var x by remember { mutableIntStateOf(0) }
+    var y by remember { mutableIntStateOf(1) }
+    val rows = remember { mutableStateListOf<String>() }
+    val first = remember { Draft().apply { buttons = true } }
+    val second = remember { Draft().apply { buttons = true } }
+    if (!expanded) return
+    Panel {
+        if (rows.isEmpty()) {
+            Label(tr("Choose X and Y with units", "इकाई सहित X और Y चुनें"))
+            for (i in headings.indices) Option("X · " + headings[i], x == i) { x = i }
+            for (i in headings.indices) Option("Y · " + headings[i], y == i) { y = i }
+        }
+        val header = headings[x] + "," + headings[y]
+        Body(header)
+        if (x == y) {
+            Notice(tr("Choose two different quantities.", "अलग राशियाँ चुनें।"), true)
+            return@Panel
+        }
+        rows.forEachIndexed { i, row -> Body("${i+1}. $row") }
+        val a = coordinate(first.text)
+        val b = coordinate(second.text)
+        NumericEntry(first, "X · " + headings[x], false, "")
+        NumericEntry(second, "Y · " + headings[y], false, "")
+        Action(tr("Add observation", "अवलोकन जोड़ें"), enabled = a != null && b != null && rows.size < SHEET_MAX_LINES-1) {
+            rows += requireNotNull(a).number() + "," + requireNotNull(b).number()
+            first.text = ""
+            second.text = ""
+        }
+        Action(tr("Undo last row", "पिछली पंक्ति हटाएँ"), false, rows.isNotEmpty()) { rows.removeAt(rows.lastIndex) }
+        Action(tr("Review my table", "मेरी तालिका जाँचें"), enabled = rows.size >= 2) {
+            model.sheet.load(listOf(header) + rows, SheetOrigin.TYPED)
         }
     }
 }

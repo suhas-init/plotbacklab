@@ -5,11 +5,11 @@ import org.json.JSONObject
 import org.plotback.lab.domain.number
 
 internal const val GRAPH_KIND = "Worksheet graph"
-internal data class Observation(val x: Double, val y: Double?)
+internal data class SheetPoint(val x: Double, val y: Double?)
 internal data class SheetGraph(
     val source: List<String>, val corrected: List<String>, val origin: String,
-    val xName: String, val yName: String, val reference: List<Observation>,
-    val points: List<Observation> = reference, val line: Boolean = false
+    val xName: String, val yName: String, val reference: List<SheetPoint>,
+    val points: List<SheetPoint> = reference, val line: Boolean = false
 ) {
     fun describe(i: Int): String {
         val p = points[i]
@@ -23,7 +23,7 @@ internal data class SheetGraph(
     }
 
     fun encode(): String {
-        fun pack(list: List<Observation>) = JSONArray().apply {
+        fun pack(list: List<SheetPoint>) = JSONArray().apply {
             list.forEach { put(JSONArray().put(it.x).put(it.y ?: JSONObject.NULL)) }
         }
         return JSONObject().put("source", JSONArray(source)).put("corrected", JSONArray(corrected))
@@ -39,7 +39,7 @@ internal data class SheetGraph(
                 require(a.length() in 2..SHEET_MAX_LINES)
                 List(a.length()) { i ->
                     val pair = a.getJSONArray(i)
-                    Observation(pair.getDouble(0), if (pair.isNull(1)) null else pair.getDouble(1))
+                    SheetPoint(pair.getDouble(0), if (pair.isNull(1)) null else pair.getDouble(1))
                 }
             }
             SheetGraph(strings("source"), strings("corrected"), data.getString("origin"), data.getString("x"),
@@ -50,12 +50,12 @@ internal data class SheetGraph(
 }
 
 internal data class CandidateTable(val start: Int, val headings: List<String>, val rows: List<List<String>>) {
-    fun select(x: Int, y: Int): List<Observation>? {
+    fun select(x: Int, y: Int): List<SheetPoint>? {
         if (x == y || x !in headings.indices || y !in headings.indices || rows.size < 2) return null
         return rows.map { row ->
             if (row.size != headings.size) return null
             val value = row[y]
-            Observation(coordinate(row[x]) ?: return null,
+            SheetPoint(coordinate(row[x]) ?: return null,
                 if (missing(value)) null else coordinate(value) ?: return null)
         }.takeIf { list -> list.any { it.y != null } }
     }

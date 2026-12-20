@@ -94,9 +94,14 @@ fun Display(text: String) {
         style = LocalTextStyle.current.copy(lineBreak = LineBreak.Heading), modifier = Modifier.semantics { heading() })
 }
 
+internal data class ReadingStyle(val bold: Boolean = false, val spaced: Boolean = false)
+internal val LocalReadingStyle = staticCompositionLocalOf { ReadingStyle() }
+
 @Composable
 fun Body(text: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) {
-    Text(text, color = color, fontSize = 17.sp, lineHeight = 25.sp, letterSpacing = 0.sp)
+    val reading = LocalReadingStyle.current
+    Text(text, color = color, fontSize = 17.sp, lineHeight = if (reading.spaced) 32.sp else 25.sp,
+        fontWeight = if (reading.bold) FontWeight.Bold else FontWeight.Normal, letterSpacing = 0.sp)
 }
 
 @Composable

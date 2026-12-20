@@ -54,6 +54,7 @@ private fun Source(model: LabModel, open: (LabPage) -> Unit) {
     Body(stringResource(R.string.sh_intro))
     Body(tr("Create a graph here. Enter column names with units, then values on separate lines.",
         "यहाँ ग्राफ़ बनाएँ। इकाई सहित स्तंभों के नाम और फिर अलग पंक्तियों में मान लिखें।"))
+    TableBuilder(model)
     LinkAction(tr("Try a practice table", "अभ्यास तालिका आज़माएँ")) {
         model.sheet.load(listOf(tr("Time(s),Height(cm)", "समय(s),ऊँचाई(cm)"), "0,0", "2,4", "5,4"), SheetOrigin.EXAMPLE)
     }

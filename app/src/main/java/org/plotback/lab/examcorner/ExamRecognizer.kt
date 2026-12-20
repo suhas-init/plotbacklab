@@ -38,7 +38,7 @@ class OnDeviceRecognizer(private val context: Context, private val language: Str
 
     override fun support(): VoiceSupport = when {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> VoiceSupport.TOO_OLD
-        !SpeechRecognizer.isOnDeviceRecognitionAvailable(context) -> VoiceSupport.NO_ENGINE
+        !runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }.getOrDefault(false) -> VoiceSupport.NO_ENGINE
         ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED ->
             VoiceSupport.NEEDS_PERMISSION
         else -> VoiceSupport.READY

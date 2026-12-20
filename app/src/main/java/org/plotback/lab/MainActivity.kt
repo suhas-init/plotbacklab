@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import org.plotback.lab.domain.*
+import org.plotback.lab.examcorner.OnDeviceRecognizer
+import org.plotback.lab.examcorner.VoiceSupport
 import org.plotback.lab.curriculum.fromAssets
 
 class MainActivity : ComponentActivity() {
@@ -42,8 +44,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         feedback = Feedback(this)
+        feedback.beforePlayback = { voiceActions.cancelTurn?.invoke() }
+        feedback.interrupted = { voiceActions.interrupt() }
         val prefs = getSharedPreferences("accessibility", MODE_PRIVATE)
         if (savedInstanceState == null || lastNonConfigurationInstance == null) {
+            model.boldReading = prefs.getBoolean("boldReading", false)
+            model.spacedReading = prefs.getBoolean("spacedReading", false)
             model.highContrast = prefs.getBoolean("contrast", true)
             model.reduceMotion = prefs.getBoolean("motion", false)
             model.announceCycles = prefs.getBoolean("counts", false)
@@ -69,7 +75,12 @@ class MainActivity : ComponentActivity() {
             android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
         }
         model.exam.useBank(org.plotback.lab.curriculum.CurriculumReader.fromAssets(this, (AppLanguage.saved(this) ?: AppLanguage.ENGLISH).tag))
-        model.exam.recognizer = org.plotback.lab.examcorner.OnDeviceRecognizer(this, model.language.tag + "-IN")
+        val dictation = OnDeviceRecognizer(this, model.language.tag + "-IN")
+        model.exam.recognizer = dictation
+        if (model.language == AppLanguage.ENGLISH &&
+            dictation.support() in setOf(VoiceSupport.TOO_OLD, VoiceSupport.NO_ENGINE)) {
+            voiceActions.recognizer = bundledEnglish(this)
+        }
         model.attachStore(NotebookStore(this))
         model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
@@ -88,12 +99,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        voiceActions.interrupt()
         model.interrupt()
         feedback.stop()
         super.onPause()
     }
 
     override fun onDestroy() {
+        (voiceActions.recognizer as? AutoCloseable)?.close()
         feedback.close()
         super.onDestroy()
     }
@@ -144,9 +157,11 @@ fun Lab(model: LabModel, audio: LabAudio) {
         audio.quiet = model.quiet
         if (audio is Feedback) audio.pitch = model.voicePitch.multiplier
     }
-    LaunchedEffect(model.slowSpeech, model.touchCues, model.highContrast, model.reduceMotion,
+    LaunchedEffect(model.boldReading, model.spacedReading, model.slowSpeech, model.touchCues, model.highContrast, model.reduceMotion,
         model.announceCycles, model.appearance, model.slowTones, model.quiet, model.voicePitch, model.autoPlayRain, model.textScale) {
         context.getSharedPreferences("accessibility", Context.MODE_PRIVATE).edit {
+            putBoolean("boldReading", model.boldReading)
+            putBoolean("spacedReading", model.spacedReading)
             putBoolean("contrast", model.highContrast)
             putBoolean("motion", model.reduceMotion)
             putBoolean("counts", model.announceCycles)
@@ -162,11 +177,6 @@ fun Lab(model: LabModel, audio: LabAudio) {
     }
     val page = model.page
     val commands = remember { (context as? MainActivity)?.voiceActions ?: VoiceActions() }
-    androidx.lifecycle.compose.LifecycleResumeEffect(commands) {
-        onPauseOrDispose {
-            if (commands.session.active) commands.session.stop(tr("Voice paused. Tap to restart.", "आवाज़ रुकी। फिर शुरू करें।"))
-        }
-    }
     val location = model.location
     val lesson = model.lesson
     var clearing by remember { mutableStateOf(false) }
@@ -198,7 +208,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
     val density = LocalDensity.current
     val scaled = remember(density, model.textScale) { Density(density.density, density.fontScale * model.textScale.factor) }
     MaterialTheme(colorScheme = colors) {
-        CompositionLocalProvider(LocalCue provides rememberCues(model.touchCues), LocalActions provides commands, LocalDensity provides scaled, LocalReturnFocus provides model.focus,
+        CompositionLocalProvider(LocalReadingStyle provides ReadingStyle(model.boldReading, model.spacedReading), LocalCue provides rememberCues(model.touchCues), LocalActions provides commands, LocalDensity provides scaled, LocalReturnFocus provides model.focus,
             LocalTextSelectionColors provides TextSelectionColors(colors.primary, colors.primary.copy(alpha = .22f))) {
             Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
                 BoxWithConstraints(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
@@ -405,6 +415,9 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
             Appearance.PAPER to stringResource(R.string.set2_app_paper), Appearance.NIGHT to stringResource(R.string.set2_app_night))
         ChoiceChips(Appearance.entries.map { choice -> Chip(appearanceNames.getValue(choice), choice == model.appearance) { model.appearance = choice } })
         Toggle(stringResource(R.string.set2_high_contrast), model.highContrast) { model.highContrast = it }
+        Toggle(tr("Bold reading text", "पठन का मोटा अक्षर"), model.boldReading) { model.boldReading = it }
+        Toggle(tr("Extra line spacing", "पंक्तियों में अधिक दूरी"), model.spacedReading) { model.spacedReading = it }
+        Body(tr("Preview. Keep both phones still while measuring.", "नमूना। मापते समय दोनों फ़ोन स्थिर रखें।"))
         Toggle(stringResource(R.string.set2_reduce_motion), model.reduceMotion) { model.reduceMotion = it }
     }
     Panel {

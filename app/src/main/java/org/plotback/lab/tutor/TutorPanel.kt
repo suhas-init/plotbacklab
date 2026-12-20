@@ -58,7 +58,7 @@ internal fun TutorPanel(
     val focus = remember { FocusRequester() }
     val hindiNote = (response as? Response.Concept)?.passage?.let { Bilingual.notes[it.id] }
         ?.takeIf { org.plotback.lab.domain.Spoken.hindi }
-    val spoken = if (hindiNote != null && response is Response.Concept)
+    val spoken = if (hindiNote != null)
         hindiNote.second + " स्रोत। " + response.passage.citation else response?.let { spokenText(it) }
     LaunchedEffect(response) {
         if (response != null) {
