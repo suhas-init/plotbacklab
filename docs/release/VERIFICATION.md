@@ -61,6 +61,13 @@ Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. M
 
 In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. That run did not verify installation or launch. To check a target handset, install the chosen build, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
 
+## GitHub checks
+
+- [Android workflow on e1be787](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) passed both curriculum validators, the Python curriculum suite, `:app:testDebugUnitTest`, `:app:lintDebug` and `:app:assembleDebug`. This run used the standard build. The Android sources and Gradle inputs match the [exercise release](https://github.com/suhas-init/plotbacklab/releases/tag/pendulum-v1.0).
+- [Offline challenge on 26ebdec](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) passed all 54 combinations of language and decisions in Chrome. The [test](../../tools/demo/check_pendulum.py) compared 72,000 PCM samples with the Kotlin-generated WAV, allowing one quantization step. It also checked keyboard navigation, language switching, restart, text preservation and the fallback without audio.
+
+These runs are independent of the earlier measurements below. They do not establish the identity of a locally signed competition APK or physical-device performance.
+
 ## Verification results
 
 | Check | Result | Scope |
