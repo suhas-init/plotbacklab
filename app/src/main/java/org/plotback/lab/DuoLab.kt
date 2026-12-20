@@ -88,6 +88,7 @@ private fun BluetoothGate(hub: DuoHub, content: @Composable (BluetoothDuo) -> Un
 
 @Composable
 private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (LabPage) -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val controller = hub.controller ?: return
     val context = LocalContext.current
     var chosen by remember { mutableStateOf<android.bluetooth.BluetoothDevice?>(null) }
@@ -116,7 +117,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                     ConfirmDialog(stringResource(R.string.du_connect_ask, bt.peerName(device)),
                         stringResource(R.string.du_connect), { chosen = null }) {
                         chosen = null
-                        pairing = context.resources.getString(R.string.du_connecting, bt.peerName(device))
+                        pairing = resources.getString(R.string.du_connecting, bt.peerName(device))
                         bt.connect(device, { link, name -> pairing = ""; hub.attach(link, name) }, { error -> pairing = ""; hub.notice = error })
                     }
                 }
@@ -170,7 +171,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                         if (observation != null && model.faulty.acceptExternal(result.seconds, result.cycles, Provenance.DUO)) {
                             hub.returnToFaulty = false
                             open(LabPage.FAULTY)
-                        } else hub.notice = context.resources.getString(R.string.du_could_not_use)
+                        } else hub.notice = resources.getString(R.string.du_could_not_use)
                     }
                 } else {
                     Action(stringResource(R.string.du_keep_timing), focusKey = tx("Keep this timing in the list")) { hub.accept(result, hub.metres) }

@@ -15,7 +15,7 @@ internal val LocalActions = staticCompositionLocalOf<VoiceActions?> { null }
 
 // A registration has exactly the lifetime of its enabled touch control.
 @Composable
-internal fun registerVoice(label: String, key: String = label, choice: Boolean = false, run: () -> Unit) {
+internal fun RegisterVoice(label: String, key: String = label, choice: Boolean = false, run: () -> Unit) {
     val registry = LocalActions.current ?: return
     val slot = remember { Any() }
     DisposableEffect(registry) { onDispose { registry.controls.remove(slot) } }

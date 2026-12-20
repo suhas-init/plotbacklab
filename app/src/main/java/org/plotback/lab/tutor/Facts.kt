@@ -94,8 +94,8 @@ object ExperimentAnswerer {
 
     private fun chosen(q: String): List<Int> {
         val ids = LinkedHashSet<Int>()
-        numbers.findAll(q).forEach { m -> m.groupValues.drop(1).filter { it.isNotEmpty() }.forEach { ids += it.toInt() } }
-        if (ids.isEmpty()) bare.findAll(q).forEach { m -> m.groupValues.drop(1).forEach { ids += it.toInt() } }
+        numbers.findAll(q).forEach { m -> m.groupValues.drop(1).filter { it.isNotEmpty() }.forEach { ids += it.toIntOrNull() ?: Int.MAX_VALUE } }
+        if (ids.isEmpty()) bare.findAll(q).forEach { m -> m.groupValues.drop(1).forEach { ids += it.toIntOrNull() ?: Int.MAX_VALUE } }
         return ids.toList()
     }
 

@@ -463,7 +463,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
 
 @Composable
 internal fun Toggle(label: String, value: Boolean, set: (Boolean) -> Unit) {
-    registerVoice(label) { set(!value) }
+    RegisterVoice(label) { set(!value) }
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(label)
         .toggleable(value, role = Role.Switch, onValueChange = set),
         verticalAlignment = Alignment.CenterVertically) {

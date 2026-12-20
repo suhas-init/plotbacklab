@@ -40,7 +40,7 @@ class PitchSession {
 @Composable
 fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
     val c = androidx.compose.material3.MaterialTheme.colorScheme
-    val res = LocalContext.current.resources
+    val res = androidx.compose.ui.platform.LocalResources.current
     Display(stringResource(R.string.pl_title))
     Body(stringResource(R.string.pl_intro))
     Panel {
