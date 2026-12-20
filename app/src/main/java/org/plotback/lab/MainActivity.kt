@@ -206,7 +206,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
-                                if (!model.settings) LabHelp(page, audio, model.quiet)
+                                if (!model.settings) LabHelp(page, audio, model.quiet, facts = org.plotback.lab.tutor.tutorFacts(model, page))
                                 if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }
                             }
