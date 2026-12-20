@@ -1,10 +1,9 @@
 package org.plotback.lab.science
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import org.plotback.lab.domain.tx
+import org.plotback.lab.domain.Spoken
 import kotlin.math.abs
-import kotlin.math.round
+import java.math.BigDecimal
+import java.math.MathContext
 import kotlin.math.sqrt
 
 /**
@@ -12,6 +11,10 @@ import kotlin.math.sqrt
  * quality without ever deleting or inventing an observation: flagged values stay in the
  * notebook and every recommendation explains itself in English and Hindi.
  */
+internal fun bi(english: String, hindi: String) = if (Spoken.hindi) hindi else english
+internal fun Double.show(): String = if (isFinite())
+    BigDecimal.valueOf(this).round(MathContext(5)).stripTrailingZeros().toPlainString() else "—"
+
 object Uncertainty {
 
     /** One observation as the notebook recorded it. A null [value] is missing, not zero. */
@@ -24,7 +27,7 @@ object Uncertainty {
     ) {
         val missing: Boolean get() = value == null
         val stale: Boolean get() = quality != null
-        val usable: Boolean get() = value != null && !stale && !interrupted && value!!.isFinite()
+        val usable: Boolean get() = value != null && !stale && !interrupted && value.isFinite() && value >= 0 && unit.isNotBlank()
     }
 
     /** Everything the engine can state about one sample of repeated observations. */
@@ -34,11 +37,13 @@ object Uncertainty {
         val mixedUnits: Boolean, val units: List<String>,
         val usable: List<Double>, val mean: Double?, val range: Double?,
         val sampleSd: Double?, val resolution: Double?, val outliers: List<Double>,
-        val sufficient: Boolean, val missingValues: Boolean, val staleValues: Boolean,
+        val instrumentStep: Double?, val sufficient: Boolean, val missingValues: Boolean, val staleValues: Boolean,
         val interruptedValues: Boolean
     ) {
+        val minimum get() = usable.minOrNull()
+        val maximum get() = usable.maxOrNull()
         val adequate get() = sufficient && !staleValues && !interruptedValues &&
-            !mixedUnits && usableCount >= 3
+            !mixedUnits && usableCount == total && outliers.isEmpty()
     }
 
     /** A recommendation to repeat, with the reason a scientist would give. */
@@ -46,11 +51,11 @@ object Uncertainty {
 
     /** Mean of the usable observations. Null when there is nothing usable. */
     fun mean(values: List<Double>): Double? =
-        values.takeIf { it.isNotEmpty() }?.let { vals -> round2(vals.sum() / vals.size) }
+        values.takeIf { it.isNotEmpty() }?.let { vals -> vals.sumOf { it / vals.size }.takeIf(Double::isFinite) }
 
     /** Range (max minus min). Null for an empty sample. */
     fun range(values: List<Double>): Double? =
-        values.takeIf { it.isNotEmpty() }?.let { round2(it.max() - it.min()) }
+        values.takeIf { it.isNotEmpty() }?.let { (it.max() - it.min()).takeIf(Double::isFinite) }
 
     /**
      * Sample standard deviation with the n-1 denominator, the honest choice for a small
@@ -59,19 +64,16 @@ object Uncertainty {
      */
     fun sampleSd(values: List<Double>): Double? {
         if (values.size < 2) return null
-        val m = values.sum() / values.size
-        val ss = values.sumOf { (it - m) * (it - m) }
-        return round2(sqrt(ss / (values.size - 1)))
+        val m = mean(values) ?: return null
+        val norm = values.fold(0.0) { n, v -> Math.hypot(n, v - m) }
+        return (norm / sqrt(values.size - 1.0)).takeIf(Double::isFinite)
     }
 
-    /**
-     * Measurement resolution: the smallest step the instrument actually separated. With
-     * fewer than two distinct values the resolution cannot be observed, so it stays unknown.
-     */
+    /** Smallest observed gap only. Instrument resolution must come from the device. */
     fun resolution(values: List<Double>): Double? {
         val distinct = values.distinct().sorted()
         if (distinct.size < 2) return null
-        return distinct.zipWithNext { a, b -> b - a }.filter { it > 0 }.minOrNull()?.let(::round2)
+        return distinct.zipWithNext { a, b -> b - a }.filter { it > 0 }.minOrNull()?.takeIf(Double::isFinite)
     }
 
     /**
@@ -82,16 +84,16 @@ object Uncertainty {
     fun percentageDifference(value: Double, baseline: Double): Double? {
         if (baseline == 0.0) return null
         if (!value.isFinite() || !baseline.isFinite()) return null
-        return round2(abs(value - baseline) / abs(baseline) * 100.0)
+        return (abs(value - baseline) / abs(baseline) * 100.0).takeIf(Double::isFinite)
     }
 
     /** Absolute difference with no percentage claim. Always available, never fabricates a ratio. */
-    fun absoluteDifference(value: Double, baseline: Double): Double = round2(abs(value - baseline))
+    fun absoluteDifference(value: Double, baseline: Double): Double = abs(value - baseline)
 
     /**
      * Outlier candidates. A robust median rule (modified z-score with the median absolute
      * deviation) comes first, so one wild value cannot hide itself by inflating the spread;
-     * when the cluster is perfectly tight (deviation zero) the ordinary three-sigma rule
+     * when the cluster is perfectly tight (deviation zero) a conservative non-median review flag
      * applies. Candidates are flagged for the student to look at; the engine never discards.
      */
     fun outlierCandidates(values: List<Double>): List<Double> {
@@ -106,16 +108,14 @@ object Uncertainty {
             // 0.6745 scales MAD to a standard-deviation equivalent; 3.5 is the standard flag.
             return values.filter { 0.6745 * abs(it - median) / mad > 3.5 }.distinct().sorted()
         }
-        val sd = sampleSd(values) ?: return emptyList()
-        if (sd <= 0.0) return emptyList()
-        val m = values.sum() / values.size
-        return values.filter { abs(it - m) > 3 * sd }.distinct().sorted()
+        return values.filter { it != median }.distinct().sorted()
     }
 
-    /** Full analysis of one recorded sample. */
-    fun analyze(entries: List<Entry>): Analysis {
-        val usableValues = entries.filter { it.usable }.map { it.value!! }
+    /** For repeat measurements of a nonnegative quantity under one condition. */
+    fun analyze(entries: List<Entry>, instrumentStep: Double? = null): Analysis {
         val units = entries.map { it.unit }.distinct()
+        val incompatible = units.size > 1 || units.any { it.isBlank() }
+        val usableValues = if (incompatible) emptyList() else entries.filter { it.usable }.mapNotNull { it.value }
         val duplicated = entries.filter { !it.missing }.groupBy { it.value }.count { (_, group) -> group.size > 1 }
         return Analysis(
             total = entries.size,
@@ -125,7 +125,7 @@ object Uncertainty {
             interruptedCount = entries.count { it.interrupted },
             negativeCount = entries.count { it.value != null && it.value < 0 },
             duplicateCount = duplicated,
-            mixedUnits = units.size > 1,
+            mixedUnits = incompatible,
             units = units,
             usable = usableValues,
             mean = mean(usableValues),
@@ -133,7 +133,7 @@ object Uncertainty {
             sampleSd = sampleSd(usableValues),
             resolution = resolution(usableValues),
             outliers = outlierCandidates(usableValues),
-            // Two usable readings can be compared but not trusted: a spread needs three.
+            instrumentStep = instrumentStep?.takeIf { it.isFinite() && it > 0 },
             sufficient = usableValues.size >= 3,
             missingValues = entries.any { it.missing },
             staleValues = entries.any { it.stale },
@@ -141,72 +141,42 @@ object Uncertainty {
         )
     }
 
-    /**
-     * Controlled-repeat recommendation, deterministic priority order. Returns the scientist's
-     * reason in English and Hindi; explains that a repeat adds evidence, it never erases one.
-     */
     fun recommendation(a: Analysis, unit: String = ""): Advice {
-        val u = if (unit.isBlank()) "" else " $unit"
-        return when {
-            a.usableCount == 0 ->
-                Advice(true, tx("No usable reading remains. Take fresh measurements under the same conditions before using this set."))
-            a.interruptedValues ->
-                Advice(true, tx("At least one measurement was interrupted. An interrupted run never counts as an observation. Repeat it under the same conditions."))
-            a.staleValues ->
-                Advice(true, tx("At least one reading is marked stale. A new reading under the same conditions is needed; the stale one stays recorded as it was."))
-            a.mixedUnits ->
-                Advice(true, tx("The entries mix units (%s). Write each value with its unit and repeat with matching units before comparing.", a.units.joinToString(tx(" and "))))
-            a.usableCount < 2 ->
-                Advice(true, tx("Only one usable reading exists. Repeat the measurement under the same conditions so the value can be checked."))
-            a.usableCount < 3 ->
-                Advice(true, tx("Two readings can be compared but not trusted: with two values the spread cannot be told apart from a mistake. A third controlled repeat would allow that."))
-            a.outliers.isNotEmpty() ->
-                Advice(true, tx("One value lies far from the others%s. Do not delete it: repeat the measurement and let the new evidence decide.", u))
-            a.negativeCount > 0 ->
-                Advice(true, tx("A negative value appears in a quantity that cannot be negative. Repeat the measurement and keep the original recorded as it was."))
-            else ->
-                Advice(false, tx("No repeat is needed. The %s usable readings agree closely enough for this experiment.", a.usableCount))
+        val reason = when {
+            a.mixedUnits -> bi("Check units before comparing.", "तुलना से पहले इकाइयाँ जाँचें।")
+            a.interruptedValues -> bi("Repeat interrupted runs.", "अधूरे माप दोहराएँ।")
+            a.staleValues -> bi("Replace stale or flagged evidence with a fresh repeat.", "पुराने या संदिग्ध माप की जगह नया माप लें।")
+            a.total != a.usableCount -> bi("Check missing or invalid readings.", "छूटे या अमान्य माप जाँचें।")
+            !a.sufficient -> bi("Try three repeats with the same controls.", "समान परिस्थितियों में तीन माप आज़माएँ।")
+            a.outliers.isNotEmpty() -> bi("Inspect unusual values and repeat before deciding.", "असामान्य मान जाँचें और निर्णय से पहले दोहराएँ।")
+            else -> bi("Compare spread with the change of interest.", "फैलाव की तुलना अपेक्षित बदलाव से करें।")
         }
+        return Advice(!a.adequate, reason)
     }
 
-    /**
-     * A spoken, readable summary of the sample. Avoids unjustified precision (values keep the
-     * precision the student entered; means get two decimals at most) and never states a
-     * cause. Available in English and Hindi.
-     */
-    fun explain(a: Analysis, unit: String): String {
-        val u = if (unit.isBlank()) "" else " $unit"
-        val parts = ArrayList<String>()
-        if (a.total == 0) return tx("No observations recorded yet.")
-        parts += tx("Observations: %s recorded, %s usable.", a.total, a.usableCount)
-        if (a.missingCount > 0) parts += tx("%s observation(s) are missing.", a.missingCount)
-        if (a.staleCount > 0) parts += tx("%s observation(s) are marked stale.", a.staleCount)
-        if (a.interruptedCount > 0) parts += tx("%s measurement(s) were interrupted.", a.interruptedCount)
-        if (a.duplicateCount > 0) parts += tx("%s value(s) appear more than once. A repeat under the same conditions shows whether they agree by chance.", a.duplicateCount)
-        a.mean?.let { parts += tx("Mean of the usable readings: %s%s.", it, u) }
-        a.range?.let { parts += tx("Range from lowest to highest: %s%s.", it, u) }
-        a.sampleSd?.let { parts += tx("Sample spread (standard deviation): %s%s. With %s readings this is an estimate, not a certainty.", it, u, a.usableCount) }
-        a.resolution?.let { parts += tx("Smallest step the instrument separated: %s%s.", it, u) }
-        a.outliers.takeIf { it.isNotEmpty() }?.let {
-            parts += tx("Value(s) far from the rest: %s. They stay recorded; a repeat decides.", it.joinToString(", "))
-        }
-        if (a.mixedUnits) parts += tx("The entries mix units: %s.", a.units.joinToString(tx(" and ")))
-        parts += recommendation(a, unit).reason
-        return parts.joinToString(" ")
-    }
+    fun explain(a: Analysis, unit: String): String = buildList {
+        add(bi("Used ${a.usableCount} of ${a.total}. Missing ${a.missingCount}, flagged ${a.staleCount}, interrupted ${a.interruptedCount}, negative ${a.negativeCount}.",
+            "${a.total} में से ${a.usableCount} लिए। छूटे ${a.missingCount}, संदिग्ध ${a.staleCount}, अधूरे ${a.interruptedCount}, ऋणात्मक ${a.negativeCount}।"))
+        if (a.duplicateCount > 0) add(bi("Repeated values retained.", "दोहराए मान भी रखे हैं।"))
+        fun stat(name: String, v: Double?) { if (v != null) add("$name ${v.show()} $unit.") }
+        stat(bi("Minimum","न्यूनतम"), a.minimum)
+        stat(bi("Maximum","अधिकतम"), a.maximum)
+        stat(bi("Mean","औसत"), a.mean)
+        stat(bi("Range","परास"), a.range)
+        stat(bi("Sample standard deviation","नमूना मानक विचलन"), a.sampleSd)
+        stat(bi("Smallest observed gap","सबसे छोटा देखा गया अंतर"), a.resolution)
+        stat(bi("Reported instrument step","बताया उपकरण विभाजन"), a.instrumentStep)
+        add(bi("Spread describes repeatability, not instrument accuracy.", "फैलाव दोहराव बताता है, उपकरण की शुद्धता नहीं।"))
+        a.outliers.forEach { stat(bi("Unusual value retained","असामान्य मान सुरक्षित"), it) }
+        add(recommendation(a).reason)
+    }.joinToString(" ")
 
-    /** Compares one value with a baseline with zero protection. */
     fun compare(value: Double, baseline: Double, unit: String): String {
-        val u = if (unit.isBlank()) "" else " $unit"
-        val absolute = absoluteDifference(value, baseline)
+        val gap = absoluteDifference(value, baseline)
+        if (!gap.isFinite()) return bi("Invalid difference", "अमान्य अंतर")
         val percent = percentageDifference(value, baseline)
-        return when {
-            baseline == 0.0 -> tx("Baseline is zero. A percentage difference against zero has no meaning, so state the absolute difference: %s%s.", absolute, u)
-            percent == null -> tx("The difference cannot be stated as a percentage. Absolute difference: %s%s.", absolute, u)
-            else -> tx("Difference from the baseline: %s%s, which is %s percent.", absolute, u, percent)
-        }
+        val suffix = if (percent == null) bi("Percentage undefined.", "प्रतिशत अपरिभाषित।")
+            else bi("${percent.show()} percent.", "${percent.show()} प्रतिशत।")
+        return bi("The absolute difference is", "निरपेक्ष अंतर") + " ${gap.show()} $unit. $suffix"
     }
-
-    /** Rounds to two decimals to avoid unjustified precision in spoken numbers. */
-    internal fun round2(value: Double): Double = round(value * 100.0) / 100.0
 }
