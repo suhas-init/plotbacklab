@@ -60,7 +60,7 @@ Queries never appear in the index. `heldout.tsv` and `heldout2.tsv` share no que
 | held-out 2, all (62) | top-1 / false answers / correct abstentions / correct clarify | n/a | 36/47 / 1/15 / 13/14 / 1/1 |
 | held-out 2 | wrong passage on answerable | 0/11 old | 1/47 |
 
-Old false answers on unanswerable: 0/8, 0/16, 1/15 (the one old false answer is shared with new: "How many percent is a reading in seconds?" answers with the uncertainty passage because no passage lists a unit). Known weaknesses: long natural questions with several unmatched words abstain, "does sound need air to travel" returns the speed passage, and a mixed unit question is not caught when the passage has no units.
+Old false answers on unanswerable: 0/8, 0/16, 1/15. New: 0/8, 0/16, 1/15. The new false answer is "How many percent is a reading in seconds?", which returns the uncertainty passage because no passage lists a unit; I did not check which row the old one was. Known weaknesses: long natural questions with several unmatched words abstain, "does sound need air to travel" returns the speed passage, and a mixed unit question is not caught when the passage has no units.
 
 ## Answers about the student's experiment
 
@@ -96,7 +96,7 @@ git diff --check
 cat app/build/tutor-eval/*.txt
 ```
 
-Results at the delivery commit: 109 tests, 0 failures; lint 0 issues; `git diff --check` clean; APK 57,987,174 bytes (baseline 57,877,349, +109,825); signature verified by `apksigner`; permissions unchanged except none added (CAMERA, AICore bind, internal dynamic receiver). The debug APK SHA-256 is printed by `phone.sh`. Lint needed network access for its tool jars, so it was run without `--offline`.
+Results at the delivery commit: 109 tests, 0 failures; lint 0 issues; `git diff --check` clean; APK 57,987,174 bytes (baseline 57,877,349, +109,825); signature verified by `apksigner`; permissions unchanged, none added (CAMERA, AICore bind, internal dynamic receiver; no INTERNET). The debug APK SHA-256 is printed by `phone.sh`. Lint needed network access for its tool jars, so it was run without `--offline`.
 
 ## Device-only gaps
 
