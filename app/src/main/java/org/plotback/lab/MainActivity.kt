@@ -302,7 +302,7 @@ internal fun ConfirmDialog(title: String, confirm: String, cancel: () -> Unit, a
     AlertDialog(onDismissRequest = cancel, shape = cardShape, containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(title, Modifier.verticalScroll(rememberScrollState()), fontWeight = FontWeight.Bold) },
         confirmButton = { TextButton(accept, Modifier.heightIn(min = 48.dp)) { Text(confirm) } },
-        dismissButton = { TextButton(cancel, Modifier.heightIn(min = 48.dp)) { Text("Keep work") } })
+        dismissButton = { TextButton(cancel, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.set2_keep_work)) } })
 }
 
 @Composable
@@ -351,20 +351,17 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     var confirmClear by remember { mutableStateOf(false) }
     var checking by remember { mutableStateOf(false) }
     var testPoint by remember { mutableIntStateOf(0) }
-    Display("Accessibility")
+    Display(stringResource(R.string.set2_title))
     val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
     Panel {
         Label(stringResource(R.string.set_language), MaterialTheme.colorScheme.primary)
-        Column(Modifier.selectableGroup()) {
-            AppLanguage.entries.forEach { l -> Option(l.nativeName, model.language == l) { activity?.switchLanguage(l) } }
-        }
+        ChoiceChips(AppLanguage.entries.map { l -> Chip(l.nativeName, model.language == l) { activity?.switchLanguage(l) } })
         Body(stringResource(R.string.set_language_note))
         Label(stringResource(R.string.set_text_size), MaterialTheme.colorScheme.primary)
-        Column(Modifier.selectableGroup()) {
-            Option(stringResource(R.string.text_standard), model.textScale == TextScale.STANDARD) { model.textScale = TextScale.STANDARD }
-            Option(stringResource(R.string.text_large), model.textScale == TextScale.LARGE) { model.textScale = TextScale.LARGE }
-            Option(stringResource(R.string.text_xlarge), model.textScale == TextScale.EXTRA) { model.textScale = TextScale.EXTRA }
-        }
+        ChoiceChips(listOf(
+            Chip(stringResource(R.string.text_standard), model.textScale == TextScale.STANDARD) { model.textScale = TextScale.STANDARD },
+            Chip(stringResource(R.string.text_large), model.textScale == TextScale.LARGE) { model.textScale = TextScale.LARGE },
+            Chip(stringResource(R.string.text_xlarge), model.textScale == TextScale.EXTRA) { model.textScale = TextScale.EXTRA }))
     }
     Panel {
         Label(stringResource(R.string.set_profiles), MaterialTheme.colorScheme.primary)
@@ -391,61 +388,57 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
         Action(stringResource(R.string.set_intro_again), false) { model.settings = false; model.intro = 0 }
     }
     Panel {
-        Label("Appearance", MaterialTheme.colorScheme.primary)
-        Column(Modifier.selectableGroup()) {
-            Appearance.entries.forEach { choice ->
-                Option(choice.label, choice == model.appearance) { model.appearance = choice }
-            }
-        }
-        Toggle("High contrast", model.highContrast) { model.highContrast = it }
-        Toggle("Reduce motion", model.reduceMotion) { model.reduceMotion = it }
+        Label(stringResource(R.string.set2_appearance), MaterialTheme.colorScheme.primary)
+        val appearanceNames = mapOf(Appearance.SYSTEM to stringResource(R.string.set2_app_system),
+            Appearance.PAPER to stringResource(R.string.set2_app_paper), Appearance.NIGHT to stringResource(R.string.set2_app_night))
+        ChoiceChips(Appearance.entries.map { choice -> Chip(appearanceNames.getValue(choice), choice == model.appearance) { model.appearance = choice } })
+        Toggle(stringResource(R.string.set2_high_contrast), model.highContrast) { model.highContrast = it }
+        Toggle(stringResource(R.string.set2_reduce_motion), model.reduceMotion) { model.reduceMotion = it }
     }
     Panel {
-        Label("Speech", MaterialTheme.colorScheme.primary)
-        Toggle("Quiet mode", model.quiet) { audio.stop(); model.quiet = it }
-        Body("Quiet mode silences app audio. TalkBack uses its own controls.")
-        Toggle("Slower speech", model.slowSpeech) { model.slowSpeech = it }
-        Column(Modifier.selectableGroup()) {
-            VoicePitch.entries.forEach { pitch ->
-                Option(pitch.label, model.voicePitch == pitch) {
-                    audio.stop()
-                    model.voicePitch = pitch
-                }
-            }
-        }
-        Toggle("Speak swing count", model.announceCycles) { model.announceCycles = it }
-        Body("Automatic counts pause during touch exploration.")
+        Label(stringResource(R.string.set2_speech), MaterialTheme.colorScheme.primary)
+        Toggle(stringResource(R.string.set2_quiet), model.quiet) { audio.stop(); model.quiet = it }
+        Body(stringResource(R.string.set2_quiet_note))
+        Toggle(stringResource(R.string.set2_slower_speech), model.slowSpeech) { model.slowSpeech = it }
+        val pitchNames = mapOf(VoicePitch.LOWER to stringResource(R.string.set2_pitch_lower),
+            VoicePitch.DEFAULT to stringResource(R.string.set2_pitch_default), VoicePitch.HIGHER to stringResource(R.string.set2_pitch_higher))
+        ChoiceChips(VoicePitch.entries.map { pitch -> Chip(pitchNames.getValue(pitch), model.voicePitch == pitch) {
+            audio.stop()
+            model.voicePitch = pitch
+        } })
+        Toggle(stringResource(R.string.set2_speak_count), model.announceCycles) { model.announceCycles = it }
+        Body(stringResource(R.string.set2_count_note))
         Body(voiceStatusText(audio.voice, model.language))
-        Action("Test voice", false, !model.quiet && audio.voice == VoiceState.AVAILABLE) {
+        Action(stringResource(R.string.set2_test_voice), false, !model.quiet && audio.voice == VoiceState.AVAILABLE) {
             audio.read("This is your reading speed. The reading is forty five millimetres.")
         }
     }
     Panel {
-        Label("Graph and touch", MaterialTheme.colorScheme.primary)
-        Toggle("Slower tones", model.slowTones) { model.slowTones = it }
-        Toggle("Play rainfall graph on first review", model.autoPlayRain) { model.autoPlayRain = it }
-        Action("Test tones", false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
-        Toggle("Touch cues", model.touchCues) { model.touchCues = it }
-        Action("Test touch cue", false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
-        Toggle("Test TalkBack controls", checking) {
+        Label(stringResource(R.string.set2_graph_touch), MaterialTheme.colorScheme.primary)
+        Toggle(stringResource(R.string.set2_slower_tones), model.slowTones) { model.slowTones = it }
+        Toggle(stringResource(R.string.set2_autoplay), model.autoPlayRain) { model.autoPlayRain = it }
+        Action(stringResource(R.string.set2_test_tones), false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
+        Toggle(stringResource(R.string.set2_touch_cues), model.touchCues) { model.touchCues = it }
+        Action(stringResource(R.string.set2_test_cue), false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+        Toggle(stringResource(R.string.set2_test_talkback), checking) {
             checking = it
             testPoint = 0
         }
         if (checking) {
-            Body("With TalkBack enabled, swipe to Next test point and double-tap. Then swipe to read the value.")
+            Body(stringResource(R.string.set2_talkback_note))
             val row = RainSource.example.rows[testPoint]
-            Action("Next test point", false) { testPoint = (testPoint + 1) % 3 }
-            Text("Test point ${testPoint + 1}. ${row.month}, ${row.mm} millimetres.",
+            Action(stringResource(R.string.set2_next_point), false) { testPoint = (testPoint + 1) % 3 }
+            Text(stringResource(R.string.set2_point, testPoint + 1, row.month, row.mm),
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         }
     }
-    LinkAction("Clear all session data") { audio.stop(); confirmClear = true }
-    if (confirmClear) ConfirmDialog("Clear all readings, drafts, and answers? Saved investigations are kept.",
-        "Clear session data", { confirmClear = false }) {
+    LinkAction(stringResource(R.string.set2_clear_all)) { audio.stop(); confirmClear = true }
+    if (confirmClear) ConfirmDialog(stringResource(R.string.set2_clear_ask),
+        stringResource(R.string.set2_clear_confirm), { confirmClear = false }) {
         confirmClear = false
         clear()
     }
-    Action("Return to activity", onClick = done)
+    Action(stringResource(R.string.set2_return), onClick = done)
 }
 
 @Composable

@@ -63,7 +63,7 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
     fun <T> act(block: (ExamAttempt) -> T): T? {
         val a = attempt ?: return null
         val result = block(a)
-        if (a.stage != Stage.LISTENING) recognizer?.cancel()
+        if (a.stage != Stage.LISTENING) { recognizer?.cancel(); commandListening = false }
         bump(); persist()
         return result
     }
@@ -124,6 +124,47 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
             { text, confidence -> act { it.onHeard(turn, question, text, confidence) } },
             { why -> act { it.onListenFailed(turn, question, why) } })
     }
+
+    /** True while one spoken command is being listened for. Never true while an answer is being dictated. */
+    var commandListening by mutableStateOf(false)
+        private set
+    var commandNote by mutableStateOf("")
+        private set
+
+    /**
+     * Listens once for a navigation command (English only). A command is only accepted while the same question is still
+     * open, and submitting is never a command. Anything else that is heard is reported and ignored, never stored as an answer.
+     */
+    fun listenForCommand() {
+        val engine = recognizer
+        val a = attempt ?: return
+        if (a.stage != Stage.QUESTION || commandListening) return
+        if (engine == null) { commandNote = VoiceSupport.NO_ENGINE.say; bump(); return }
+        val support = engine.support()
+        if (support != VoiceSupport.READY) { commandNote = support.say; bump(); return }
+        val question = a.currentId
+        commandNote = ""; commandListening = true; bump()
+        engine.listen({ text, _ ->
+            commandListening = false
+            val now = attempt
+            if (now == null || now.stage != Stage.QUESTION || now.currentId != question) { bump(); return@listen }
+            when (VoiceCommands.parse(text, now.stage)) {
+                VoiceCommands.Command.REPEAT -> { commandNote = "Command: repeat."; act { it.repeat() } }
+                VoiceCommands.Command.SKIP -> { commandNote = "Command: skip."; act { it.skip() } }
+                VoiceCommands.Command.BACK -> { commandNote = "Command: previous."; act { it.previous() } }
+                VoiceCommands.Command.NEXT -> { commandNote = "Command: next."; act { it.next() } }
+                VoiceCommands.Command.REVIEW -> { commandNote = "Command: review."; act { it.review() } }
+                VoiceCommands.Command.TIME_LEFT -> { warning = now.timeLeftSpoken(); bump() }
+                else -> { commandNote = "I heard \"${text.take(60)}\". That is not a command. Nothing was changed."; bump() }
+            }
+        }, { _ ->
+            commandListening = false
+            commandNote = "I could not hear a command. Use the buttons, or try again."
+            bump()
+        })
+    }
+
+    fun stopCommand() { recognizer?.cancel(); commandListening = false; bump() }
 
     fun permissionDenied() { voiceNote = "The microphone is not allowed. Type your answer instead."; bump() }
 

@@ -3,6 +3,8 @@ package org.plotback.lab
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -257,5 +259,31 @@ fun Pendulum(position: () -> Float) {
         }
         val bob = at(position())
         suspension(pivot, bob, c, 13.dp.toPx())
+    }
+}
+
+/** One choice in [ChoiceChips]. */
+internal class Chip(val text: String, val chosen: Boolean, val onClick: () -> Unit)
+
+/**
+ * A wrapping row of single-choice chips for short lists such as subject or level. Each chip is at least 48dp tall, announces as a
+ * radio button with its selected state, and the chosen one is marked by colour, a heavier border and bold text (never colour alone).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun ChoiceChips(chips: List<Chip>) {
+    val c = MaterialTheme.colorScheme
+    FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        chips.forEach { chip ->
+            Box(Modifier.heightIn(min = 48.dp).anchor(chip.text)
+                .background(if (chip.chosen) c.primaryContainer else c.surface, controlShape)
+                .border(if (chip.chosen) 2.dp else 1.dp, if (chip.chosen) c.primary else c.outline, controlShape)
+                .selectable(selected = chip.chosen, role = Role.RadioButton, onClick = chip.onClick)
+                .padding(horizontal = 16.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                Text(chip.text, fontSize = 17.sp, lineHeight = 23.sp,
+                    fontWeight = if (chip.chosen) FontWeight.Bold else FontWeight.Normal)
+            }
+        }
     }
 }

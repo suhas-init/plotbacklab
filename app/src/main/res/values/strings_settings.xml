@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set2_title" formatted="true">Accessibility</string>
+    <string name="set2_appearance" formatted="true">Appearance</string>
+    <string name="set2_app_system" formatted="true">System</string>
+    <string name="set2_app_paper" formatted="true">Paper</string>
+    <string name="set2_app_night" formatted="true">Night</string>
+    <string name="set2_high_contrast" formatted="true">High contrast</string>
+    <string name="set2_reduce_motion" formatted="true">Reduce motion</string>
+    <string name="set2_speech" formatted="true">Speech</string>
+    <string name="set2_quiet" formatted="true">Quiet mode</string>
+    <string name="set2_quiet_note" formatted="true">Quiet mode silences app audio. TalkBack uses its own controls.</string>
+    <string name="set2_slower_speech" formatted="true">Slower speech</string>
+    <string name="set2_pitch_lower" formatted="true">Lower voice pitch</string>
+    <string name="set2_pitch_default" formatted="true">Standard voice pitch</string>
+    <string name="set2_pitch_higher" formatted="true">Higher voice pitch</string>
+    <string name="set2_speak_count" formatted="true">Speak swing count</string>
+    <string name="set2_count_note" formatted="true">Automatic counts pause during touch exploration.</string>
+    <string name="set2_test_voice" formatted="true">Test voice</string>
+    <string name="set2_graph_touch" formatted="true">Graph and touch</string>
+    <string name="set2_slower_tones" formatted="true">Slower tones</string>
+    <string name="set2_autoplay" formatted="true">Play rainfall graph on first review</string>
+    <string name="set2_test_tones" formatted="true">Test tones</string>
+    <string name="set2_touch_cues" formatted="true">Touch cues</string>
+    <string name="set2_test_cue" formatted="true">Test touch cue</string>
+    <string name="set2_test_talkback" formatted="true">Test TalkBack controls</string>
+    <string name="set2_talkback_note" formatted="true">With TalkBack enabled, swipe to Next test point and double-tap. Then swipe to read the value.</string>
+    <string name="set2_next_point" formatted="true">Next test point</string>
+    <string name="set2_point" formatted="true">Test point %1$d. %2$s, %3$s millimetres.</string>
+    <string name="set2_clear_all" formatted="true">Clear all session data</string>
+    <string name="set2_clear_ask" formatted="true">Clear all readings, drafts, and answers? Saved investigations are kept.</string>
+    <string name="set2_clear_confirm" formatted="true">Clear session data</string>
+    <string name="set2_return" formatted="true">Return to activity</string>
+    <string name="set2_keep_work" formatted="true">Keep work</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exam_cmd" formatted="true">Say a command</string>
+    <string name="exam_cmd_stop" formatted="true">Stop listening for a command</string>
+    <string name="exam_cmd_listening" formatted="true">Listening for one command: next, previous, repeat, skip, review or time left.</string>
+    <string name="exam_cmd_note" formatted="true">Spoken commands work in English and only move between questions. Answers are typed, chosen or dictated, and submitting is never a spoken command.</string>
+</resources>

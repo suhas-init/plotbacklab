@@ -72,15 +72,11 @@ private fun Intro(hub: ExamHub, model: LabModel) {
     }
     if (hub.activityId == null) {
         Label(stringResource(R.string.exam_subject_title))
-        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Option(stringResource(R.string.act_all_subjects), hub.subject == null) { hub.subject = null }
-            hub.bank.activities.map { it.subject }.distinct().forEach { s -> Option(subjectText(s), hub.subject == s) { hub.subject = s } }
-        }
+        ChoiceChips(listOf(Chip(stringResource(R.string.act_all_subjects), hub.subject == null) { hub.subject = null }) +
+            hub.bank.activities.map { it.subject }.distinct().map { s -> Chip(subjectText(s), hub.subject == s) { hub.subject = s } })
         Label(stringResource(R.string.exam_level_title))
-        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Option(stringResource(R.string.act_all_levels), hub.level == null) { hub.level = null }
-            LEVELS.filter { l -> hub.bank.activities.any { it.level == l } }.forEach { l -> Option(levelText(l), hub.level == l) { hub.level = l } }
-        }
+        ChoiceChips(listOf(Chip(stringResource(R.string.act_all_levels), hub.level == null) { hub.level = null }) +
+            LEVELS.filter { l -> hub.bank.activities.any { it.level == l } }.map { l -> Chip(levelText(l), hub.level == l) { hub.level = l } })
         Body(stringResource(R.string.exam_count_note, hub.questionIds.size))
         if (hub.questionIds.isEmpty()) Notice(stringResource(R.string.exam_none), true)
     }
@@ -123,8 +119,10 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
     LaunchedEffect(a.stage, hub.rev) {
         if (a.stage == Stage.CONFIRMING && canSpeak && a.draftSpoken() != null) audio.read(heardLine)
     }
+    var wantCommand by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) hub.dictate() else hub.permissionDenied()
+        if (!granted) hub.permissionDenied() else if (wantCommand) hub.listenForCommand() else hub.dictate()
+        wantCommand = false
     }
     var typed by remember(a.index) { mutableStateOf("") }
 
@@ -169,6 +167,19 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
         if (!a.promptDone) Body(stringResource(R.string.exam_reading_first))
         Action(stringResource(R.string.exam_by_voice), false, enabled = a.promptDone) { audio.stop(); askToDictate(hub) { permission.launch(it) } }
         if (hub.voiceNote.isNotBlank()) Notice(examMessage(hub.voiceNote), true)
+    }
+    // Spoken commands are English only and move between questions; they never answer, confirm or submit.
+    if (model.language == AppLanguage.ENGLISH && a.promptDone && a.stage == Stage.QUESTION && hub.recognizer != null) {
+        if (hub.commandListening) {
+            Notice(stringResource(R.string.exam_cmd_listening))
+            Action(stringResource(R.string.exam_cmd_stop), false) { hub.stopCommand() }
+        } else Action(stringResource(R.string.exam_cmd), false) {
+            audio.stop()
+            val support = hub.recognizer?.support() ?: VoiceSupport.NO_ENGINE
+            if (support == VoiceSupport.NEEDS_PERMISSION) { wantCommand = true; permission.launch(Manifest.permission.RECORD_AUDIO) } else hub.listenForCommand()
+        }
+        if (hub.commandNote.isNotBlank()) Notice(hub.commandNote)
+        Body(stringResource(R.string.exam_cmd_note))
     }
     if (!a.promptDone) LinkAction(stringResource(R.string.exam_skip_reading)) { audio.stop(); hub.act { it.promptFinished() } }
     PairActions(stringResource(R.string.exam_repeat), if (a.isFlagged(a.index)) stringResource(R.string.exam_unflag) else stringResource(R.string.exam_flag),

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set2_title" formatted="true">सुगम्यता</string>
+    <string name="set2_appearance" formatted="true">दिखावट</string>
+    <string name="set2_app_system" formatted="true">सिस्टम</string>
+    <string name="set2_app_paper" formatted="true">कागज़</string>
+    <string name="set2_app_night" formatted="true">रात</string>
+    <string name="set2_high_contrast" formatted="true">उच्च कंट्रास्ट</string>
+    <string name="set2_reduce_motion" formatted="true">गति कम करें</string>
+    <string name="set2_speech" formatted="true">वाणी</string>
+    <string name="set2_quiet" formatted="true">शांत मोड</string>
+    <string name="set2_quiet_note" formatted="true">शांत मोड ऐप की आवाज़ बंद करता है। TalkBack अपने नियंत्रण इस्तेमाल करता है।</string>
+    <string name="set2_slower_speech" formatted="true">धीमी वाणी</string>
+    <string name="set2_pitch_lower" formatted="true">नीचा स्वर</string>
+    <string name="set2_pitch_default" formatted="true">सामान्य स्वर</string>
+    <string name="set2_pitch_higher" formatted="true">ऊँचा स्वर</string>
+    <string name="set2_speak_count" formatted="true">झूलों की गिनती बोलें</string>
+    <string name="set2_count_note" formatted="true">स्पर्श से खोजते समय अपने-आप गिनती रुक जाती है।</string>
+    <string name="set2_test_voice" formatted="true">आवाज़ जाँचें</string>
+    <string name="set2_graph_touch" formatted="true">ग्राफ़ और स्पर्श</string>
+    <string name="set2_slower_tones" formatted="true">धीमे स्वर</string>
+    <string name="set2_autoplay" formatted="true">पहली समीक्षा पर वर्षा का ग्राफ़ बजाएँ</string>
+    <string name="set2_test_tones" formatted="true">स्वर जाँचें</string>
+    <string name="set2_touch_cues" formatted="true">स्पर्श संकेत</string>
+    <string name="set2_test_cue" formatted="true">स्पर्श संकेत जाँचें</string>
+    <string name="set2_test_talkback" formatted="true">TalkBack नियंत्रण जाँचें</string>
+    <string name="set2_talkback_note" formatted="true">TalkBack चालू हो तो अगले परीक्षण बिंदु तक स्वाइप करें और दो बार टैप करें। फिर मान पढ़ने के लिए स्वाइप करें।</string>
+    <string name="set2_next_point" formatted="true">अगला परीक्षण बिंदु</string>
+    <string name="set2_point" formatted="true">परीक्षण बिंदु %1$d। %2$s, %3$s मिलीमीटर।</string>
+    <string name="set2_clear_all" formatted="true">सारा सत्र डेटा साफ़ करें</string>
+    <string name="set2_clear_ask" formatted="true">सभी माप, मसौदे और उत्तर साफ़ करें? सहेजी गई जाँचें रखी जाएँगी।</string>
+    <string name="set2_clear_confirm" formatted="true">सत्र डेटा साफ़ करें</string>
+    <string name="set2_return" formatted="true">गतिविधि पर लौटें</string>
+    <string name="set2_keep_work" formatted="true">काम रखें</string>
+</resources>

@@ -60,15 +60,11 @@ private fun Library(model: LabModel, bank: Bank, open: (LabPage) -> Unit) {
     Body(stringResource(R.string.act_intro, bank.activities.size))
     OutlinedTextField(query, { query = it.take(60) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.act_search)) }, singleLine = true)
     Label(stringResource(R.string.act_subject))
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Option(stringResource(R.string.act_all_subjects), subject == null) { subject = null }
-        bank.activities.map { it.subject }.distinct().forEach { s -> Option(subjectText(s), subject == s) { subject = s } }
-    }
+    ChoiceChips(listOf(Chip(stringResource(R.string.act_all_subjects), subject == null) { subject = null }) +
+        bank.activities.map { it.subject }.distinct().map { s -> Chip(subjectText(s), subject == s) { subject = s } })
     Label(stringResource(R.string.act_level))
-    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Option(stringResource(R.string.act_all_levels), level == null) { level = null }
-        LEVELS.filter { l -> bank.activities.any { it.level == l } }.forEach { l -> Option(levelText(l), level == l) { level = l } }
-    }
+    ChoiceChips(listOf(Chip(stringResource(R.string.act_all_levels), level == null) { level = null }) +
+        LEVELS.filter { l -> bank.activities.any { it.level == l } }.map { l -> Chip(levelText(l), level == l) { level = l } })
     Toggle(stringResource(R.string.act_only_marks), marked) { marked = it }
     val shown = bank.activities.filter { a ->
         (subject == null || a.subject == subject) && (level == null || a.level == level) &&

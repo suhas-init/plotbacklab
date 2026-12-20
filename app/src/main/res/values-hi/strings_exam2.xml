@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exam_cmd" formatted="true">कमांड बोलें</string>
+    <string name="exam_cmd_stop" formatted="true">कमांड सुनना बंद करें</string>
+    <string name="exam_cmd_listening" formatted="true">एक कमांड सुन रहा हूँ: next, previous, repeat, skip, review या time left।</string>
+    <string name="exam_cmd_note" formatted="true">बोले गए कमांड अंग्रेज़ी में काम करते हैं और केवल प्रश्नों के बीच जाते हैं। उत्तर टाइप, चुनकर या बोलकर लिखवाए जाते हैं, और जमा करना कभी बोला गया कमांड नहीं होता।</string>
+</resources>
