@@ -37,6 +37,7 @@
     <string name="vstem_blood_takes_up_oxygen_here_outside_the_heart" formatted="false">हृदय के बाहर यहाँ रक्त ऑक्सीजन लेता है।</string>
     <string name="vstem_bob" formatted="false">गोलक</string>
     <string name="vstem_bookmark_region" formatted="false">भाग चिह्नित करें</string>
+    <string name="vstem_boundary" formatted="false">सीमा</string>
     <string name="vstem_boundary_try_a_different_direction" formatted="false">सीमा आ गई। दूसरी दिशा चुनें।</string>
     <string name="vstem_build_a_circuit" formatted="false">परिपथ बनाएँ</string>
     <string name="vstem_cancel_connection" formatted="false">जोड़ रद्द करें</string>
@@ -130,6 +131,7 @@
     <string name="vstem_expression_explorer" formatted="false">व्यंजक अन्वेषक</string>
     <string name="vstem_expression_or_equation" formatted="false">व्यंजक या समीकरण</string>
     <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">मॉडल की प्रत्यास्थ सीमा में विस्तार</string>
+    <string name="vstem_far" formatted="false">दूर</string>
     <string name="vstem_find_a_region" formatted="false">भाग खोजें</string>
     <string name="vstem_find_the_broken_link" formatted="false">टूटा जोड़ खोजें</string>
     <string name="vstem_first" formatted="false">पहला</string>
@@ -174,6 +176,7 @@
     <string name="vstem_keep_for_comparison" formatted="false">तुलना के लिए रखें</string>
     <string name="vstem_keep_in_history" formatted="false">इतिहास में रखें</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">किलोग्राम प्रति घन मीटर</string>
+    <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">लेबल और संख्याएँ हमेशा उपलब्ध हैं। फ़ोन की आवाज़ कम रखें। स्पर्श अन्वेषण, शांत मोड और ध्वनि बजने के दौरान स्वचालित स्वर बंद रहते हैं।</string>
     <string name="vstem_lamp" formatted="false">बल्ब</string>
     <string name="vstem_lamp_lit" formatted="false">बल्ब जल रहा है</string>
     <string name="vstem_lamp_off" formatted="false">बल्ब बुझा है</string>
@@ -189,6 +192,7 @@
     <string name="vstem_left_load" formatted="false">बायाँ भार</string>
     <string name="vstem_left_mass_in_kg" formatted="false">बायाँ द्रव्यमान किलोग्राम में</string>
     <string name="vstem_left_side_down" formatted="false">बायाँ सिरा नीचे</string>
+    <string name="vstem_left_to_right" formatted="false">बाएँ से दाएँ</string>
     <string name="vstem_left_ventricle" formatted="false">बायाँ निलय</string>
     <string name="vstem_lever_and_balance" formatted="false">उत्तोलक और संतुलन</string>
     <string name="vstem_lever_and_fulcrum" formatted="false">उत्तोलक और आलंब</string>
@@ -199,6 +203,8 @@
     <string name="vstem_liquid" formatted="false">द्रव</string>
     <string name="vstem_liquid_changes_into_vapour" formatted="false">द्रव वाष्प बनता है।</string>
     <string name="vstem_lock_prediction_and_explore" formatted="false">अनुमान तय करें और खोजें</string>
+    <string name="vstem_long_move" formatted="false">लंबी चाल</string>
+    <string name="vstem_low_middle_and_high_mark_left_centre_and_right_rising" formatted="false">नीचा, मध्यम और ऊँचा स्वर बाएँ, मध्य और दाएँ दर्शाते हैं। चढ़ता स्वर वृद्धि है। दो नीचले स्वर सीमा हैं। एक स्तंभ में बड़ा आरोह लंबी चाल दर्शाता है।</string>
     <string name="vstem_lower" formatted="false">नीचे</string>
     <string name="vstem_lungs" formatted="false">फेफड़े</string>
     <string name="vstem_maintains_a_potential_difference" formatted="false">विभवांतर बनाए रखती है।</string>
@@ -229,6 +235,7 @@
     <string name="vstem_my_prediction" formatted="false">मेरा अनुमान</string>
     <string name="vstem_my_prediction_and_why" formatted="false">मेरा अनुमान और कारण</string>
     <string name="vstem_mystery_resistance" formatted="false">अज्ञात प्रतिरोध</string>
+    <string name="vstem_near" formatted="false">पास</string>
     <string name="vstem_negative" formatted="false">ऋणात्मक</string>
     <string name="vstem_negative_zero_volts" formatted="false">ऋणात्मक, शून्य वोल्ट</string>
     <string name="vstem_neutral_buoyancy" formatted="false">उदासीन उत्प्लावन</string>
@@ -276,6 +283,7 @@
     <string name="vstem_pivot" formatted="false">धुरी</string>
     <string name="vstem_plant_cell" formatted="false">पादप कोशिका</string>
     <string name="vstem_play_frequency" formatted="false">आवृत्ति बजाएँ</string>
+    <string name="vstem_playback_off_check_studio_mode_and_quiet_mode" formatted="false">ध्वनि बंद है। स्टूडियो और शांत मोड जाँचें।</string>
     <string name="vstem_plus" formatted="false">जोड़</string>
     <string name="vstem_pollen_lands_on_the_stigma" formatted="false">पराग वर्तिकाग्र पर पहुँचता है।</string>
     <string name="vstem_positive" formatted="false">धनात्मक</string>
@@ -297,6 +305,7 @@
     <string name="vstem_rays_coincide_with_the_normal_and_travel_in_opposite_d" formatted="false">किरणें अभिलंब पर विपरीत दिशाओं में चलती हैं।</string>
     <string name="vstem_read_circuit" formatted="false">परिपथ सुनें</string>
     <string name="vstem_read_expression" formatted="false">व्यंजक सुनें</string>
+    <string name="vstem_read_on_request_no_automatic_sounds" formatted="false">माँग पर पढ़ें • स्वचालित ध्वनि नहीं</string>
     <string name="vstem_read_result" formatted="false">परिणाम सुनें</string>
     <string name="vstem_receives_blood_from_the_lungs" formatted="false">फेफड़ों से रक्त लेता है।</string>
     <string name="vstem_receives_blood_returning_from_the_body" formatted="false">शरीर से लौटा रक्त लेता है।</string>
@@ -307,6 +316,7 @@
     <string name="vstem_reflected_towards_upper_right" formatted="false">ऊपर दाईं ओर परावर्तन</string>
     <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">अभिलंब से परावर्तन • भुजाओं के बीच कोण अंश में</string>
     <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">आपतन बिंदु पर किरण परावर्तित करता है।</string>
+    <string name="vstem_rehearse_the_cues" formatted="false">संकेतों का अभ्यास करें</string>
     <string name="vstem_remove" formatted="false">हटाएँ</string>
     <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">दोहराए या अमान्य जोड़ हटाएँ।</string>
     <string name="vstem_repair_the_meter" formatted="false">मीटर ठीक करें</string>
@@ -325,6 +335,7 @@
     <string name="vstem_right_load" formatted="false">दायाँ भार</string>
     <string name="vstem_right_mass_in_kg" formatted="false">दायाँ द्रव्यमान किलोग्राम में</string>
     <string name="vstem_right_side_down" formatted="false">दायाँ सिरा नीचे</string>
+    <string name="vstem_right_to_left" formatted="false">दाएँ से बाएँ</string>
     <string name="vstem_right_ventricle" formatted="false">दायाँ निलय</string>
     <string name="vstem_river_system" formatted="false">नदी तंत्र</string>
     <string name="vstem_roots" formatted="false">जड़ें</string>
@@ -341,6 +352,7 @@
     <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">श्रेणीक्रम में प्रतिरोध जुड़ते हैं। 0.02 ऐम्पियर पर विभवांतर 2 और 4 वोल्ट हैं।</string>
     <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">ऑक्सीजन से एक इलेक्ट्रॉन युग्म साझा करता है।</string>
     <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">लघु परिपथ। बैटरी के सिरों का सीधा जोड़ हटाएँ। समांतर ऐमीटर जाँचें।</string>
+    <string name="vstem_short_move" formatted="false">छोटी चाल</string>
     <string name="vstem_simple_circuit" formatted="false">सरल परिपथ</string>
     <string name="vstem_simulation_no_sensor_data" formatted="false">सिमुलेशन • सेंसर का डेटा नहीं</string>
     <string name="vstem_sinks" formatted="false">डूबती है</string>
@@ -348,7 +360,10 @@
     <string name="vstem_small_swings_only_l_is_pivot_to_bob_centre_in_metres_g" formatted="false">केवल छोटे दोलन। L धुरी से गोलक केंद्र तक मीटर में है। गुरुत्वीय त्वरण g यहाँ लगभग 9.81 मीटर प्रति सेकंड वर्ग है।</string>
     <string name="vstem_snapshot_of_a_transverse_wave" formatted="false">अनुप्रस्थ तरंग का एक क्षण।</string>
     <string name="vstem_solid" formatted="false">ठोस</string>
+    <string name="vstem_sound_and_touch" formatted="false">ध्वनि और स्पर्श</string>
     <string name="vstem_source" formatted="false">उद्गम</string>
+    <string name="vstem_speech_and_short_mono_tones" formatted="false">वाणी और छोटे मोनो स्वर</string>
+    <string name="vstem_speech_and_touch_cues_enable_touch_in_settings" formatted="false">वाणी और स्पर्श संकेत • सेटिंग में स्पर्श चालू करें</string>
     <string name="vstem_speed" formatted="false">चाल</string>
     <string name="vstem_spring_extension" formatted="false">स्प्रिंग का विस्तार</string>
     <string name="vstem_square_metres" formatted="false">वर्ग मीटर</string>
@@ -373,6 +388,7 @@
     <string name="vstem_switch" formatted="false">स्विच</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">स्विच खुला है। इसे बंद करके वापसी का पथ जाँचें।</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">मिट्टी से जल लेती हैं।</string>
+    <string name="vstem_text_only_app_sounds_off" formatted="false">केवल पाठ • ऐप की आवाज़ बंद</string>
     <string name="vstem_the_left_ventricle_pumps_into_the_aorta" formatted="false">बायाँ निलय महाधमनी में रक्त भेजता है।</string>
     <string name="vstem_the_main_channel_begins_here" formatted="false">मुख्य धारा यहाँ शुरू होती है।</string>
     <string name="vstem_the_northern_stop" formatted="false">उत्तरी पड़ाव।</string>

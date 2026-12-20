@@ -23,3 +23,7 @@ A bounded recursive-descent parser supports decimal arithmetic, powers, square r
 ## Virtual practicals milestone
 
 Lever moments, transverse waves, reflected rays, buoyancy, Hooke extension and constant acceleration use deterministic models, bounded controls, changing illustrations and a retained comparison. Each starts with a prediction. Observations are simulated and the learner explains the comparison before the reference principle is shown. Seventeen focused tests passed. The existing curriculum and Hindi validators and 37 Python tests passed. Native frames inspected for math, lever and dashboard. The lever drawing needs a shorter support stem to avoid crossing the mass labels.
+
+## Audio and feedback milestone
+
+Use the existing mono LabAudio path. Relative position, boundary, transition and magnitude cues require opt-in. Touch exploration suppresses automatic tones. Stop sound, quiet mode and a text-only preference are available. Manual rehearsal is distinct from automatic cues. Physical output level, headset routing and TalkBack timing remain unmeasured. Eighteen focused tests passed, including persisted text-only selection. Adjusted the lever label supports, map arrows and selected-component indicators after frame review.

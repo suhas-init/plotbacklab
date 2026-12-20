@@ -58,7 +58,7 @@ internal class Studio(val context: Context, val audio: LabAudio, val exit: () ->
         val history = get(from).split('\n')
         if (history.last().isEmpty()) return
         write(field to history.last().drop(1), from to history.dropLast(1).joinToString("\n"),
-            to to push(to,get(field,initial)), "pin" to null, "selected" to null, "node" to null)
+            to to push(to,get(field,initial)), "pin" to null, "selected" to null, "amount" to null, "node" to null)
     }
     fun go(next: String) {
         audio.stop()
@@ -143,6 +143,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                     audio.error?.let { Notice(it,true) }
                     when (route) {
                         "hub" -> Landing()
+                        "cues" -> CueLab()
                         "lab" -> labs().forEachIndexed { i,l -> Action(l.title,false) { go("lab:$i") } }
                         "math" -> formulas().forEachIndexed { i,f -> Action(f.title,false) { go("math:$i") } }
                         "diagram" -> atlas().forEachIndexed { i,fig -> Action(fig.title,false) { go("diagram:$i") } }
@@ -172,6 +173,7 @@ internal fun Studio.title(r: String) = when (r.substringBefore(':')) {
     "diagram" -> if (':' in r) atlas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_explore_a_diagram)
     "math" -> if (':' in r) formulas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_mathematics_workspace)
     "lab" -> if (':' in r) labs()[r.substringAfter(':').toInt()].title else s(R.string.vstem_virtual_practicals)
+    "cues" -> s(R.string.vstem_sound_and_touch)
     "saved" -> s(R.string.vstem_saved_work)
     else -> s(R.string.vstem_virtual_stem)
 }
@@ -189,6 +191,7 @@ private fun Studio.Landing() {
     Action(title("lab"),false) { go("lab") }
     Action(title("math"),false) { go("math") }
     Action(title("saved"),false) { go("saved") }
+    Action(title("cues"),false) { go("cues") }
 }
 
 @Composable

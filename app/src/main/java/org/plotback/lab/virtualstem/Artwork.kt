@@ -69,7 +69,7 @@ internal fun Studio.Schematic(board: Board, selected: Int, pin: Int) {
         board.links.forEachIndexed { j,e ->
             val a=y(e.a/2)
             val b=y(e.b/2)
-            val left=80-(j%18)*4
+            val left=78-(j%18)*4
             val right=320-left
             val u=if (e.a%2==0) left else right
             val v=if (e.b%2==0) left else right
@@ -87,7 +87,7 @@ internal fun Studio.Schematic(board: Board, selected: Int, pin: Int) {
                 else -> ""
             }
             text("${i+1}   $value",160,y-24,c,15)
-            if (i==selected) path(96,y-16,96,y-32,110,y-32,c=c)
+            if (i==selected) { line(114,y-32,114,y-16,c,3f); line(206,y-32,206,y-16,c,3f) }
             line(91,y,138,y,c); line(182,y,229,y,c)
             when (k.kind) {
                 Kind.CELL -> {

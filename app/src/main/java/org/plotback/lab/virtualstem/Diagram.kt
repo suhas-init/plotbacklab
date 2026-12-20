@@ -110,7 +110,7 @@ internal fun Ink.drawFigure(id:Int,figure:Figure,selected:Int) {
             arrow(151,89,233,145,blue); oval(249,152,50,23,c=blue)
         }
         16 -> {
-            arrow(62,138,198,138); arrow(198,138,198,43)
+            arrow(62,138,171,138); arrow(198,138,198,78)
             for((x,y) in listOf(62 to 138,198 to 43)) path(x-23,y+20,x-23,y-12,x,y-28,x+23,y-12,x+23,y+20,x-23,y+20)
             oval(198,138,25,c=blue); arrow(276,70,276,25); text("N",276,84)
         }
@@ -123,7 +123,7 @@ internal fun Ink.drawFigure(id:Int,figure:Figure,selected:Int) {
 }
 
 internal fun Studio.position(r: Region) = listOf(
-    when { r.x<120 -> s(R.string.vstem_left); r.x>200 -> s(R.string.vstem_right); else -> s(R.string.vstem_centre) },
+    when { r.x<120 -> s(R.string.vstem_left_alt); r.x>200 -> s(R.string.vstem_right_alt); else -> s(R.string.vstem_centre) },
     when { r.y<63 -> s(R.string.vstem_upper); r.y>125 -> s(R.string.vstem_lower); else -> s(R.string.vstem_middle) }
 ).joinToString(", ")
 
@@ -143,7 +143,7 @@ internal fun Studio.Diagram() {
         }
         message=""
         write("region" to j,"step" to step)
-        if(j>=0) cue(300.0+(r?.x ?: 160),300.0+fig.regions[j].x)
+        if(j>=0) transition(r,fig.regions[j])
     }
     Body(fig.overview+" · "+s(R.string.vstem_schematic_not_to_scale))
     Plate(current) { drawFigure(id,fig,i) }
@@ -158,7 +158,7 @@ internal fun Studio.Diagram() {
         }
     }
     if(r!=null) {
-        PairActions(s(R.string.vstem_left_alt),s(R.string.vstem_right_alt),{move(fig.toward(i,Direction.LEFT))},{move(fig.toward(i,Direction.RIGHT))})
+        PairActions(s(R.string.vstem_left),s(R.string.vstem_right),{move(fig.toward(i,Direction.LEFT))},{move(fig.toward(i,Direction.RIGHT))})
         PairActions(s(R.string.vstem_up),s(R.string.vstem_down),{move(fig.toward(i,Direction.UP))},{move(fig.toward(i,Direction.DOWN))})
         r.parent?.let { LinkAction(s(R.string.vstem_inside)+" · "+label(it)) { move(it) } }
         for(j in fig.regions.indices.filter { fig.regions[it].parent==i })

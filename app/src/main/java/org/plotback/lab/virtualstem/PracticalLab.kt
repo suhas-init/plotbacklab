@@ -41,7 +41,7 @@ private fun Ink.apparatus(model:Practical,x:List<Int>,y:List<Double>) {
                 val d=if(j==0) -1 else 1
                 val px=160+d*12*x[j+1]
                 val py=112-d*tilt*x[j+1]*3
-                line(px,py,px,py-33,accent)
+                line(px,py,px,py-19+x[j]/2,accent)
                 oval(px,py-33,14+x[j]/2,c=accent)
                 text(x[j].toString(),px,py-33)
             }

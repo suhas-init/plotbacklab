@@ -68,6 +68,15 @@ class StudioUiTest {
         ui.onNodeWithText("Left side down").performScrollTo()
         frame("lever")
     }
+    @Test fun cuesRespectTextMode() {
+        click("Virtual STEM")
+        click("Sound and touch")
+        click("Text only • app sounds off")
+        ui.onNodeWithText("Left to right").assertIsNotEnabled()
+        click("Studio")
+        click("Sound and touch")
+        ui.onNodeWithText("Text only • app sounds off").assertIsSelected()
+    }
     @Test fun switchAndReopen() {
         ui.runOnIdle { ui.activity.model.appearance=Appearance.NIGHT; ui.activity.model.highContrast=false }
         click("Virtual STEM")

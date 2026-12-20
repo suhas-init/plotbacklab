@@ -37,6 +37,7 @@
     <string name="vstem_blood_takes_up_oxygen_here_outside_the_heart" formatted="false">Blood takes up oxygen here, outside the heart.</string>
     <string name="vstem_bob" formatted="false">Bob</string>
     <string name="vstem_bookmark_region" formatted="false">Bookmark region</string>
+    <string name="vstem_boundary" formatted="false">Boundary</string>
     <string name="vstem_boundary_try_a_different_direction" formatted="false">Boundary. Try a different direction.</string>
     <string name="vstem_build_a_circuit" formatted="false">Build a circuit</string>
     <string name="vstem_cancel_connection" formatted="false">Cancel connection</string>
@@ -130,6 +131,7 @@
     <string name="vstem_expression_explorer" formatted="false">Expression explorer</string>
     <string name="vstem_expression_or_equation" formatted="false">Expression or equation</string>
     <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">Extension within the modelled elastic range</string>
+    <string name="vstem_far" formatted="false">far</string>
     <string name="vstem_find_a_region" formatted="false">Find a region</string>
     <string name="vstem_find_the_broken_link" formatted="false">Find the broken link</string>
     <string name="vstem_first" formatted="false">first</string>
@@ -174,14 +176,15 @@
     <string name="vstem_keep_for_comparison" formatted="false">Keep for comparison</string>
     <string name="vstem_keep_in_history" formatted="false">Keep in history</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">kilograms per cubic metre</string>
+    <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">Labels and numbers always remain available. Use device volume at a low setting. Automatic notes pause for touch exploration, quiet mode and active playback.</string>
     <string name="vstem_lamp" formatted="false">Lamp</string>
     <string name="vstem_lamp_lit" formatted="false">Lamp lit</string>
     <string name="vstem_lamp_off" formatted="false">Lamp off</string>
     <string name="vstem_large_intestine" formatted="false">Large intestine</string>
     <string name="vstem_leaf" formatted="false">Leaf</string>
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">Leaves at the same angle to the normal.</string>
-    <string name="vstem_left" formatted="false">left</string>
-    <string name="vstem_left_alt" formatted="false">Left</string>
+    <string name="vstem_left" formatted="false">Left</string>
+    <string name="vstem_left_alt" formatted="false">left</string>
     <string name="vstem_left_and_right_moments_in_newton_metres" formatted="false">Left and right moments in newton metres</string>
     <string name="vstem_left_arm_in_decimetres" formatted="false">Left arm in decimetres</string>
     <string name="vstem_left_atrium" formatted="false">Left atrium</string>
@@ -189,6 +192,7 @@
     <string name="vstem_left_load" formatted="false">Left load</string>
     <string name="vstem_left_mass_in_kg" formatted="false">Left mass in kg</string>
     <string name="vstem_left_side_down" formatted="false">Left side down</string>
+    <string name="vstem_left_to_right" formatted="false">Left to right</string>
     <string name="vstem_left_ventricle" formatted="false">Left ventricle</string>
     <string name="vstem_lever_and_balance" formatted="false">Lever and balance</string>
     <string name="vstem_lever_and_fulcrum" formatted="false">Lever and fulcrum</string>
@@ -199,6 +203,8 @@
     <string name="vstem_liquid" formatted="false">Liquid</string>
     <string name="vstem_liquid_changes_into_vapour" formatted="false">Liquid changes into vapour.</string>
     <string name="vstem_lock_prediction_and_explore" formatted="false">Lock prediction and explore</string>
+    <string name="vstem_long_move" formatted="false">Long move</string>
+    <string name="vstem_low_middle_and_high_mark_left_centre_and_right_rising" formatted="false">Low, middle and high mark left, centre and right. Rising means an increase. Repeated low notes mean a boundary. Within a column, a bigger upward step indicates a longer move.</string>
     <string name="vstem_lower" formatted="false">lower</string>
     <string name="vstem_lungs" formatted="false">Lungs</string>
     <string name="vstem_maintains_a_potential_difference" formatted="false">Maintains a potential difference.</string>
@@ -229,6 +235,7 @@
     <string name="vstem_my_prediction" formatted="false">My prediction</string>
     <string name="vstem_my_prediction_and_why" formatted="false">My prediction and why</string>
     <string name="vstem_mystery_resistance" formatted="false">Mystery resistance</string>
+    <string name="vstem_near" formatted="false">near</string>
     <string name="vstem_negative" formatted="false">negative</string>
     <string name="vstem_negative_zero_volts" formatted="false">negative, zero volts</string>
     <string name="vstem_neutral_buoyancy" formatted="false">Neutral buoyancy</string>
@@ -276,6 +283,7 @@
     <string name="vstem_pivot" formatted="false">Pivot</string>
     <string name="vstem_plant_cell" formatted="false">Plant cell</string>
     <string name="vstem_play_frequency" formatted="false">Play frequency</string>
+    <string name="vstem_playback_off_check_studio_mode_and_quiet_mode" formatted="false">Playback off. Check studio mode and quiet mode.</string>
     <string name="vstem_plus" formatted="false">plus</string>
     <string name="vstem_pollen_lands_on_the_stigma" formatted="false">Pollen lands on the stigma.</string>
     <string name="vstem_positive" formatted="false">positive</string>
@@ -297,6 +305,7 @@
     <string name="vstem_rays_coincide_with_the_normal_and_travel_in_opposite_d" formatted="false">Rays coincide with the normal and travel in opposite directions.</string>
     <string name="vstem_read_circuit" formatted="false">Read circuit</string>
     <string name="vstem_read_expression" formatted="false">Read expression</string>
+    <string name="vstem_read_on_request_no_automatic_sounds" formatted="false">Read on request • no automatic sounds</string>
     <string name="vstem_read_result" formatted="false">Read result</string>
     <string name="vstem_receives_blood_from_the_lungs" formatted="false">Receives blood from the lungs.</string>
     <string name="vstem_receives_blood_returning_from_the_body" formatted="false">Receives blood returning from the body.</string>
@@ -307,6 +316,7 @@
     <string name="vstem_reflected_towards_upper_right" formatted="false">Reflected towards upper right</string>
     <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">Reflection from normal • angle between arms in degrees</string>
     <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">Reflects the ray at the point of incidence.</string>
+    <string name="vstem_rehearse_the_cues" formatted="false">Rehearse the cues</string>
     <string name="vstem_remove" formatted="false">Remove</string>
     <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">Remove duplicate or invalid links.</string>
     <string name="vstem_repair_the_meter" formatted="false">Repair the meter</string>
@@ -317,14 +327,15 @@
     <string name="vstem_restart" formatted="false">Restart</string>
     <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">Restore a working path and meet the objective to record.</string>
     <string name="vstem_review_explanation" formatted="false">Review explanation</string>
-    <string name="vstem_right" formatted="false">right</string>
-    <string name="vstem_right_alt" formatted="false">Right</string>
+    <string name="vstem_right" formatted="false">Right</string>
+    <string name="vstem_right_alt" formatted="false">right</string>
     <string name="vstem_right_arm_in_decimetres" formatted="false">Right arm in decimetres</string>
     <string name="vstem_right_atrium" formatted="false">Right atrium</string>
     <string name="vstem_right_hydrogen" formatted="false">Right hydrogen</string>
     <string name="vstem_right_load" formatted="false">Right load</string>
     <string name="vstem_right_mass_in_kg" formatted="false">Right mass in kg</string>
     <string name="vstem_right_side_down" formatted="false">Right side down</string>
+    <string name="vstem_right_to_left" formatted="false">Right to left</string>
     <string name="vstem_right_ventricle" formatted="false">Right ventricle</string>
     <string name="vstem_river_system" formatted="false">River system</string>
     <string name="vstem_roots" formatted="false">Roots</string>
@@ -341,6 +352,7 @@
     <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">Series resistances add. At 0.02 A the drops are 2 and 4 volts.</string>
     <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">Shares an electron pair with oxygen.</string>
     <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">Short circuit. Remove the direct path across the battery. Check for an ammeter in parallel.</string>
+    <string name="vstem_short_move" formatted="false">Short move</string>
     <string name="vstem_simple_circuit" formatted="false">Simple circuit</string>
     <string name="vstem_simulation_no_sensor_data" formatted="false">Simulation • No sensor data</string>
     <string name="vstem_sinks" formatted="false">Sinks</string>
@@ -348,7 +360,10 @@
     <string name="vstem_small_swings_only_l_is_pivot_to_bob_centre_in_metres_g" formatted="false">Small swings only. L is pivot to bob centre in metres. Gravity g is about 9.81 metres per second squared here.</string>
     <string name="vstem_snapshot_of_a_transverse_wave" formatted="false">Snapshot of a transverse wave.</string>
     <string name="vstem_solid" formatted="false">Solid</string>
+    <string name="vstem_sound_and_touch" formatted="false">Sound and touch</string>
     <string name="vstem_source" formatted="false">Source</string>
+    <string name="vstem_speech_and_short_mono_tones" formatted="false">Speech and short mono tones</string>
+    <string name="vstem_speech_and_touch_cues_enable_touch_in_settings" formatted="false">Speech and touch cues • enable touch in Settings</string>
     <string name="vstem_speed" formatted="false">Speed</string>
     <string name="vstem_spring_extension" formatted="false">Spring extension</string>
     <string name="vstem_square_metres" formatted="false">square metres</string>
@@ -373,6 +388,7 @@
     <string name="vstem_switch" formatted="false">Switch</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">Switch open. Close it and check the return path.</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">Take up water from the soil.</string>
+    <string name="vstem_text_only_app_sounds_off" formatted="false">Text only • app sounds off</string>
     <string name="vstem_the_left_ventricle_pumps_into_the_aorta" formatted="false">The left ventricle pumps into the aorta.</string>
     <string name="vstem_the_main_channel_begins_here" formatted="false">The main channel begins here.</string>
     <string name="vstem_the_northern_stop" formatted="false">The northern stop.</string>
