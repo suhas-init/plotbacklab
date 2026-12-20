@@ -1,0 +1,77 @@
+package org.plotback.lab
+
+import androidx.compose.runtime.*
+import org.plotback.lab.examcorner.*
+
+internal data class SpokenAction(val label: String, val key: String, val choice: Boolean, val run: () -> Unit)
+internal class VoiceActions {
+    val session = VoiceSession()
+    var recognizer: Recognizer? = null
+    val controls = linkedMapOf<Any, SpokenAction>()
+    fun snapshot() = controls.values.toList()
+}
+
+internal val LocalActions = staticCompositionLocalOf<VoiceActions?> { null }
+
+// A registration has exactly the lifetime of its enabled touch control.
+@Composable
+internal fun registerVoice(label: String, key: String = label, choice: Boolean = false, run: () -> Unit) {
+    val registry = LocalActions.current ?: return
+    val slot = remember { Any() }
+    DisposableEffect(registry) { onDispose { registry.controls.remove(slot) } }
+    SideEffect { registry.controls[slot] = SpokenAction(label, key, choice, run) }
+}
+
+internal fun words(text: String) = text.lowercase().map {
+    if (it.isDigit()) it.digitToInt().digitToChar() else it
+}.joinToString("").replace(Regex("[^\\p{L}\\p{M}0-9]+"), " ").trim()
+
+private val numbers = listOf("one first एक पहला पहली पहले", "two second दो दूसरा दूसरी दूसरे",
+    "three third तीन तीसरा तीसरी", "four fourth चार चौथा", "five fifth पाँच पांच", "six sixth छह छः",
+    "seven seventh सात", "eight eighth आठ", "nine ninth नौ", "ten tenth दस")
+private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
+private val aliases = listOf(
+    "open experiments|experiments|प्रयोग खोलें|सभी प्रयोग|all experiments",
+    "open pendulum|pendulum|लोलक खोलें|पेंडुलम खोलें|pendulum lab",
+    "open pitch|pitch|पिच खोलें|pitch lab", "open examination|open exam|परीक्षा खोलें|practise an exam",
+    "start practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair",
+    "review|समीक्षा|समीक्षा करें|review all answers|सभी उत्तरों की समीक्षा करें|read result",
+    "next|आगे|अगला", "previous|पीछे|पिछला",
+    "highest point|jump to highest|सबसे ऊँचा बिंदु|सबसे ऊँचे पर जाएँ",
+    "lowest point|jump to lowest|सबसे नीचा बिंदु|सबसे नीचे पर जाएँ",
+    "read graph|play graph|ग्राफ पढ़ें|ग्राफ़ बजाएँ|ग्राफ़ पढ़ें",
+    "change answer|cancel this draft|उत्तर बदलें|यह मसौदा रद्द करें",
+    "save reading|माप सहेजें|रीडिंग सहेजें", "repeat measurement|start measuring|माप दोहराएँ",
+    "open tutor|ask about this experiment|सहायक खोलें", "the same|same|समान|वैसा ही",
+    "higher|ऊँचा|ऊंचा", "lower|नीचा", "resume|जारी रखें", "pause|रोकें"
+).map { it.split('|') }
+
+internal fun resolveVoice(raw: String, actions: List<SpokenAction>): SpokenAction? {
+    val q = words(raw).removePrefix("please ")
+    if (q.isEmpty()) return null
+    val n = numberPattern.matchEntire(q)?.groupValues?.get(1)
+    if (n != null) {
+        val index = n.toIntOrNull()?.minus(1) ?: numbers.indexOfFirst { n in it.split(' ') }
+        if (index >= 0) return actions.filter { it.choice }.ifEmpty { actions }.getOrNull(index)
+    }
+    val terms = aliases.firstOrNull { q in it } ?: listOf(q, q.removePrefix("open ").removeSuffix(" खोलें"))
+    val exact = actions.filter { words(it.label) == q || words(it.key) == q }
+    return exact.ifEmpty { actions.filter { words(it.label) in terms || words(it.key) in terms } }.singleOrNull()
+}
+
+// A late result must never apply to a different screen or a subsequent turn.
+internal class CommandTurns(private val engine: Recognizer, private val now: () -> Long) {
+    private var serial = 0L
+    fun cancel() { serial++; engine.cancel() }
+    fun begin(accept: (String?) -> Unit) {
+        cancel()
+        val id = serial
+        val started = now()
+        fun finish(text: String?) {
+            if (id != serial) return
+            serial++
+            accept(text?.takeIf { now() - started in 0..10000 })
+        }
+        engine.listen({ s, confidence -> finish(s.takeIf { confidence == null || confidence >= .55f }) }, { finish(null) })
+    }
+}

@@ -11,6 +11,7 @@ data class Detection(val target: Target? = null, val issue: String = "")
 class TargetFinder {
     private val width = 96
     private val height = 72
+    private val luminance = IntArray(width * height)
     private val dark = BooleanArray(width * height)
     private val queue = IntArray(dark.size)
 
@@ -19,15 +20,20 @@ class TargetFinder {
         rowStride: Int, pixelStride: Int, rotation: Int
     ): Detection {
         var bright = 0
+        var sum = 0
         for (y in 0 until height) {
             val row = buffer.position() + (y * imageHeight / height) * rowStride
             for (x in 0 until width) {
                 val value = buffer.get(row + (x * imageWidth / width) * pixelStride).toInt() and 255
-                dark[y * width + x] = value < 85
+                luminance[y * width + x] = value
+                sum += value
                 if (value > 135) bright++
             }
         }
         if (bright < dark.size * .65) return Detection(issue = "Use a brighter, plain background.")
+        // Adapt to exposure while requiring strong contrast against the plain sheet.
+        val cutoff = (sum / dark.size - 76).coerceIn(65, 125)
+        for (i in dark.indices) dark[i] = luminance[i] < cutoff
         var found: Target? = null
         for (seed in dark.indices) {
             if (!dark[seed]) continue
@@ -153,14 +159,19 @@ class MotionTrial(
                 rest = target
                 stableSince = time
             }
-            val aligned = target.x in 0.3..0.7 && target.y in 0.15..0.85
+            val margin = if (state.ready) .02 else 0.0
+            val aligned = abs(target.x - .5) <= .20 + margin && abs(target.y - .5) <= .35 + margin &&
+                target.area in (if (state.ready) 16..460 else 20..420)
             val ready = aligned && time - stableSince >= 600_000_000L
             val message = when {
+                ready -> "Target centered and steady. Calibration complete. Ready to time $goal swings."
+                time - stableSince < 240_000_000L -> "Bob detected. Hold still."
+                target.area < 20 -> "Bob too small. Move closer."
+                target.area > 420 -> "Bob too large. Move farther away."
                 target.x < .3 -> "Object on the left. Aim the camera farther left."
                 target.x > .7 -> "Object on the right. Aim the camera farther right."
                 target.y < .15 -> "Object near the top. Aim higher."
                 target.y > .85 -> "Object near the bottom. Aim lower."
-                ready -> "Target steady. Ready to time $goal swings."
                 else -> "Hold the object still at its resting position."
             }
             state = state.copy(message = message, ready = ready)
@@ -168,7 +179,7 @@ class MotionTrial(
         }
         requireNotNull(center)
         val offset = target.x - center.x
-        if (target.area.toDouble() !in center.area * .55..center.area * 1.6 || abs(target.y - center.y) > .15 ||
+        if (target.area.toDouble() !in center.area * .65..center.area * 1.45 || abs(target.y - center.y) > .15 ||
             prior == null || abs(target.x - prior.x) > .18 || time - lastMotion > 8_000_000_000L) {
             return interrupt("Motion unclear. Check the support, object and lighting.")
         }

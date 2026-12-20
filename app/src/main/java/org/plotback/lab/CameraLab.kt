@@ -72,6 +72,7 @@ class CameraSession {
     /** Two-phone station hooks: published by the live tracker, read by the Duo camera station. */
     var trackerReady by mutableStateOf(false)
     var trackerInterrupted by mutableStateOf(false)
+    var trackerCount by mutableIntStateOf(0)
     var trackerRunning by mutableStateOf(false)
     var remoteStart by mutableIntStateOf(0)
     var candidate by mutableStateOf<TableRead?>(null)
@@ -476,6 +477,7 @@ private fun Capture(
     if (!reader) {
         SideEffect {
             state.trackerReady = ready && tracking.ready && !tracking.running
+            state.trackerCount = tracking.periods.size
             state.trackerRunning = tracking.running
             state.trackerInterrupted = tracking.interrupted
         }
@@ -558,10 +560,11 @@ private fun Capture(
         }
     } else {
         val count = tracking.periods.size
+        val guide = trackingGuide(tracking.message, goal)
         val message = when {
-            tracking.interrupted -> tr("Stopped after $count swings. ${tracking.message} Attempt excluded. Let the bob rest and retry from zero.",
-                "$count झूलों के बाद रुका। ${tracking.message} प्रयास शामिल नहीं है। गोलक को स्थिर होने दें और शून्य से फिर प्रयास करें।")
-            else -> tr("${tracking.message} $count of $goal swings confirmed.", "${tracking.message} $goal में से $count झूले पुष्ट हुए।")
+            tracking.interrupted -> tr("Stopped after $count swings. $guide Attempt excluded. Let the bob rest and retry from zero.",
+                "$count झूलों के बाद रुका। $guide प्रयास शामिल नहीं है। गोलक को स्थिर होने दें और शून्य से फिर प्रयास करें।")
+            else -> tr("$guide $count of $goal swings confirmed.", "$guide $goal में से $count झूले पुष्ट हुए।")
         }
         SideEffect { state.status = message }
         val latestBreak = tracking.breaks.lastOrNull()
@@ -570,7 +573,19 @@ private fun Capture(
             Notice(tr("${latestBreak.reason} Kept ${latestBreak.count} confirmed swings. Let the bob rest before continuing.",
                 "${latestBreak.reason} ${latestBreak.count} पुष्ट झूले रखे गए। आगे बढ़ने से पहले गोलक को स्थिर होने दें।"), warning = true)
         }
-        StatusText(message, announce = tracking.interrupted || tracking.ready)
+        val cue = LocalCue.current
+        var lastCue by remember { mutableLongStateOf(-3000L) }
+        var announced by remember { mutableStateOf("") }
+        LaunchedEffect(guide, tracking.interrupted, tracking.ready) {
+            if (!tracking.interrupted && !tracking.ready) delay(350)
+            delay((2000L - (SystemClock.elapsedRealtime() - lastCue)).coerceAtLeast(0))
+            lastCue = SystemClock.elapsedRealtime()
+            announced = guide
+            if (tracking.interrupted) cue(Cue.LOST) else if (tracking.ready) cue(Cue.CONFIRM)
+            if (!audio.playing && !audio.touchExploration && !audio.quiet && audio.voice == VoiceState.AVAILABLE &&
+                (!tracking.running || count == 0)) audio.read(message)
+        }
+        StatusText(message, announce = announced == guide && !tracking.running)
         ReadingValue(tr("$count of $goal", "$count / $goal"))
         val action = when {
             tracking.interrupted -> tr("Retry from zero", "शून्य से फिर प्रयास करें")
@@ -670,4 +685,25 @@ private class StillReader : AutoCloseable {
 private fun StatusText(message: String, announce: Boolean = true) {
     val modifier = if (announce) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier
     Text(message, modifier, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold)
+}
+
+private fun trackingGuide(message: String, goal: Int): String {
+    if (!Spoken.hindi) return message
+    return when {
+        message.startsWith("Target centered") -> "गोलक बीच में स्थिर है। अंशांकन पूरा। $goal झूले माप सकते हैं।"
+        message.startsWith("Bob detected") -> "गोलक दिखा। स्थिर रखें।"
+        message.startsWith("Bob too small") -> "गोलक छोटा दिखता है। कैमरा पास लाएँ।"
+        message.startsWith("Bob too large") -> "कैमरा दूर ले जाएँ।"
+        message.startsWith("Object on the left") -> "कैमरा बाईं ओर घुमाएँ।"
+        message.startsWith("Object on the right") -> "कैमरा दाईं ओर घुमाएँ।"
+        message.startsWith("Object near the top") -> "कैमरा ऊपर घुमाएँ।"
+        message.startsWith("Object near the bottom") -> "कैमरा नीचे घुमाएँ।"
+        message.startsWith("Release gently") -> "धीरे से छोड़ें। दोनों छोर दिखने चाहिए।"
+        message.startsWith("Hold the object") -> "गोलक को विराम की स्थिति में स्थिर रखें।"
+        message.startsWith("Frame timing") -> "फ़्रेम का समय बाधित हुआ।"
+        message.startsWith("Bring a dark") -> "गहरा गोलक नहीं दिख रहा।"
+        message.startsWith("Keep just") -> "केवल एक गहरी वस्तु दिखाएँ।"
+        message.startsWith("Use a brighter") -> "सादा और उजला पर्दा लगाएँ।"
+        else -> message
+    }
 }

@@ -32,7 +32,7 @@ interface Recognizer {
  * Android's on-device recognizer only (API 31+). It never falls back to the cloud service, no audio
  * is recorded or kept by this app, and the recognizer is destroyed after each turn.
  */
-class OnDeviceRecognizer(private val context: Context) : Recognizer {
+class OnDeviceRecognizer(private val context: Context, private val language: String = "en-IN") : Recognizer {
     private var engine: SpeechRecognizer? = null
     private var token = 0
 
@@ -78,7 +78,7 @@ class OnDeviceRecognizer(private val context: Context) : Recognizer {
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
         runCatching { created.startListening(intent) }.onFailure { once { onFail(Fail.ERROR) } }
     }
 

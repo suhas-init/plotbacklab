@@ -82,7 +82,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
         link?.close()
         link = next
         peerName = name
-        next.onLine = { line -> controller?.onLine(line); station?.onLine(line) }
+        next.onLine = { line -> if (link === next) { controller?.onLine(line); station?.onLine(line) } }
         next.onDown = { if (link === next) { link = null; controller?.linkDown(); station?.linkDown() } }
         controller?.linkUp()
         station?.linkUp()
@@ -111,7 +111,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
         when {
             done.isNotEmpty() && done !== lastCompleted -> { lastCompleted = done; machine.cameraComplete(done) }
             c.trackerInterrupted -> machine.cameraStopped("tracking_interrupted")
-            c.trackerRunning -> machine.cameraTiming(0)
+            c.trackerRunning -> machine.cameraTiming(c.trackerCount)
             c.trackerReady -> machine.cameraReady()
             !c.active && machine.phase != "IDLE" && done === lastCompleted -> machine.cameraStopped("camera_stopped")
         }

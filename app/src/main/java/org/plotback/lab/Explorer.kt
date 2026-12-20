@@ -42,11 +42,12 @@ fun Explorer(
     val index = marks.indexOf(current)
     val c = MaterialTheme.colorScheme
     val haptic = LocalHapticFeedback.current
+    val cue = LocalCue.current
     fun step(i: Int) {
         if (i !in marks.indices) return
         audio.stop()
         select(marks[i].id)
-        if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        cue(if (i == 0 || i == marks.lastIndex) Cue.END else Cue.SELECT)
     }
     var announcement by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()

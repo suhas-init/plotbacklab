@@ -36,6 +36,7 @@ import org.plotback.lab.curriculum.fromAssets
 class MainActivity : ComponentActivity() {
     internal val model by viewModels<LabModel>()
     private lateinit var feedback: Feedback
+    internal val voiceActions = VoiceActions()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,7 +69,7 @@ class MainActivity : ComponentActivity() {
             android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
         }
         model.exam.useBank(org.plotback.lab.curriculum.CurriculumReader.fromAssets(this, (AppLanguage.saved(this) ?: AppLanguage.ENGLISH).tag))
-        model.exam.recognizer = org.plotback.lab.examcorner.OnDeviceRecognizer(this)
+        model.exam.recognizer = org.plotback.lab.examcorner.OnDeviceRecognizer(this, model.language.tag + "-IN")
         model.attachStore(NotebookStore(this))
         model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
@@ -160,6 +161,12 @@ fun Lab(model: LabModel, audio: LabAudio) {
         }
     }
     val page = model.page
+    val commands = remember { (context as? MainActivity)?.voiceActions ?: VoiceActions() }
+    androidx.lifecycle.compose.LifecycleResumeEffect(commands) {
+        onPauseOrDispose {
+            if (commands.session.active) commands.session.stop(tr("Voice paused. Tap to restart.", "आवाज़ रुकी। फिर शुरू करें।"))
+        }
+    }
     val location = model.location
     val lesson = model.lesson
     var clearing by remember { mutableStateOf(false) }
@@ -191,7 +198,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
     val density = LocalDensity.current
     val scaled = remember(density, model.textScale) { Density(density.density, density.fontScale * model.textScale.factor) }
     MaterialTheme(colorScheme = colors) {
-        CompositionLocalProvider(LocalDensity provides scaled, LocalReturnFocus provides model.focus,
+        CompositionLocalProvider(LocalCue provides rememberCues(model.touchCues), LocalActions provides commands, LocalDensity provides scaled, LocalReturnFocus provides model.focus,
             LocalTextSelectionColors provides TextSelectionColors(colors.primary, colors.primary.copy(alpha = .22f))) {
             Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
                 BoxWithConstraints(Modifier.safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
@@ -223,6 +230,11 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                 .semantics { paneTitle = paneName },
                                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 if (compact) header()
+                                if (model.intro < 0) VoicePanel(model, audio, commands, paneName, ::back, { open(LabPage.HOME) }) {
+                                    model.interrupt()
+                                    audio.stop()
+                                    model.settings = true
+                                }
                                 if (clearedSession) Notice("Session data cleared. Accessibility settings kept.")
                                 if (model.intro >= 0 && !model.settings) Onboarding(model, audio)
                                 else if (model.settings) Settings(model, audio, ::back) {
@@ -418,6 +430,14 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
         Toggle(stringResource(R.string.set2_slower_tones), model.slowTones) { model.slowTones = it }
         Toggle(stringResource(R.string.set2_autoplay), model.autoPlayRain) { model.autoPlayRain = it }
         Action(stringResource(R.string.set2_test_tones), false, !model.quiet) { audio.playTones(listOf(330.0, 495.0, 660.0)) }
+        val cue = LocalCue.current
+        if (model.touchCues) {
+            var rehearse by remember { mutableStateOf(false) }
+            Toggle(tr("Rehearse touch patterns", "स्पर्श संकेत आज़माएँ"), rehearse) { rehearse = it }
+            if (rehearse) Cue.entries.forEach { item ->
+                LinkAction(tr(item.en, item.hi)) { cue(item) }
+            }
+        }
         Toggle(stringResource(R.string.set2_touch_cues), model.touchCues) { model.touchCues = it }
         Action(stringResource(R.string.set2_test_cue), false, model.touchCues) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
         Toggle(stringResource(R.string.set2_test_talkback), checking) {
@@ -443,6 +463,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
 
 @Composable
 internal fun Toggle(label: String, value: Boolean, set: (Boolean) -> Unit) {
+    registerVoice(label) { set(!value) }
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).anchor(label)
         .toggleable(value, role = Role.Switch, onValueChange = set),
         verticalAlignment = Alignment.CenterVertically) {

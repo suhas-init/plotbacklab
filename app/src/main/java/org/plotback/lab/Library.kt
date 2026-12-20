@@ -140,6 +140,7 @@ fun Library(open: (LabPage) -> Unit) {
 
 @Composable
 private fun TaskRow(page: LabPage, open: (LabPage) -> Unit, featured: Boolean = false) {
+    registerVoice(pageTitle(page), page.title) { open(page) }
     val c = MaterialTheme.colorScheme
     BoxWithConstraints(Modifier.fillMaxWidth().heightIn(min = 76.dp).anchor(page.name)
         .clip(cardShape).labCard(featured).clickable(role = Role.Button) { open(page) }
