@@ -7,13 +7,14 @@ import androidx.compose.runtime.setValue
 import org.plotback.lab.curriculum.Bank
 import org.plotback.lab.curriculum.Origin
 import org.plotback.lab.curriculum.QType
+import org.plotback.lab.domain.tx
 import org.plotback.lab.domain.DeviceClock
 import org.plotback.lab.domain.MonotonicClock
 import org.plotback.lab.examcorner.*
 
 internal const val EXAM_DRAFT = "exam-v1"
 internal const val EXAM_KIND = "Practice exam"
-internal const val EXAM_NOTICE = "Practice only. Official assessment use depends on institutional approval."
+internal val EXAM_NOTICE get() = tx("Practice only. Official assessment use depends on institutional approval.")
 
 /**
  * Model-side owner of one practice attempt: setup choices, restart-safe drafts, the recogniser, and
@@ -118,7 +119,7 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
         val support = engine.support()
         if (support != VoiceSupport.READY) { voiceNote = support.say; bump(); return }
         val question = a.currentId
-        val turn = act { it.startListening() } ?: run { voiceNote = "Listen to the question first, then answer."; bump(); return }
+        val turn = act { it.startListening() } ?: run { voiceNote = tx("Listen to the question first, then answer."); bump(); return }
         voiceNote = ""
         engine.listen(
             { text, confidence -> act { it.onHeard(turn, question, text, confidence) } },
@@ -149,24 +150,24 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
             val now = attempt
             if (now == null || now.stage != Stage.QUESTION || now.currentId != question) { bump(); return@listen }
             when (VoiceCommands.parse(text, now.stage)) {
-                VoiceCommands.Command.REPEAT -> { commandNote = "Command: repeat."; act { it.repeat() } }
-                VoiceCommands.Command.SKIP -> { commandNote = "Command: skip."; act { it.skip() } }
-                VoiceCommands.Command.BACK -> { commandNote = "Command: previous."; act { it.previous() } }
-                VoiceCommands.Command.NEXT -> { commandNote = "Command: next."; act { it.next() } }
-                VoiceCommands.Command.REVIEW -> { commandNote = "Command: review."; act { it.review() } }
+                VoiceCommands.Command.REPEAT -> { commandNote = tx("Command: repeat."); act { it.repeat() } }
+                VoiceCommands.Command.SKIP -> { commandNote = tx("Command: skip."); act { it.skip() } }
+                VoiceCommands.Command.BACK -> { commandNote = tx("Command: previous."); act { it.previous() } }
+                VoiceCommands.Command.NEXT -> { commandNote = tx("Command: next."); act { it.next() } }
+                VoiceCommands.Command.REVIEW -> { commandNote = tx("Command: review."); act { it.review() } }
                 VoiceCommands.Command.TIME_LEFT -> { warning = now.timeLeftSpoken(); bump() }
-                else -> { commandNote = "I heard \"${text.take(60)}\". That is not a command. Nothing was changed."; bump() }
+                else -> { commandNote = tx("I heard \"%s\". That is not a command. Nothing was changed.", text.take(60)); bump() }
             }
         }, { _ ->
             commandListening = false
-            commandNote = "I could not hear a command. Use the buttons, or try again."
+            commandNote = tx("I could not hear a command. Use the buttons, or try again.")
             bump()
         })
     }
 
     fun stopCommand() { recognizer?.cancel(); commandListening = false; bump() }
 
-    fun permissionDenied() { voiceNote = "The microphone is not allowed. Type your answer instead."; bump() }
+    fun permissionDenied() { voiceNote = tx("The microphone is not allowed. Type your answer instead."); bump() }
 
     /** About once a second. Returns a time warning only when it is safe to speak one. */
     fun tick(safeToSpeak: Boolean): String? {
@@ -187,44 +188,44 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
         val rows = result.items.map { item ->
             val v = item.view
             val verdict = when {
-                item.answerText == "No confirmed answer" -> "Not answered."
-                item.correct == true -> "Correct."
-                item.correct == false -> "Not correct."
-                else -> "Written answer for teacher review."
+                !item.answered -> tx("Not answered.")
+                item.correct == true -> tx("Correct.")
+                item.correct == false -> tx("Not correct.")
+                else -> tx("Written answer for teacher review.")
             }
-            val rubric = if (item.rubric.isEmpty()) "" else " Teacher rubric: ${item.rubric.joinToString(" ")}"
-            StudyRow("Question ${v.number}", v.number.toDouble(), if (item.correct == true) 1.0 else 0.0,
-                "${v.prompt} My answer: ${item.answerText}. $verdict ${item.explanation}$rubric".take(900),
-                bank.origin.label)
+            val rubric = if (item.rubric.isEmpty()) "" else tx(" Teacher rubric: %s", item.rubric.joinToString(" "))
+            StudyRow(tx("Question %s", v.number), v.number.toDouble(), if (item.correct == true) 1.0 else 0.0,
+                tx("%s My answer: %s. %s %s%s", v.prompt, item.answerText, verdict, item.explanation, rubric).take(900),
+                tx(bank.origin.label))
         }
-        val title = "Practice exam · ${result.correct} of ${result.closed} correct"
-        return InvestigationDoc.fromStudy(savedId, title, EXAM_KIND, "Practice exam", "marks", true, rows, null, emptyList(),
-            EXAM_NOTICE, "${result.correct} of ${result.closed} closed correct, ${result.spoken} written, ${result.unanswered} unanswered · ${bank.origin.label}")
+        val title = tx("Practice exam · %s of %s correct", result.correct, result.closed)
+        return InvestigationDoc.fromStudy(savedId, title, EXAM_KIND, tx("Practice exam"), "marks", true, rows, null, emptyList(),
+            EXAM_NOTICE, tx("%s of %s closed correct, %s written, %s unanswered · %s", result.correct, result.closed, result.spoken, result.unanswered, tx(bank.origin.label)))
     }
 
     fun readback(): String {
         viewing?.let { return "${it.title}. ${it.summaryLine}. $EXAM_NOTICE" }
-        val a = attempt ?: return "Practise an exam. $EXAM_NOTICE Choose untimed or timed practice, then begin."
+        val a = attempt ?: return tx("Practise an exam. %s Choose untimed or timed practice, then begin.", EXAM_NOTICE)
         return when (a.stage) {
-            Stage.INTRO -> "Practice is ready to begin."
+            Stage.INTRO -> tx("Practice is ready to begin.")
             Stage.QUESTION, Stage.CONFIRMING, Stage.LISTENING ->
-                "Question ${a.view.number} of ${a.total}. ${a.view.utterances.joinToString(" ")}"
-            Stage.REVIEW -> "Review. ${a.total - a.unansweredCount()} of ${a.total} answered."
-            Stage.TIME_UP -> "Time is up. Review and submit."
-            Stage.INTERRUPTED -> "Practice paused. Choose resume."
-            Stage.SUBMITTED -> "Practice submitted."
+                tx("Question %s of %s. %s", a.view.number, a.total, a.view.utterances.joinToString(" "))
+            Stage.REVIEW -> tx("Review. %s of %s answered.", a.total - a.unansweredCount(), a.total)
+            Stage.TIME_UP -> tx("Time is up. Review and submit.")
+            Stage.INTERRUPTED -> tx("Practice paused. Choose resume.")
+            Stage.SUBMITTED -> tx("Practice submitted.")
         }
     }
 
     fun location(): String = when {
-        viewing != null -> "Saved practice exam"
+        viewing != null -> tx("Saved practice exam")
         else -> when (val s = attempt?.stage) {
-            null, Stage.INTRO -> "Practise an exam"
-            Stage.REVIEW -> "Practice exam · review"
-            Stage.SUBMITTED -> "Practice exam · results"
-            Stage.INTERRUPTED -> "Practice exam · paused"
-            Stage.TIME_UP -> "Practice exam · time up"
-            else -> "Practice exam · question ${attempt?.view?.number}"
+            null, Stage.INTRO -> tx("Practise an exam")
+            Stage.REVIEW -> tx("Practice exam · review")
+            Stage.SUBMITTED -> tx("Practice exam · results")
+            Stage.INTERRUPTED -> tx("Practice exam · paused")
+            Stage.TIME_UP -> tx("Practice exam · time up")
+            else -> tx("Practice exam · question %s", attempt?.view?.number)
         }
     }
 

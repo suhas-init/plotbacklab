@@ -1,5 +1,6 @@
 package org.plotback.lab.tutor
 
+import org.plotback.lab.domain.tx
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -68,14 +69,17 @@ internal fun TutorPanel(
         input = query
     }
     Panel {
-        Label("Offline lab help")
+        Label(tx("Offline lab help"))
+        if (org.plotback.lab.domain.Spoken.hindi) {
+            Body("अभी प्रश्न और स्रोत अंग्रेज़ी में हैं। नीचे दिया प्रश्न चुनें या अंग्रेज़ी में लिखें।")
+        }
         suggestedQuestions(page, facts).forEach { Action(it, false) { ask(it) } }
         OutlinedTextField(input, {
             input = it.take(240)
             query = ""
             audio.stop()
-        }, label = { Text("Your question") }, maxLines = 3, modifier = Modifier.fillMaxWidth())
-        Action("Search notes", enabled = input.isNotBlank()) { ask(input) }
+        }, label = { Text(tx("Your question")) }, maxLines = 3, modifier = Modifier.fillMaxWidth())
+        Action(tx("Search notes"), enabled = input.isNotBlank()) { ask(input) }
         if (response != null) {
             Column(Modifier.fillMaxWidth().focusRequester(focus).focusable(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (response) {
@@ -85,7 +89,7 @@ internal fun TutorPanel(
                     }
                     is Response.Data -> {
                         Notice(response.answer.spoken)
-                        Text("Evidence", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
+                        Text(tx("Evidence"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
                         response.answer.evidence.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
                         Text("Source. " + response.answer.source, style = MaterialTheme.typography.bodySmall)
                     }
@@ -101,7 +105,7 @@ internal fun TutorPanel(
                     is Response.NoAnswer -> Notice(response.message, true)
                 }
             }
-            if (spoken != null) Action("Read answer", false, !quiet) { audio.read(spoken) }
+            if (spoken != null) Action(tx("Read answer"), false, !quiet) { audio.read(spoken) }
             if (response is Response.Concept) {
                 val observations = if (facts != null && !facts.locked && personal.containsMatchIn(query.lowercase()))
                     facts.readings.take(3).map { "Reading ${it.number}: ${it.shown.toPlainString()} ${facts.spokenUnit}." } else emptyList()

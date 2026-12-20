@@ -34,7 +34,7 @@ data class Question(
 )
 
 enum class Origin(val label: String) {
-    SHIPPED("Curriculum assets"), FALLBACK("Built-in fallback practice bank"), FIXTURE("Test fixture"), NONE("No content")
+    SHIPPED(org.plotback.lab.domain.en("Curriculum assets")), FALLBACK(org.plotback.lab.domain.en("Built-in fallback practice bank")), FIXTURE("Test fixture"), NONE("No content")
 }
 
 data class Bank(

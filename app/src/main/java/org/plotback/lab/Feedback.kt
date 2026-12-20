@@ -1,5 +1,6 @@
 package org.plotback.lab
 
+import org.plotback.lab.domain.tx
 import android.content.*
 import android.media.*
 import android.os.Handler
@@ -66,6 +67,7 @@ internal fun speechChunks(message: String, limit: Int): List<String> {
 /** Main-thread owner. Every callback belongs to exactly one playback generation. */
 class Feedback(context: Context) : LabAudio {
     private val app = context.applicationContext
+    private val localized = context.resources
     private val accessibility = app.getSystemService(AccessibilityManager::class.java)
     private val manager = app.getSystemService(AudioManager::class.java)
     private val main = Handler(Looper.getMainLooper())
@@ -128,7 +130,7 @@ class Feedback(context: Context) : LabAudio {
         main.postDelayed({
             if (!closed && voice == VoiceState.LOADING) {
                 voice = VoiceState.FAILED
-                if (error == VoiceState.LOADING.label) error = voice.label
+                if (error == VoiceState.LOADING.label) error = voiceError()
             }
         }, 8000)
         try {
@@ -137,7 +139,7 @@ class Feedback(context: Context) : LabAudio {
                     if (!closed) {
                         initialize(status)
                         if (error == VoiceState.LOADING.label)
-                            error = if (voice == VoiceState.AVAILABLE) null else voice.label
+                            error = if (voice == VoiceState.AVAILABLE) null else voiceError()
                     }
                 }
             }
@@ -163,10 +165,16 @@ class Feedback(context: Context) : LabAudio {
         } catch (_: RuntimeException) { VoiceState.FAILED }
     }
 
+    private fun voiceError(): String = when (voice) {
+        VoiceState.UNAVAILABLE -> localized.getString(if (wanted == "hi") R.string.voice_missing_hi else R.string.voice_missing_en)
+        VoiceState.FAILED -> localized.getString(R.string.voice_failed)
+        else -> voice.label
+    }
+
     private fun begin(): Boolean {
         if (closed) return false
         if (quiet) {
-            error = "App audio is off. Change Quiet mode in Accessibility."
+            error = tx("App audio is off. Change Quiet mode in Accessibility.")
             return false
         }
         val token = generation
@@ -176,7 +184,7 @@ class Feedback(context: Context) : LabAudio {
                 if (token == generation && change < 0) stop()
             }, main).build()
         if (runCatching { manager?.requestAudioFocus(request) }.getOrNull() != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            error = "Audio busy. Try again when other playback stops."
+            error = tx("Audio busy. Try again when other playback stops.")
             return false
         }
         focus = request
@@ -187,7 +195,7 @@ class Feedback(context: Context) : LabAudio {
     override fun read(message: String) {
         stop()
         if (voice != VoiceState.AVAILABLE) {
-            error = voice.label
+            error = voiceError()
             return
         }
         if (message.isBlank() || !begin()) return
@@ -214,7 +222,7 @@ class Feedback(context: Context) : LabAudio {
 
     private fun failVoice() {
         stop()
-        error = VoiceState.FAILED.label
+        error = localized.getString(R.string.voice_failed)
     }
 
     override fun stop() {
@@ -280,7 +288,7 @@ class Feedback(context: Context) : LabAudio {
             main.postDelayed({ if (generation == token) stop() }, 1000L * sound.size / sampleRate + 500)
         } catch (_: RuntimeException) {
             stop()
-            error = "Tone playback unavailable. Check your audio output and try again."
+            error = tx("Tone playback unavailable. Check your audio output and try again.")
         }
     }
 }

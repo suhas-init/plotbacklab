@@ -135,7 +135,7 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
     if (!spokenQuestion) {
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             view.choices.forEachIndexed { i, text ->
-                val picked = draft?.startsWith("Option ${'A' + i}.") == true || (draft == null && saved?.startsWith("Option ${'A' + i}.") == true)
+                val picked = a.selectedChoice() == i
                 Option("${'A' + i}. $text", picked, stringResource(R.string.exam_option_desc, "${'A' + i}", org.plotback.lab.examcorner.MathSpeech.say(text))) {
                     audio.stop(); hub.act { it.chooseOption(i) }
                 }

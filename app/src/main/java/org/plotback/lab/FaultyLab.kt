@@ -59,7 +59,7 @@ private fun Entry(label: String, draft: Draft, integer: Boolean, unit: String) {
 
 @Composable
 private fun Welcome(session: FaultySession) {
-    Display("Find the faulty trial")
+    Display(stringResource(R.string.page_faulty_title))
     Body(stringResource(R.string.f_welcome))
     SourceLabel(stringResource(R.string.f_practice_only))
     Action(stringResource(R.string.f_time_real)) { session.begin(FaultMode.LIVE) }

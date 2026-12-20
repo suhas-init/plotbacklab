@@ -39,7 +39,12 @@ data class Scale(val lo: Double, val hi: Double) {
 }
 
 /** Whether spoken descriptions are produced in Hindi. Set once per screen build from the student's language choice. */
-object Spoken { @Volatile var hindi = false }
+object Spoken {
+    private val language = androidx.compose.runtime.mutableStateOf(false)
+    var hindi: Boolean
+        get() = language.value
+        set(value) { language.value = value }
+}
 
 enum class Quantity(val horizontal: String, val unit: String, val spoken: String, val minimumTop: Double, private val spokenHi: String) {
     RAIN("Month", "mm", "millimetres", 100.0, "मिलीमीटर"),

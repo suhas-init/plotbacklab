@@ -1,5 +1,8 @@
 package org.plotback.lab
 
+import org.plotback.lab.domain.tx
+import org.plotback.lab.domain.Spoken
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -30,9 +33,10 @@ internal object SheetParser {
     private val marker = Regex("""^\s*(?:step\s*)?\(?(\d{1,2})\s*[.):\-]\s*(\S.*)$""", RegexOption.IGNORE_CASE)
     private val danger = Regex("""\b(caution|warning|danger|hot|boiling|sharp|glass|flame|goggles|acid|alkali|electric\w*|mains|careful|adult|teacher|safety|do not|never)\b""",
         RegexOption.IGNORE_CASE)
-    private val terminal = charArrayOf('.', '!', '?', ':', ';')
+    private val terminal = charArrayOf('।', '.', '!', '?', ':', ';')
 
-    fun looksLikeWarning(line: String) = danger.containsMatchIn(line)
+    private val hindiDanger = Regex("सावधान|चेतावनी|खतरा|ख़तरा|उबल|गरम|गर्म|आग|काँच|कांच|तेज़ धार|अम्ल|बिजली|मत छुएँ|सुरक्षा")
+    fun looksLikeWarning(line: String) = danger.containsMatchIn(line) || hindiDanger.containsMatchIn(line)
 
     /**
      * Finds numbered instructions. A line that continues a wrapped instruction (the previous step did not end a sentence,
@@ -70,7 +74,16 @@ internal object SheetParser {
     }
 
     /** A synthetic sheet shown only when the student chooses the example. It is labelled as not scanned. */
-    val example = listOf(
+    val example get() = if (Spoken.hindi) listOf(
+        "तैरना और डूबना",
+        "सावधान। गिरा हुआ पानी तुरंत पोंछें।",
+        "1. कटोरे में आधा",
+        "पानी भरें।",
+        "2. अनुमान लगाएँ कि तीन वस्तुओं में से कौन तैरेगी। अपना अनुमान लिखें।",
+        "3. एक वस्तु को धीरे से पानी पर रखें।",
+        "4. पाँच सेकंड बाद साथी से पुष्टि करें कि वस्तु तैर रही है या डूब गई। इसे लिखें।",
+        "5. वस्तु को सुखाएँ और बाकी दो वस्तुओं के साथ दोहराएँ।"
+    ) else listOf(
         "Floating and sinking",
         "Caution: wipe up spilled water at once.",
         "1. Fill the bowl with water to about",
@@ -176,15 +189,16 @@ internal class SheetSession {
     /** Speakable text for one step, with its printed warning first. */
     fun speak(i: Int): String {
         val s = steps.getOrNull(i) ?: return ""
-        return "Step ${i + 1} of ${steps.size}. " + (if (s.warning) "Printed warning in this step. " else "") + s.text
+        val warning = if (s.warning) tx("Printed warning in this step. ") else ""
+        return tx("Step %s of %s. ", i + 1, steps.size) + warning + s.text
     }
 
     fun summary(): String = when (stage) {
-        SheetStage.SOURCE -> "Lab sheet checklist. Choose where the sheet text comes from."
-        SheetStage.REVIEW -> "Check the recognised lines. ${original.size} lines, $changedCount corrected."
-        SheetStage.CHECKLIST -> speak(current) + (if (isDone(current)) " Marked done." else " Not done yet.") +
-            " $doneCount of ${steps.size} done."
-        SheetStage.DONE -> "Checklist finished. $doneCount of ${steps.size} steps marked done."
+        SheetStage.SOURCE -> tx("Lab sheet checklist. Choose where the sheet text comes from.")
+        SheetStage.REVIEW -> tx("Check the recognised lines. %s lines, %s corrected.", original.size, changedCount)
+        SheetStage.CHECKLIST -> speak(current) + (if (isDone(current)) tx(" Marked done.") else tx(" Not done yet.")) +
+            tx(" %s of %s done.", doneCount, steps.size)
+        SheetStage.DONE -> tx("Checklist finished. %s of %s steps marked done.", doneCount, steps.size)
     }
 
     fun toDoc(): InvestigationDoc {

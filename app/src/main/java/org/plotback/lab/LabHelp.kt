@@ -1,5 +1,6 @@
 package org.plotback.lab
 
+import org.plotback.lab.domain.tx
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.plotback.lab.domain.Mark
@@ -146,7 +147,7 @@ internal fun LabHelp(
     // All help state belongs to one lab. Moving to another lab starts clean, so no old answer can follow the student.
     key(page) {
         var open by rememberSaveable { mutableStateOf(false) }
-        LinkAction("Ask about this experiment") {
+        LinkAction(tx("Ask about this experiment")) {
             audio.stop()
             open = true
         }

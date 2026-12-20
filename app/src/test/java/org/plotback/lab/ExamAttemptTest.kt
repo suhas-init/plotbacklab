@@ -291,4 +291,30 @@ class ExamAttemptTest {
         assertEquals(3, MathSpeech.utterances("p", listOf("a", "b")).size)
         assertEquals("seconds", MathSpeech.say("seconds"))   // words are never mangled
     }
+
+    @Test fun switchingLanguageKeepsSelectionsAndStorageKeys() {
+        val a = attempt()
+        val old = org.plotback.lab.domain.Spoken.hindi
+        try {
+            org.plotback.lab.domain.Spoken.hindi = false
+            val english = EXAM_NOTICE
+            a.chooseOption(0)
+            org.plotback.lab.domain.Spoken.hindi = true
+            assertNotEquals(english, EXAM_NOTICE)
+            assertEquals("1 दशमलव 0 5 सेकंड वर्ग", MathSpeech.say("1.05 s²"))
+            assertTrue(MathSpeech.say("9.81 m/s²").endsWith("मीटर प्रति सेकंड वर्ग"))
+            assertEquals("Practice exam", EXAM_KIND)
+            assertEquals(0, a.selectedChoice())
+            assertTrue(a.answerText(0, true)!!.startsWith("विकल्प"))
+            a.confirm()
+            a.review()
+            a.submit(true)
+            val items = a.result()!!.items
+            assertTrue(items.first().answered)
+            assertFalse(items.last().answered)
+            assertEquals("कोई पक्का उत्तर नहीं", items.last().answerText)
+        } finally {
+            org.plotback.lab.domain.Spoken.hindi = old
+        }
+    }
 }

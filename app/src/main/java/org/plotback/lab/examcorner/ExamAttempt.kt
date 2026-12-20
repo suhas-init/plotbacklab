@@ -1,5 +1,7 @@
 package org.plotback.lab.examcorner
 
+import org.plotback.lab.domain.tx
+
 import org.json.JSONArray
 import org.json.JSONObject
 import org.plotback.lab.curriculum.Bank
@@ -47,7 +49,7 @@ data class QuestionView(val id: String, val number: Int, val total: Int, val typ
 
 data class ReviewItem(
     val view: QuestionView, val answerText: String, val correct: Boolean?, val explanation: String,
-    val rubric: List<String>, val unconfirmedDraft: String?
+    val rubric: List<String>, val unconfirmedDraft: String?, val answered: Boolean
 )
 
 data class ExamResult(val correct: Int, val closed: Int, val spoken: Int, val unanswered: Int, val items: List<ReviewItem>)
@@ -102,9 +104,9 @@ class ExamAttempt private constructor(
     }
 
     fun timeLeftSpoken(): String {
-        val ms = remainingMs() ?: return "This attempt is untimed."
+        val ms = remainingMs() ?: return tx("This attempt is untimed.")
         val minutes = (ms + 59_999) / 60_000
-        return if (ms < 60_000) "Less than a minute left." else "About $minutes minutes left."
+        return if (ms < 60_000) tx("Less than a minute left.") else tx("About %s minutes left.", minutes)
     }
 
     private fun startClock() { if (config.timed && runningSince == null && stage != Stage.SUBMITTED && stage != Stage.TIME_UP) runningSince = clock.elapsedMs() }
@@ -205,11 +207,14 @@ class ExamAttempt private constructor(
     fun isFlagged(i: Int) = order[i] in flagged
 
     /** What the student can see about their own answers. Never includes keys or rubrics. */
+    fun selectedChoice(): Int? =
+        ((drafts[currentId]?.answer ?: confirmed[currentId]) as? Answer.Choice)?.index
+
     fun answerText(i: Int, forDraft: Boolean = false): String? {
         val id = order[i]
         val a = (if (forDraft) drafts[id]?.answer else confirmed[id]) ?: return null
         val q = byId.getValue(id)
-        return when (a) { is Answer.Choice -> "Option ${'A' + a.index}. ${q.choices[a.index]}"; is Answer.Spoken -> a.text }
+        return when (a) { is Answer.Choice -> tx("Option %s. %s", 'A' + a.index, q.choices[a.index]); is Answer.Spoken -> a.text }
     }
 
     // ---- Answers ---------------------------------------------------------------------------
@@ -306,7 +311,7 @@ class ExamAttempt private constructor(
 
     private fun answerTextOf(d: Draft): String {
         val q = byId.getValue(d.questionId)
-        return when (val a = d.answer) { is Answer.Choice -> "Option ${'A' + a.index}, ${MathSpeech.say(q.choices[a.index])}"; is Answer.Spoken -> a.text }
+        return when (val a = d.answer) { is Answer.Choice -> tx("Option %s, %s", 'A' + a.index, MathSpeech.say(q.choices[a.index])); is Answer.Spoken -> a.text }
     }
 
     // ---- Interruption ------------------------------------------------------------------------
@@ -360,8 +365,8 @@ class ExamAttempt private constructor(
                 if (a != null) spoken++
                 null
             }
-            ReviewItem(viewOf(i), answerText(i) ?: "No confirmed answer", ok, q.explanation, q.rubric,
-                drafts[id]?.let { answerTextOf(it) })
+            ReviewItem(viewOf(i), answerText(i) ?: tx("No confirmed answer"), ok, q.explanation, q.rubric,
+                drafts[id]?.let { answerTextOf(it) }, answered = a != null)
         }
         return ExamResult(correct, closed, spoken, blank, items)
     }

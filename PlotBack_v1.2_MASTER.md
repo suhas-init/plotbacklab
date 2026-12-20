@@ -14,11 +14,11 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 
 | Field | Handover state |
 |---|---|
-| Stage | Integrated Build 3 with saved investigations, two studies, peer challenge and offline tutor. Confirm submission rules and portal limits separately. |
-| Active version | Planning v1.2, Android 0.8.0 (8) on branch `sprint/integrated`. |
-| Priority | A student-created investigation must survive closing the app, and a second learner must be able to review it by passing the phone. |
+| Stage | Claude recovery on sprint/experience. See [implementation checklist](PROGRESS.md). |
+| Active version | Android 0.9.0 (9), compile SDK 36. |
+| Priority | Next milestone is foreground hands-free navigation and scientific independence. |
 | Implementation | Saved investigations live in a transactional SQLite store (reopen, rename, delete; practice copies session-only). Evidence and peer notebooks, pendulum and dissolving studies save and export CSV through the document picker with a formula guard. The Ask panel retrieves from 45 offline passages and calculates reading answers in Kotlin. Peer and viva screens hide it. |
-| Evidence | 154/154 combined tests passed. Debug lint clean. APK signature verified. See [integration checks](docs/review/INTEGRATED.md), [Build 3](docs/review/BUILD3_REPORT.md) and [tutor](docs/review/TUTOR.md). |
+| Evidence | 323 tests passed under Robolectric API 35. Lint 0 errors and 51 warnings. [Verification and device limits](docs/review/PROGRESS.md). |
 | Camera | Offline Latin OCR needs two matching captures and explicit acceptance. The live pendulum detector is now verified on synthetic fixtures (error < 2-3%, dropped frames interrupt) but not on a physical camera. |
 | Plan | [Features and validation for all three phases](docs/review/RELEASE_PLAN.md). |
 | Outstanding | Physical Redmi and TalkBack walkthrough of the new screens, live sensor and camera accuracy, educator and learner observations, organizer portal requirements. Remove the sandbox-only Aliyun mirror block from `settings.gradle.kts` before merging. |
@@ -1000,6 +1000,7 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | Build 2 · 0.7.0 | Guide two sensor experiments and assess the first pair. Retrieve eight local notes by keyword. Offer Gemini Nano explanations through ML Kit Prompt only when the installed model returns a complete answer. | Source readback works independently of model availability. | 63 automated tests passed, debug lint clean, assembly and signature verified. Physical sensor, TalkBack and local inference checks pending. |
 | Build 3 · 0.8.0 | Durable saved investigations (transactional store, idempotent saves, corrupt-recovery), pass-the-phone peer challenge with hidden answers, guided pendulum and dissolving studies with rubric assessment, CSV export with formula guard, ranked retrieval (stemmer, synonyms, no-answer calibration) and my-readings computed answers, tracker verified on synthetic fixtures. | Old literal token matching missed paraphrases and folded off-topic queries into notes; the store must survive interrupted writes without half documents; hidden answers must stay out of the semantics tree. | 102/102 unit tests passed, debug lint clean, debug APK built in sandbox. Physical phone, TalkBack, live sensors and camera remain unverified. Full details in the [Build 3 report](docs/review/BUILD3_REPORT.md). |
 | Integrated 0.8.0 | Recover both GLM patches and remove the remaining sandbox mirror. Integrate the tutor with guided studies. Use measured lengths only, reset session data and protect saved work on failed writes. | Keep one accessible help panel with deterministic calculations and a separate frozen Build 2 comparator. Exclude peer and viva answers. | 154 combined tests, clean lint and a verified debug signature. Next run the physical phone checks in [integration checks](docs/review/INTEGRATED.md). |
+| Recovery 0.9.0 | Keep exam identity and confirmed state independent of localized text. Use translated feedback and speech. | Preserve older records and learner-authored answers across language changes. | 323 automated tests passed on API 35. API 36 dependency and hardware checks remain open. |
 
 **Cloud build** · Use the checked-in wrapper after verifying the SDK and JDK in this checkout. See [README](README.md).
 

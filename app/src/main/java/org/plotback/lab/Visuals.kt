@@ -184,7 +184,7 @@ private fun LabButton(text: String, modifier: Modifier, primary: Boolean, enable
 fun LinkAction(text: String, enabled: Boolean = true, card: LabPage? = null,
                icon: Glyph? = null, onClick: () -> Unit) {
     val base = if (card == null) Modifier else Modifier.fillMaxWidth().labCard()
-    TextButton(onClick, base.heightIn(min = 48.dp).anchor(text), enabled, shape = controlShape,
+    TextButton(onClick, base.sizeIn(minWidth = 48.dp, minHeight = 48.dp).anchor(text), enabled, shape = controlShape,
         colors = ButtonDefaults.textButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
         if (card != null) {
             LabIcon(card)
@@ -276,7 +276,7 @@ internal fun ChoiceChips(chips: List<Chip>) {
     FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         chips.forEach { chip ->
-            Box(Modifier.heightIn(min = 48.dp).anchor(chip.text)
+            Box(Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).anchor(chip.text)
                 .background(if (chip.chosen) c.primaryContainer else c.surface, controlShape)
                 .border(if (chip.chosen) 2.dp else 1.dp, if (chip.chosen) c.primary else c.outline, controlShape)
                 .selectable(selected = chip.chosen, role = Role.RadioButton, onClick = chip.onClick)
