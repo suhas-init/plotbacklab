@@ -10,7 +10,7 @@
 
 **[Download the offline challenge](docs/media/pendulum.html?raw=true)** · [Hear three readings · 3 s WAV](docs/media/trial-a.wav?raw=true) · [How the sound works](docs/media/)
 
-Open the downloaded HTML file in a browser. Choose English or हिन्दी, listen to the notes, then see how your decision changes when the source changes. No account, network or APK needed after download.
+Open the saved HTML file in a browser. Choose English or हिन्दी. No login, connection or APK is needed after download. [Download instructions and source archive](https://github.com/suhas-init/plotbacklab/releases/tag/pendulum-v1.0)
 
 A student times a pendulum. The first two notes sound almost alike. The third jumps higher. A higher note means a longer time per swing.
 
@@ -76,6 +76,11 @@ PLOTBACK_HINDI=1 ./phone.sh --build-only
 Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install offline Android voices for speech output. Open **Accessibility → Check this phone**. Both builds include both interfaces. Bilingual bundles English and Hindi command recognition. Standard uses compatible Android on-device recognition.
 
 ## Inspect the evidence
+
+| Verified on GitHub | What passed |
+|---|---|
+| [Android build and tests](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) | Both curriculum checks, curriculum tests, Android unit tests, lint and debug APK assembly |
+| [Offline challenge](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) | All 54 decision paths across English and Hindi, audio comparison, keyboard input and fallback without sound |
 
 | Question | Where to check |
 |---|---|
