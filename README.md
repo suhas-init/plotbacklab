@@ -1,4 +1,4 @@
-# ![PlotBack Lab — Hear the graph. Question the result.](docs/media/plotback.svg)
+[![PlotBack Lab — Hear the graph. Question the result. Watch the team demo on YouTube.](docs/media/plotback.svg)](https://www.youtube.com/watch?v=f_sqoc3b0zc)
 
 **PlotBack Lab** is an offline Android science lab for blind and low-vision learners. A student can hear a graph, challenge a faulty measurement and show a teacher exactly why they changed their mind.
 
@@ -6,7 +6,7 @@
 
 **[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [Try it on Android](docs/release/EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](docs/release/EVALUATOR_GUIDE.md#hindi-walkthrough) · [Verify the APK](docs/release/VERIFICATION.md)
 
-## Would you keep the third reading?
+# Would you keep the third reading?
 
 **[Listen to three readings · 3 s WAV](docs/media/trial-a.wav?raw=true)** · [Captioned example · 35 s MP4](docs/media/pendulum.mp4?raw=true) · [Example transcript](docs/media/)
 
