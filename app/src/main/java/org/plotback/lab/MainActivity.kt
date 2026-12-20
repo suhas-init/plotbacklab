@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
             if (!prefs.getBoolean("onboarded", false) && model.intro == -1) model.intro = 0
         }
         model.language = AppLanguage.saved(this) ?: model.language
+        org.plotback.lab.domain.Spoken.hindi = model.language == AppLanguage.HINDI
         model.onIntroDone = { prefs.edit { putBoolean("onboarded", true) } }
         model.bootMarker = {
             android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
@@ -215,9 +216,10 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     if (model.scrollGeneration == scrollGeneration) model.scrolls[location] = scroll.value
                                 }
                             }
+                            val paneName = paneTitleText(model, location)
                             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll)
                                 .padding(horizontal = if (compact) 16.dp else 20.dp, vertical = 16.dp)
-                                .semantics { paneTitle = location },
+                                .semantics { paneTitle = paneName },
                                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 if (compact) header()
                                 if (clearedSession) Notice("Session data cleared. Accessibility settings kept.")
@@ -255,7 +257,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                 if (!model.settings && model.intro < 0 && org.plotback.lab.tutor.helpAllowed(model, page)) {
                                     LabHelp(page, audio, model.quiet, facts = org.plotback.lab.tutor.tutorFacts(model, page))
                                 }
-                                if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
+                                if (compact && !model.settings) LinkAction(stringResource(R.string.chrome_read_step), icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }
                             }
                         }
@@ -265,11 +267,11 @@ fun Lab(model: LabModel, audio: LabAudio) {
                             Row(Modifier.fillMaxWidth().background(colors.surface), horizontalArrangement = Arrangement.SpaceEvenly) {
                                 if (!compact && !model.settings) {
                                     Box(Modifier.weight(1.2f), contentAlignment = Alignment.Center) {
-                                        LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
+                                        LinkAction(stringResource(R.string.chrome_read_step), icon = Glyph.Read) { audio.read(model.readback()) }
                                     }
                                 }
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                    LinkAction("Stop audio", audio.playing || audio.error != null, icon = Glyph.Stop) { audio.stop() }
+                                    LinkAction(stringResource(R.string.chrome_stop_audio), audio.playing || audio.error != null, icon = Glyph.Stop) { audio.stop() }
                                 }
                             }
                         }
@@ -310,14 +312,14 @@ private fun Header(model: LabModel, back: () -> Unit, home: () -> Unit, access: 
             colors = ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             LabGlyph(Glyph.Access, LocalContentColor.current)
             Spacer(Modifier.width(6.dp))
-            Text("Accessibility", fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.chrome_accessibility), fontSize = 16.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold)
         }
     }
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().background(c.surface)) {
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = if (compact) 0.dp else 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (model.settings) LinkAction("Done", onClick = back)
+            if (model.settings) LinkAction(stringResource(R.string.chrome_done), onClick = back)
             else {
                 Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (isHome) {
@@ -326,15 +328,15 @@ private fun Header(model: LabModel, back: () -> Unit, home: () -> Unit, access: 
                         Text("PlotBack Lab", fontWeight = FontWeight.Bold, letterSpacing = (-.5).sp,
                             fontSize = 20.sp, lineHeight = 26.sp)
                     } else {
-                        LinkAction("Back", icon = Glyph.Back, onClick = back)
-                        if (!compact) LinkAction("Home", onClick = home)
+                        LinkAction(stringResource(R.string.chrome_back), icon = Glyph.Back, onClick = back)
+                        if (!compact) LinkAction(stringResource(R.string.chrome_home), onClick = home)
                     }
                 }
                 if (!compact) accessButton()
             }
         }
         if (compact && !model.settings) {
-            if (!isHome) LinkAction("Home", onClick = home)
+            if (!isHome) LinkAction(stringResource(R.string.chrome_home), onClick = home)
             accessButton()
         }
         HorizontalDivider(color = c.outlineVariant)

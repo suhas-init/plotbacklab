@@ -46,7 +46,7 @@ internal fun SensorNotebook.observed(): Trend {
 internal fun Defend(book: SensorNotebook) {
     val answer = book.conclusion
     val pair = book.values.take(2).joinToString(" ") {
-        "${it.name}. ${it.point.y.measured()} ${book.kind.spoken}. ${it.capture?.warning.orEmpty()}"
+        "${it.name}. ${it.point.y.measured()} ${book.kind.say}. ${it.capture?.warning.orEmpty()}"
     }
     Label("Defend your conclusion")
     Body("${book.experiment}. Prediction for reading 2 was ${book.prediction}. $pair")
@@ -67,7 +67,7 @@ internal fun Defend(book: SensorNotebook) {
         val supported = answer.choice == expected && answer.reason == (if (expected == Trend.RETRY) stale else numbers)
         val feedback = when {
             expected == Trend.RETRY -> "Repeat the flagged measurement. Check the source in Evidence Challenge."
-            else -> "Reading 2. ${expected.label}. " + difference(book.values[0].point.y, book.values[1].point.y, book.kind.spoken)
+            else -> "Reading 2. ${expected.label}. " + difference(book.values[0].point.y, book.values[1].point.y, book.kind.say)
         }
         Body("Your conclusion. ${answer.choice?.label}. ${answer.reason}")
         Notice((if (supported) "Supported. " else "Review the evidence. ") + feedback, !supported)

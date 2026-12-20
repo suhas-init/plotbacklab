@@ -4,6 +4,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.*
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,6 +16,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class IntroUiTest {
+    @After fun resetSpokenLanguage() { org.plotback.lab.domain.Spoken.hindi = false }
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val model get() = ui.activity.model
     private fun prefs() = ApplicationProvider.getApplicationContext<android.content.Context>()

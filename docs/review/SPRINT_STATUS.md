@@ -6,7 +6,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 | Item | Result |
 |---|---|
-| Unit and Robolectric tests | 275, 0 failures, 0 skipped (`./gradlew :app:testDebugUnitTest`) |
+| Unit and Robolectric tests | 288 run, 0 failures, 1 skipped (`ScreenshotProbe`, runs only with `PLOTBACK_SCREENSHOTS=<dir>`) (`./gradlew :app:testDebugUnitTest`) |
 | Lint | `lintDebug` passes |
 | Curriculum validator | 16 activities, 64 questions OK; 36 validator tests OK; `check_hi.py` OK (Hindi parity) |
 | `git diff --check` | clean |
@@ -32,26 +32,27 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 ## Hindi coverage (honest)
 
-- Translated and localised through Android resources: Home, all page titles and descriptions, Exam Corner, Activity sheets, Accessibility language/text size/starting points, introduction, voice status.
+- Translated and localised through Android resources: Home, all page titles and descriptions (including the screen-reader pane title, which now follows the language), Exam Corner (fixed messages, paused screen, filters, results), Activity sheets, Accessibility language/text size/starting points, introduction, voice status, and the on-screen chrome of Find the faulty trial.
+- Hindi graph readback: point descriptions, comparisons and differences use Hindi unit words (`Spoken.hindi`). Checked in `HindiRoutesTest`. All Hindi is machine-drafted; scientific terms and safety instructions need a human reviewer.
 - Hindi curriculum: all 16 activities and 64 questions (`assets/curriculum/v1/hi`). **Machine-drafted. Not reviewed by a Hindi speaker or teacher.** Review notes: `docs/curriculum/HINDI_REVIEW.md`.
-- **Not yet translated:** Find the faulty trial, pendulum and dissolving studies, Evidence Challenge, Duo, Data Lab, sensor labs, tutor, Explorer announcements, error messages inside those screens. These still speak and show English.
-- The page-title announcement for TalkBack (`paneTitle`) is still English.
-- Hindi speech needs an installed offline Hindi voice. When it is missing, the app shows the Hindi text and tells the student how to install the voice. Hindi speech was not heard in this sprint.
-- Spoken forms for units and numbers in Hindi are not implemented; `MathSpeech` is English only.
+- **Not yet translated:** sentences the faulty-trial session generates (read-backs, where-am-I, grading feedback, check rows), pendulum and dissolving studies, Evidence Challenge, Duo, Data Lab, sensor labs, tutor, Explorer announcements, error messages inside those screens. These still speak and show English.
+- Hindi speech needs an installed offline Hindi voice. When it is missing, the app shows the Hindi text and tells the student how to install the voice. Hindi speech was not heard in this sprint. Switching language keeps faulty-trial and exam progress (tested).
+- Spoken forms for units in Hindi graph readback exist; `MathSpeech` for exam dictation is English only.
 - Adding Kannada or another language: add `values-xx/strings.xml`, an entry in `AppLanguage`, and `curriculum/v1/xx/`. `LocalizationTest` checks any new string file once pointed at it.
 
 ## Exam voice
 
 - Done: on-device recogniser only (`createOnDeviceSpeechRecognizer`, API 31+), no cloud, no audio kept, one finite turn, stale and duplicate callbacks dropped, draft shown as "I heard…" until confirmed, permission/engine/language errors explained, typed answer always available, expiry never promotes a draft, no voice submit.
+- Exam speech is never interpreted as navigation: dictated "next" or "submit the exam" stays a draft answer until confirmed (`RouteAuditTest`). When TalkBack is on, automatic speech is suppressed so the app does not talk over the screen reader.
 - Not done: spoken navigation commands in the UI. `VoiceCommands` (English) exists and is tested at the state-machine level but is not wired to a listening loop. Hindi commands not implemented. Results list the activities whose closed questions were wrong or unanswered (a local rule using only the student's answers) and open their sheets.
 
 ## Curriculum finding
 
-`seedling-total-vs-rate` had `correctIndex` 1 (Plant Q) although the explanation shows Plant P grows faster per day (4 against 3 cm/day). Fixed to 0 in English and Hindi here, with a regression test. The source branch `sprint/curriculum` still has the wrong key; tell its owner.
+`seedling-total-vs-rate` had `correctIndex` 1 (Plant Q) although the explanation shows Plant P grows faster per day (4 against 3 cm/day). Fixed to 0 in English and Hindi here, with a regression test. The same fix was pushed (no force) to `sprint/curriculum` as `8854d5a` with `tools/curriculum/test_answer_keys.py`; merge that branch to bring both in line.
 
 ## Not done in this sprint
 
-Camera setup guidance (left/right/closer), hand-gesture control, printed-sheet-to-checklist workflow (no sheet code existed in the repository), tutor extensions (Hindi retrieval, independent fixtures, extra local model runtime, hierarchical retrieval comparison), additional Duo uses, central audio coordinator and haptic cue vocabulary beyond the existing touch cues, mathematics workspace, diagram explorer, hands-free assistant, teacher replay, glossary, bold text and line-spacing controls, full-screen audit at 200% font on all screens, screenshot review. Research with sources was not produced. Nothing in this list is claimed anywhere in the app or README.
+Camera setup guidance (left/right/closer), hand-gesture control, printed-sheet-to-checklist workflow (no sheet code exists; not started, recorded as a blocker of time, not a failure), tutor extensions (Hindi retrieval, independent fixtures, extra local model runtime, hierarchical retrieval comparison), additional Duo uses, central audio coordinator and haptic cue vocabulary beyond the existing touch cues, mathematics workspace, diagram explorer, hands-free assistant, teacher replay, glossary, bold text and line-spacing controls, full-screen audit at 200% font on all screens, screenshot review. Research with sources was not produced. Nothing in this list is claimed anywhere in the app or README.
 
 ## Pending physical checks
 

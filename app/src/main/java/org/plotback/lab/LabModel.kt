@@ -124,7 +124,12 @@ class LabModel : ViewModel() {
         page == LabPage.EVIDENCE -> evidence.location
         page == LabPage.DUO -> "Two-phone pendulum · ${duo.role.name.lowercase()}"
         page == LabPage.EXAM -> exam.location()
-        page == LabPage.ACTIVITIES -> activity?.let { id -> "Activity · " + (exam.bank.activity(id)?.title ?: "sheet") } ?: "Activity sheets"
+        page == LabPage.ACTIVITIES -> activityDoc?.let { "Saved activity · " + it.title } ?: activity?.let { id ->
+            val a = exam.bank.activity(id)
+            val p = book.of(id)
+            "Activity · " + (a?.title ?: "sheet") + " · " + p.stage.title.lowercase() +
+                (if (p.stage == AStage.STEPS && a != null) " ${p.step.coerceIn(0, a.steps.lastIndex) + 1} of ${a.steps.size}" else "")
+        } ?: "Activity sheets"
         page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
             (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
         page == LabPage.LIGHT && light.exploring -> "Light readings"

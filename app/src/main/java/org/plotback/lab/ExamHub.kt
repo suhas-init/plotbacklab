@@ -34,6 +34,8 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
     var minutes by mutableIntStateOf(20)
     var extra by mutableIntStateOf(0)
     var activityId by mutableStateOf<String?>(null)
+    var subject by mutableStateOf<String?>(null)
+    var level by mutableStateOf<String?>(null)
     var voiceNote by mutableStateOf("")
     var warning by mutableStateOf("")
     var savedId: String? = null
@@ -43,7 +45,10 @@ internal class ExamHub(private val clock: MonotonicClock = DeviceClock, private 
     val inProgress: Boolean get() { rev; return attempt?.stage.let { it != null && it != Stage.INTRO && it != Stage.SUBMITTED } }
     val stage: Stage? get() { rev; return attempt?.stage }
 
-    val questionIds get() = bank.questions.filter { activityId == null || it.activityId == activityId }.map { it.id }
+    val questionIds get() = bank.questions.filter { q ->
+        val a = bank.activity(q.activityId)
+        (activityId == null || q.activityId == activityId) && (subject == null || a?.subject == subject) && (level == null || a?.level == level)
+    }.map { it.id }
 
     private fun bump() { rev++ }
 

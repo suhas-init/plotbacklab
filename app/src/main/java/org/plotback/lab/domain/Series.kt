@@ -38,13 +38,19 @@ data class Scale(val lo: Double, val hi: Double) {
     }
 }
 
-enum class Quantity(val horizontal: String, val unit: String, val spoken: String, val minimumTop: Double) {
-    RAIN("Month", "mm", "millimetres", 100.0),
-    LIGHT("Reading", "lux", "lux", 100.0),
-    ANGLE("Reading", "°", "degrees", 180.0),
-    PERIOD("Length in cm", "s²", "seconds squared", 3.0),
-    TIME2("Length in m", "s²", "seconds squared", 5.0),
-    DISSOLVING("Trial", "s", "seconds", 60.0)
+/** Whether spoken descriptions are produced in Hindi. Set once per screen build from the student's language choice. */
+object Spoken { @Volatile var hindi = false }
+
+enum class Quantity(val horizontal: String, val unit: String, val spoken: String, val minimumTop: Double, private val spokenHi: String) {
+    RAIN("Month", "mm", "millimetres", 100.0, "मिलीमीटर"),
+    LIGHT("Reading", "lux", "lux", 100.0, "लक्स"),
+    ANGLE("Reading", "°", "degrees", 180.0, "डिग्री"),
+    PERIOD("Length in cm", "s²", "seconds squared", 3.0, "सेकंड वर्ग"),
+    TIME2("Length in m", "s²", "seconds squared", 5.0, "सेकंड वर्ग"),
+    DISSOLVING("Trial", "s", "seconds", 60.0, "सेकंड");
+
+    /** The unit as it should be spoken now. Numbers keep their digits and decimal point in both languages. */
+    val say get() = if (Spoken.hindi) spokenHi else spoken
 }
 
 data class Mark(val id: Int, val name: String, val point: Point, val reference: Point? = null,
@@ -65,12 +71,14 @@ class Series(val kind: Quantity, records: List<Mark>, comparison: List<Point> = 
     }
 
     fun description(mark: Mark): String {
+        val hi = Spoken.hindi
         val x = when (kind) {
-            Quantity.PERIOD -> " ${mark.point.x.number()} centimetres."
-            Quantity.TIME2 -> " ${mark.point.x.number()} metres."
+            Quantity.PERIOD -> " ${mark.point.x.number()} ${if (hi) "सेंटीमीटर" else "centimetres"}."
+            Quantity.TIME2 -> " ${mark.point.x.number()} ${if (hi) "मीटर" else "metres"}."
             else -> ""
         }
-        return "Point ${marks.indexOf(mark) + 1} of ${marks.size}. ${mark.name}.$x ${value(mark)} ${kind.spoken}." +
+        val head = if (hi) "बिंदु ${marks.indexOf(mark) + 1} / ${marks.size}." else "Point ${marks.indexOf(mark) + 1} of ${marks.size}."
+        return "$head ${mark.name}.$x ${value(mark)} ${kind.say}." +
             (mark.capture?.warning?.let { " $it" } ?: "")
     }
 
@@ -81,18 +89,27 @@ class Series(val kind: Quantity, records: List<Mark>, comparison: List<Point> = 
                 "${reference.y.measured()} seconds squared. Your entry ${mark.point.x.number()} centimetres, " +
                 "${value(mark)} seconds squared."
             val delta = mark.point.y - reference.y
-            val difference = if (delta == 0.0) "Same value." else
-                "${abs(delta).number()} ${kind.spoken} ${if (delta > 0) "higher" else "lower"}."
-            return "Table ${reference.y.number()} ${kind.spoken}. Your entry ${value(mark)} ${kind.spoken}. $difference"
+            val hi = Spoken.hindi
+            val difference = if (delta == 0.0) (if (hi) "समान मान।" else "Same value.") else
+                "${abs(delta).number()} ${kind.say} ${if (hi) (if (delta > 0) "अधिक" else "कम") else (if (delta > 0) "higher" else "lower")}."
+            return if (hi) "तालिका ${reference.y.number()} ${kind.say}। आपकी प्रविष्टि ${value(mark)} ${kind.say}। $difference"
+            else "Table ${reference.y.number()} ${kind.spoken}. Your entry ${value(mark)} ${kind.spoken}. $difference"
         }
         val other = if (marks.first() == mark) marks.getOrNull(1) else marks.first()
-        return if (other == null) "First reading. Save another to compare."
-            else difference(other.point.y, mark.point.y, kind.spoken, other.name.lowercase())
+        return if (other == null) (if (Spoken.hindi) "पहला माप। तुलना के लिए एक और सहेजें।" else "First reading. Save another to compare.")
+            else difference(other.point.y, mark.point.y, kind.say, other.name.lowercase())
     }
 }
 
 fun difference(first: Double, last: Double, unit: String, label: String = "the first reading"): String {
     val delta = last.measured().toBigDecimal() - first.measured().toBigDecimal()
+    if (Spoken.hindi) {
+        val than = if (label == "the first reading") "पहले माप" else label
+        return when (delta.signum()) {
+            0 -> "$than की तुलना में इस परिशुद्धता पर कोई बदलाव नहीं।"
+            else -> "$than से ${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "अधिक" else "कम"}।"
+        }
+    }
     return when (delta.signum()) {
         0 -> "No change at this precision compared with $label."
         else -> "${delta.abs().toPlainString()} $unit ${if (delta.signum() > 0) "higher" else "lower"} than $label."

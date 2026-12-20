@@ -108,6 +108,113 @@
     <string name="act_practise">इस गतिविधि के प्रश्नों का अभ्यास करें</string>
     <string name="act_again">फिर से करें</string>
     <string name="act_read_step">यह चरण पढ़कर सुनाएँ</string>
+    <string name="f_repeat_instruction">निर्देश दोहराएँ</string>
+    <string name="f_restart_record">यह रिकॉर्ड फिर से शुरू करें</string>
+    <string name="f_welcome">लोलक का समय नापें, पता करें कि दर्ज की गई संख्या आवर्तकाल है या नहीं, और तय करें कि उसे रखना है, सुधारना है या समय दोबारा नापना है। फिर अपने शब्दों में अपना निर्णय समझाएँ।</string>
+    <string name="f_practice_only">केवल अभ्यास के लिए। यह आधिकारिक मूल्यांकन नहीं है।</string>
+    <string name="f_time_real">असली लोलक का समय नापें</string>
+    <string name="f_practise_supplied">दिए गए मापों से अभ्यास करें</string>
+    <string name="f_welcome_note">सुरक्षित व्यवस्था के लिए धागा, हल्का गोलक और एक सहायक या शिक्षक चाहिए। दिए गए अभ्यास के लिए किसी उपकरण की ज़रूरत नहीं। अभ्यास के माप चिह्नित होते हैं और आपके अपने समय-मापों से कभी नहीं मिलाए जाते।</string>
+    <string name="f_setup_title">सुरक्षित व्यवस्था करें</string>
+    <string name="f_setup_1">धागे को किसी मज़बूत आधार, जैसे दरवाज़े की चौखट या मेज़ के किनारे, पर कसकर गाँठ लगाकर बाँधें।</string>
+    <string name="f_setup_2">ऐसा हल्का गोलक लें जिससे किसी को चोट न लगे। जाँचें कि गाँठ पक्की है।</string>
+    <string name="f_setup_3">फ़ोन को मेज़ पर स्थिर रखें, झूले की पहुँच से काफ़ी दूर। उससे कुछ भी टकराना नहीं चाहिए।</string>
+    <string name="f_setup_4">गोलक को केवल छोटे कोण पर झुलाएँ, दोनों ओर लगभग हथेली की चौड़ाई तक। अपने शिक्षक या सहायक से देखरेख करने को कहें।</string>
+    <string name="f_setup_5">लंबाई टेक के बिंदु से गोलक के केंद्र तक नापें। एक पूरा चक्कर वह है जिसमें गोलक बाहर जाकर शुरुआती स्थिति में लौट आए।</string>
+    <string name="f_setup_continue">व्यवस्था सुरक्षित है, आगे बढ़ें</string>
+    <string name="f_predict_q">यदि धागा लंबा हो, तो एक पूरे चक्कर का समय कैसे बदलेगा?</string>
+    <string name="f_predict_longer">वह बढ़ेगा।</string>
+    <string name="f_predict_shorter">वह घटेगा।</string>
+    <string name="f_predict_same">वह वही रहेगा।</string>
+    <string name="f_length_title">धागे की लंबाई</string>
+    <string name="f_length_note">टेक के बिंदु से गोलक के केंद्र तक मीटर में नापें।</string>
+    <string name="f_length_label">मीटर में लंबाई</string>
+    <string name="f_length_use">यह लंबाई उपयोग करें</string>
+    <string name="f_three">तीन</string>
+    <string name="f_two">दो</string>
+    <string name="f_one">एक</string>
+    <string name="f_go">जाओ</string>
+    <string name="f_time_ten">दस पूरे चक्करों का समय नापें</string>
+    <string name="f_start_countdown">उल्टी गिनती शुरू करें</string>
+    <string name="f_use_second_phone">कैमरा स्टेशन के रूप में दूसरा फ़ोन उपयोग करें</string>
+    <string name="f_camera_experimental">कैमरे से समय-मापन प्रायोगिक है। गति ट्रैकर खोलें</string>
+    <string name="f_get_ready">तैयार हो जाएँ</string>
+    <string name="f_release">\'जाओ\' पर गोलक छोड़ें और गिनती शुरू करें।</string>
+    <string name="f_cancel">रद्द करें</string>
+    <string name="f_timing">समय नापा जा रहा है</string>
+    <string name="f_count_note">पूरे चक्कर गिनें। दसवें के अंत में रोकें दबाएँ।</string>
+    <string name="f_stop_timing">समय नापना रोकें</string>
+    <string name="f_cancel_timing">यह समय-मापन रद्द करें</string>
+    <string name="f_how_many">कितने पूरे चक्कर?</string>
+    <string name="f_cycles_counted">गिने गए पूरे चक्कर</string>
+    <string name="f_cycles_unit">चक्कर</string>
+    <string name="f_confirm_count">यह गिनती पक्की करें</string>
+    <string name="f_lost_count">मैं गिनती भूल गया</string>
+    <string name="f_write_title">अपनी नोटबुक की प्रविष्टि लिखें</string>
+    <string name="f_period_label">सेकंड में आवर्तकाल</string>
+    <string name="f_write_it">इसे मेरी नोटबुक में लिखें</string>
+    <string name="f_own_timing">आपका अपना समय-मापन</string>
+    <string name="f_supplied_case">दिया गया अभ्यास उदाहरण · यह माप नहीं है</string>
+    <string name="f_show_parts">हिस्से दिखाएँ</string>
+    <string name="f_show_total">कुल, गिनती और इकाई अलग-अलग दिखाएँ</string>
+    <string name="f_count_of_cycles">पूरे चक्करों की गिनती: </string>
+    <string name="f_not_reliable">भरोसेमंद नहीं।</string>
+    <string name="f_one_period">एक आवर्तकाल</string>
+    <string name="f_derive_q">मूल टाइमर के माप और गिनती से एक आवर्तकाल कितने सेकंड है? यदि निकाला न जा सके, तो वैसा बताएँ।</string>
+    <string name="f_use_period">यह आवर्तकाल उपयोग करें</string>
+    <string name="f_cannot_period">मैं आवर्तकाल नहीं निकाल सकता</string>
+    <string name="f_what_do">आप क्या करेंगे?</string>
+    <string name="f_why">क्यों?</string>
+    <string name="f_or_own">या अपने शब्दों में</string>
+    <string name="f_continue">आगे बढ़ें</string>
+    <string name="f_how_sure">आप कितने आश्वस्त हैं?</string>
+    <string name="f_matches">यह प्रमाण से मेल खाता है</string>
+    <string name="f_check_evidence">इसे प्रमाण से जाँचें</string>
+    <string name="f_what_answered">आपने क्या उत्तर दिया</string>
+    <string name="f_the_evidence">प्रमाण</string>
+    <string name="f_back_graph">ग्राफ़ पर वापस</string>
+    <string name="f_new_reading_go">नए टाइमर माप पर जाएँ</string>
+    <string name="f_next_record">अगला रिकॉर्ड</string>
+    <string name="f_try_again">यह रिकॉर्ड फिर से आज़माएँ</string>
+    <string name="f_read_check">जाँच पढ़कर सुनाएँ</string>
+    <string name="f_new_reading">एक नया टाइमर माप</string>
+    <string name="f_one_period_sec">सेकंड में एक आवर्तकाल</string>
+    <string name="f_check_answer">मेरा उत्तर जाँचें</string>
+    <string name="f_continue_graph">ग्राफ़ पर आगे बढ़ें</string>
+    <string name="f_graph_title">लंबाई के विरुद्ध T के वर्ग का ग्राफ़</string>
+    <string name="f_line_says">रेखा क्या बताती है</string>
+    <string name="f_graph_note">चित्र में बिंदु असली लंबाई के अनुसार दूरी पर हैं। ऑडियो लंबाई के क्रम में बराबर चरणों में बजता है।</string>
+    <string name="f_need_obs">मुझे एक और प्रेक्षण चाहिए</string>
+    <string name="f_show_own">मेरे अपने समय-माप दिखाएँ</string>
+    <string name="f_compare_ideal">आदर्श उदाहरण से तुलना करें</string>
+    <string name="f_continue_explain">मेरे स्पष्टीकरण पर आगे बढ़ें</string>
+    <string name="f_in_own_words">अपने शब्दों में</string>
+    <string name="f_explain_note">बताएँ कि क्या गलत था, आपने क्या तय किया और क्यों। आप टाइप कर सकते हैं, या कीबोर्ड की आवाज़ से टाइपिंग उपयोग करके सहेजने से पहले लिखा पाठ पढ़ सकते हैं।</string>
+    <string name="f_my_explanation">मेरा स्पष्टीकरण</string>
+    <string name="f_what_repeat">मैं क्या दोहराऊँगा</string>
+    <string name="f_dictated">मैंने इसे आवाज़ से टाइप करवाया</string>
+    <string name="f_choose_summary">चुनें कि मेरे सारांश में क्या जाए</string>
+    <string name="f_include_timings">मेरे समय-माप शामिल करें</string>
+    <string name="f_include_decisions">मेरे पहले निर्णय शामिल करें</string>
+    <string name="f_preview">पूर्वावलोकन। ये आपके शब्द और दर्ज किए गए तथ्य हैं।</string>
+    <string name="f_read_summary">मेरा सारांश पढ़कर सुनाएँ</string>
+    <string name="f_save_investigation">मेरी जाँच सहेजें</string>
+    <string name="f_save_failed">सहेजा नहीं जा सका। आपका काम बना हुआ है। फिर कोशिश करें।</string>
+    <string name="f_write_sentence">सहेजने के लिए कम से कम एक वाक्य का स्पष्टीकरण लिखें।</string>
+    <string name="f_saved">सहेजा गया</string>
+    <string name="f_saved_note">आपकी जाँच इस फ़ोन में सहेजी गई है। इसे बाद में होम पर \'सहेजा हुआ काम\' से खोलें। किसी भी जाँच से पहले आप अपना तर्क सुनेंगे।</string>
+    <string name="f_exported">निर्यात हो गया।</string>
+    <string name="f_export_failed">निर्यात नहीं हो सका। फिर कोशिश करें।</string>
+    <string name="f_start_another">एक और जाँच शुरू करें</string>
+    <string name="f_none_open">कोई सहेजी हुई जाँच खुली नहीं है।</string>
+    <string name="f_start_fresh">नई जाँच शुरू करें</string>
+    <string name="f_review_title">सहेजा हुआ काम · पहले विद्यार्थी का तर्क</string>
+    <string name="f_in_student_words">विद्यार्थी के शब्दों में</string>
+    <string name="f_no_explanation">कोई स्पष्टीकरण सहेजा नहीं गया।</string>
+    <string name="f_prediction_recorded">पूर्वानुमान दर्ज</string>
+    <string name="f_read_reasoning">विद्यार्थी का तर्क पढ़कर सुनाएँ</string>
+    <string name="f_show_checks">प्रमाण से की गई जाँचें दिखाएँ</string>
+    <string name="f_checks">प्रमाण से जाँचें</string>
     <string name="exam_questions_count" formatted="true">%1$d प्रश्न · %2$s।</string>
     <string name="exam_only_for" formatted="true">केवल इस गतिविधि के प्रश्न: %1$s</string>
     <string name="exam_minutes" formatted="true">%1$d मिनट</string>
@@ -135,6 +242,46 @@
     <string name="act_where" formatted="true">चरण %1$d / %2$d। पूर्वानुमान: %3$s</string>
     <string name="act_step_note_line" formatted="true">चरण %1$d: %2$s</string>
     <string name="act_saved_note" formatted="true">विद्यार्थी के अपने शब्द। गतिविधि पाठ का स्रोत: %1$s।</string>
+    <string name="f_record_of" formatted="true">रिकॉर्ड %1$d / %2$d</string>
+    <string name="f_own_timing_prov" formatted="true">आपका अपना समय-मापन · %1$s</string>
+    <string name="f_orig_total" formatted="true">मूल टाइमर का कुल समय: %1$s सेकंड।</string>
+    <string name="f_unit_note" formatted="true">इकाई: सेकंड। नोटबुक की प्रविष्टि: %1$s।</string>
+    <string name="f_what_mean" formatted="true">%1$s का क्या अर्थ है?</string>
+    <string name="f_own_timings_prov" formatted="true">आपके अपने समय-माप · %1$s</string>
+    <string name="f_length_m" formatted="true">लंबाई %1$s मी</string>
+    <string name="f_t2_line" formatted="true">T का वर्ग %1$s सेकंड वर्ग।</string>
+    <string name="f_slope_line" formatted="true">सर्वश्रेष्ठ-फ़िट रेखा: हर मीटर पर T का वर्ग %1$s सेकंड वर्ग बढ़ता है। आदर्श लोलक का ढाल लगभग %2$s सेकंड वर्ग प्रति मीटर है, जो चार पाई वर्ग को 9.81 से भाग देने पर मिलता है।</string>
+    <string name="f_g_line" formatted="true">इस ढाल से g का अभ्यास-अनुमान: %1$s मीटर प्रति सेकंड वर्ग। इसकी तुलना 9.81 से करें, पर इसे केवल अभ्यास का आँकड़ा मानें।</string>
+    <string name="f_uncertainty" formatted="true">अनिश्चितता: हाथ से शुरू और बंद करने में लगभग 0.2 सेकंड की गलती हो सकती है। %1$d चक्करों पर यह एक आवर्तकाल में %2$s सेकंड है। अपना फैलाव देखने के लिए एक लंबाई दोहराएँ।</string>
+    <string name="f_excluded" formatted="true">%1$d समय-माप छोड़ दिए गए क्योंकि गिनती पक्की नहीं हुई थी।</string>
+    <string name="f_timer_stopped" formatted="true">टाइमर %1$s सेकंड पर रुका। आपने जितने पूरे चक्कर गिने, वह संख्या दर्ज करें। यदि गिनती भूल गए, तो वैसा बताएँ। तब वह माप ग्राफ़ से बाहर रखा जाएगा।</string>
+    <string name="f_timer_showed" formatted="true">आपके टाइमर ने %1$s सेकंड दिखाया। आप अपनी नोटबुक में आवर्तकाल कितने सेकंड लिखेंगे?</string>
+    <string name="f_ready_note" formatted="true">लंबाई %1$s मीटर। गोलक को छोटे कोण पर पकड़ें। मैं तीन, दो, एक, जाओ गिनूँगा, फिर चुप रहूँगा। पूरे चक्कर खुद गिनें, फिर दस के बाद रोकें दबाएँ।</string>
+    <string name="f_one_length" formatted="true">आपके पक्के समय-माप %1$d लंबाई के हैं। अपनी रेखा खींचने के लिए मुझे एक और प्रेक्षण चाहिए।</string>
+    <string name="f_obs_line" formatted="true">लंबाई %1$s मीटर। %3$s चक्करों के लिए %2$s सेकंड। </string>
+    <string name="f_unknown_count" formatted="true">अज्ञात संख्या के</string>
+    <string name="f_excluded_obs" formatted="true">छोड़ा गया: गिनती पक्की नहीं हुई।</string>
+    <string name="prov_manual" formatted="true">हाथ से समय-मापन</string>
+    <string name="prov_camera" formatted="true">कैमरे से समय-मापन, प्रायोगिक</string>
+    <string name="prov_duo" formatted="true">दो-फ़ोन कैमरा स्टेशन</string>
+    <string name="prov_supplied" formatted="true">दिया गया अभ्यास डेटा</string>
+    <string name="prov_simulated" formatted="true">अनुकरण</string>
+    <string name="dec_keep" formatted="true">प्रविष्टि रखें</string>
+    <string name="dec_correct" formatted="true">प्रविष्टि सुधारें</string>
+    <string name="dec_repeat" formatted="true">समय-मापन दोहराएँ</string>
+    <string name="fault_none" formatted="true">इस रिकॉर्ड में कुछ गलत नहीं है</string>
+    <string name="fault_total_as_period" formatted="true">कुल समय को एक आवर्तकाल के रूप में लिखा गया</string>
+    <string name="fault_mistyped" formatted="true">कुल समय गलत टाइप या नकल किया गया</string>
+    <string name="fault_lost_count" formatted="true">पूरे चक्करों की संख्या ज्ञात नहीं है</string>
+    <string name="mean_one_cycle" formatted="true">एक पूरे चक्कर का समय</string>
+    <string name="mean_total" formatted="true">सभी चक्करों का कुल समय</string>
+    <string name="mean_does_not_match" formatted="true">ऐसी संख्या जो टाइमर से मेल नहीं खाती</string>
+    <string name="mean_cannot_tell" formatted="true">गिनती के बिना मैं बता नहीं सकता</string>
+    <string name="conf_low" formatted="true">पक्का नहीं</string>
+    <string name="conf_medium" formatted="true">काफ़ी हद तक पक्का</string>
+    <string name="conf_high" formatted="true">बहुत पक्का</string>
+    <string name="col_PERIOD" formatted="true">आवर्तकाल</string>
+    <string name="col_TOTAL" formatted="true">चक्करों का कुल समय</string>
     <string name="page_home_title" formatted="true">PlotBack Lab</string>
     <string name="page_home_desc" formatted="true">अपने फ़ोन से मापें, डेटा तालिका खोजें या लैब शीट पढ़ें।</string>
     <string name="page_experiments_title" formatted="true">सभी प्रयोग</string>
@@ -242,4 +389,72 @@
     <string name="exam_where" formatted="true">%1$s। %3$d में से %2$d प्रश्नों के उत्तर दिए गए।</string>
     <string name="exam_revise" formatted="true">दोबारा देखने योग्य</string>
     <string name="exam_revise_note" formatted="true">इन गतिविधियों के कुछ प्रश्न गलत थे या उनका उत्तर नहीं दिया गया। यह केवल आपके उत्तरों पर आधारित है।</string>
+    <string name="chrome_back" formatted="true">वापस</string>
+    <string name="chrome_home" formatted="true">होम</string>
+    <string name="chrome_accessibility" formatted="true">सुगम्यता</string>
+    <string name="chrome_done" formatted="true">हो गया</string>
+    <string name="chrome_read_step" formatted="true">यह चरण पढ़ें</string>
+    <string name="chrome_stop_audio" formatted="true">ऑडियो रोकें</string>
+    <string name="resume_exam" formatted="true">अभ्यास परीक्षा जारी रखें</string>
+    <string name="resume_activity" formatted="true">गतिविधि जारी रखें · %1$s</string>
+    <string name="resume_faulty" formatted="true">गलत माप खोजें जारी रखें</string>
+    <string name="exam_msg_saved" formatted="true">उत्तर सहेजा गया।</string>
+    <string name="exam_msg_cancelled" formatted="true">मसौदा रद्द किया गया।</string>
+    <string name="exam_msg_time_up" formatted="true">समय समाप्त। आपके पुष्टि किए उत्तर रखे गए हैं। बिना पुष्टि के मसौदे नहीं गिने जाएँगे। समीक्षा करके जमा करें।</string>
+    <string name="exam_msg_submitted" formatted="true">जमा हो गया।</string>
+    <string name="exam_out_ignored" formatted="true">वह इनपुट पुराना था, इसलिए छोड़ दिया गया।</string>
+    <string name="exam_out_not_allowed" formatted="true">यह अभी उपलब्ध नहीं है।</string>
+    <string name="exam_out_confirm" formatted="true">जमा करने के लिए पुष्टि करें। बिना उत्तर वाले प्रश्न वैसे ही रहेंगे।</string>
+    <string name="exam_out_blank" formatted="true">सहेजने के लिए कुछ नहीं था।</string>
+    <string name="exam_out_low" formatted="true">मुझे पक्का नहीं था कि मैंने क्या सुना। फिर से बोलें या अपना उत्तर टाइप करें।</string>
+    <string name="exam_out_long" formatted="true">यह उत्तर बहुत लंबा है। इसे 600 अक्षरों तक छोटा करें।</string>
+    <string name="exam_fail_silence" formatted="true">मुझे कुछ सुनाई नहीं दिया। फिर कोशिश करें या अपना उत्तर टाइप करें।</string>
+    <string name="exam_fail_nomatch" formatted="true">मैं उत्तर समझ नहीं पाया। फिर कोशिश करें या अपना उत्तर टाइप करें।</string>
+    <string name="exam_fail_language" formatted="true">इस फ़ोन में इस भाषा के लिए वाक् पहचान इंस्टॉल नहीं है। इसके बजाय अपना उत्तर टाइप करें।</string>
+    <string name="exam_fail_busy" formatted="true">वाक् पहचान व्यस्त है। थोड़ी देर बाद कोशिश करें या अपना उत्तर टाइप करें।</string>
+    <string name="exam_fail_permission" formatted="true">माइक्रोफ़ोन की अनुमति नहीं है। इसके बजाय अपना उत्तर टाइप करें।</string>
+    <string name="exam_fail_error" formatted="true">वाक् पहचान रुक गई। फिर कोशिश करें या अपना उत्तर टाइप करें।</string>
+    <string name="exam_warn_five" formatted="true">पाँच मिनट बचे हैं।</string>
+    <string name="exam_warn_one" formatted="true">एक मिनट बचा है।</string>
+    <string name="exam_vs_permission" formatted="true">बोलकर लिखवाने के लिए माइक्रोफ़ोन की अनुमति चाहिए।</string>
+    <string name="exam_vs_old" formatted="true">Android का यह संस्करण ऑफ़लाइन बोलकर नहीं लिखवा सकता। इसके बजाय अपना उत्तर टाइप करें।</string>
+    <string name="exam_vs_engine" formatted="true">इस फ़ोन में ऑफ़लाइन वाक् पहचान इंस्टॉल नहीं है। इसके बजाय अपना उत्तर टाइप करें।</string>
+    <string name="exam_wait_prompt" formatted="true">पहले प्रश्न सुनें, फिर उत्तर दें।</string>
+    <string name="exam_paused_untimed" formatted="true">अभ्यास रोका गया। आपके उत्तर सहेजे हुए हैं।</string>
+    <string name="exam_paused_timed" formatted="true">अभ्यास रोका गया। आपके दूर रहने तक घड़ी रुकी है। %1$s</string>
+    <string name="exam_time_less" formatted="true">एक मिनट से कम बचा है।</string>
+    <string name="exam_time_about" formatted="true">लगभग %1$d मिनट बचे हैं।</string>
+    <string name="exam_untimed_say" formatted="true">इस अभ्यास में समय-सीमा नहीं है।</string>
+    <string name="set_language_link" formatted="true">भाषा: %1$s</string>
+    <string name="exam_subject_title" formatted="true">विषय</string>
+    <string name="exam_level_title" formatted="true">स्तर</string>
+    <string name="exam_count_note" formatted="true">%1$d प्रश्न मेल खाते हैं।</string>
+    <string name="pane_exam_question" formatted="true">अभ्यास परीक्षा · प्रश्न %1$d</string>
+    <string name="pane_exam_review" formatted="true">अभ्यास परीक्षा · समीक्षा</string>
+    <string name="pane_exam_results" formatted="true">अभ्यास परीक्षा · परिणाम</string>
+    <string name="pane_exam_paused" formatted="true">अभ्यास परीक्षा · रुका हुआ</string>
+    <string name="pane_exam_timeup" formatted="true">अभ्यास परीक्षा · समय समाप्त</string>
+    <string name="pane_exam_saved" formatted="true">सहेजी हुई अभ्यास परीक्षा</string>
+    <string name="pane_activity" formatted="true">गतिविधि · %1$s · %2$s</string>
+    <string name="pane_activity_saved" formatted="true">सहेजी हुई गतिविधि · %1$s</string>
+    <string name="stage_overview" formatted="true">अवलोकन</string>
+    <string name="stage_prediction" formatted="true">पूर्वानुमान</string>
+    <string name="stage_steps" formatted="true">चरण %1$d / %2$d</string>
+    <string name="stage_evidence" formatted="true">प्रमाण</string>
+    <string name="stage_reflection" formatted="true">चिंतन</string>
+    <string name="stage_done" formatted="true">पूर्ण</string>
+    <string name="pane_faulty" formatted="true">गलत माप खोजें · %1$s</string>
+    <string name="fs_welcome" formatted="true">शुरुआत</string>
+    <string name="fs_setup" formatted="true">सुरक्षित व्यवस्था</string>
+    <string name="fs_predict" formatted="true">पूर्वानुमान</string>
+    <string name="fs_length" formatted="true">लंबाई</string>
+    <string name="fs_measure" formatted="true">माप</string>
+    <string name="fs_count" formatted="true">गिनती</string>
+    <string name="fs_write" formatted="true">नोटबुक प्रविष्टि</string>
+    <string name="fs_case" formatted="true">रिकॉर्ड की जाँच</string>
+    <string name="fs_transfer" formatted="true">नया टाइमर माप</string>
+    <string name="fs_graph" formatted="true">ग्राफ़</string>
+    <string name="fs_explain" formatted="true">आपका स्पष्टीकरण</string>
+    <string name="fs_done" formatted="true">सहेजा गया</string>
+    <string name="fs_review" formatted="true">समीक्षा</string>
 </resources>

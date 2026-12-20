@@ -109,6 +109,113 @@
     <string name="act_practise">Practise questions on this activity</string>
     <string name="act_again">Do it again</string>
     <string name="act_read_step">Read this step aloud</string>
+    <string name="f_repeat_instruction">Repeat instruction</string>
+    <string name="f_restart_record">Start this record again</string>
+    <string name="f_welcome">Time a pendulum, find out whether a recorded number is the period, and decide whether to keep it, correct it or repeat the timing. Then explain your decision in your own words.</string>
+    <string name="f_practice_only">Practice only. Not an official assessment.</string>
+    <string name="f_time_real">Time a real pendulum</string>
+    <string name="f_practise_supplied">Practise with supplied readings</string>
+    <string name="f_welcome_note">A safe setup needs a string, a light bob and a helper or teacher. The supplied practice needs no apparatus. Practice readings are labelled and are never mixed with your own timings.</string>
+    <string name="f_setup_title">Set up safely</string>
+    <string name="f_setup_1">Tie the string to a firm anchor such as a door frame or table edge, with a tight knot.</string>
+    <string name="f_setup_2">Use a light bob that cannot hurt anyone. Check that the knot holds.</string>
+    <string name="f_setup_3">Put the phone still on a table, well outside the swing. Nothing should strike it.</string>
+    <string name="f_setup_4">Swing the bob only a small angle, about a hand width to each side. Ask your teacher or helper to supervise.</string>
+    <string name="f_setup_5">Measure the length from the pivot to the centre of the bob. One complete cycle is out and back to the start.</string>
+    <string name="f_setup_continue">Set up is safe, continue</string>
+    <string name="f_predict_q">If the string is longer, what will happen to the time of one complete cycle?</string>
+    <string name="f_predict_longer">It will be longer.</string>
+    <string name="f_predict_shorter">It will be shorter.</string>
+    <string name="f_predict_same">It will stay the same.</string>
+    <string name="f_length_title">String length</string>
+    <string name="f_length_note">Measure from the pivot to the centre of the bob, in metres.</string>
+    <string name="f_length_label">Length in metres</string>
+    <string name="f_length_use">Use this length</string>
+    <string name="f_three">Three</string>
+    <string name="f_two">Two</string>
+    <string name="f_one">One</string>
+    <string name="f_go">Go</string>
+    <string name="f_time_ten">Time ten complete cycles</string>
+    <string name="f_start_countdown">Start countdown</string>
+    <string name="f_use_second_phone">Use a second phone as the camera station</string>
+    <string name="f_camera_experimental">Camera timing is experimental. Open the motion tracker</string>
+    <string name="f_get_ready">Get ready</string>
+    <string name="f_release">Release the bob at go and start counting.</string>
+    <string name="f_cancel">Cancel</string>
+    <string name="f_timing">Timing</string>
+    <string name="f_count_note">Count complete cycles. Press Stop at the end of the tenth.</string>
+    <string name="f_stop_timing">Stop timing</string>
+    <string name="f_cancel_timing">Cancel this timing</string>
+    <string name="f_how_many">How many complete cycles?</string>
+    <string name="f_cycles_counted">Complete cycles counted</string>
+    <string name="f_cycles_unit">cycles</string>
+    <string name="f_confirm_count">Confirm this count</string>
+    <string name="f_lost_count">I lost count</string>
+    <string name="f_write_title">Write your notebook entry</string>
+    <string name="f_period_label">Period in seconds</string>
+    <string name="f_write_it">Write it in my notebook</string>
+    <string name="f_own_timing">Your own timing</string>
+    <string name="f_supplied_case">Supplied practice case · not a measurement</string>
+    <string name="f_show_parts">Show the parts</string>
+    <string name="f_show_total">Show total, count and unit separately</string>
+    <string name="f_count_of_cycles">Count of complete cycles: </string>
+    <string name="f_not_reliable">not reliable.</string>
+    <string name="f_one_period">One period</string>
+    <string name="f_derive_q">From the original timer reading and the count, what is one period, in seconds? If it cannot be worked out, say so.</string>
+    <string name="f_use_period">Use this period</string>
+    <string name="f_cannot_period">I cannot work out a period</string>
+    <string name="f_what_do">What will you do?</string>
+    <string name="f_why">Why?</string>
+    <string name="f_or_own">Or your own words</string>
+    <string name="f_continue">Continue</string>
+    <string name="f_how_sure">How sure are you?</string>
+    <string name="f_matches">This matches the evidence</string>
+    <string name="f_check_evidence">Check this against the evidence</string>
+    <string name="f_what_answered">What you answered</string>
+    <string name="f_the_evidence">The evidence</string>
+    <string name="f_back_graph">Back to the graph</string>
+    <string name="f_new_reading_go">Go to a new timer reading</string>
+    <string name="f_next_record">Next record</string>
+    <string name="f_try_again">Try this record again</string>
+    <string name="f_read_check">Read the check aloud</string>
+    <string name="f_new_reading">A new timer reading</string>
+    <string name="f_one_period_sec">One period in seconds</string>
+    <string name="f_check_answer">Check my answer</string>
+    <string name="f_continue_graph">Continue to the graph</string>
+    <string name="f_graph_title">Graph of T squared against length</string>
+    <string name="f_line_says">What the line says</string>
+    <string name="f_graph_note">The picture spaces points by the real length. The audio plays equal steps in length order.</string>
+    <string name="f_need_obs">I need another observation</string>
+    <string name="f_show_own">Show my own timings</string>
+    <string name="f_compare_ideal">Compare with the idealised example</string>
+    <string name="f_continue_explain">Continue to my explanation</string>
+    <string name="f_in_own_words">In your own words</string>
+    <string name="f_explain_note">Explain what was faulty, what you decided and why. You can type, or use your keyboard\'s voice typing and then read the text before you save it.</string>
+    <string name="f_my_explanation">My explanation</string>
+    <string name="f_what_repeat">What I would repeat</string>
+    <string name="f_dictated">I dictated this with voice typing</string>
+    <string name="f_choose_summary">Choose what goes in my summary</string>
+    <string name="f_include_timings">Include my timings</string>
+    <string name="f_include_decisions">Include my first decisions</string>
+    <string name="f_preview">Preview. These are your words and recorded facts.</string>
+    <string name="f_read_summary">Read my summary aloud</string>
+    <string name="f_save_investigation">Save my investigation</string>
+    <string name="f_save_failed">Could not save. Your work is kept. Try again.</string>
+    <string name="f_write_sentence">Write at least a sentence of explanation to save.</string>
+    <string name="f_saved">Saved</string>
+    <string name="f_saved_note">Your investigation is saved on this phone. Open it later from Saved work on Home. You will hear your own reasoning before any checks.</string>
+    <string name="f_exported">Exported.</string>
+    <string name="f_export_failed">Could not export. Try again.</string>
+    <string name="f_start_another">Start another investigation</string>
+    <string name="f_none_open">No saved investigation is open.</string>
+    <string name="f_start_fresh">Start a fresh investigation</string>
+    <string name="f_review_title">Saved work · the student\'s reasoning comes first</string>
+    <string name="f_in_student_words">In the student\'s words</string>
+    <string name="f_no_explanation">No explanation was saved.</string>
+    <string name="f_prediction_recorded">Prediction recorded</string>
+    <string name="f_read_reasoning">Read the student\'s reasoning aloud</string>
+    <string name="f_show_checks">Show the checks against the evidence</string>
+    <string name="f_checks">Checks against the evidence</string>
     <string name="exam_questions_count" formatted="true">%1$d questions · %2$s.</string>
     <string name="exam_only_for" formatted="true">Only questions for: %1$s</string>
     <string name="exam_minutes" formatted="true">%1$d minutes</string>
@@ -136,6 +243,46 @@
     <string name="act_where" formatted="true">Step %1$d of %2$d. Prediction: %3$s</string>
     <string name="act_step_note_line" formatted="true">Step %1$d: %2$s</string>
     <string name="act_saved_note" formatted="true">Student\'s own words. Activity text source: %1$s.</string>
+    <string name="f_record_of" formatted="true">Record %1$d of %2$d</string>
+    <string name="f_own_timing_prov" formatted="true">Your own timing · %1$s</string>
+    <string name="f_orig_total" formatted="true">Original timer total: %1$s seconds.</string>
+    <string name="f_unit_note" formatted="true">Unit: seconds. Notebook entry: %1$s.</string>
+    <string name="f_what_mean" formatted="true">What does %1$s mean?</string>
+    <string name="f_own_timings_prov" formatted="true">Your own timings · %1$s</string>
+    <string name="f_length_m" formatted="true">Length %1$s m</string>
+    <string name="f_t2_line" formatted="true">T squared %1$s seconds squared.</string>
+    <string name="f_slope_line" formatted="true">Line of best fit: T squared rises by %1$s seconds squared for every metre. The ideal pendulum slope is about %2$s seconds squared per metre, which is four pi squared divided by 9.81.</string>
+    <string name="f_g_line" formatted="true">Practice estimate of g from this slope: %1$s metres per second squared. Compare with 9.81, but treat it as a practice figure.</string>
+    <string name="f_uncertainty" formatted="true">Uncertainty: starting and stopping by hand can be wrong by about 0.2 seconds. Over %1$d cycles that is %2$s seconds in one period. Repeat a length to see your own spread.</string>
+    <string name="f_excluded" formatted="true">%1$d timing(s) were left out because the count was not confirmed.</string>
+    <string name="f_timer_stopped" formatted="true">The timer stopped at %1$s seconds. Enter the number of complete cycles you counted. If you lost count, say so. That timing is then kept out of the graph.</string>
+    <string name="f_timer_showed" formatted="true">Your timer showed %1$s seconds. In your notebook, what period would you write, in seconds?</string>
+    <string name="f_ready_note" formatted="true">Length %1$s metres. Hold the bob at a small angle. I will count down three, two, one, go, then stay quiet. Count the complete cycles yourself, then press Stop after ten.</string>
+    <string name="f_one_length" formatted="true">Your confirmed timings cover %1$d length. I need another observation to draw a line of your own.</string>
+    <string name="f_obs_line" formatted="true">Length %1$s metres. %2$s seconds for %3$s cycles. </string>
+    <string name="f_unknown_count" formatted="true">an unknown number of</string>
+    <string name="f_excluded_obs" formatted="true">Excluded: count not confirmed.</string>
+    <string name="prov_manual" formatted="true">Manual timing</string>
+    <string name="prov_camera" formatted="true">Camera timing, experimental</string>
+    <string name="prov_duo" formatted="true">Two-phone camera station</string>
+    <string name="prov_supplied" formatted="true">Supplied practice data</string>
+    <string name="prov_simulated" formatted="true">Simulation</string>
+    <string name="dec_keep" formatted="true">Keep the entry</string>
+    <string name="dec_correct" formatted="true">Correct the entry</string>
+    <string name="dec_repeat" formatted="true">Repeat the timing</string>
+    <string name="fault_none" formatted="true">Nothing is wrong with this record</string>
+    <string name="fault_total_as_period" formatted="true">A total time was written as one period</string>
+    <string name="fault_mistyped" formatted="true">The total was typed or copied wrongly</string>
+    <string name="fault_lost_count" formatted="true">The number of complete cycles is not known</string>
+    <string name="mean_one_cycle" formatted="true">The time for one complete cycle</string>
+    <string name="mean_total" formatted="true">The total time for all the cycles</string>
+    <string name="mean_does_not_match" formatted="true">A number that does not match the timer</string>
+    <string name="mean_cannot_tell" formatted="true">I cannot tell without the count</string>
+    <string name="conf_low" formatted="true">Not sure</string>
+    <string name="conf_medium" formatted="true">Fairly sure</string>
+    <string name="conf_high" formatted="true">Very sure</string>
+    <string name="col_PERIOD" formatted="true">Period</string>
+    <string name="col_TOTAL" formatted="true">Total time for the cycles</string>
     <string name="page_home_title" formatted="true">PlotBack Lab</string>
     <string name="page_home_desc" formatted="true">Measure with your phone, explore a data table or read a lab sheet.</string>
     <string name="page_experiments_title" formatted="true">All experiments</string>
@@ -243,4 +390,72 @@
     <string name="exam_where" formatted="true">%1$s. %2$d of %3$d questions answered.</string>
     <string name="exam_revise" formatted="true">Worth revising</string>
     <string name="exam_revise_note" formatted="true">These activities had questions that were wrong or not answered. This uses only your answers.</string>
+    <string name="chrome_back" formatted="true">Back</string>
+    <string name="chrome_home" formatted="true">Home</string>
+    <string name="chrome_accessibility" formatted="true">Accessibility</string>
+    <string name="chrome_done" formatted="true">Done</string>
+    <string name="chrome_read_step" formatted="true">Read this step</string>
+    <string name="chrome_stop_audio" formatted="true">Stop audio</string>
+    <string name="resume_exam" formatted="true">Continue practice exam</string>
+    <string name="resume_activity" formatted="true">Continue activity · %1$s</string>
+    <string name="resume_faulty" formatted="true">Continue faulty trial</string>
+    <string name="exam_msg_saved" formatted="true">Answer saved.</string>
+    <string name="exam_msg_cancelled" formatted="true">Draft cancelled.</string>
+    <string name="exam_msg_time_up" formatted="true">Time is up. Your confirmed answers are kept. Unconfirmed drafts are not counted. Review and submit.</string>
+    <string name="exam_msg_submitted" formatted="true">Submitted.</string>
+    <string name="exam_out_ignored" formatted="true">That input was out of date and was ignored.</string>
+    <string name="exam_out_not_allowed" formatted="true">That is not available right now.</string>
+    <string name="exam_out_confirm" formatted="true">Confirm to submit. Unanswered questions will stay unanswered.</string>
+    <string name="exam_out_blank" formatted="true">There was nothing to save.</string>
+    <string name="exam_out_low" formatted="true">I was not sure what I heard. Say it again or type your answer.</string>
+    <string name="exam_out_long" formatted="true">That answer is too long. Shorten it to 600 characters.</string>
+    <string name="exam_fail_silence" formatted="true">I did not hear anything. Try again, or type your answer.</string>
+    <string name="exam_fail_nomatch" formatted="true">I could not make out an answer. Try again, or type your answer.</string>
+    <string name="exam_fail_language" formatted="true">Speech recognition is not installed for this language on this phone. Type your answer instead.</string>
+    <string name="exam_fail_busy" formatted="true">Speech recognition is busy. Try again in a moment, or type your answer.</string>
+    <string name="exam_fail_permission" formatted="true">The microphone is not allowed. Type your answer instead.</string>
+    <string name="exam_fail_error" formatted="true">Speech recognition stopped. Try again, or type your answer.</string>
+    <string name="exam_warn_five" formatted="true">Five minutes left.</string>
+    <string name="exam_warn_one" formatted="true">One minute left.</string>
+    <string name="exam_vs_permission" formatted="true">Dictating needs permission to use the microphone.</string>
+    <string name="exam_vs_old" formatted="true">This version of Android cannot dictate offline. Type your answer instead.</string>
+    <string name="exam_vs_engine" formatted="true">This phone has no offline speech recognition installed. Type your answer instead.</string>
+    <string name="exam_wait_prompt" formatted="true">Listen to the question first, then answer.</string>
+    <string name="exam_paused_untimed" formatted="true">The practice was paused. Your answers are saved.</string>
+    <string name="exam_paused_timed" formatted="true">The practice was paused. The clock is stopped while you are away. %1$s</string>
+    <string name="exam_time_less" formatted="true">Less than a minute left.</string>
+    <string name="exam_time_about" formatted="true">About %1$d minutes left.</string>
+    <string name="exam_untimed_say" formatted="true">This attempt is untimed.</string>
+    <string name="set_language_link" formatted="true">Language: %1$s</string>
+    <string name="exam_subject_title" formatted="true">Subject</string>
+    <string name="exam_level_title" formatted="true">Level</string>
+    <string name="exam_count_note" formatted="true">%1$d questions match.</string>
+    <string name="pane_exam_question" formatted="true">Practice exam · question %1$d</string>
+    <string name="pane_exam_review" formatted="true">Practice exam · review</string>
+    <string name="pane_exam_results" formatted="true">Practice exam · results</string>
+    <string name="pane_exam_paused" formatted="true">Practice exam · paused</string>
+    <string name="pane_exam_timeup" formatted="true">Practice exam · time up</string>
+    <string name="pane_exam_saved" formatted="true">Saved practice exam</string>
+    <string name="pane_activity" formatted="true">Activity · %1$s · %2$s</string>
+    <string name="pane_activity_saved" formatted="true">Saved activity · %1$s</string>
+    <string name="stage_overview" formatted="true">overview</string>
+    <string name="stage_prediction" formatted="true">prediction</string>
+    <string name="stage_steps" formatted="true">steps %1$d of %2$d</string>
+    <string name="stage_evidence" formatted="true">evidence</string>
+    <string name="stage_reflection" formatted="true">reflection</string>
+    <string name="stage_done" formatted="true">done</string>
+    <string name="pane_faulty" formatted="true">Find the faulty trial · %1$s</string>
+    <string name="fs_welcome" formatted="true">Start</string>
+    <string name="fs_setup" formatted="true">Safe setup</string>
+    <string name="fs_predict" formatted="true">Prediction</string>
+    <string name="fs_length" formatted="true">Length</string>
+    <string name="fs_measure" formatted="true">Measure</string>
+    <string name="fs_count" formatted="true">Count</string>
+    <string name="fs_write" formatted="true">Notebook entry</string>
+    <string name="fs_case" formatted="true">Check the record</string>
+    <string name="fs_transfer" formatted="true">New timer reading</string>
+    <string name="fs_graph" formatted="true">Graph</string>
+    <string name="fs_explain" formatted="true">Your explanation</string>
+    <string name="fs_done" formatted="true">Saved</string>
+    <string name="fs_review" formatted="true">Review</string>
 </resources>

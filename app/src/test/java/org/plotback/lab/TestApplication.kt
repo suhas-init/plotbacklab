@@ -6,6 +6,7 @@ import android.app.Application
 class TestApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        org.plotback.lab.domain.Spoken.hindi = false
         getSharedPreferences(AppLanguage.PREFS, MODE_PRIVATE).edit().putBoolean("onboarded", true).commit()
     }
 }

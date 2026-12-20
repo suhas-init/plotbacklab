@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.plotback.lab.curriculum.LEVELS
 import org.plotback.lab.curriculum.QType
 import org.plotback.lab.examcorner.*
 
@@ -33,10 +34,12 @@ internal fun ExamLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) 
     LaunchedEffect(a.attemptId, a.stage == Stage.SUBMITTED) {
         while (a.stage != Stage.SUBMITTED) {
             delay(1000)
-            hub.tick(!audio.playing && !model.quiet && audio.voice == VoiceState.AVAILABLE)?.let { audio.read(it) }
+            // A warning is shown (and announced by the screen reader as a live region) at a quiet moment; app speech adds to it only when allowed.
+            hub.tick(!audio.playing)?.let { if (!model.quiet && audio.voice == VoiceState.AVAILABLE && !audio.touchExploration) audio.read(it) }
         }
     }
-    LaunchedEffect(a.stage) { if (a.stage == Stage.TIME_UP && !model.quiet) audio.read(a.message) }
+    val shownMessage = examMessage(a.message)
+    LaunchedEffect(a.stage) { if (a.stage == Stage.TIME_UP && !model.quiet && !audio.touchExploration) audio.read(shownMessage) }
     when (a.stage) {
         Stage.INTRO -> Unit
         Stage.QUESTION, Stage.CONFIRMING, Stage.LISTENING -> QuestionScreen(hub, a, model, audio)
@@ -44,8 +47,9 @@ internal fun ExamLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) 
         Stage.INTERRUPTED -> Paused(hub, a, audio)
         Stage.SUBMITTED -> Results(hub, a, model, audio, open)
     }
-    if (a.message.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(a.message, a.stage == Stage.TIME_UP)
-    if (hub.warning.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(hub.warning, true)
+    // The paused screen says this itself; showing it twice would be read twice.
+    if (a.message.isNotBlank() && a.stage != Stage.SUBMITTED && a.stage != Stage.INTERRUPTED) Notice(shownMessage, a.stage == Stage.TIME_UP)
+    if (hub.warning.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(examMessage(hub.warning), true)
     if (hub.discardAsked) ConfirmDialog(stringResource(R.string.exam_discard_ask), stringResource(R.string.exam_discard_confirm),
         { hub.discardAsked = false }) { audio.stop(); hub.discard() }
 }
@@ -65,6 +69,20 @@ private fun Intro(hub: ExamHub, model: LabModel) {
             Body(stringResource(R.string.exam_only_for, hub.bank.activity(id)?.title ?: id))
             LinkAction(stringResource(R.string.exam_all_questions)) { hub.activityId = null }
         }
+    }
+    if (hub.activityId == null) {
+        Label(stringResource(R.string.exam_subject_title))
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Option(stringResource(R.string.act_all_subjects), hub.subject == null) { hub.subject = null }
+            hub.bank.activities.map { it.subject }.distinct().forEach { s -> Option(subjectText(s), hub.subject == s) { hub.subject = s } }
+        }
+        Label(stringResource(R.string.exam_level_title))
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Option(stringResource(R.string.act_all_levels), hub.level == null) { hub.level = null }
+            LEVELS.filter { l -> hub.bank.activities.any { it.level == l } }.forEach { l -> Option(levelText(l), hub.level == l) { hub.level = l } }
+        }
+        Body(stringResource(R.string.exam_count_note, hub.questionIds.size))
+        if (hub.questionIds.isEmpty()) Notice(stringResource(R.string.exam_none), true)
     }
     Toggle(stringResource(R.string.exam_timed), hub.timed) { hub.timed = it }
     if (hub.timed) {
@@ -91,7 +109,8 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
     val heardText = if (a.stage == Stage.CONFIRMING) a.answerText(a.index, forDraft = true).orEmpty() else ""
     val heardLine = stringResource(R.string.exam_heard, heardText) + ". " + stringResource(R.string.exam_heard_hint)
     val spokenQuestion = view.type == QType.SPOKEN
-    val canSpeak = !model.quiet && audio.voice == VoiceState.AVAILABLE
+    // With TalkBack touch exploration on, the screen reader reads the screen; app speech would talk over it.
+    val canSpeak = !model.quiet && audio.voice == VoiceState.AVAILABLE && !audio.touchExploration
     // Read the question and each option, then allow an answer. Without speech, the screen text is enough.
     LaunchedEffect(a.index, a.generation, a.promptDone, a.stage == Stage.LISTENING) {
         if (!a.promptDone && a.stage != Stage.LISTENING) {
@@ -149,7 +168,7 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
         Action(stringResource(R.string.exam_check_typed), enabled = typed.isNotBlank()) { hub.act { it.typeAnswer(typed) } }
         if (!a.promptDone) Body(stringResource(R.string.exam_reading_first))
         Action(stringResource(R.string.exam_by_voice), false, enabled = a.promptDone) { audio.stop(); askToDictate(hub) { permission.launch(it) } }
-        if (hub.voiceNote.isNotBlank()) Notice(hub.voiceNote, true)
+        if (hub.voiceNote.isNotBlank()) Notice(examMessage(hub.voiceNote), true)
     }
     if (!a.promptDone) LinkAction(stringResource(R.string.exam_skip_reading)) { audio.stop(); hub.act { it.promptFinished() } }
     PairActions(stringResource(R.string.exam_repeat), if (a.isFlagged(a.index)) stringResource(R.string.exam_unflag) else stringResource(R.string.exam_flag),
@@ -157,12 +176,13 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
     PairActions(stringResource(R.string.nav_previous), stringResource(R.string.nav_next), { audio.stop(); hub.act { it.previous() } }, { audio.stop(); hub.act { it.next() } },
         firstEnabled = a.index > 0)
     PairActions(stringResource(R.string.exam_skip), stringResource(R.string.exam_review_all), { audio.stop(); hub.act { it.skip() } }, { audio.stop(); hub.act { it.review() } })
+    val timeSay = timeLeftText(a.remainingMs())
     val whereText = stringResource(R.string.exam_where, questionOf, a.total - a.unansweredCount(), a.total)
     var where by remember(a.index) { mutableStateOf("") }
     LinkAction(stringResource(R.string.where_am_i)) { where = whereText; if (canSpeak) audio.read(whereText) }
     if (where.isNotEmpty()) Notice(where)
     if (a.config.timed) LinkAction(stringResource(R.string.exam_time_left)) {
-        val say = a.timeLeftSpoken()
+        val say = timeSay
         hub.warning = say
         if (canSpeak) audio.read(say)
     }
@@ -202,7 +222,7 @@ private fun ReviewScreen(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
 @Composable
 private fun Paused(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
     Display(stringResource(R.string.exam_paused))
-    Body(a.interruptedNote)
+    Body(if (a.config.timed) stringResource(R.string.exam_paused_timed, timeLeftText(a.remainingMs())) else stringResource(R.string.exam_paused_untimed))
     Action(stringResource(R.string.exam_resume)) { hub.act { it.resume() } }
     LinkAction(stringResource(R.string.exam_discard)) { hub.discardAsked = true }
 }

@@ -2,7 +2,7 @@
 
 ## 90 seconds
 1. (0:00) Home with TalkBack: hear the three headings. Switch to हिन्दी with the language link; Home reads in Hindi (needs a Hindi voice for audio; text always shows).
-2. (0:15) Practise an exam → Begin practice. Hear a question and its options; choose one; hear it as a draft; confirm.
+2. (0:15) Practise an exam → pick a subject and level (optional) → Begin practice. Hear a question and its options; choose one; hear it as a draft; confirm. With TalkBack on, the app does not auto-speak over the screen reader; use "Read this step".
 3. (0:35) A written question: dictate an answer (or type); hear "I heard…"; confirm. Open Review; Submit; hear the results and the teacher rubric.
 4. (0:60) Home → Find the faulty trial → supplied readings: answer one record, see that no solution was shown first.
 5. (1:15) Activity sheets → search "pendulum" → show prediction and spoken steps.

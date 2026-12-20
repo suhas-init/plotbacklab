@@ -51,13 +51,13 @@ val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTI
 fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     val sensors = LocalContext.current.getSystemService(SensorManager::class.java)
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
-    val resume = model.resumeLabel()
+    val resume = resumeText(model)
     if (resume != null) {
         Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
     }
     val activity = androidx.activity.compose.LocalActivity.current
     val other = if (model.language == AppLanguage.ENGLISH) AppLanguage.HINDI else AppLanguage.ENGLISH
-    LinkAction(other.nativeName) { (activity as? MainActivity)?.switchLanguage(other) }
+    LinkAction(stringResource(R.string.set_language_link, other.nativeName)) { (activity as? MainActivity)?.switchLanguage(other) }
     Display(stringResource(R.string.home_what))
     // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
     Label(stringResource(R.string.home_start))
