@@ -50,6 +50,12 @@ This builds one debug APK with English and Hindi command models, checks its sign
 
 Android updates require the same signing key. If installation reports a signature mismatch, preserve student work and use the original signing environment or a spare device. Uninstalling erases local data.
 
+## Future scope
+
+[Development roadmap](docs/roadmap/) · [On-device AI](docs/roadmap/local-inference.md) · [Camera and Duo proposals](docs/roadmap/camera-input.md)
+
+The roadmap separates working features, device-dependent behavior and proposed experiments.
+
 ## Engineering and evidence
 
 The Kotlin and Jetpack Compose app uses local storage and requests no Internet permission. The [integration report](docs/release/ROUND2_INTEGRATION.md) records 399 passing tests across 63 suites on the integrated candidate. Real microphones, TalkBack, camera timing and Bluetooth still need handset checks.

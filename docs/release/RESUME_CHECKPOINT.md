@@ -19,3 +19,7 @@ The Round 2 candidate supersedes the earlier main snapshot. Its app sources are 
 Home uses illustrated lab entry buttons, section markers and a wrapping voice toolbar. Offline command details are under “What can I say?”. Secondary actions, links and answer options have distinct surfaces. Navigation keys and command labels are unchanged.
 
 Standard debug assembly, signature, Home rendering and contrast checks passed. The unfiltered rerun reported 323 passes, one skipped screenshot probe and six class initialization failures (Android 16 Robolectric download HTTP 403). In an isolated API 35 run, 65 tests from the five default-SDK classes and five Studio UI tests passed. The API 36 extra-large wave case remains pending. Recheck on a bilingual phone with TalkBack.
+
+## Future scope review
+
+The [roadmap](../roadmap/) records remaining work against e7ecb68. This documentation revision leaves the APK and validation results unchanged.
