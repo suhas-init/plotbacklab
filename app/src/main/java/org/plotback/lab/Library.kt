@@ -226,6 +226,22 @@ internal fun LabIcon(page: LabPage) {
             }
             LabPage.EXPERIMENTS -> for (x in listOf(10, 33)) for (y in listOf(10, 33))
                 drawRect(c, p(x, y), Size(15 * u, 15 * u), style = Stroke(3 * u))
+            LabPage.STUDY -> {
+                line(p(22, 12), p(38, 12))
+                line(p(24, 12), p(24, 30))
+                drawCircle(selected, 4 * u, p(24, 30))
+                line(p(30, 12), p(30, 36))
+                drawCircle(selected, 5 * u, p(30, 36))
+                line(p(36, 12), p(36, 42))
+                drawCircle(selected, 6 * u, p(36, 42))
+            }
+            LabPage.DISSOLVE -> {
+                drawRect(c, p(20, 14), Size(18 * u, 28 * u), style = Stroke(3 * u))
+                line(p(20, 26), p(38, 26))
+                drawCircle(c, 2 * u, p(26, 36))
+                drawCircle(c, 2 * u, p(32, 32))
+                drawCircle(c, 1.5f * u, p(28, 40))
+            }
             LabPage.HOME -> Unit
         }
     }

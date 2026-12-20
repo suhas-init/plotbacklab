@@ -188,7 +188,7 @@ internal class EvidenceSession {
     var practice = EvidenceBook.practiceSet()
         private set
     var live by mutableStateOf<EvidenceBook?>(null)
-        private set
+        internal set
     var current by mutableStateOf<EvidenceBook?>(null)
     var peer by mutableStateOf<PeerBook?>(null)
     private var snapshot = emptyList<Mark>()

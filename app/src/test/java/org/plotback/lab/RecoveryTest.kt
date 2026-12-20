@@ -402,6 +402,7 @@ class RecoveryTest {
     }
 
     @Test fun quietModeAndSettingsDoNotRestartInterruptedPractice() {
+        click("All experiments")
         click("Pendulum lab")
         click("I’m unsure")
         click("Start simulation")

@@ -171,3 +171,15 @@ Use [Android benchmarks](https://developer.android.com/topic/performance/benchma
 With consent, compare ordinary classroom support against the same task in PlotBack. Counterbalance order where practical. Use each participant’s preferred settings. Separate teacher setup from assistance during lookup, pair comparison, trend explanation, correction and recovery. Measure retries, effort, time and reasons for stopping without collecting identifying data in Git.
 
 Priorities include Kannada and Hindi interface, voices and unit checks with native speakers, accessible electronic teacher tables, braille validation, additional graphs and lesson packs. A new real experiment needs apparatus, an independent reference, accessible setup and a learning objective. School inclusion programmes and sponsored teacher training remain business hypotheses. Check willingness to repeat and actual teacher commitments.
+
+## Version 0.8.0 (Build 3)
+
+Date and milestone: 20 Dec 2026 · Build 3.
+Branch and revision: `glm/build-3-durable-investigations`.
+User request: execute the Build 3 assignment autonomously — research, implement, test, fix, commit.
+Changed behaviour: durable saved investigations (transactional SQLite, idempotent saves, corrupt-recovery), pass-the-phone peer challenge with answers hidden until submission, guided pendulum and dissolving studies with a rubric assessment, CSV export through the document picker with a formula-injection guard, ranked offline retrieval with a calibrated no-answer threshold, and deterministic computed answers about the student's own readings. Tracker detector verified on synthetic fixtures (period error < 2-3%, dropped frames interrupt, no false cycles without a return excursion).
+Files: `InvestigationDoc.kt`, `NotebookStore.kt`, `Export.kt`, `PeerLab.kt`, `Study.kt`, `StudyLab.kt`, `SearchIndex.kt`, `LabHelp.kt`, `EvidenceLab.kt`, `LabModel.kt`, `Library.kt`, `MainActivity.kt`, `EvidenceSession.kt`, `domain/Series.kt`, tests `SearchIndexTest`, `TrackingFixtureTest`, `ExportTest`, `PeerStudyTest`, `NotebookStoreTest`.
+Tests run: `:app:testDebugUnitTest` 102/102 passed; `:app:lintDebug` clean; `:app:assembleDebug` built (58 MB debug APK). Failures found and fixed during the run: 12 compile errors, 9 first-pass test failures, 2 RecoveryTest regressions from the new Home IA, 1 retrieval over-folding regression.
+Phone, reference method, denominator: none — sandbox run, no physical device.
+Known limitations: TalkBack, live sensors, live camera and Gemini Nano inference on device remain unverified; Hindi/Kannada not added (unverifiable offline TTS here); the Aliyun mirror block in `settings.gradle.kts` is a sandbox workaround that must be removed before merge.
+Next concrete step: phone walkthrough in airplane mode with TalkBack — save, kill, reopen, export; peer review pass; pendulum study end to end. See the [Build 3 report](BUILD3_REPORT.md) and [demo shot list](BUILD3_DEMO.md).

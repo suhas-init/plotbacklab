@@ -2,7 +2,10 @@ package org.plotback.lab
 
 import org.json.JSONArray
 import org.json.JSONObject
+import org.plotback.lab.domain.Decision
 import org.plotback.lab.domain.EvidencePoint
+import org.plotback.lab.domain.Reason
+import org.plotback.lab.domain.VivaAnswer
 import java.util.UUID
 
 /**
@@ -84,9 +87,9 @@ internal class InvestigationDoc private constructor(
                     )
                 },
                 prediction = light.prediction,
-                conclusion = if (light.conclusion.choice == null) null else StoredConclusion(
-                    light.conclusion.choice.label, light.conclusion.reason, light.conclusion.submitted
-                ),
+                conclusion = light.conclusion.choice?.let { choice ->
+                    StoredConclusion(choice.label, light.conclusion.reason, light.conclusion.submitted)
+                },
                 answers = book.answers.map { answer ->
                     StoredAnswer(answer.index, answer.entry, answer.decision.name, answer.reason.name,
                         answer.source.original, answer.source.warning, answer.repeatLux)
@@ -99,7 +102,7 @@ internal class InvestigationDoc private constructor(
         fun fromPeer(
             id: String?, title: String, peer: PeerBook, light: SensorNotebook, explanation: String
         ): InvestigationDoc {
-            val doc = fromLight(id, title, peer.notebook, light, peer.attempts.map { it.stored() },
+            val doc = fromLight(id, title, peer.notebook, light, peer.stored(),
                 explanation)
             return InvestigationDoc(doc.id, title, PEER, light.experiment, doc.units, doc.createdMs,
                 System.currentTimeMillis(), peer.practice, doc.readings, doc.prediction, doc.conclusion,
@@ -255,17 +258,20 @@ internal class InvestigationDoc private constructor(
     fun restoreBook(): EvidenceBook? {
         if (kind != LIGHT && kind != PEER) return null
         val source = readings.map { EvidencePoint(it.original, it.warning) }
+        val entries = readings.map { it.entry }
+        if (entries.any { it == null }) return null
+        val restoredAnswers = answers.mapNotNull { answer ->
+            val decision = Decision.entries.firstOrNull { it.name == answer.decision } ?: return@mapNotNull null
+            val reason = Reason.entries.firstOrNull { it.name == answer.reason } ?: return@mapNotNull null
+            VivaAnswer(answer.index, answer.entry,
+                EvidencePoint(answer.sourceOriginal, answer.sourceWarning),
+                decision, reason, answer.repeatLux)
+        }
         val book = EvidenceBook.restore(EvidenceSnapshot(
             title.ifBlank { "Saved investigation" }, false, source,
-            readings.map { it.entry ?: return null }, emptyList(),
+            entries.map { requireNotNull(it) }, emptyList(),
             source.lastIndex.coerceAtLeast(0), EvidenceStep.GRAPH,
-            answers.mapNotNull { answer ->
-                val decision = Decision.entries.firstOrNull { it.name == answer.decision } ?: return@mapNotNull null
-                val reason = Reason.entries.firstOrNull { it.name == answer.reason } ?: return@mapNotNull null
-                VivaAnswer(answer.index, answer.entry,
-                    EvidencePoint(answer.sourceOriginal, answer.sourceWarning),
-                    decision, reason, answer.repeatLux)
-            },
+            restoredAnswers,
             id
         ))
         book.trail = SavedTrail(prediction, conclusion?.choice, conclusion?.reason,

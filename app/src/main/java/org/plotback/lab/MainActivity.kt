@@ -198,7 +198,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     }
                                     LabPage.EXPERIMENTS -> Library(::open)
                                     LabPage.DATA -> DataLab(model, audio)
-                                    LabPage.EVIDENCE -> EvidenceLab(model, audio, ::open)
+                                    LabPage.EVIDENCE -> if (model.evidence.peer != null) PeerLab(model, audio)
+                                        else EvidenceLab(model, audio, ::open)
                                     LabPage.LIGHT -> SensorLab(page, model.light, model, audio, ::open)
                                     LabPage.TILT -> SensorLab(page, model.tilt, model, audio, ::open)
                                     LabPage.STUDY -> StudyLab(model, audio, model.study, ::open)
@@ -211,7 +212,19 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
-                                if (!model.settings) LabHelp(page, audio, model.quiet)
+                                if (!model.settings) when {
+                                    page == LabPage.LIGHT || page == LabPage.EVIDENCE ->
+                                        LabHelp(page, audio, model.quiet, model.light.values, org.plotback.lab.domain.Quantity.LIGHT)
+                                    page == LabPage.TILT ->
+                                        LabHelp(page, audio, model.quiet, model.tilt.values, org.plotback.lab.domain.Quantity.ANGLE)
+                                    page == LabPage.STUDY -> model.study.studyMarks()?.let { marks ->
+                                        LabHelp(page, audio, model.quiet, marks, org.plotback.lab.domain.Quantity.TIME2)
+                                    } ?: LabHelp(page, audio, model.quiet)
+                                    page == LabPage.DISSOLVE -> model.dissolve.dissolveMarks()?.let { marks ->
+                                        LabHelp(page, audio, model.quiet, marks, org.plotback.lab.domain.Quantity.DISSOLVING)
+                                    } ?: LabHelp(page, audio, model.quiet)
+                                    else -> LabHelp(page, audio, model.quiet)
+                                }
                                 if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }
                             }

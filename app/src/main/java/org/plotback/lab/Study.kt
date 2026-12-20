@@ -411,6 +411,12 @@ internal class PendulumStudy : GuidedStudy(
         )
     }
 
+    /** Readings as Marks so "my readings" questions can compute from them. */
+    fun studyMarks(): List<Mark>? = if (lengths.isEmpty()) null else lengths.mapIndexed { index, record ->
+        Mark(index, "Length ${record.metres.number()} m",
+            Point(record.metres, record.squared))
+    }
+
     override fun rows(): List<StudyRow> = lengths.flatMap { record ->
         record.runs.map { run ->
             StudyRow(
@@ -606,6 +612,11 @@ internal class DissolveStudy : GuidedStudy(
                 else append("Read the model answers with each question and try the assessment again.")
             })
         )
+    }
+
+    /** Trials as Marks so "my readings" questions can compute from them. */
+    fun dissolveMarks(): List<Mark>? = if (trials.isEmpty()) null else trials.mapIndexed { index, trial ->
+        Mark(index, "Trial ${index + 1}", Point(index + 1.0, trial.seconds))
     }
 
     override fun rows(): List<StudyRow> = trials.mapIndexed { index, trial ->

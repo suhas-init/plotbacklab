@@ -2,7 +2,6 @@ package org.plotback.lab
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -47,7 +46,7 @@ internal class PeerBook(
     var attempts by mutableStateOf(emptyList<PeerAttempt>())
         private set
     var notice by mutableStateOf("")
-        private set
+        internal set
 
     val title get() = if (practice) "Practice peer copy" else "Peer challenge"
     val entries get() = notebook.entries
@@ -311,7 +310,24 @@ internal fun PeerLab(model: LabModel, audio: LabAudio) {
                 }
             }
             Action("Try another review") { audio.stop(); peer.retry() }
-            if (!peer.practice) Action("Save investigation") { model.savePeerChallenge(peer) }
+            if (!peer.practice) {
+                Action(if (peer.notebook.savedId == null) "Save investigation" else "Update saved copy") {
+                    model.savePeerChallenge(peer)
+                }
+                if (peer.notebook.savedId != null) {
+                    Notice("Saved. Find it under Saved investigations on Home.", false)
+                    model.lastSavedDoc?.let { doc ->
+                        if (doc.id == peer.notebook.savedId) {
+                            var exported by remember { mutableStateOf<String?>(null) }
+                            ExportAction(doc) { ok ->
+                                exported = if (ok) "Exported." else "Could not export. Try again."
+                            }
+                            exported?.let { Notice(it, it.startsWith("Could")) }
+                        }
+                    }
+                }
+                Notice(model.storeNotice, model.storeNotice.isNotEmpty() && model.storeNotice.startsWith("Could"))
+            }
         }
     }
     LinkAction("Exit peer challenge") {

@@ -58,19 +58,25 @@ class LabModel : ViewModel() {
     internal val evidence = EvidenceSession()
     val light = SensorNotebook(Quantity.LIGHT)
     val tilt = SensorNotebook(Quantity.ANGLE)
-    val study = PendulumStudy()
-    val dissolve = DissolveStudy()
+    internal val study = PendulumStudy()
+    internal val dissolve = DissolveStudy()
     val pitch = PitchSession()
     val camera = CameraSession()
     val xDraft = Draft()
     val yDraft = Draft()
     var simView by mutableStateOf(Exploration())
     /** Local transactional store for explicitly saved investigations. Null in plain JVM tests. */
-    var store: NotebookStore? = null
-        internal set
-    var saved by mutableStateOf(emptyList<SavedSummary>())
+    internal var store: NotebookStore? = null
+    internal var saved by mutableStateOf(emptyList<SavedSummary>())
         private set
     var storeNotice by mutableStateOf("")
+    /** Id of the saved investigation whose rename dialog is open, if any. */
+    var renamePrompt by mutableStateOf<String?>(null)
+    /** Id of the saved investigation whose delete confirmation is open, if any. */
+    var deletePrompt by mutableStateOf<String?>(null)
+    /** Document most recently saved or reopened, offered for export where it is shown. */
+    internal var lastSavedDoc by mutableStateOf<InvestigationDoc?>(null)
+        private set
     var lesson by mutableStateOf(Lesson())
         private set
     var position by mutableFloatStateOf(-1f)
@@ -248,7 +254,7 @@ class LabModel : ViewModel() {
 
     // ---- Durable investigations ----------------------------------------------
 
-    fun attachStore(notebookStore: NotebookStore?) {
+    internal fun attachStore(notebookStore: NotebookStore?) {
         store = notebookStore
         refreshSaved()
     }
@@ -269,10 +275,10 @@ class LabModel : ViewModel() {
     }
 
     /** Used by the guided studies to save their investigation document. */
-    fun persistStudy(doc: InvestigationDoc): Boolean = persist(doc)
+    internal fun persistStudy(doc: InvestigationDoc): Boolean = persist(doc)
 
     /** Saves the challenge notebook as one durable investigation. Idempotent per notebook. */
-    fun saveInvestigation(book: EvidenceBook, explanation: String = ""): Boolean {
+    internal fun saveInvestigation(book: EvidenceBook, explanation: String = ""): Boolean {
         if (book.practice) {
             storeNotice = "Practice copies stay in this session. They are not saved."
             return false
@@ -283,13 +289,14 @@ class LabModel : ViewModel() {
         if (persist(doc)) {
             book.savedId = doc.id
             book.savedTitle = title
+            lastSavedDoc = doc
             return true
         }
         return false
     }
 
     /** Saves a completed pass-the-phone review with the readings it examined. */
-    fun savePeerChallenge(peer: PeerBook): Boolean {
+    internal fun savePeerChallenge(peer: PeerBook): Boolean {
         if (peer.practice) {
             storeNotice = "Practice copies stay in this session. They are not saved."
             return false
@@ -299,6 +306,7 @@ class LabModel : ViewModel() {
         if (persist(doc)) {
             peer.notebook.savedId = doc.id
             peer.notebook.savedTitle = title
+            lastSavedDoc = doc
             return true
         }
         return false
@@ -310,6 +318,7 @@ class LabModel : ViewModel() {
             storeNotice = "That investigation could not be reopened. The saved copy stays listed."
             return
         }
+        lastSavedDoc = doc
         when (doc.kind) {
             InvestigationDoc.LIGHT, InvestigationDoc.PEER -> {
                 val book = doc.restoreBook()

@@ -4,6 +4,8 @@ import android.os.SystemClock
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -43,6 +45,18 @@ internal fun EvidenceLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Un
             }.orEmpty()
             Action(item.title + status, false) { session.current = item }
         }
+        Label("Peer challenge · pass the phone")
+        Body("Learner B hears the graph, checks one reading against the instrument snapshot, " +
+            "decides and explains. B's answers stay hidden until submitted.")
+        if (session.peer != null) {
+            Action("Continue peer challenge") { session.current = null }
+        } else {
+            Action("Start peer challenge from my readings", enabled = model.light.values.size >= 3) {
+                model.startPeerChallenge()
+            }
+            Action("Peer practice · example data", false) { model.startPeerPractice() }
+        }
+        Notice(model.storeNotice, model.storeNotice.isNotEmpty() && model.storeNotice.startsWith("Could"))
         return
     }
     SourceLabel(if (book.practice) "${book.title} · Example data" else "Light sensor · Saved snapshot")
@@ -59,6 +73,39 @@ internal fun EvidenceLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Un
         EvidenceStep.VIVA -> Viva(book)
         EvidenceStep.RESULT -> Result(book)
         EvidenceStep.REPEAT -> RepeatMeasurement(book, model, audio)
+    }
+    if (!book.practice) {
+        Label(if (book.savedId == null) "Save this investigation" else "Saved investigation")
+        if (book.savedId == null) {
+            Action("Save investigation") { model.saveInvestigation(book) }
+        } else {
+            Action("Update saved copy") { model.saveInvestigation(book) }
+            model.lastSavedDoc?.let { doc ->
+                if (doc.id == book.savedId) {
+                    var exported by remember { mutableStateOf<String?>(null) }
+                    ExportAction(doc) { ok ->
+                        exported = if (ok) "Exported." else "Could not export. Try again."
+                    }
+                    exported?.let { Notice(it, it.startsWith("Could")) }
+                }
+            }
+        }
+        Notice(model.storeNotice, model.storeNotice.isNotEmpty() && model.storeNotice.startsWith("Could"))
+        Body("Saving keeps the raw readings unchanged. Copies live in Saved investigations on Home.")
+    }
+    book.trail?.let { trail ->
+        Label("Saved work · read-only history")
+        Panel {
+            Body("Prediction: ${trail.prediction ?: "not recorded"}")
+            Body("Conclusion: ${trail.conclusionChoice ?: "not recorded"}" +
+                (trail.conclusionReason?.let { ". $it" } ?: "") +
+                if (trail.conclusionSubmitted) ". Submitted." else ". Not submitted.")
+            Body("Explanation: ${trail.explanation.ifBlank { "not recorded" }}")
+            if (trail.peer.isNotEmpty()) {
+                Body("Peer review on file: ${trail.peer.size} completed review(s).")
+            }
+        }
+        LinkAction("Clear this history from view") { book.trail = null }
     }
     LinkAction("Choose another notebook") { session.current = null }
 }

@@ -14,15 +14,15 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 
 | Field | Handover state |
 |---|---|
-| Stage | Build 2 · Guided ramp and light labs, sourced offline questions and optional Gemini Nano integration. Confirm submission rules and portal limits separately. |
-| Active version | Planning v1.2, Android 0.7.0 (7) with Build 2 changes in the current checkout. |
-| Priority | Check whether a learner can tell when to Keep, Correct or Repeat using the source behind an identical graph. |
-| Implementation | Open Evidence Challenge from Home or Measure light. Inspect a preserved snapshot, edit a notebook copy, compare by ear and defend a choice. Practice uses three labelled example notebooks. Session data survives rotation only while the process lives. |
-| Evidence | See the Build 2 decision log below and the earlier [0.6.0 checkpoint](docs/review/CHECKLIST.md#version-060). |
-| Camera | Offline Latin OCR needs two matching captures and explicit acceptance. The live pendulum uses deterministic image and timestamp checks. Check both features on the physical phone before filming. |
+| Stage | Build 3 · Durable investigations, peer challenge, guided pendulum and dissolving studies, ranked offline retrieval. Confirm submission rules and portal limits separately. |
+| Active version | Planning v1.2, Android 0.8.0 (8) with Build 3 changes on branch `glm/build-3-durable-investigations`. |
+| Priority | A student-created investigation must survive closing the app, and a second learner must be able to review it by passing the phone. |
+| Implementation | Saved investigations live in a transactional SQLite store (reopen, rename, delete; practice copies session-only). Evidence and peer notebooks, pendulum and dissolving studies save and export CSV through the document picker with a formula guard. Ask panel answers concept questions from 13 ranked notes and computes answers about the student's own readings. |
+| Evidence | See the [Build 3 report](docs/review/BUILD3_REPORT.md) with its research table; 102/102 tests, lint clean, debug APK 58 MB built in the sandbox. |
+| Camera | Offline Latin OCR needs two matching captures and explicit acceptance. The live pendulum detector is now verified on synthetic fixtures (error < 2-3%, dropped frames interrupt) but not on a physical camera. |
 | Plan | [Features and validation for all three phases](docs/review/RELEASE_PLAN.md). |
-| Outstanding | Physical Redmi and TalkBack, educator and learner observations, organizer portal requirements and on-site build rules. |
-| Next step | Run the [phone walkthrough](README.md#on-the-phone) in airplane mode with TalkBack. Check sensor stability, graph audio, haptics, help readback, AICore status and generated output against the source. |
+| Outstanding | Physical Redmi and TalkBack walkthrough of the new screens, live sensor and camera accuracy, educator and learner observations, organizer portal requirements. Remove the sandbox-only Aliyun mirror block from `settings.gradle.kts` before merging. |
+| Next step | Run the [phone walkthrough](README.md#on-the-phone) in airplane mode with TalkBack: save an investigation, kill the app, reopen it, export it as CSV; pass the phone for a peer review; run the pendulum study end to end. |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 
@@ -998,6 +998,7 @@ These messages are optional shortcuts. Once the instructions are present, normal
 | 13 Dec IST · pre-shortlist · 0.6.0 | Implement recoverable camera practice, preserve strict uninterrupted timing, add accessible confirmations and session clear. | The same app supports interrupted practice and strict measurement without mixing their results. | See the [0.6.0 checkpoint](docs/review/CHECKLIST.md#version-060) and the [release plan](docs/review/RELEASE_PLAN.md). |
 | Build 1 · Evidence Challenge | Freeze source values and assess the student copy at spoken precision. Treat missing, already used or over-five-second-old sensor events at capture as insufficient. Save each repeat separately. | Three matching practice graphs require different decisions. Record the selected reason and preserve previous attempts even after a correction. | 60 tests passed including simulated sensor and Compose interaction checks. Debug lint clean. Debug assembly and APK signature verification passed. Physical sensor timing, TalkBack, audio and haptics pending. |
 | Build 2 · 0.7.0 | Guide two sensor experiments and assess the first pair. Retrieve eight local notes by keyword. Offer Gemini Nano explanations through ML Kit Prompt only when the installed model returns a complete answer. | Source readback works independently of model availability. | 63 automated tests passed, debug lint clean, assembly and signature verified. Physical sensor, TalkBack and local inference checks pending. |
+| Build 3 · 0.8.0 | Durable saved investigations (transactional store, idempotent saves, corrupt-recovery), pass-the-phone peer challenge with hidden answers, guided pendulum and dissolving studies with rubric assessment, CSV export with formula guard, ranked retrieval (stemmer, synonyms, no-answer calibration) and my-readings computed answers, tracker verified on synthetic fixtures. | Old literal token matching missed paraphrases and folded off-topic queries into notes; the store must survive interrupted writes without half documents; hidden answers must stay out of the semantics tree. | 102/102 unit tests passed, debug lint clean, debug APK built in sandbox. Physical phone, TalkBack, live sensors and camera remain unverified. Full details in the [Build 3 report](docs/review/BUILD3_REPORT.md). |
 
 **Cloud build** · Use the checked-in wrapper after verifying the SDK and JDK in this checkout. See [README](README.md).
 
