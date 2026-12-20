@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "period-transfer",
+      "activityId": "pendulum-count",
+      "type": "choice",
+      "prompt": "Twelve complete cycles take eighteen seconds. What is one period?",
+      "choices": [
+        "One point five seconds",
+        "Eighteen seconds",
+        "Twelve seconds"
+      ],
+      "correctIndex": 0,
+      "explanation": "Divide the total time of eighteen seconds by the twelve complete cycles.",
+      "rubric": [
+        "Separate total time from one period.",
+        "Divide total by cycles.",
+        "Include seconds in the answer."
+      ]
+    },
+    {
+      "id": "period-justify",
+      "activityId": "pendulum-count",
+      "type": "spoken",
+      "prompt": "Explain in your own words why the cycle count matters when you use a total time.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Total time covers every counted cycle, so the count sets the division; a missing or partial count is insufficient evidence for one period.",
+      "rubric": [
+        "Name total time and cycle count.",
+        "State the division between them.",
+        "Say what a missing count would mean."
+      ]
+    },
+    {
+      "id": "period-missing-count",
+      "activityId": "pendulum-count",
+      "type": "choice",
+      "prompt": "A note says total time twenty seconds but the cycle count is missing. What can you conclude about one period?",
+      "choices": [
+        "One period is two seconds because ten cycles is typical",
+        "One period is twenty seconds",
+        "The evidence is insufficient to state one period"
+      ],
+      "correctIndex": 2,
+      "explanation": "Without the count, the total time alone cannot give one period; treat the unknown count as insufficient evidence and measure again.",
+      "rubric": [
+        "Treat the missing count as insufficient evidence.",
+        "Avoid inventing a count.",
+        "Say what should be measured again."
+      ]
+    },
+    {
+      "id": "period-second-opportunity",
+      "activityId": "pendulum-count",
+      "type": "spoken",
+      "prompt": "A friend times fifteen complete cycles and gets twenty two point five seconds. Say how you would check the period and what unit it carries.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Twenty two point five divided by fifteen cycles gives one point five seconds per cycle, the same period, showing the result does not depend on the number of cycles.",
+      "rubric": [
+        "Divide the new total by fifteen.",
+        "Report one point five seconds.",
+        "Compare with the earlier result."
+      ]
+    },
+    {
+      "id": "light-dip-claim",
+      "activityId": "light-control",
+      "type": "choice",
+      "prompt": "A trace starts at four hundred lux, dips to fifty lux, then recovers to four hundred. What can the dip alone establish?",
+      "choices": [
+        "The sensor was definitely covered by a hand",
+        "The room lights were switched off",
+        "The light level fell at that moment"
+      ],
+      "correctIndex": 2,
+      "explanation": "The dip shows only that the measured light level fell at that time; its cause needs a reference or a second reading.",
+      "rubric": [
+        "Claim only what the trace shows.",
+        "Avoid naming an unverified cause.",
+        "Note that recovery suggests a temporary change."
+      ]
+    },
+    {
+      "id": "light-second-reference",
+      "activityId": "light-control",
+      "type": "spoken",
+      "prompt": "The first reference reading was four hundred lux. A later item gives a second reference of four hundred two lux. Explain what checking two references adds.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "A second reference close to the first shows the sensor still reads a stable baseline, so the dip is a real temporary change and not a slow drift.",
+      "rubric": [
+        "Compare the two reference values.",
+        "Say what closeness means for drift.",
+        "Link the check to the dip conclusion."
+      ]
+    },
+    {
+      "id": "light-stale-sample",
+      "activityId": "light-control",
+      "type": "choice",
+      "prompt": "One sample in the trace is missing and the next is old. Why is a second phone optional here?",
+      "choices": [
+        "A second phone is the only way to measure light",
+        "The app can compare the recovered level with references already recorded",
+        "Missing samples must always be filled with the last value"
+      ],
+      "correctIndex": 1,
+      "explanation": "The recovered level and the recorded references already test whether the dip was temporary; a second phone would add independent confirmation but is not required.",
+      "rubric": [
+        "Name the existing evidence.",
+        "Say what a second phone would add.",
+        "Reject inventing values for missing samples."
+      ]
+    },
+    {
+      "id": "light-explain-missing",
+      "activityId": "light-control",
+      "type": "spoken",
+      "prompt": "Say what a missing or stale sample could do to a conclusion about a dip, and one safe response.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "A missing or stale sample can hide the size or timing of the dip, so the safe response is to re-read or wait for a fresh sample before concluding.",
+      "rubric": [
+        "State the risk of stale data.",
+        "Choose re-reading over guessing.",
+        "Keep the conclusion tied to fresh evidence."
+      ]
+    },
+    {
+      "id": "dissolve-rate-compare",
+      "activityId": "dissolve-fair",
+      "type": "choice",
+      "prompt": "Two samples with equal water volume, temperature, sugar mass and grain size took forty seconds and eighty seconds to reach the same endpoint. Which statement is supported?",
+      "choices": [
+        "The first sample dissolved faster",
+        "The first sample could dissolve more sugar",
+        "The two samples had different sugar masses"
+      ],
+      "correctIndex": 0,
+      "explanation": "Equal conditions and the same endpoint mean the shorter time is a faster rate; nothing here shows a difference in how much could dissolve.",
+      "rubric": [
+        "Use the equal-conditions rule.",
+        "Read the shorter time as faster rate.",
+        "Separate rate from amount."
+      ]
+    },
+    {
+      "id": "dissolve-partner-role",
+      "activityId": "dissolve-fair",
+      "type": "spoken",
+      "prompt": "Explain why a partner confirms the physical endpoint, and what rule they apply.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Dissolving ends when no solid remains at the agreed endpoint, so a partner confirms the same visible rule for both samples and the endpoint stays objective.",
+      "rubric": [
+        "Name the endpoint rule.",
+        "Say why a second person helps fairness.",
+        "Keep the rule identical for both samples."
+      ]
+    },
+    {
+      "id": "dissolve-rate-vs-amount",
+      "activityId": "dissolve-fair",
+      "type": "choice",
+      "prompt": "Stirring made sample A dissolve faster than unstirred sample B. What does this show?",
+      "choices": [
+        "Stirring increased how much sugar the water could hold",
+        "Stirring changed only how fast the sugar dissolved",
+        "Sample B was a different substance"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stirring speeds the rate of dissolving; it does not change the amount that can dissolve at the same temperature.",
+      "rubric": [
+        "Separate speed from capacity.",
+        "Keep the substance identical.",
+        "Attribute the change to stirring only."
+      ]
+    },
+    {
+      "id": "dissolve-second-opportunity",
+      "activityId": "dissolve-fair",
+      "type": "spoken",
+      "prompt": "A second pair of supplied times is thirty seconds and sixty seconds under the same fixed conditions. Say what you compute and what changes from the first pair.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The second pair again gives a faster first sample, now with a thirty second difference instead of forty, showing the rate gap persists though its size changed.",
+      "rubric": [
+        "Compute the new difference.",
+        "Compare it with the first pair.",
+        "Keep conditions fixed in the comparison."
+      ]
+    },
+    {
+      "id": "seedling-total-vs-rate",
+      "activityId": "seedling-rate",
+      "type": "choice",
+      "prompt": "Plant P grew from six centimetres to fourteen centimetres in two days. Plant Q grew from six centimetres to nine centimetres in one day. Which grew faster per day?",
+      "choices": [
+        "Plant P, because it gained eight centimetres",
+        "Plant Q, because it gained three centimetres in one day",
+        "They grew equally fast"
+      ],
+      "correctIndex": 1,
+      "explanation": "Plant P gained eight centimetres in two days, which is four centimetres per day; Plant Q gained three centimetres in one day, three per day, so Q is slower per day.",
+      "rubric": [
+        "Compute growth per day for both plants.",
+        "Divide growth by the actual days.",
+        "Compare the per-day rates, not totals."
+      ]
+    },
+    {
+      "id": "seedling-unequal-gaps",
+      "activityId": "seedling-rate",
+      "type": "spoken",
+      "prompt": "The readings were on day one, day three and day seven. Explain how you handle the unequal gaps when judging growth.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Each interval's growth is divided by its own number of days, so day one to day three is a two day gap and day three to day seven is a four day gap.",
+      "rubric": [
+        "Recognise the unequal day gaps.",
+        "Divide each interval by its own days.",
+        "Avoid dividing the total by one number of days."
+      ]
+    },
+    {
+      "id": "seedling-correlation-cause",
+      "activityId": "seedling-rate",
+      "type": "choice",
+      "prompt": "The plant that got more water also grew fastest per day. What can you safely conclude?",
+      "choices": [
+        "Water caused the faster growth",
+        "The two facts occurred together; cause needs a controlled comparison",
+        "More water always means faster growth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Two things occurring together is not cause; only a controlled comparison holding other conditions fixed could support it.",
+      "rubric": [
+        "Separate correlation from cause.",
+        "Name what a controlled test needs.",
+        "Avoid generalising beyond the data."
+      ]
+    },
+    {
+      "id": "seedling-second-opportunity",
+      "activityId": "seedling-rate",
+      "type": "spoken",
+      "prompt": "A second record has heights six, eight and twelve centimetres on days one, two and five. Say which interval grew fastest and why.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Day one to day two grew two centimetres in one day, while day two to day five grew four centimetres in three days, about one point three per day, so the first interval is fastest.",
+      "rubric": [
+        "Compute both intervals per day.",
+        "State the faster interval.",
+        "Show the division for each gap."
+      ]
+    },
+    {
+      "id": "pendulum-square-transfer",
+      "activityId": "pendulum-length-square",
+      "type": "choice",
+      "prompt": "A pendulum of length zero point four nine metres has period one point four seconds. What is the period squared?",
+      "choices": [
+        "One point four seconds",
+        "One point nine six seconds squared",
+        "Zero point four nine seconds squared"
+      ],
+      "correctIndex": 1,
+      "explanation": "One point four seconds squared is about one point nine six; the unit is seconds squared.",
+      "rubric": [
+        "Square the period, not the length.",
+        "Report seconds squared as the unit.",
+        "Keep the length separate from the result."
+      ]
+    },
+    {
+      "id": "pendulum-square-slope",
+      "activityId": "pendulum-length-square",
+      "type": "spoken",
+      "prompt": "Three lengths, zero point two five, zero point four nine and one metre, gave periods one, one point four and two seconds. Explain what comparing period squared with length in metres shows.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Periods squared are about one, two and four seconds squared for zero point two five, zero point four nine and one metre, rising together with length; the ratio stays near four seconds squared per metre.",
+      "rubric": [
+        "Compute period squared for all three lengths.",
+        "Compare against length in metres.",
+        "State the ratio unit, seconds squared per metre."
+      ]
+    },
+    {
+      "id": "pendulum-two-points",
+      "activityId": "pendulum-length-square",
+      "type": "choice",
+      "prompt": "Two lengths and their periods have been plotted. What can you conclude from a straight line through two points?",
+      "choices": [
+        "Two points prove the relation is linear",
+        "A straight line is impossible for pendulums",
+        "Two points cannot establish linearity; a third length is needed"
+      ],
+      "correctIndex": 2,
+      "explanation": "A line through two points always exists, so it proves nothing; checking a third length tests whether the relation stays proportional.",
+      "rubric": [
+        "Reject the two-point proof.",
+        "Name what a third length adds.",
+        "Keep the claim within the data."
+      ]
+    },
+    {
+      "id": "pendulum-square-second-opportunity",
+      "activityId": "pendulum-length-square",
+      "type": "spoken",
+      "prompt": "A second set has lengths zero point two five, zero point four nine and one metre with twelve cycles timed at twelve point zero, sixteen point eight and twenty four point zero seconds. Say the periods and one ratio.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Dividing totals by twelve cycles gives periods of one, one point four and two seconds; period squared over length is about four seconds squared per metre, matching the first set.",
+      "rubric": [
+        "Divide each total by twelve.",
+        "Report the three periods.",
+        "Compare the ratio with the first set."
+      ]
+    },
+    {
+      "id": "ramp-zero-reading",
+      "activityId": "ramp-zero",
+      "type": "choice",
+      "prompt": "On the flat reference the app reads zero degrees; with one end raised the same board reads five degrees. What is the change?",
+      "choices": [
+        "Zero degrees",
+        "Five degrees",
+        "The absolute angle of the room"
+      ],
+      "correctIndex": 1,
+      "explanation": "The change is the difference between the raised reading and the flat reference, five degrees minus zero, five degrees.",
+      "rubric": [
+        "Use the flat reference as the baseline.",
+        "Compute the difference, not the absolute angle.",
+        "Name the unit, degrees."
+      ]
+    },
+    {
+      "id": "ramp-zero-offset",
+      "activityId": "ramp-zero",
+      "type": "spoken",
+      "prompt": "A second board shows two degrees on the flat reference before any change. Explain what you would subtract and what stays an absolute angle.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The two degrees is an offset to subtract from later readings, while the raised reading itself is the absolute angle; change is raised reading minus offset.",
+      "rubric": [
+        "Name the offset reading.",
+        "Separate offset, change and absolute angle.",
+        "Show the subtraction for the change."
+      ]
+    },
+    {
+      "id": "ramp-zero-drift",
+      "activityId": "ramp-zero",
+      "type": "choice",
+      "prompt": "After returning the board to flat, the app reads one degree instead of zero. What does this suggest?",
+      "choices": [
+        "A drift or offset appeared and the baseline should be rechecked",
+        "The board is definitely level",
+        "The raised-end reading was correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "A nonzero return reading is drift; the baseline moved, so recheck the flat reference before trusting changes.",
+      "rubric": [
+        "Treat the return reading as a check.",
+        "Name drift as the likely cause.",
+        "Recheck the baseline before concluding."
+      ]
+    },
+    {
+      "id": "ramp-zero-second-opportunity",
+      "activityId": "ramp-zero",
+      "type": "spoken",
+      "prompt": "The same board is measured again: flat reference one degree, raised end six degrees. Say the offset, the change and the absolute raised angle.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The offset is one degree, the absolute raised angle is six degrees, and the change is six minus one, five degrees.",
+      "rubric": [
+        "State the offset first.",
+        "Then the absolute raised angle.",
+        "Compute the change by subtraction."
+      ]
+    },
+    {
+      "id": "rainfall-total-known",
+      "activityId": "rainfall-table",
+      "type": "choice",
+      "prompt": "A week's table reads twelve, zero, five, eight, missing, three and four millimetres. Can the weekly total be known exactly?",
+      "choices": [
+        "No, the missing day makes the total unknown",
+        "Yes, by treating the missing day as zero",
+        "Yes, by averaging the other days"
+      ],
+      "correctIndex": 0,
+      "explanation": "A missing entry is not a zero; without its value the exact total cannot be known, and filling or averaging it would invent data.",
+      "rubric": [
+        "Separate zero from missing.",
+        "Reject invented values.",
+        "State the total as unknown."
+      ]
+    },
+    {
+      "id": "rainfall-zero-meaning",
+      "activityId": "rainfall-table",
+      "type": "spoken",
+      "prompt": "The table has one real zero for a dry day. Explain the difference between that zero and the missing entry.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The zero is a measured result, no rain that day; the missing entry is an absence of measurement, so it supports no value at all.",
+      "rubric": [
+        "Name the zero as measured.",
+        "Name the missing entry as unmeasured.",
+        "Keep conclusions within measured days."
+      ]
+    },
+    {
+      "id": "rainfall-partial-sum",
+      "activityId": "rainfall-table",
+      "type": "choice",
+      "prompt": "Ignoring the missing day, what do the six measured days sum to?",
+      "choices": [
+        "Thirty two millimetres",
+        "Twelve millimetres",
+        "It cannot be computed"
+      ],
+      "correctIndex": 0,
+      "explanation": "Twelve plus zero plus five plus eight plus three plus four is thirty two millimetres, a partial total over the measured days only.",
+      "rubric": [
+        "Add only the measured values.",
+        "Include the real zero.",
+        "Label the sum as partial."
+      ]
+    },
+    {
+      "id": "rainfall-second-opportunity",
+      "activityId": "rainfall-table",
+      "type": "spoken",
+      "prompt": "A second week reads ten, zero, six, missing, two, five and nine millimetres. Say what can be totalled and what cannot.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The six measured days total thirty two millimetres, but the week's total stays unknown because one entry is missing and is not a zero.",
+      "rubric": [
+        "Sum the measured days.",
+        "Keep the missing day excluded.",
+        "State the limit on the total."
+      ]
+    },
+    {
+      "id": "quiet-pitch-higher",
+      "activityId": "quiet-pitch",
+      "type": "choice",
+      "prompt": "Two quiet tones of the same duration are labelled four hundred forty hertz and six hundred sixty hertz. Which is higher in pitch?",
+      "choices": [
+        "Six hundred sixty hertz",
+        "Four hundred forty hertz",
+        "They sound the same"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pitch tracks frequency, and six hundred sixty hertz is higher than four hundred forty hertz, so the second tone is higher.",
+      "rubric": [
+        "Read the frequency labels.",
+        "Pick the larger frequency as higher pitch.",
+        "Keep loudness out of the judgement."
+      ]
+    },
+    {
+      "id": "quiet-pitch-loudness",
+      "activityId": "quiet-pitch",
+      "type": "spoken",
+      "prompt": "Both tones were kept equally quiet and equally long. Explain what was held fixed so the pitch comparison is fair.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Duration and loudness were matched, so any difference heard or read comes from frequency, which is pitch, not volume.",
+      "rubric": [
+        "Name the matched loudness and duration.",
+        "Link the difference to frequency.",
+        "Avoid mixing loudness into pitch."
+      ]
+    },
+    {
+      "id": "quiet-pitch-louder-misconception",
+      "activityId": "quiet-pitch",
+      "type": "choice",
+      "prompt": "A friend says the four hundred forty hertz tone felt stronger, so it must be higher. What is the error?",
+      "choices": [
+        "Feeling is a valid pitch measure",
+        "Loudness is separate from pitch; strength does not set frequency",
+        "Both tones have the same frequency"
+      ],
+      "correctIndex": 1,
+      "explanation": "Loudness and pitch are different quantities; a louder low tone is still lower in pitch, and strength of feeling does not measure frequency.",
+      "rubric": [
+        "Separate loudness from pitch.",
+        "Use the frequency label for pitch.",
+        "Reject loudness as a pitch test."
+      ]
+    },
+    {
+      "id": "quiet-pitch-non-audio-route",
+      "activityId": "quiet-pitch",
+      "type": "spoken",
+      "prompt": "Without listening, say how you would still decide which of two labelled tones is higher in pitch.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The frequency labels alone settle it: six hundred sixty hertz is numerically greater than four hundred forty hertz, so the second tone is higher regardless of listening.",
+      "rubric": [
+        "Use the numeric labels.",
+        "State the comparison rule.",
+        "Name it as a non-audio route."
+      ]
+    },
+    {
+      "id": "ohm-resistance",
+      "activityId": "ohm-teacher-data",
+      "type": "choice",
+      "prompt": "At fixed temperature, four point five volts drives fifteen milliamperes. What is the resistance?",
+      "choices": [
+        "Three hundred ohms",
+        "Thirty ohms",
+        "Zero point three ohms"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fifteen milliamperes is zero point zero one five amperes, and four point five divided by zero point zero one five gives three hundred ohms.",
+      "rubric": [
+        "Convert milliamperes to amperes first.",
+        "Divide voltage by current.",
+        "Report the unit, ohms."
+      ]
+    },
+    {
+      "id": "ohm-unit-convention",
+      "activityId": "ohm-teacher-data",
+      "type": "spoken",
+      "prompt": "The table lists current in milliamperes. Explain the conversion and why it matters before computing resistance.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Milliamperes are thousandths of an ampere, so fifteen milliamperes becomes zero point zero one five amperes; using the raw number would give an answer a thousand times too small.",
+      "rubric": [
+        "State the conversion factor.",
+        "Show the converted value.",
+        "Say what skipping it would do."
+      ]
+    },
+    {
+      "id": "ohm-doubling",
+      "activityId": "ohm-teacher-data",
+      "type": "choice",
+      "prompt": "In the supplied table, nine volts drives thirty milliamperes. What follows for resistance at fixed temperature?",
+      "choices": [
+        "Resistance doubled to six hundred ohms",
+        "Resistance fell because current rose",
+        "Resistance stays near three hundred ohms"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nine divided by zero point zero three amperes is three hundred ohms, the same as before; at fixed temperature the ratio stays constant, so doubling both leaves resistance unchanged.",
+      "rubric": [
+        "Convert the current first.",
+        "Compute the new ratio.",
+        "Compare with the earlier resistance."
+      ]
+    },
+    {
+      "id": "ohm-second-opportunity",
+      "activityId": "ohm-teacher-data",
+      "type": "spoken",
+      "prompt": "A second table row reads six volts and twenty milliamperes. Say the resistance and one thing it checks.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Twenty milliamperes is zero point zero two amperes; six divided by zero point zero two is three hundred ohms, checking that the ratio stays constant at fixed temperature.",
+      "rubric": [
+        "Convert the current.",
+        "Compute the ratio.",
+        "Compare with the previous rows."
+      ]
+    },
+    {
+      "id": "resolution-precision",
+      "activityId": "measurement-resolution",
+      "type": "choice",
+      "prompt": "Four repeats read two point zero, two point zero, two point zero and two point zero centimetres against a true value of two point five. The readings are what?",
+      "choices": [
+        "Accurate, because they repeat",
+        "Precise but not accurate",
+        "Both accurate and precise"
+      ],
+      "correctIndex": 1,
+      "explanation": "The repeats agree tightly, so they are precise, but their mean of two point zero sits far from the true two point five, so they are not accurate.",
+      "rubric": [
+        "Define precision as agreement.",
+        "Define accuracy against the true value.",
+        "Apply both to the readings."
+      ]
+    },
+    {
+      "id": "resolution-rounding",
+      "activityId": "measurement-resolution",
+      "type": "spoken",
+      "prompt": "Explain what rounding does and does not change about a measurement.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Rounding shortens a number for reporting; it does not reduce the spread between repeats, so it cannot improve either precision or accuracy.",
+      "rubric": [
+        "Separate rounding from repeat spread.",
+        "State what rounding cannot do.",
+        "Tie precision to repeat agreement."
+      ]
+    },
+    {
+      "id": "resolution-suspect-decimal",
+      "activityId": "measurement-resolution",
+      "type": "choice",
+      "prompt": "A fifth repeat suddenly reads zero point two centimetres. What is the safest action?",
+      "choices": [
+        "Flag it as a suspect decimal and re-measure",
+        "Include it, because more data is better",
+        "Silently delete it"
+      ],
+      "correctIndex": 0,
+      "explanation": "A value ten times smaller than every repeat looks like a decimal slip; flag it, keep the record honest, and re-measure rather than silently delete.",
+      "rubric": [
+        "Spot the outlier as a decimal slip.",
+        "Flag it instead of hiding it.",
+        "Re-measure before concluding."
+      ]
+    },
+    {
+      "id": "resolution-second-opportunity",
+      "activityId": "measurement-resolution",
+      "type": "spoken",
+      "prompt": "A second set reads two point one, two point zero and two point zero centimetres. Say the mean and judge precision against the first set.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The mean is about two point zero three centimetres, close to the earlier mean, so precision is similar and the true value still shows the set is not accurate.",
+      "rubric": [
+        "Compute the new mean.",
+        "Compare spread with the first set.",
+        "Separate the accuracy judgement."
+      ]
+    },
+    {
+      "id": "germination-fair-compare",
+      "activityId": "germination-fractions",
+      "type": "choice",
+      "prompt": "Group A germinated eighteen of twenty four seeds; group B germinated twelve of sixteen. Which batch did better?",
+      "choices": [
+        "Group A, because eighteen is larger",
+        "Group B, because sixteen is smaller",
+        "Both germinated the same fraction, three quarters"
+      ],
+      "correctIndex": 2,
+      "explanation": "Eighteen of twenty four and twelve of sixteen both equal three quarters, so with unequal sample sizes the fair comparison is the fraction, which ties.",
+      "rubric": [
+        "Compute each fraction.",
+        "Compare fractions, not raw counts.",
+        "Name the tie correctly."
+      ]
+    },
+    {
+      "id": "germination-unequal-sizes",
+      "activityId": "germination-fractions",
+      "type": "spoken",
+      "prompt": "Explain why raw counts mislead when the groups differ in size.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "A larger group can show a larger count simply because more seeds were planted; dividing germinated by planted turns both into fractions that compare fairly.",
+      "rubric": [
+        "Name the size difference.",
+        "State the division that fixes it.",
+        "Use the fractions for the comparison."
+      ]
+    },
+    {
+      "id": "germination-fraction-transfer",
+      "activityId": "germination-fractions",
+      "type": "choice",
+      "prompt": "A third group germinated fifteen of twenty five seeds. What fraction is that?",
+      "choices": [
+        "Three fifths",
+        "Five sixths",
+        "One half"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fifteen of twenty five simplifies by five to three of five, three fifths, below the three quarters of the first two groups.",
+      "rubric": [
+        "Divide germinated by planted.",
+        "Simplify the fraction.",
+        "Compare with earlier fractions."
+      ]
+    },
+    {
+      "id": "germination-second-opportunity",
+      "activityId": "germination-fractions",
+      "type": "spoken",
+      "prompt": "Two new groups germinated eight of twelve and ten of fifteen seeds. Say both fractions and which is better.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Eight of twelve is two thirds and ten of fifteen is also two thirds, so the two groups tie again despite different sizes.",
+      "rubric": [
+        "Compute both fractions.",
+        "Simplify each.",
+        "State the tie or difference."
+      ]
+    },
+    {
+      "id": "cooling-rate-fastest",
+      "activityId": "cooling-data",
+      "type": "choice",
+      "prompt": "Supplied readings fall from sixty two to fifty five degrees in five minutes, then to forty degrees across the next ten. When is cooling fastest per minute?",
+      "choices": [
+        "In the first interval, because it happened sooner",
+        "In the second interval, at one point five degrees per minute",
+        "Cooling is constant throughout"
+      ],
+      "correctIndex": 1,
+      "explanation": "The first interval loses seven degrees in five minutes, one point four per minute; the second loses fifteen in ten minutes, one point five per minute, so the second is slightly faster.",
+      "rubric": [
+        "Compute per-minute rates for both intervals.",
+        "Compare rates, not total drops.",
+        "Name the faster interval with units."
+      ]
+    },
+    {
+      "id": "cooling-temp-vs-rate",
+      "activityId": "cooling-data",
+      "type": "spoken",
+      "prompt": "Explain the difference between temperature and rate of cooling, using the supplied pairs.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Temperature is the state at each time; rate is how fast it changes, the drop divided by the time of the interval, and a large late drop can still mean a slower rate if it takes long enough.",
+      "rubric": [
+        "Define temperature as the state.",
+        "Define rate as drop over time.",
+        "Apply both to one interval."
+      ]
+    },
+    {
+      "id": "cooling-no-touch",
+      "activityId": "cooling-data",
+      "type": "choice",
+      "prompt": "The observations came from a teacher's apparatus. What safety rule follows for you?",
+      "choices": [
+        "Hold the thermometer yourself for accuracy",
+        "Reheat the water to check",
+        "Use the supplied readings only; no heating or touching hot equipment"
+      ],
+      "correctIndex": 2,
+      "explanation": "The data are supplied, so the safe path is reading them; handling hot equipment is excluded for the student.",
+      "rubric": [
+        "Follow the supplied-data rule.",
+        "Exclude hot-equipment handling.",
+        "Keep the analysis verbal."
+      ]
+    },
+    {
+      "id": "cooling-second-opportunity",
+      "activityId": "cooling-data",
+      "type": "spoken",
+      "prompt": "A second series reads sixty to fifty four in three minutes and fifty four to forty in seven minutes. Say both rates and the faster one.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The first interval drops six degrees in three minutes, two per minute; the second drops fourteen in seven, also two per minute, so the rates tie.",
+      "rubric": [
+        "Compute each interval's rate.",
+        "Compare the two rates.",
+        "State the tie or difference."
+      ]
+    },
+    {
+      "id": "geometry-perimeter",
+      "activityId": "geometry-tactile",
+      "type": "choice",
+      "prompt": "A rectangle has sides eight and five centimetres. What is its perimeter?",
+      "choices": [
+        "Forty centimetres",
+        "Thirteen centimetres",
+        "Twenty six centimetres"
+      ],
+      "correctIndex": 2,
+      "explanation": "Perimeter adds all sides, twice eight plus twice five, twenty six centimetres.",
+      "rubric": [
+        "Add all four sides.",
+        "Report the unit, centimetres.",
+        "Separate perimeter from area."
+      ]
+    },
+    {
+      "id": "geometry-area-units",
+      "activityId": "geometry-tactile",
+      "type": "spoken",
+      "prompt": "Say the area of the same rectangle and why its unit is squared.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Area is eight times five, forty square centimetres; the unit squares because area counts how many unit squares fit inside.",
+      "rubric": [
+        "Multiply the two sides.",
+        "Name square centimetres.",
+        "Explain the squared unit."
+      ]
+    },
+    {
+      "id": "geometry-double-sides",
+      "activityId": "geometry-tactile",
+      "type": "choice",
+      "prompt": "If both sides doubled to sixteen and ten centimetres, the area becomes what?",
+      "choices": [
+        "One hundred sixty square centimetres, four times larger",
+        "Eighty square centimetres, doubled",
+        "Fifty two centimetres"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sixteen times ten is one hundred sixty square centimetres, four times forty; doubling each side multiplies area by four.",
+      "rubric": [
+        "Compute the new area.",
+        "Compare with the original forty.",
+        "State the four-times relation."
+      ]
+    },
+    {
+      "id": "geometry-second-opportunity",
+      "activityId": "geometry-tactile",
+      "type": "spoken",
+      "prompt": "A second rectangle has sides six and four centimetres. Say its perimeter and area with units.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Perimeter is twice six plus twice four, twenty centimetres; area is six times four, twenty four square centimetres.",
+      "rubric": [
+        "Compute the perimeter with units.",
+        "Compute the area with units.",
+        "Keep the two answers separate."
+      ]
+    },
+    {
+      "id": "place-value-digits",
+      "activityId": "place-value-decimal",
+      "type": "choice",
+      "prompt": "In one point five eight, which digit is in the hundredths place?",
+      "choices": [
+        "One",
+        "Five",
+        "Eight"
+      ],
+      "correctIndex": 2,
+      "explanation": "One point five eight has five in the tenths place and eight in the hundredths place.",
+      "rubric": [
+        "Read the decimal places in order.",
+        "Name tenths then hundredths.",
+        "Confirm what was heard before answering."
+      ]
+    },
+    {
+      "id": "place-value-confirm",
+      "activityId": "place-value-decimal",
+      "type": "spoken",
+      "prompt": "Say one point five eight aloud as digits with their places, as you would confirm them with a partner.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "One whole, five tenths and eight hundredths; saying each place confirms what was heard before any computation.",
+      "rubric": [
+        "State each digit with its place.",
+        "Confirm the heard number.",
+        "Keep the order tenths then hundredths."
+      ]
+    },
+    {
+      "id": "place-value-misplaced",
+      "activityId": "place-value-decimal",
+      "type": "choice",
+      "prompt": "A friend multiplies one point five eight by one hundred and writes fifteen point eight. What was misplaced?",
+      "choices": [
+        "Nothing; fifteen point eight is correct",
+        "The digits were swapped",
+        "The decimal point moved only one place instead of two; the product is one hundred fifty eight"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiplying by one hundred shifts the decimal two places; one point five eight becomes one hundred fifty eight, and fifteen point eight is a one-place error.",
+      "rubric": [
+        "Track the two-place shift.",
+        "Compute the product correctly.",
+        "Name the place-value error."
+      ]
+    },
+    {
+      "id": "place-value-second-opportunity",
+      "activityId": "place-value-decimal",
+      "type": "spoken",
+      "prompt": "Confirm the number zero point four seven by places, then say it times one hundred.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Four tenths and seven hundredths is zero point four seven; times one hundred it becomes forty seven, the decimal moving two places right.",
+      "rubric": [
+        "Confirm digits and places.",
+        "Apply the two-place shift.",
+        "Report the product."
+      ]
+    },
+    {
+      "id": "mixture-filter-residue",
+      "activityId": "mixture-separation",
+      "type": "choice",
+      "prompt": "In the supplied record, sand and water were filtered. What stayed on the filter?",
+      "choices": [
+        "The dissolved material",
+        "The suspended sand",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Filtration catches the suspended sand on the filter while water passes through with anything dissolved in it.",
+      "rubric": [
+        "Name what filtering stops.",
+        "Name what passes through.",
+        "Separate suspended from dissolved."
+      ]
+    },
+    {
+      "id": "mixture-dissolved-vs-suspended",
+      "activityId": "mixture-separation",
+      "type": "spoken",
+      "prompt": "The filtrate looked clear after filtering sand. Explain why clear does not mean pure water.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Clear appearance only means no suspended material is left; the dissolved salt passes with the water and stays invisible, so the filtrate is not pure.",
+      "rubric": [
+        "Separate visible from dissolved.",
+        "State what clear shows.",
+        "Name the dissolved part that remains."
+      ]
+    },
+    {
+      "id": "mixture-salt-water",
+      "activityId": "mixture-separation",
+      "type": "choice",
+      "prompt": "The record says salt dissolved fully in the water before filtration. What happens to that salt during filtering?",
+      "choices": [
+        "It passes through dissolved in the water",
+        "It stays on the filter with the sand",
+        "It evaporates during filtering"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dissolved material travels with the water through the filter; only suspended material is caught.",
+      "rubric": [
+        "Follow dissolved material through filtration.",
+        "Reject the filter catching it.",
+        "Keep the dissolved part with the filtrate."
+      ]
+    },
+    {
+      "id": "mixture-second-opportunity",
+      "activityId": "mixture-separation",
+      "type": "spoken",
+      "prompt": "A second record filters a mixture of chalk and sugar water. Say what is caught and what passes.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The suspended chalk is caught on the filter; the dissolved sugar passes through with the water, so the filtrate is sweet water, not pure.",
+      "rubric": [
+        "Name the caught suspended material.",
+        "Name the passing dissolved material.",
+        "Judge the filtrate correctly."
+      ]
+    },
+    {
+      "id": "graph-tied-peaks",
+      "activityId": "graph-authoring",
+      "type": "choice",
+      "prompt": "Three spoken pairs are x zero y two, x one y five, x two y two. Which two values are tied?",
+      "choices": [
+        "The two peaks at five",
+        "The two y values of two",
+        "There are no ties"
+      ],
+      "correctIndex": 1,
+      "explanation": "The y values two at x zero and x two are equal, so they tie with each other; the maximum is five at x one.",
+      "rubric": [
+        "Read all three pairs.",
+        "Find equal y values.",
+        "Separate ties from the maximum."
+      ]
+    },
+    {
+      "id": "graph-reversible",
+      "activityId": "graph-authoring",
+      "type": "spoken",
+      "prompt": "The graph returns to two after rising to five. Defend whether that shows a reversible change.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "Returning to the starting value shows the measured quantity came back, which is consistent with a reversible change in this data, though the values alone do not prove every part of the system reversed.",
+      "rubric": [
+        "Note the return to the start value.",
+        "State consistency, not proof.",
+        "Name what would need more evidence."
+      ]
+    },
+    {
+      "id": "graph-coordinates-by-ear",
+      "activityId": "graph-authoring",
+      "type": "choice",
+      "prompt": "You hear the pairs again: zero and two, one and five, two and two. Which x has the largest y?",
+      "choices": [
+        "x one",
+        "x zero",
+        "x two"
+      ],
+      "correctIndex": 0,
+      "explanation": "The y values are two, five and two, so x one carries the largest y, five.",
+      "rubric": [
+        "Track each x with its y.",
+        "Compare the y values.",
+        "Answer with the correct x."
+      ]
+    },
+    {
+      "id": "graph-second-opportunity",
+      "activityId": "graph-authoring",
+      "type": "spoken",
+      "prompt": "New pairs are x zero y three, x one y six, x two y three. Replay them aloud and say what is tied.",
+      "choices": [],
+      "correctIndex": null,
+      "explanation": "The pairs are three, six and three for x zero to two; the two y values of three are tied while six is the maximum at x one.",
+      "rubric": [
+        "Replay all three pairs.",
+        "Identify the tied values.",
+        "Name the maximum separately."
+      ]
+    }
+  ]
+}
