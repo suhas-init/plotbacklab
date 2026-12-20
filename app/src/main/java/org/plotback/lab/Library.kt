@@ -36,10 +36,11 @@ enum class LabPage(val title: String, val description: String) {
     SIM("Pendulum lab", "Simulate a swing and test a prediction."),
     STUDY("Pendulum study", "Time real swings at several lengths. Plot T squared against length."),
     DISSOLVE("Dissolving study", "Compare dissolving times with and without stirring."),
-    CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental.")
+    CAMERA("Motion tracker", "Practise counting or time a real pendulum. Experimental."),
+    FAULTY("Find the faulty trial", "Time a pendulum, spot a recording error, decide whether to repeat and explain why.")
 }
 
-val experiments = listOf(LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
+val experiments = listOf(LabPage.FAULTY, LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
     LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
@@ -109,7 +110,7 @@ fun Library(open: (LabPage) -> Unit) {
     Display("All experiments")
     for ((title, pages) in listOf(
         "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
-        "Investigate" to listOf(LabPage.STUDY, LabPage.DISSOLVE),
+        "Investigate" to listOf(LabPage.FAULTY, LabPage.STUDY, LabPage.DISSOLVE),
         "Practise" to listOf(LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
         "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA)
     )) {
@@ -241,6 +242,13 @@ internal fun LabIcon(page: LabPage) {
                 drawCircle(c, 2 * u, p(26, 36))
                 drawCircle(c, 2 * u, p(32, 32))
                 drawCircle(c, 1.5f * u, p(28, 40))
+            }
+            LabPage.FAULTY -> {
+                line(p(14, 14), p(44, 14))
+                line(p(29, 14), p(29, 36))
+                drawCircle(selected, 6 * u, p(29, 40))
+                line(p(36, 24), p(46, 34))
+                line(p(46, 24), p(36, 34))
             }
             LabPage.HOME -> Unit
         }

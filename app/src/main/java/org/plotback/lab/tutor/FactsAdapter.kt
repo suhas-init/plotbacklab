@@ -41,6 +41,8 @@ internal fun tutorFacts(model: LabModel, page: LabPage): ExperimentFacts? = when
             }
             ReadingFact(i + 1, record.squared, source = source)
         }, locked = !helpAllowed(model, page))
+    LabPage.FAULTY -> ExperimentFacts("SIM", "period squared", "s²", "seconds squared", Origin.TIMED, emptyList(),
+        locked = !helpAllowed(model, page))
     LabPage.DISSOLVE -> ExperimentFacts("DISSOLVE", "dissolving time", "s", "seconds", Origin.TIMED,
         model.dissolve.trials.mapIndexed { i, trial -> ReadingFact(i + 1, trial.seconds) },
         locked = !helpAllowed(model, page))
@@ -51,6 +53,7 @@ internal fun tutorFacts(model: LabModel, page: LabPage): ExperimentFacts? = when
 internal fun helpAllowed(model: LabModel, page: LabPage): Boolean = when (page) {
     LabPage.EVIDENCE -> model.evidence.peer == null && model.evidence.current?.step != EvidenceStep.VIVA
     LabPage.STUDY -> model.study.stage !in setOf(StudyStage.VIVA, StudyStage.REVIEW)
+    LabPage.FAULTY -> !model.faulty.locked
     LabPage.DISSOLVE -> model.dissolve.stage !in setOf(StudyStage.VIVA, StudyStage.REVIEW)
     else -> page in tutorPages
 }

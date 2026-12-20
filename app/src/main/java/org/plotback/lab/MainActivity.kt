@@ -53,7 +53,11 @@ class MainActivity : ComponentActivity() {
             model.appearance = Appearance.entries.firstOrNull { it.name == prefs.getString("theme", "") }
                 ?: Appearance.SYSTEM
         }
+        model.bootMarker = {
+            android.provider.Settings.Global.getInt(contentResolver, android.provider.Settings.Global.BOOT_COUNT, 0).toLong()
+        }
         model.attachStore(NotebookStore(this))
+        model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
     }
 
@@ -77,6 +81,7 @@ internal fun LabModel.readback(): String = when (page) {
         graph.description(graph.marks.first { it.id == lesson.selected }) + " " + lesson.summary()
     } else lesson.summary()
     LabPage.STUDY -> study.summary()
+    LabPage.FAULTY -> faulty.readback()
     LabPage.DISSOLVE -> dissolve.summary()
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")
     LabPage.EXPERIMENTS -> experiments.joinToString(". ") { it.title }
@@ -204,6 +209,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     LabPage.TILT -> SensorLab(page, model.tilt, model, audio, ::open)
                                     LabPage.STUDY -> StudyLab(model, audio, model.study, ::open)
                                     LabPage.DISSOLVE -> DissolveLab(model, audio, model.dissolve, ::open)
+                                    LabPage.FAULTY -> FaultyLab(model, audio, ::open)
                                     LabPage.SOUND -> PitchLab(audio, model.pitch)
                                     LabPage.READER, LabPage.CAMERA -> CameraLab(model, audio)
                                     LabPage.SIM -> PendulumLesson(model, audio) {

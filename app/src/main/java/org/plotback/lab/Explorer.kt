@@ -128,6 +128,7 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
     val marks = series.marks
     val rain = series.kind == Quantity.RAIN
     val period = series.kind == Quantity.PERIOD
+    val spaced = period || series.kind == Quantity.TIME2
     Column(Modifier.fillMaxWidth().clearAndSetSemantics {
         contentDescription = "Graph. ${series.kind.spoken} by ${series.kind.horizontal}. Use Show all points for exact values."
     }) {
@@ -136,7 +137,7 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
             val pad = 12.dp.toPx()
             fun position(i: Int): Offset {
                 val p = marks[i].point
-                val x = if (period) pad + (size.width - 2 * pad) * series.horizontal.fraction(p.x).toFloat()
+                val x = if (spaced) pad + (size.width - 2 * pad) * series.horizontal.fraction(p.x).toFloat()
                     else (i + .5f) * size.width / marks.size
                 return Offset(x, size.height * (1 - series.scale.fraction(p.y)).toFloat())
             }
@@ -146,7 +147,7 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
                     1.dp.toPx(), pathEffect = dashedGuide())
             }
             drawLine(c.outline, Offset(0f, base), Offset(size.width, base), 2.dp.toPx())
-            if (period) {
+            if (spaced) {
                 val x = pad + (size.width - 2 * pad) * series.horizontal.fraction(0.0).toFloat()
                 drawLine(c.outline, Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
             }

@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.dp
 import org.plotback.lab.*
 
 /** Pages where help is allowed. Assessments and peer-answer pages must be added here only after a lock is wired. */
-internal val tutorPages = setOf(LabPage.LIGHT, LabPage.EVIDENCE, LabPage.TILT, LabPage.SIM, LabPage.CAMERA, LabPage.SOUND, LabPage.STUDY, LabPage.DISSOLVE)
+internal val tutorPages = setOf(LabPage.LIGHT, LabPage.EVIDENCE, LabPage.TILT, LabPage.SIM, LabPage.CAMERA, LabPage.SOUND, LabPage.STUDY, LabPage.DISSOLVE, LabPage.FAULTY)
 
-internal fun labId(page: LabPage) = if (page == LabPage.STUDY) "SIM" else page.name
+internal fun labId(page: LabPage) = if (page == LabPage.STUDY || page == LabPage.FAULTY) "SIM" else page.name
 
 internal fun suggestedQuestions(page: LabPage, facts: ExperimentFacts?): List<String> {
     val concept = if (page == LabPage.SOUND) listOf("What is a sound wave?", "What is the difference between pitch and loudness?", "How fast does sound travel in air?")

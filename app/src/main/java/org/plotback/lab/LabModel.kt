@@ -26,6 +26,8 @@ class Exploration {
     var scale by mutableStateOf(false)
 }
 
+internal const val FAULTY_DRAFT = "faulty-v1"
+
 class LabModel : ViewModel() {
     var page by mutableStateOf(LabPage.HOME)
     private var parent = LabPage.HOME
@@ -60,6 +62,10 @@ class LabModel : ViewModel() {
     val tilt = SensorNotebook(Quantity.ANGLE)
     internal val study = PendulumStudy()
     internal val dissolve = DissolveStudy()
+    /** Restart-safe boot identifier. Set by the activity; a changed value invalidates a running interval. */
+    var bootMarker: () -> Long = { 0L }
+    internal val faulty = FaultySession(DeviceClock) { bootMarker() }
+    internal var drafts: DraftStore? = null
     val pitch = PitchSession()
     val camera = CameraSession()
     val xDraft = Draft()
@@ -98,6 +104,8 @@ class LabModel : ViewModel() {
         page == LabPage.STUDY -> "Pendulum study · ${study.stage.title.lowercase()}"
         page == LabPage.DISSOLVE -> "Dissolving study · ${dissolve.stage.title.lowercase()}"
         page == LabPage.EVIDENCE -> evidence.location
+        page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
+            (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
         page == LabPage.LIGHT && light.exploring -> "Light readings"
         page == LabPage.TILT && tilt.exploring -> "Angle readings"
         else -> page.title
@@ -114,6 +122,7 @@ class LabModel : ViewModel() {
         LabPage.SIM -> "Continue pendulum · ${lesson.stage.name.lowercase()}"
         LabPage.STUDY -> "Continue pendulum study · ${study.stage.title.lowercase()}"
         LabPage.DISSOLVE -> "Continue dissolving study · ${dissolve.stage.title.lowercase()}"
+        LabPage.FAULTY -> if (faulty.inProgress) "Continue faulty trial · ${faulty.stage.title.lowercase()}" else null
         LabPage.EVIDENCE -> when {
             evidence.peer != null -> "Continue peer challenge"
             else -> "Continue Evidence Challenge"
@@ -134,6 +143,7 @@ class LabModel : ViewModel() {
         LabPage.TILT -> tilt.values.isNotEmpty()
         LabPage.SIM -> lesson.stage != Stage.INTRO
         LabPage.STUDY -> study.inProgress
+        LabPage.FAULTY -> faulty.inProgress
         LabPage.DISSOLVE -> dissolve.inProgress
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
         LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active || camera.practice.periods.isNotEmpty()
@@ -144,6 +154,7 @@ class LabModel : ViewModel() {
         if (hasWork(page)) lastTask = page
         else if (lastTask == page) lastTask = null
         pause()
+        faulty.interrupt()
         light.deactivate()
         tilt.deactivate()
         camera.suspendCapture()
@@ -201,6 +212,7 @@ class LabModel : ViewModel() {
             }
             page == LabPage.EXPERIMENTS -> navigate(LabPage.HOME)
             page == LabPage.STUDY -> if (study.back()) navigate(parent)
+            page == LabPage.FAULTY -> navigate(parent)
             page == LabPage.DISSOLVE -> if (dissolve.back()) navigate(parent)
             else -> navigate(parent)
         }
@@ -247,6 +259,7 @@ class LabModel : ViewModel() {
 
     fun interrupt() {
         pause()
+        faulty.interrupt()
         light.deactivate()
         tilt.deactivate()
         camera.suspendCapture()
@@ -334,12 +347,41 @@ class LabModel : ViewModel() {
                 navigate(LabPage.STUDY, resume = true)
                 study.openSaved(doc)
             }
+            FAULTY_KIND -> {
+                navigate(LabPage.FAULTY, resume = true)
+                faulty.openSaved(doc)
+            }
             InvestigationDoc.DISSOLVE -> {
                 navigate(LabPage.DISSOLVE, resume = true)
                 dissolve.openSaved(doc)
             }
             else -> storeNotice = "That investigation could not be reopened."
         }
+    }
+
+    /** Connects restart-safe drafts and restores an unfinished investigation, once. */
+    internal fun attachDrafts(store: DraftStore?) {
+        drafts = store
+        faulty.onChange = { json ->
+            val ok = if (json.isEmpty()) { store?.delete(FAULTY_DRAFT); true } else store?.write(FAULTY_DRAFT, json) ?: true
+            if (!ok) storeNotice = "Progress could not be saved on this phone. Free some space."
+        }
+        if (store != null && faulty.stage == FaultStage.WELCOME) {
+            store.read(FAULTY_DRAFT)?.let { json ->
+                if (faulty.restore(json)) lastTask = LabPage.FAULTY else store.delete(FAULTY_DRAFT)
+            }
+        }
+    }
+
+    /** Saves the faulty-trial investigation as one durable document. Idempotent for the same session. */
+    internal fun saveFaulty(): Boolean {
+        val doc = faulty.toDoc(faulty.savedId, faulty.savedDoc?.title) ?: return false
+        if (persist(doc)) {
+            lastSavedDoc = doc
+            faulty.saved(doc)
+            return true
+        }
+        return false
     }
 
     fun renameSaved(id: String, title: String) {
@@ -379,6 +421,7 @@ class LabModel : ViewModel() {
         evidence.clear()
         study.clear()
         dissolve.clear()
+        faulty.clear()
         pitch.clear()
         camera.clearSession()
         // Saved investigations live in the local store and survive a session clear.
