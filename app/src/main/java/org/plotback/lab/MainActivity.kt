@@ -212,18 +212,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                         clearing = true
                                     }
                                 }
-                                if (!model.settings) when {
-                                    page == LabPage.LIGHT || page == LabPage.EVIDENCE ->
-                                        LabHelp(page, audio, model.quiet, model.light.values, org.plotback.lab.domain.Quantity.LIGHT)
-                                    page == LabPage.TILT ->
-                                        LabHelp(page, audio, model.quiet, model.tilt.values, org.plotback.lab.domain.Quantity.ANGLE)
-                                    page == LabPage.STUDY -> model.study.studyMarks()?.let { marks ->
-                                        LabHelp(page, audio, model.quiet, marks, org.plotback.lab.domain.Quantity.TIME2)
-                                    } ?: LabHelp(page, audio, model.quiet)
-                                    page == LabPage.DISSOLVE -> model.dissolve.dissolveMarks()?.let { marks ->
-                                        LabHelp(page, audio, model.quiet, marks, org.plotback.lab.domain.Quantity.DISSOLVING)
-                                    } ?: LabHelp(page, audio, model.quiet)
-                                    else -> LabHelp(page, audio, model.quiet)
+                                if (!model.settings && org.plotback.lab.tutor.helpAllowed(model, page)) {
+                                    LabHelp(page, audio, model.quiet, facts = org.plotback.lab.tutor.tutorFacts(model, page))
                                 }
                                 if (compact && !model.settings) LinkAction("Read this step", icon = Glyph.Read) { audio.read(model.readback()) }
                                 if (compact) audio.error?.let { Notice(it, true) }

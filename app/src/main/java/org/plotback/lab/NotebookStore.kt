@@ -3,7 +3,9 @@ package org.plotback.lab
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteDatabaseCorruptException
 import android.database.sqlite.SQLiteException
+import androidx.core.database.sqlite.transaction
 import android.database.sqlite.SQLiteOpenHelper
 
 internal data class SavedSummary(
@@ -17,7 +19,7 @@ internal data class SavedSummary(
  * old rows without losing them. Every write happens inside one transaction: an
  * interrupted process leaves either the previous document or the new one, never half
  * of either. Saving again with the same identifier replaces that document once
- * (idempotent). A database that cannot be opened is discarded once and rebuilt so the
+ * (idempotent). Only reported database corruption triggers a rebuild so the
  * lesson keeps working; the failure is reported through [lastError].
  */
 internal class NotebookStore(context: Context) {
@@ -45,22 +47,24 @@ internal class NotebookStore(context: Context) {
         }
     }
 
-    /** A corrupt or unreadable database is rebuilt once; the retry result is returned. */
+    /** Storage pressure or a busy database must never trigger destructive recovery. */
     private fun <T> attempt(block: () -> T): T? = try {
         block()
-    } catch (broken: SQLiteException) {
+    } catch (broken: SQLiteDatabaseCorruptException) {
         lastError = "Notebook storage was damaged and has been rebuilt. " +
             "Saved investigations from before the damage may be lost."
         runCatching { helper.writableDatabase.close() }
         runCatching { appContext.deleteDatabase(NAME) }
         helper = Helper(appContext)
         runCatching(block).getOrNull()
+    } catch (failure: SQLiteException) {
+        lastError = "Notebook storage is unavailable. Check free space and try again."
+        null
     }
 
     fun save(doc: InvestigationDoc): Boolean = attempt {
         val db = helper.writableDatabase
-        db.beginTransaction()
-        try {
+        db.transaction {
             val row = ContentValues().apply {
                 put("id", doc.id)
                 put("title", doc.title.take(80))
@@ -72,12 +76,8 @@ internal class NotebookStore(context: Context) {
                 put("updated_ms", System.currentTimeMillis())
                 put("document", doc.toJson())
             }
-            db.insertWithOnConflict("investigations", null, row, SQLiteDatabase.CONFLICT_REPLACE)
-            db.setTransactionSuccessful()
-        } finally {
-            db.endTransaction()
+            db.insertWithOnConflict("investigations", null, row, SQLiteDatabase.CONFLICT_REPLACE) != -1L
         }
-        true
     } ?: false
 
     fun list(): List<SavedSummary> = attempt {
@@ -94,9 +94,12 @@ internal class NotebookStore(context: Context) {
     } ?: emptyList()
 
     fun load(id: String): InvestigationDoc? = attempt {
-        helper.readableDatabase.query("investigations", arrayOf("document"),
+        helper.readableDatabase.query("investigations", arrayOf("document", "title"),
             "id = ?", arrayOf(id), null, null, null).use { cursor ->
-            if (cursor.moveToFirst()) InvestigationDoc.fromJson(cursor.getString(0)) else null
+            if (cursor.moveToFirst()) InvestigationDoc.fromJson(cursor.getString(0))?.apply {
+                // Rename updates the indexed title without rewriting the original evidence.
+                title = cursor.getString(1)
+            } else null
         }
     }
 

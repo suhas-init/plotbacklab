@@ -131,7 +131,7 @@ internal abstract class GuidedStudy(
     fun back(): Boolean {
         val order = StudyStage.entries
         val index = order.indexOf(stage)
-        if (index <= 0) return true
+        if (index <= 0 || stage == StudyStage.REVIEW) return true
         if (stage == StudyStage.VIVA && !assessment.submitted && assessment.choices.any { it != null }) {
             notice = "Answers stay as they are. Submit when you are sure."
             return false
@@ -153,7 +153,13 @@ internal abstract class GuidedStudy(
         notice = ""
     }
 
-    fun clear() {
+    open fun clear() {
+        selected = 0
+        lastSaved = null
+        view.large = false
+        view.list = false
+        view.comparison = false
+        view.scale = false
         stage = StudyStage.QUESTION
         notice = ""
         prediction = null
@@ -241,7 +247,20 @@ internal class PendulumStudy : GuidedStudy(
         )
     )
 
-    val enough get() = lengths.size >= 2
+    override fun clear() {
+        super.clear()
+        lengths.clear()
+        lengthDraft.reset()
+        cycles = 10
+        timingStartMs = null
+        timing = false
+        lastRun = null
+        activeMetres = null
+    }
+
+    // Entering a length only prepares a trial. No measurement exists until timing finishes.
+    val measuredLengths get() = lengths.filter { it.runs.isNotEmpty() }
+    val enough get() = measuredLengths.size >= 2
     val repeated get() = lengths.any { it.runs.size >= 2 }
 
     fun acceptableLength(metres: Double) = metres in 0.05..2.50
@@ -333,6 +352,10 @@ internal class PendulumStudy : GuidedStudy(
     override fun tableLines(): List<String> {
         val lines = ArrayList<String>()
         lengths.forEach { record ->
+            if (record.runs.isEmpty()) {
+                lines.add("Length ${record.metres.number()} m. No timing yet.")
+                return@forEach
+            }
             val runs = record.runs.joinToString(", ") { it.period.measured() }
             lines.add("Length ${record.metres.number()} m. Runs: ${runs.take(200)}. " +
                 "Mean T ${record.period.measured()} s. T squared ${record.squared.measured()} s². " +
@@ -342,24 +365,19 @@ internal class PendulumStudy : GuidedStudy(
         return lines
     }
 
-    override fun graphSeries(): Series? {
-        if (lengths.isEmpty()) return null
-        return Series(Quantity.TIME2, lengths.mapIndexed { index, record ->
-            Mark(index, "Length ${record.metres.number()} m", Point(record.metres, record.squared))
-        })
-    }
+    override fun graphSeries(): Series? = studyMarks()?.let { Series(Quantity.TIME2, it) }
 
     override fun inference(): List<String> {
         val lines = ArrayList<String>()
-        if (lengths.size < 2) {
+        if (!enough) {
             lines.add("Add timings at a second length before drawing an inference.")
             return lines
         }
-        val first = lengths.first()
-        val last = lengths.last()
+        val first = measuredLengths.first()
+        val last = measuredLengths.last()
         val slope = (last.squared - first.squared) / (last.metres - first.metres)
         lines.add("From ${first.metres.number()} m to ${last.metres.number()} m, " +
-            "T squared rose by ${(last.squared - first.squared).measured()} s² per " +
+            "T squared changed by ${(last.squared - first.squared).measured()} s² per " +
             "${(last.metres - first.metres).number()} m.")
         if (slope <= 0) {
             lines.add("Your timings do not rise with length, so there is no meaningful slope. " +
@@ -412,7 +430,7 @@ internal class PendulumStudy : GuidedStudy(
     }
 
     /** Readings as Marks so "my readings" questions can compute from them. */
-    fun studyMarks(): List<Mark>? = if (lengths.isEmpty()) null else lengths.mapIndexed { index, record ->
+    fun studyMarks(): List<Mark>? = measuredLengths.takeIf { it.isNotEmpty() }?.mapIndexed { index, record ->
         Mark(index, "Length ${record.metres.number()} m",
             Point(record.metres, record.squared))
     }
@@ -430,14 +448,15 @@ internal class PendulumStudy : GuidedStudy(
     }
 
     override fun saveModel(model: LabModel): Boolean {
+        val lastPeriod = measuredLengths.lastOrNull()?.period ?: return false
         val answers = assessment.questions.mapIndexed { index, question ->
-            StoredAnswer(index, lengths.lastOrNull()?.period ?: 0.0,
+            StoredAnswer(index, lastPeriod,
                 assessment.choices[index]?.let { question.options[it] } ?: "",
                 "", null, null, null)
         }
         val doc = InvestigationDoc.fromStudy(savedId, titleFor(), InvestigationDoc.PENDULUM,
             name, units, false, rows(), prediction, answers, assessment.explanation,
-            "${lengths.size} lengths, ${lengths.sumOf { it.runs.size }} runs")
+            "${measuredLengths.size} lengths, ${lengths.sumOf { it.runs.size }} runs")
         if (model.persistStudy(doc)) {
             savedId = doc.id
             markSaved(doc)
@@ -446,7 +465,7 @@ internal class PendulumStudy : GuidedStudy(
         return false
     }
 
-    private fun titleFor() = savedDoc?.title ?: "Pendulum lengths · ${lengths.size} lengths"
+    private fun titleFor() = savedDoc?.title ?: "Pendulum lengths · ${measuredLengths.size} lengths"
 
     fun updateCycles(count: Int) {
         if (!timing && count in listOf(5, 10)) cycles = count
@@ -512,6 +531,16 @@ internal class DissolveStudy : GuidedStudy(
             "The difference between repeated trials under the same conditions shows the uncertainty."
         )
     )
+
+    override fun clear() {
+        super.clear()
+        trials.clear()
+        stirred = true
+        timingStartMs = null
+        timing = false
+        observer = null
+        observerDraft = ""
+    }
 
     val stirredTrials get() = trials.filter { it.stirred }
     val unstirredTrials get() = trials.filter { !it.stirred }

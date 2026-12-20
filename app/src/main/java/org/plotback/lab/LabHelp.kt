@@ -1,6 +1,5 @@
 package org.plotback.lab
 
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.plotback.lab.domain.Mark
@@ -137,65 +136,23 @@ internal fun asksAboutMyReadings(input: String): Boolean {
 }
 
 @Composable
-internal fun LabHelp(page: LabPage, audio: LabAudio, quiet: Boolean,
-    readings: List<Mark> = emptyList(),
-    quantity: Quantity = Quantity.LIGHT) {
-    val notes = notesFor(page)
-    if (notes.isEmpty()) return
-    var open by rememberSaveable { mutableStateOf(false) }
-    LinkAction("Ask about this experiment") {
-        audio.stop()
-        open = true
-    }
-    if (!open) return
-    var input by rememberSaveable { mutableStateOf("") }
-    var query by rememberSaveable { mutableStateOf("") }
-    var usedMyReadings by rememberSaveable { mutableStateOf(false) }
-    val note = if (query.isEmpty()) null else retrieve(notes, query)
-    fun answerFor(match: LabNote?, question: String): QueryAnswer {
-        if (asksAboutMyReadings(question)) {
-            return QueryAnswer(myReadingsAnswer(readings, quantity), null)
-        }
-        return match?.let { QueryAnswer.fromNote(it) } ?: QueryAnswer.noAnswer()
-    }
-    val currentAnswer = if (query.isEmpty()) QueryAnswer.noAnswer() else answerFor(note, query)
-    val answer = currentAnswer.text
-    fun ask(question: String) {
-        audio.stop()
-        query = question.trim()
-        input = query
-        usedMyReadings = asksAboutMyReadings(query)
-        if (!quiet && !audio.touchExploration) {
-            audio.read(answerFor(if (query.isEmpty()) null else retrieve(notes, query), query).text)
-        }
-    }
-    fun dismiss() {
-        audio.stop()
-        open = false
-    }
-    Panel {
-        Label("Offline lab help")
-        if (readings.size >= 2) {
-            Body("Concept questions use the notes. Questions about your own readings " +
-                "are computed from your recorded data.")
-        }
-        notes.forEach { Action(it.question, false) { ask(it.question) } }
-        OutlinedTextField(input, {
-            input = it.take(240)
-            query = ""
+internal fun LabHelp(
+    page: LabPage, audio: LabAudio, quiet: Boolean,
+    facts: org.plotback.lab.tutor.ExperimentFacts? = null,
+    model: org.plotback.lab.tutor.LocalModel = remember { org.plotback.lab.tutor.MlKitLocalModel() },
+    engine: org.plotback.lab.tutor.TutorEngine? = null
+) {
+    if (page !in org.plotback.lab.tutor.tutorPages) return
+    // All help state belongs to one lab. Moving to another lab starts clean, so no old answer can follow the student.
+    key(page) {
+        var open by rememberSaveable { mutableStateOf(false) }
+        LinkAction("Ask about this experiment") {
             audio.stop()
-        }, label = { Text("Your question") }, maxLines = 3)
-        Action("Search notes", enabled = input.isNotBlank()) { ask(input) }
-        if (query.isNotEmpty()) {
-            Notice(answer, note == null && !usedMyReadings)
-            Action("Read answer", false, !quiet) { audio.read(answer) }
-            if (usedMyReadings) {
-                Body("Computed from your saved readings. Source: your recorded data.")
-                val last = readings.lastOrNull()
-                if (last != null) Body("Readings on record: ${readings.size}. Latest: reading ${readings.size}, ${last.point.y.number()} ${quantity.spoken}.")
-            }
-            if (note != null && !usedMyReadings) key(query) { LocalExplanation(note, audio, quiet) }
+            open = true
         }
-        Action("Close help", false) { dismiss() }
+        if (open) org.plotback.lab.tutor.TutorPanel(page, audio, quiet, facts, model, engine) {
+            audio.stop()
+            open = false
+        }
     }
 }

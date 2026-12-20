@@ -92,6 +92,20 @@ class NotebookStoreTest {
         assertTrue(second.rename(doc.id, "My renamed study"))
         val third = NotebookStore(context)
         assertEquals("My renamed study", third.list().first().title)
+        assertEquals("My renamed study", third.load(doc.id)?.title)
+    }
+
+    @Test fun rejectedWriteDoesNotEraseSavedInvestigations() {
+        val store = NotebookStore(context())
+        val saved = sampleDoc()
+        assertTrue(store.save(saved))
+        context().openOrCreateDatabase("investigations.db", Context.MODE_PRIVATE, null).use { db ->
+            db.execSQL("CREATE TRIGGER reject_write BEFORE INSERT ON investigations BEGIN SELECT RAISE(ABORT, 'write rejected'); END")
+            assertFalse(store.save(sampleDoc(title = "Another notebook")))
+            assertEquals(saved.title, store.load(saved.id)?.title)
+            db.execSQL("DROP TRIGGER reject_write")
+        }
+        assertTrue(store.save(sampleDoc(title = "Retry")))
     }
 
     @Test fun deleteRemovesTheRowAndKeepsOthers() {
