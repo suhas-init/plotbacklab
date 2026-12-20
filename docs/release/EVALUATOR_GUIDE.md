@@ -1,5 +1,7 @@
 # Evaluate PlotBack Lab
 
+**[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [Check the final APK](VERIFICATION.md#identify-your-apk)
+
 A blind or low-vision learner predicts a result, hears a series of readings, challenges a suggestion and defends a conclusion. The phone keeps the source, first decision and revision together so a teacher can review the reasoning. Start with supplied data, then try a physical reading. The time windows below are presentation cues. Learners control the pace.
 
 [Hear trial A](../media/trial-a.wav?raw=true) · [Watch the 35-second example](../media/pendulum.mp4?raw=true) · [Read the descriptive transcript](../media/)
@@ -18,6 +20,17 @@ A blind or low-vision learner predicts a result, hears a series of readings, cha
 | 15–30 s | Enter **2.1** seconds and select **Record my prediction → Play A from here**. Choose A3 and **Commit observations**. | The three periods are 1.42, 1.45 and 1.91 seconds. The third pitch rises. The observation remains open to investigation. |
 | 30–45 s | Choose **Keep → Commit and inspect source → Read evidence**. | The stated calculation, 19.1 ÷ 10, is correct. A rule suggests averaging the first two periods. The source reveals that the swing counter stopped. |
 | 45–60 s | Choose **Repeat → The count is uncertain → Commit reasoning**. | The elapsed time alone cannot establish the period. A3 is preserved, marked as a gap and excluded from the mean. A replacement of 1.435 s would invent a measurement. |
+
+## Hindi walkthrough
+
+**क्या आप तीसरा माप रखेंगे?** पहले दो सुर लगभग एक जैसे हैं। तीसरा सुर ऊँचा है। इसका मतलब है कि एक दोलन में ज़्यादा समय लगा। माप पर निर्णय लेने से पहले गिनती जाँचें।
+
+1. **हिन्दी → चुनौती शुरू करें → दो सुर सुनें → पूर्वानुमान पर जाएँ** चुनें।
+2. बी के लिए अपना अनुमान सेकंड में लिखें। **मेरा अनुमान दर्ज करें → यहाँ से ए सुनें** चुनें। फिर **A3 → अवलोकन दर्ज करें** चुनें।
+3. **रखें → निर्णय दें और स्रोत देखें → प्रमाण सुनें** चुनें। घड़ी में 19.1 सेकंड दर्ज हैं, लेकिन दोलन गिनने वाला यंत्र रुक गया था।
+4. **दोहराएँ → गिनती अनिश्चित है → तर्क दर्ज करें** चुनें। मूल माप रिकॉर्ड में रहता है। ग्राफ़ में उसकी जगह खाली रहती है।
+
+[Hindi screen with larger text](frames/home-hindi-large.png) · [Hindi voice commands](VOICE_COVERAGE.md)
 
 ## Finish the investigation in the extended demonstration
 

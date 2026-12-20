@@ -1,5 +1,7 @@
 # A pendulum by ear
 
+The [team demonstration on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc) is a separate recording. This transcript covers the short practice example below.
+
 [Watch the 35-second preview with English captions](pendulum.mp4?raw=true) · [Hear the three tones only](trial-a.wav?raw=true) · [Open the Android walkthrough](../release/EVALUATOR_GUIDE.md)
 
 If GitHub downloads the media, open the file in a local player. The MP4 includes a selectable English subtitle track. This narrated example uses practice data and [Android UI test renders](../release/frames/). It illustrates two separate cases. The final case is under **Science investigations and replay → More evidence puzzles**.

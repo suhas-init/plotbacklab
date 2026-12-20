@@ -1,12 +1,14 @@
-![PlotBack Lab — Hear the graph. Question the result.](docs/media/plotback.svg)
+# ![PlotBack Lab — Hear the graph. Question the result.](docs/media/plotback.svg)
 
 **PlotBack Lab** is an offline Android science lab for blind and low-vision learners. A student can hear a graph, challenge a faulty measurement and show a teacher exactly why they changed their mind.
 
-**Android 8+** · **English / हिन्दी** · **PIRATEHUNTERS** · iQOO Builders Cup India 2026 · Smart Education
+**Android 8+** · **English / हिन्दी** · **v0.9.0** · **PIRATEHUNTERS** · iQOO Builders Cup India 2026 · Smart Education
 
-**[Hear three readings · 3 s WAV](docs/media/trial-a.wav?raw=true)** · **[Watch the investigation · 35 s MP4](docs/media/pendulum.mp4?raw=true)** · [Transcript](docs/media/) · [Try it on Android](docs/release/EVALUATOR_GUIDE.md)
+**[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [Try it on Android](docs/release/EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](docs/release/EVALUATOR_GUIDE.md#hindi-walkthrough) · [Verify the APK](docs/release/VERIFICATION.md)
 
-# Would you keep the third reading?
+## Would you keep the third reading?
+
+**[Listen to three readings · 3 s WAV](docs/media/trial-a.wav?raw=true)** · [Captioned example · 35 s MP4](docs/media/pendulum.mp4?raw=true) · [Example transcript](docs/media/)
 
 A student times a pendulum. The first two notes sound almost alike. The third jumps higher. A higher note means a longer time per swing.
 
@@ -55,9 +57,9 @@ Touch practice needs no account, equipment, connection or runtime permissions. [
 
 ## Install on Android
 
-Already have an APK? [Check its identity and signing key](docs/release/VERIFICATION.md) before updating a phone with saved work. The two recorded hashes identify specific reference builds. This repository distributes the source.
+If you received `PlotBack-Lab-Final.apk` from the team, [check the file and signing certificate](docs/release/VERIFICATION.md#identify-your-apk) before updating a phone with saved work. The two published checksums apply only to the named reference builds.
 
-For the bilingual build on Linux x86-64, start with Git, Bash, curl and unzip. Review the Android SDK licences. The [build script](phone.sh) downloads missing tools, dependencies and speech models on first use.
+For a local bilingual build on Linux x86-64, start with Git, Bash, curl and unzip. Review the Android SDK licences. The [build script](phone.sh) downloads missing tools, dependencies and speech models on first use.
 
 ```bash
 git clone https://github.com/suhas-init/plotbacklab.git

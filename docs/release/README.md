@@ -2,9 +2,11 @@
 
 **PIRATEHUNTERS · Smart Education · 20 December 2026**
 
-**Without a phone** · [Hear the three notes](../media/trial-a.wav?raw=true) · [Watch the captioned preview](../media/pendulum.mp4?raw=true) · [Read the transcript](../media/)
+**[Team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [English walkthrough](EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](EVALUATOR_GUIDE.md#hindi-walkthrough)
 
-**On Android** · [Try the one-minute investigation](EVALUATOR_GUIDE.md) · [Compare the screens](frames/) · [Check the build](VERIFICATION.md)
+**Practice example** · [Hear the three notes](../media/trial-a.wav?raw=true) · [Watch the captioned preview](../media/pendulum.mp4?raw=true) · [Read the transcript](../media/)
+
+**On Android** · [Check the APK](VERIFICATION.md) · [Compare the screens](frames/) · [Test on a phone](PHYSICAL_DEVICE_CHECKLIST.md)
 
 | Question | Guide |
 |---|---|

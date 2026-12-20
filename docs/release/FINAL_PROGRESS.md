@@ -20,3 +20,9 @@ The packaged-model desktop check matched 14 synthetic English practice phrases. 
 Documentation update based on [a96d979](https://github.com/suhas-init/plotbacklab/commit/a96d979f44357f3f74fa84719998916ef7416c18). The [three tones and narrated example](../media/) let a reviewer try the decision before installing the app. The preview distinguishes the stopped counter from the independent count in a separate puzzle. It uses synthetic narration and existing UI renders. Application code, build inputs and the original test results are unchanged.
 
 The two curriculum validators, 37 curriculum tests and six roadmap tests passed again. The WAV was rendered with the Kotlin scale and tone functions. Video, audio and English subtitles were checked separately. The [reference checksums](SHA256SUMS) transcribe the existing build record. Matching a separately signed submission still requires its own trusted fingerprint. The next engineering check remains the [handset protocol](PHYSICAL_DEVICE_CHECKLIST.md).
+
+## Team demo and package checks
+
+The README links to the team’s YouTube submission. The [English and Hindi walkthroughs](EVALUATOR_GUIDE.md) match the Android action labels. The [local APK check](../../tools/verify-apk.sh) reports the signer, checks a supplied digest and inspects the package before installation. The submitted file needs its own trusted digest.
+
+The standard debug APK rebuilt from source and passed the package checks. An altered archive, incorrect and malformed digests, a missing path and a non-APK file were rejected. These checks used a local build. The independent circuit comparison passed again across 1,000 networks and 6,959 currents. JUnitCore ran 202 tests outside Robolectric. Those tests overlap with the original suite. A blocked download of `nativeruntime-dist-compat:1.0.20` prevented a full Android rerun. The [original run](VERIFICATION.md#verification-results) remains the source of the full-suite results.

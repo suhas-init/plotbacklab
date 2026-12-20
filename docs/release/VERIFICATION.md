@@ -6,7 +6,19 @@ The two reference debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb
 
 ## Identify your APK
 
-**Have a file from the competition?** Run `sha256sum your-file.apk` and `apksigner verify --print-certs your-file.apk`. Compare the results with the sender’s trusted fingerprint and certificate. A filename or version number alone cannot identify the submitted binary.
+**Team submission · `PlotBack-Lab-Final.apk`**
+
+If you received this file directly, compare it with a fingerprint from the team. Neither reference checksum below establishes the identity of the final file.
+
+From the repository root on Linux, use Bash, JDK 21, unzip, sha256sum and Android Build Tools 36.0.0. Set `ANDROID_HOME` or put `aapt` and `apksigner` on PATH. Pass the path to your copy.
+
+```bash
+./tools/verify-apk.sh ~/Downloads/PlotBack-Lab-Final.apk
+```
+
+The [local checker](../../tools/verify-apk.sh) prints the file fingerprint and signer certificate, verifies the Android signature and ZIP integrity, checks the package, version, SDK levels and launcher, rejects Internet or network-state permissions and reports which acoustic model files are present. It never installs the APK.
+
+Pass the trusted 64-character SHA-256 as a second argument to require an exact match. Without that argument, the script checks the package but leaves file identity unconfirmed. Compare the signer with the installed app before updating. A valid signature alone cannot identify the publisher or demonstrate handset compatibility.
 
 **Building from source?** Use the [Linux build instructions](../../README.md#install-on-android) or [reproduce the checks](#reproduce). A local signing key changes the certificate and APK hash. The reference APKs below are separate build records. This repository does not host those binaries.
 
