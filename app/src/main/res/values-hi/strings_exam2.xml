@@ -3,5 +3,5 @@
     <string name="exam_cmd" formatted="true">कमांड बोलें</string>
     <string name="exam_cmd_stop" formatted="true">कमांड सुनना बंद करें</string>
     <string name="exam_cmd_listening" formatted="true">एक कमांड सुन रहा हूँ: next, previous, repeat, skip, review या time left।</string>
-    <string name="exam_cmd_note" formatted="true">बोले गए कमांड अंग्रेज़ी में काम करते हैं और केवल प्रश्नों के बीच जाते हैं। उत्तर टाइप, चुनकर या बोलकर लिखवाए जाते हैं, और जमा करना कभी बोला गया कमांड नहीं होता।</string>
+    <string name="exam_cmd_note" formatted="true">एक बार का कमांड केवल अंग्रेज़ी में प्रश्न बदलता है। बिना छुए अभ्यास में उत्तर चुन सकते हैं। समीक्षा से जमा करने के लिए अलग पुष्टि चाहिए।</string>
 </resources>
