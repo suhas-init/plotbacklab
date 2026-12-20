@@ -29,13 +29,19 @@ if [ -n "$installed" ]; then
 fi
 ```
 
-For a different signing certificate, rebuild using the original signing environment or use a spare phone. Keep the installed app and its data intact. From the directory containing the delivered files, verify the checksum and copy **one** APK to Downloads.
+For a different signing certificate, rebuild using the original signing environment or use a spare phone. Keep the installed app and its data intact. Save the selected APK and SHA256SUMS in the same directory. Verify the selected file and copy it to Downloads.
 
 ```bash
-sha256sum -c SHA256SUMS && adb -d push PlotBack-0.9.0-Bilingual.apk /sdcard/Download/PlotBackLab.apk
+apk=PlotBack-0.9.0-Bilingual.apk
+grep -F "  $apk" SHA256SUMS | sha256sum -c - &&
+adb -d push "$apk" /sdcard/Download/PlotBackLab.apk
 ```
 
-Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. MIUI handles the prompt. For the fallback, substitute `PlotBack-0.9.0-Standard.apk` in the push command. Both variants occupy the same app slot. For an original-key rebuild, run `PLOTBACK_HINDI=1 ./phone.sh --build-only` and transfer `app/build/outputs/apk/PlotBack-Bilingual.apk`. Record the rebuilt hash before testing.
+Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. MIUI handles the prompt. For the fallback, substitute `PlotBack-0.9.0-Standard.apk` in the first line. Both variants occupy the same app slot. For an original-key rebuild, run `PLOTBACK_HINDI=1 ./phone.sh --build-only` and transfer `app/build/outputs/apk/PlotBack-Bilingual.apk`. Record the rebuilt hash before testing.
+
+## Installation readiness
+
+Both APKs are available as evaluation artifacts. In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. Installation and launch remain unverified. Before filming, install on the target phone, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
 
 ## Verification results
 
@@ -48,7 +54,7 @@ Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. M
 | Android lint | 0 errors, 56 warnings | 35 plural candidates, 10 unused strings, 9 dependency updates and 2 Kotlin extension suggestions. No diagnostic suppression added. |
 | Curriculum | Both validators passed, 37 Python tests passed | 16 activities and 64 questions per language, including structural and numeric parity. [Educator review](../curriculum/HINDI_REVIEW.md) remains open. |
 | Independent circuit comparison | 1,000 generated networks, 6,959 signed-current comparisons, maximum absolute difference 7.022160630754115 × 10⁻¹⁵ A | Numerical solver comparison against a separate implementation. |
-| Offline commands | Both desktop Vosk grammars loaded. 12 of 12 synthetic English commands matched. | Desktop test only. Hindi speech accuracy, accents, echo and device latency require handset trials. |
+| Offline commands | Both Vosk grammars loaded. The standard desktop check matched 12/12 synthetic English phrases. A separate check of the packaged models matched 14/14 synthetic English practice phrases. Both decoders returned no text for silence. | The phrase sets overlap. The evidence archive includes the packaged-model script. Hindi speech accuracy, accents, echo and device latency require handset trials. |
 | Screens | 41 native Robolectric renders inspected | [Selected gallery](frames/) includes Hindi, narrow and landscape layouts, large text, dark mode and teacher replay. |
 | Roadmap examples | 6 Python tests passed separately | Standalone exercises outside the APK. |
 
