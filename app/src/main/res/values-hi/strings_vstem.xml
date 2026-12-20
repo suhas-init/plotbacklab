@@ -1,0 +1,107 @@
+<resources>
+    <string name="vstem_a_6_volt_supply_gives_0_04_amperes_infer_the_resistanc" formatted="false">6 वोल्ट से 0.04 ऐम्पियर धारा मिलती है। प्रतिरोध निकालें और जाँचें।</string>
+    <string name="vstem_a_closed_conducting_path_is_needed_in_a_single_resisti" formatted="false">बंद चालक पथ आवश्यक है। एक प्रतिरोध वाले परिपथ में धारा विभवांतर और प्रतिरोध का अनुपात है।</string>
+    <string name="vstem_add" formatted="false">जोड़ें</string>
+    <string name="vstem_add_component" formatted="false">घटक जोड़ें</string>
+    <string name="vstem_add_one_battery" formatted="false">एक बैटरी जोड़ें।</string>
+    <string name="vstem_ammeter" formatted="false">ऐमीटर</string>
+    <string name="vstem_amperes" formatted="false">ऐम्पियर</string>
+    <string name="vstem_an_ideal_voltmeter_draws_no_current_place_it_in_parall" formatted="false">आदर्श वोल्टमीटर धारा नहीं लेता। इसे समांतर और ऐमीटर को श्रेणीक्रम में जोड़ें।</string>
+    <string name="vstem_apply_value" formatted="false">मान लागू करें</string>
+    <string name="vstem_arrows_show_conventional_current_a_negative_value_mean" formatted="false">तीर परंपरागत धारा दिखाते हैं। ऋणात्मक मान विपरीत दिशा या विभव वृद्धि दर्शाता है। बैटरी शक्ति देती है।</string>
+    <string name="vstem_back" formatted="false">वापस</string>
+    <string name="vstem_battery" formatted="false">बैटरी</string>
+    <string name="vstem_build_a_circuit" formatted="false">परिपथ बनाएँ</string>
+    <string name="vstem_cancel_connection" formatted="false">जोड़ रद्द करें</string>
+    <string name="vstem_cannot_read_this_copy_try_another" formatted="false">यह प्रति नहीं पढ़ी जा सकी। दूसरी चुनें।</string>
+    <string name="vstem_check_wiring" formatted="false">जोड़ जाँचें</string>
+    <string name="vstem_circuit_schematic_numbered_parts_and_connections_are_l" formatted="false">परिपथ आरेख। क्रमांकित घटक और जोड़ नीचे सूचीबद्ध हैं।</string>
+    <string name="vstem_circuit_updated" formatted="false">परिपथ बदला</string>
+    <string name="vstem_close_switch" formatted="false">स्विच बंद करें</string>
+    <string name="vstem_closed" formatted="false">बंद</string>
+    <string name="vstem_compare_branch_currents_through_two_parallel_100_ohm_r" formatted="false">समांतर जुड़े दो 100 ओम प्रतिरोधकों की धाराओं की तुलना करें।</string>
+    <string name="vstem_compare_the_drops_across_100_and_200_ohms_in_series" formatted="false">श्रेणीक्रम में 100 और 200 ओम के विभवांतर की तुलना करें।</string>
+    <string name="vstem_complete_the_loop" formatted="false">परिपथ पूरा करें</string>
+    <string name="vstem_completed" formatted="false">पूरा हुआ</string>
+    <string name="vstem_conducting_loop" formatted="false">चालक परिपथ</string>
+    <string name="vstem_confirm" formatted="false">पुष्टि करें</string>
+    <string name="vstem_connect_from" formatted="false">यहाँ से जोड़ें</string>
+    <string name="vstem_connect_to" formatted="false">यहाँ जोड़ें</string>
+    <string name="vstem_connecting_from" formatted="false">यहाँ से जोड़ें</string>
+    <string name="vstem_continue_learning" formatted="false">सीखना जारी रखें</string>
+    <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">प्रतियाँ इस फ़ोन पर रहती हैं। खोलने से पहले उस गतिविधि का वर्तमान काम सहेजा जाता है।</string>
+    <string name="vstem_copy_saved_on_this_phone" formatted="false">प्रति इस फ़ोन में सहेजी गई।</string>
+    <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">डीसी सिमुलेशन • वास्तविक उपकरण न जोड़ें</string>
+    <string name="vstem_delete_copy" formatted="false">प्रति हटाएँ</string>
+    <string name="vstem_delete_copy_alt" formatted="false">प्रति हटाएँ?</string>
+    <string name="vstem_disconnect" formatted="false">जोड़ हटाएँ</string>
+    <string name="vstem_disconnected" formatted="false">असंबद्ध</string>
+    <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">हर शाखा पर 6 वोल्ट हैं। दो 0.06 ऐम्पियर धाराओं का योग 0.12 ऐम्पियर है।</string>
+    <string name="vstem_estimate_current_through_200_ohms_at_6_volts_before_cl" formatted="false">स्विच बंद करने से पहले 6 वोल्ट और 200 ओम पर धारा का अनुमान लगाएँ।</string>
+    <string name="vstem_find_the_broken_link" formatted="false">टूटा जोड़ खोजें</string>
+    <string name="vstem_first" formatted="false">पहला</string>
+    <string name="vstem_free_build" formatted="false">स्वतंत्र निर्माण</string>
+    <string name="vstem_home" formatted="false">होम</string>
+    <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">प्रमाण आपके अनुमान का समर्थन कैसे करता है या उसे कैसे बदलता है?</string>
+    <string name="vstem_incomplete_path_connect_both_ends_of_a_load_back_to_th" formatted="false">अधूरा पथ। भार के दोनों सिरे बैटरी से जोड़ें।</string>
+    <string name="vstem_inspect_or_select_a_part" formatted="false">घटक जाँचें या चुनें</string>
+    <string name="vstem_invalid_values_undo_or_restart" formatted="false">अमान्य मान। पूर्ववत करें या फिर शुरू करें।</string>
+    <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">खुले सिरे जोड़ें। 200 ओम पर 6 वोल्ट से क्या होगा?</string>
+    <string name="vstem_lamp" formatted="false">बल्ब</string>
+    <string name="vstem_lamp_lit" formatted="false">बल्ब जल रहा है</string>
+    <string name="vstem_lamp_off" formatted="false">बल्ब बुझा है</string>
+    <string name="vstem_light_the_lamp" formatted="false">बल्ब जलाएँ</string>
+    <string name="vstem_lock_prediction_and_explore" formatted="false">अनुमान तय करें और खोजें</string>
+    <string name="vstem_my_prediction" formatted="false">मेरा अनुमान</string>
+    <string name="vstem_my_prediction_and_why" formatted="false">मेरा अनुमान और कारण</string>
+    <string name="vstem_mystery_resistance" formatted="false">अज्ञात प्रतिरोध</string>
+    <string name="vstem_negative_zero_volts" formatted="false">ऋणात्मक, शून्य वोल्ट</string>
+    <string name="vstem_no_conducting_loop_a_voltmeter_cannot_complete_it" formatted="false">चालक पथ अधूरा है। वोल्टमीटर इसे पूरा नहीं कर सकता।</string>
+    <string name="vstem_observation_and_review" formatted="false">अवलोकन और समीक्षा</string>
+    <string name="vstem_offline_practice_simulations_only_no_sensor_readings" formatted="false">ऑफ़लाइन अभ्यास • केवल सिमुलेशन। सेंसर का माप नहीं।</string>
+    <string name="vstem_ohms" formatted="false">ओम</string>
+    <string name="vstem_one_ideal_battery_up_to_12_parts_and_18_links_lamps_us" formatted="false">एक आदर्श बैटरी, अधिकतम 12 घटक और 18 जोड़। बल्ब का प्रतिरोध स्थिर है। आदर्श तार और ऐमीटर का प्रतिरोध शून्य है। वोल्टमीटर धारा नहीं लेता। असंबद्ध विभव या आदर्श समांतर पथों में धारा विभाजन अनिर्धारित हो सकता है।</string>
+    <string name="vstem_open" formatted="false">खुला</string>
+    <string name="vstem_open_switch" formatted="false">स्विच खोलें</string>
+    <string name="vstem_opened_a_working_copy_original_kept" formatted="false">काम के लिए प्रति खोली गई। मूल सुरक्षित है।</string>
+    <string name="vstem_parallel_comparison" formatted="false">समांतर क्रम की तुलना</string>
+    <string name="vstem_positive" formatted="false">धनात्मक</string>
+    <string name="vstem_predict_the_current" formatted="false">धारा का अनुमान लगाएँ</string>
+    <string name="vstem_read_circuit" formatted="false">परिपथ सुनें</string>
+    <string name="vstem_record_this_result" formatted="false">यह परिणाम दर्ज करें</string>
+    <string name="vstem_redo" formatted="false">फिर करें</string>
+    <string name="vstem_remove" formatted="false">हटाएँ</string>
+    <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">दोहराए या अमान्य जोड़ हटाएँ।</string>
+    <string name="vstem_repair_the_meter" formatted="false">मीटर ठीक करें</string>
+    <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">प्रतिरोध विभवांतर और धारा का अनुपात है। 6 को 0.04 से भाग देने पर 150 ओम मिलते हैं।</string>
+    <string name="vstem_resistor" formatted="false">प्रतिरोधक</string>
+    <string name="vstem_restart" formatted="false">फिर शुरू करें</string>
+    <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">दर्ज करने के लिए चालक पथ और लक्ष्य पूरा करें।</string>
+    <string name="vstem_review_explanation" formatted="false">व्याख्या की समीक्षा करें</string>
+    <string name="vstem_save_a_copy" formatted="false">प्रति सहेजें</string>
+    <string name="vstem_save_a_copy_and_restart_this_activity" formatted="false">प्रति सहेजकर इस गतिविधि को फिर शुरू करें?</string>
+    <string name="vstem_save_a_copy_inside_an_activity_to_see_it_here" formatted="false">यहाँ देखने के लिए गतिविधि में एक प्रति सहेजें।</string>
+    <string name="vstem_saved_work" formatted="false">सहेजा हुआ काम</string>
+    <string name="vstem_second" formatted="false">दूसरा</string>
+    <string name="vstem_series_comparison" formatted="false">श्रेणीक्रम की तुलना</string>
+    <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">श्रेणीक्रम में प्रतिरोध जुड़ते हैं। 0.02 ऐम्पियर पर विभवांतर 2 और 4 वोल्ट हैं।</string>
+    <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">लघु परिपथ। बैटरी के सिरों का सीधा जोड़ हटाएँ। समांतर ऐमीटर जाँचें।</string>
+    <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">एक बंद परिपथ से शुरू करें। एक मान बदलें या एक घटक हटाएँ।</string>
+    <string name="vstem_stop_sound" formatted="false">ध्वनि रोकें</string>
+    <string name="vstem_studio" formatted="false">स्टूडियो</string>
+    <string name="vstem_switch" formatted="false">स्विच</string>
+    <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">स्विच खुला है। इसे बंद करके वापसी का पथ जाँचें।</string>
+    <string name="vstem_the_switch_is_closed_which_missing_connection_stops_th" formatted="false">स्विच बंद है। कौन सा जोड़ न होने से धारा रुकी है?</string>
+    <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">वोल्टमीटर धारा रोकता है। इसे प्रतिरोधक के समांतर जोड़ें।</string>
+    <string name="vstem_trace_path" formatted="false">पथ खोजें</string>
+    <string name="vstem_undetermined" formatted="false">अनिर्धारित</string>
+    <string name="vstem_undo" formatted="false">पूर्ववत करें</string>
+    <string name="vstem_use_a_number_inside_the_stated_range" formatted="false">दी गई सीमा के भीतर संख्या डालें।</string>
+    <string name="vstem_virtual_stem" formatted="false">वर्चुअल स्टेम</string>
+    <string name="vstem_voltmeter" formatted="false">वोल्टमीटर</string>
+    <string name="vstem_volts" formatted="false">वोल्ट</string>
+    <string name="vstem_watts" formatted="false">वाट</string>
+    <string name="vstem_which_switch_state_will_light_a_60_ohm_lamp" formatted="false">स्विच की किस स्थिति में 60 ओम का बल्ब जलेगा?</string>
+    <string name="vstem_wire" formatted="false">तार</string>
+    <string name="vstem_wire_a_loop_predict_the_current_and_test_your_reasonin" formatted="false">परिपथ जोड़ें, धारा का अनुमान लगाएँ और अपना तर्क जाँचें।</string>
+</resources>

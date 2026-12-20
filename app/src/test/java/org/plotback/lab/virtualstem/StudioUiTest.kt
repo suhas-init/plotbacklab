@@ -1,0 +1,57 @@
+package org.plotback.lab.virtualstem
+
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.plotback.lab.MainActivity
+import org.plotback.lab.Appearance
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk=[35], qualifiers="w390dp-h844dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class StudioUiTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private fun click(label: String) = ui.onNodeWithText(label).apply { if (!isDisplayed()) performScrollTo() }.performClick()
+    private fun type(value: String) = ui.onNode(hasSetTextAction()).performScrollTo().performTextReplacement(value)
+    private fun frame(name: String) {
+        val folder = System.getProperty("demoFrames") ?: return
+        ui.runOnIdle {
+            val view = ui.activity.window.decorView
+            val bitmap = android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
+            view.draw(android.graphics.Canvas(bitmap))
+            File(folder,"vstem-$name.png").outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)
+            }
+            bitmap.recycle()
+        }
+    }
+    @Test fun switchAndReopen() {
+        ui.runOnIdle { ui.activity.model.appearance=Appearance.NIGHT; ui.activity.model.highContrast=false }
+        click("Virtual STEM")
+        frame("studio")
+        click("Build a circuit")
+        click("Predict the current")
+        type("0.03 A because 6 / 200")
+        click("Lock prediction and explore")
+        ui.onNodeWithText("0 A").assertExists()
+        ui.onNode(hasText("Switch 3 · Open",substring=true) and hasClickAction()).performScrollTo().performClick()
+        click("Close switch")
+        ui.onNodeWithText("0.03 A").performScrollTo()
+        frame("circuit")
+        click("Record this result")
+        type("I saw a loop")
+        click("Review explanation")
+        click("Open switch")
+        click("Studio")
+        click("Saved work")
+        ui.onNode(hasText("Predict the current ·",substring=true) and hasClickAction()).performScrollTo().performClick()
+        ui.onNodeWithText("0.03 A").assertExists()
+        ui.onNodeWithText("Completed · I saw a loop").assertExists()
+    }
+}

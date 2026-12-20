@@ -203,7 +203,10 @@ fun Lab(model: LabModel, audio: LabAudio) {
                             model.settings = true
                         }
                     }
-                    Column(Modifier.widthIn(max = 620.dp).fillMaxSize()) {
+                    var virtualStem by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                    if (virtualStem && page == LabPage.HOME && !model.settings && model.intro < 0) {
+                        org.plotback.lab.virtualstem.VirtualStem(audio, model.touchCues) { virtualStem = false }
+                    } else Column(Modifier.widthIn(max = 620.dp).fillMaxSize()) {
                         if (!compact) header()
                         val scrollGeneration = model.scrollGeneration
                         key(location, scrollGeneration) {
@@ -231,9 +234,15 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     clearedSession = true
                                 }
                                 else when (page) {
-                                    LabPage.HOME -> StartScreen(model) {
-                                        clearedSession = false
-                                        open(it)
+                                    LabPage.HOME -> {
+                                        Action(stringResource(R.string.vstem_virtual_stem), false) {
+                                            audio.stop()
+                                            virtualStem = true
+                                        }
+                                        StartScreen(model) {
+                                            clearedSession = false
+                                            open(it)
+                                        }
                                     }
                                     LabPage.EXPERIMENTS -> Library(::open)
                                     LabPage.DATA -> DataLab(model, audio)

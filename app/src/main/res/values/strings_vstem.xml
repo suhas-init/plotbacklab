@@ -1,0 +1,107 @@
+<resources>
+    <string name="vstem_a_6_volt_supply_gives_0_04_amperes_infer_the_resistanc" formatted="false">A 6 volt supply gives 0.04 amperes. Infer the resistance, then inspect it.</string>
+    <string name="vstem_a_closed_conducting_path_is_needed_in_a_single_resisti" formatted="false">A closed conducting path is needed. In a single resistive loop, current equals voltage divided by resistance.</string>
+    <string name="vstem_add" formatted="false">Add</string>
+    <string name="vstem_add_component" formatted="false">Add component</string>
+    <string name="vstem_add_one_battery" formatted="false">Add one battery.</string>
+    <string name="vstem_ammeter" formatted="false">Ammeter</string>
+    <string name="vstem_amperes" formatted="false">amperes</string>
+    <string name="vstem_an_ideal_voltmeter_draws_no_current_place_it_in_parall" formatted="false">An ideal voltmeter draws no current. Place it in parallel, an ammeter in series.</string>
+    <string name="vstem_apply_value" formatted="false">Apply value</string>
+    <string name="vstem_arrows_show_conventional_current_a_negative_value_mean" formatted="false">Arrows show conventional current. A negative value means flow or drop in reverse. The battery delivers power.</string>
+    <string name="vstem_back" formatted="false">Back</string>
+    <string name="vstem_battery" formatted="false">Battery</string>
+    <string name="vstem_build_a_circuit" formatted="false">Build a circuit</string>
+    <string name="vstem_cancel_connection" formatted="false">Cancel connection</string>
+    <string name="vstem_cannot_read_this_copy_try_another" formatted="false">Cannot read this copy. Try another.</string>
+    <string name="vstem_check_wiring" formatted="false">Check wiring</string>
+    <string name="vstem_circuit_schematic_numbered_parts_and_connections_are_l" formatted="false">Circuit schematic. Numbered parts and connections are listed below.</string>
+    <string name="vstem_circuit_updated" formatted="false">Circuit updated</string>
+    <string name="vstem_close_switch" formatted="false">Close switch</string>
+    <string name="vstem_closed" formatted="false">Closed</string>
+    <string name="vstem_compare_branch_currents_through_two_parallel_100_ohm_r" formatted="false">Compare branch currents through two parallel 100 ohm resistors.</string>
+    <string name="vstem_compare_the_drops_across_100_and_200_ohms_in_series" formatted="false">Compare the drops across 100 and 200 ohms in series.</string>
+    <string name="vstem_complete_the_loop" formatted="false">Complete the loop</string>
+    <string name="vstem_completed" formatted="false">Completed</string>
+    <string name="vstem_conducting_loop" formatted="false">Conducting loop</string>
+    <string name="vstem_confirm" formatted="false">Confirm</string>
+    <string name="vstem_connect_from" formatted="false">Connect from</string>
+    <string name="vstem_connect_to" formatted="false">Connect to</string>
+    <string name="vstem_connecting_from" formatted="false">Connecting from</string>
+    <string name="vstem_continue_learning" formatted="false">Continue learning</string>
+    <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">Copies stay on this phone. Opening one first saves your current draft for that activity.</string>
+    <string name="vstem_copy_saved_on_this_phone" formatted="false">Copy saved on this phone.</string>
+    <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">DC simulation • Never wire real equipment</string>
+    <string name="vstem_delete_copy" formatted="false">Delete copy</string>
+    <string name="vstem_delete_copy_alt" formatted="false">Delete copy?</string>
+    <string name="vstem_disconnect" formatted="false">Disconnect</string>
+    <string name="vstem_disconnected" formatted="false">Disconnected</string>
+    <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">Each branch gets 6 V. The two 0.06 A currents add to 0.12 A.</string>
+    <string name="vstem_estimate_current_through_200_ohms_at_6_volts_before_cl" formatted="false">Estimate current through 200 ohms at 6 volts before closing the switch.</string>
+    <string name="vstem_find_the_broken_link" formatted="false">Find the broken link</string>
+    <string name="vstem_first" formatted="false">first</string>
+    <string name="vstem_free_build" formatted="false">Free build</string>
+    <string name="vstem_home" formatted="false">Home</string>
+    <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">How does the evidence support or change your prediction?</string>
+    <string name="vstem_incomplete_path_connect_both_ends_of_a_load_back_to_th" formatted="false">Incomplete path. Connect both ends of a load back to the battery.</string>
+    <string name="vstem_inspect_or_select_a_part" formatted="false">Inspect or select a part</string>
+    <string name="vstem_invalid_values_undo_or_restart" formatted="false">Invalid values. Undo or restart.</string>
+    <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">Join the free ends. What will 6 volts do across 200 ohms?</string>
+    <string name="vstem_lamp" formatted="false">Lamp</string>
+    <string name="vstem_lamp_lit" formatted="false">Lamp lit</string>
+    <string name="vstem_lamp_off" formatted="false">Lamp off</string>
+    <string name="vstem_light_the_lamp" formatted="false">Light the lamp</string>
+    <string name="vstem_lock_prediction_and_explore" formatted="false">Lock prediction and explore</string>
+    <string name="vstem_my_prediction" formatted="false">My prediction</string>
+    <string name="vstem_my_prediction_and_why" formatted="false">My prediction and why</string>
+    <string name="vstem_mystery_resistance" formatted="false">Mystery resistance</string>
+    <string name="vstem_negative_zero_volts" formatted="false">negative, zero volts</string>
+    <string name="vstem_no_conducting_loop_a_voltmeter_cannot_complete_it" formatted="false">No conducting loop. A voltmeter cannot complete it.</string>
+    <string name="vstem_observation_and_review" formatted="false">Observation and review</string>
+    <string name="vstem_offline_practice_simulations_only_no_sensor_readings" formatted="false">Offline practice • Simulations only. No sensor readings.</string>
+    <string name="vstem_ohms" formatted="false">ohms</string>
+    <string name="vstem_one_ideal_battery_up_to_12_parts_and_18_links_lamps_us" formatted="false">One ideal battery, up to 12 parts and 18 links. Lamps use fixed resistance. Ideal wires and ammeters have zero resistance. Voltmeters draw no current. Floating voltage or current split between ideal bypasses can be undetermined.</string>
+    <string name="vstem_open" formatted="false">Open</string>
+    <string name="vstem_open_switch" formatted="false">Open switch</string>
+    <string name="vstem_opened_a_working_copy_original_kept" formatted="false">Opened a working copy. Original kept.</string>
+    <string name="vstem_parallel_comparison" formatted="false">Parallel comparison</string>
+    <string name="vstem_positive" formatted="false">positive</string>
+    <string name="vstem_predict_the_current" formatted="false">Predict the current</string>
+    <string name="vstem_read_circuit" formatted="false">Read circuit</string>
+    <string name="vstem_record_this_result" formatted="false">Record this result</string>
+    <string name="vstem_redo" formatted="false">Redo</string>
+    <string name="vstem_remove" formatted="false">Remove</string>
+    <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">Remove duplicate or invalid links.</string>
+    <string name="vstem_repair_the_meter" formatted="false">Repair the meter</string>
+    <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">Resistance is voltage divided by current. 6 divided by 0.04 gives 150 ohms.</string>
+    <string name="vstem_resistor" formatted="false">Resistor</string>
+    <string name="vstem_restart" formatted="false">Restart</string>
+    <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">Restore a working path and meet the objective to record.</string>
+    <string name="vstem_review_explanation" formatted="false">Review explanation</string>
+    <string name="vstem_save_a_copy" formatted="false">Save a copy</string>
+    <string name="vstem_save_a_copy_and_restart_this_activity" formatted="false">Save a copy and restart this activity?</string>
+    <string name="vstem_save_a_copy_inside_an_activity_to_see_it_here" formatted="false">Save a copy inside an activity to see it here.</string>
+    <string name="vstem_saved_work" formatted="false">Saved work</string>
+    <string name="vstem_second" formatted="false">second</string>
+    <string name="vstem_series_comparison" formatted="false">Series comparison</string>
+    <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">Series resistances add. At 0.02 A the drops are 2 and 4 volts.</string>
+    <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">Short circuit. Remove the direct path across the battery. Check for an ammeter in parallel.</string>
+    <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">Start with a working loop. Change one value or remove a part.</string>
+    <string name="vstem_stop_sound" formatted="false">Stop sound</string>
+    <string name="vstem_studio" formatted="false">Studio</string>
+    <string name="vstem_switch" formatted="false">Switch</string>
+    <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">Switch open. Close it and check the return path.</string>
+    <string name="vstem_the_switch_is_closed_which_missing_connection_stops_th" formatted="false">The switch is closed. Which missing connection stops the current?</string>
+    <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">The voltmeter blocks current. Rewire it across the resistor.</string>
+    <string name="vstem_trace_path" formatted="false">Trace path</string>
+    <string name="vstem_undetermined" formatted="false">undetermined</string>
+    <string name="vstem_undo" formatted="false">Undo</string>
+    <string name="vstem_use_a_number_inside_the_stated_range" formatted="false">Use a number inside the stated range.</string>
+    <string name="vstem_virtual_stem" formatted="false">Virtual STEM</string>
+    <string name="vstem_voltmeter" formatted="false">Voltmeter</string>
+    <string name="vstem_volts" formatted="false">volts</string>
+    <string name="vstem_watts" formatted="false">watts</string>
+    <string name="vstem_which_switch_state_will_light_a_60_ohm_lamp" formatted="false">Which switch state will light a 60 ohm lamp?</string>
+    <string name="vstem_wire" formatted="false">Wire</string>
+    <string name="vstem_wire_a_loop_predict_the_current_and_test_your_reasonin" formatted="false">Wire a loop, predict the current and test your reasoning.</string>
+</resources>
