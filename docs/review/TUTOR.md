@@ -1,5 +1,7 @@
 # PlotBack offline science tutor · checkpoint
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 **Branch** `claude/offline-tutor` (based on `b9532b7`) · **Date** 20 December 2026 · **Owner** Claude Code (Sonnet 5.5)
 **Scope** LabHelp, LocalExplanation, `tutor` package, corpus asset, tests, this file. GLM's branch and `main` were not touched.
 

@@ -1,6 +1,8 @@
 # PlotBack Lab • Round 2 integrated candidate
 
-This is a development candidate. No physical device, user study, competition submission or publication to main. The official [event terms](https://iqoobuilderscup.reskilll.com/terms/) list the shortlisted prototype round for 16–20 December and require original work and attribution. Organizer acceptance and eligibility are outside this build.
+> Historical integration report · 20 December 2026. The build numbers, branch names and rehearsals below apply to that candidate. See [current verification](VERIFICATION.md) and [the current walkthrough](EVALUATOR_GUIDE.md).
+
+The integration run covered software checks. It did not include a physical trial, user study or competition submission. The official [event terms](https://iqoobuilderscup.reskilll.com/terms/) list the shortlisted prototype round for 16–20 December and require original work and attribution. Organizer acceptance and eligibility are outside this build.
 
 ## Inputs and decisions
 

@@ -1,5 +1,7 @@
 # Physical TalkBack and device checklist (all pending)
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Run with TalkBack on, airplane mode on, once in English and once in Hindi. Mark pass/fail and write what you heard.
 
 **Start**

@@ -1,5 +1,7 @@
 # Virtual STEM integration
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 ## Ownership and navigation
 
 This branch is independent. Base commit `b184a4de9e73a0a1b78b5c6f316cc468432ee090` on the verified experience line. No other sprint was integrated. Keep the host branch’s newer work when wiring this in later.

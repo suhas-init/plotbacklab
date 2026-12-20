@@ -1,5 +1,7 @@
 # PlotBack • implement the offline science tutor now
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 You are the Android engineer responsible for local lab help. Suhas wants a blind student to independently ask what changed, check the exact evidence, hear a short explanation, then decide how to test it. Work through implementation and verification in this session. Keep responses short. Use the current CLI model and ordinary local tools. Avoid paid subagents, external inference, secrets, video and broad repository dumps. Never inspect API keys or include credentials in the APK. Use the provider only as the coding assistant.
 
 ## Ownership and starting point

@@ -1,3 +1,5 @@
+> Historical snapshot · 2026-12-12. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 > **Historical rehearsal.** The scripts below and the older live.vtt and simulation.vtt use earlier controls. Use the [0.5.0 recording guide](FINAL_DEMO.md) for the current build.
 
 # PlotBack Lab • 90-second rehearsal

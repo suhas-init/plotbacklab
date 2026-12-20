@@ -1,5 +1,7 @@
 # PlotBack Lab sprint status
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the code and tests show. **No physical phone, TalkBack, Bluetooth pair, camera or speech engine was used in this sprint.** Those checks are listed as pending.
 
 ## Measured

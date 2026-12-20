@@ -1,29 +1,32 @@
-# Round 2 feature audit
+# Feature readiness
 
-Baseline at 63ec072. Astra registers enabled foreground controls and bounds listening. Submission is touch-only, dictated answers require platform support. Science has a separate dialog and optional callbacks. STEM has its own routes and command map. Worksheet review, notes and persistence already exist. Audit against the integrated build follows.
+[Verification record](VERIFICATION.md) · [Source files and tests](TECHNICAL_EVIDENCE.md) · [Phone checks](PHYSICAL_DEVICE_CHECKLIST.md)
 
-## Integrated state
+## Working software
 
-A test on a model or synthetic sample covers the named computation only. Phone behavior is assessed separately. See ROUND2_INTEGRATION.md for actual release results.
-
-| Requirement | Status | Reachable implementation and evidence boundary |
+| Workflow | Available now | Evidence boundary |
 |---|---|---|
-| Foreground voice and context directory | Partially implemented | Hands-free and What can I say? use VoicePanel and enabled control registrations. Session, playback and foreground checks. No hands-free Android dialogs, arbitrary text editing or barge-in. |
-| Exam practice | Implemented but device verification pending | ExamLab, ExamHub, ExamAttempt and SubmissionGate. Timed and untimed, subject and level filters, activity route, saved drafts, choices, question readback, supported dictation, skip, revisit, timer, review, confirmed submission and revision. Actual end-to-end voice pending. |
-| Offline language models | Implemented but device verification pending | English and optional Hindi command assets. Android handles free answers when supported. No unrestricted Vosk dictation. |
-| Hindi coverage and speech | Partially implemented | Paired resources, bilingual curriculum, locale-aware quantities, language switch and local TTS selection. Some reports, glossary, errors and custom controls remain English. No human language sign-off. |
-| Shared feedback | Partially implemented | Feedback owns speech and audio focus, LocalCue provides optional rehearsal and patterns. Voice cancels on playback. Some direct system haptics remain. TalkBack and phone interruptions unverified. |
-| Printed sheet and worksheet graph | Implemented but device verification pending | Lab sheet checklist, checked text, heading and steps, original bounded lines, observed notes, reopen and export. Keyboard-free table, correction, missing rows, graph playback and CSV. OCR, local file provider and long-page limits need physical checks. |
-| Science challenge | Implemented but device verification pending | Home, Evidence and Faulty launch one dialog with scoped controls. Paired claims, prediction, immutable source, evidence judgement, uncertainty, controlled repeats, graph, reflection, transfer, private recovery, replay and selective export. Science text entry still needs input. |
-| Live data provenance | Partially implemented | Light imports one saved reading. Pendulum imports group exact lengths and source. Other quantities use manual entry. No automatic notebook rewrite or fabricated samples. |
-| Virtual STEM | Implemented but device verification pending | Home-only studio, eight circuit challenges plus free build, seventeen diagrams, eight formula lessons plus explorer, six simulations, 41 lesson targets, teacher preview and bounded JSON, private copies and document export. |
-| Low vision and focus | Partially implemented | Existing palette, headings, 48dp or larger shared controls, body spacing, bold and return focus. Narrow Hindi, landscape and large text need real assistive technology. |
-| Classical camera hand switch | Implemented but device verification pending | Checklist-only rear camera occlusion timing, bright calibration and release, local controls and Duo G1. Frame and protocol fixtures do not validate a camera. |
-| Anatomical gesture classification | Missing | No trained hand landmark or pose engine in the APK. Optical switch cannot identify hands. |
-| Two-phone operations | Implemented but device verification pending | Confirmed Bluetooth Duo camera, light and worksheet switch. No physical pairing, stale socket or RF range result claimed. |
-| Retrieval, citation and fallback | Implemented but device verification pending | Ask panel, restricted bilingual retrieval, deterministic calculations, refusal, guarded AICore generation if already available. |
-| Separate generative runtime and accelerator evidence | Missing | No additional local weights or verified GPU or NPU execution. |
-| Sensor, audio, peer and notebook regression | Implemented but device verification pending | Host pages preserved. Session and synthetic evidence only for physical inputs. |
-| Physical validation | Blocked with evidence | No USB handset or paired classroom devices in the build machine. See PHYSICAL_DEVICE_CHECKLIST.md. |
-| Android automated release checks | Complete and tested | 399 passed in 63 suites, no skips, lint 0 errors and 52 warnings, assembleDebug passed. |
-| Curriculum validation and circuit oracle | Complete and tested | Both language validators, 37 Python tests and 6,959 comparisons across 1,000 circuits. |
+| Start or continue | Home opens the labelled practice directly. Resume returns to an actual saved stage. The investigation library keeps separate records. | UI tests recover entered predictions and reopen teacher replay. Test OS process termination and storage pressure on the target phone. |
+| Predict and investigate | Rehearsal, numeric or selected practice prediction, locked decisions, counterexamples, source checks and Keep, Correct or Repeat with reasons | Rule-based examples cover valid, copied and incomplete observations. The learner authors the conclusion. |
+| Hear the difference | Shared scale for comparable values, point controls, gap navigation, exact numbers, comparison to the B mean and optional cues | Automated checks cover mapping and retained gaps. Assess pitch discrimination and speech clarity with learners. |
+| Record and review | Private drafts, trial provenance, uncertainty, investigation summary, section replay and explicit selective export | Science export starts empty. Accessibility rehearsal preferences stay outside the report. Check external document handling on the device. |
+| Bring real data | Manual trials and explicit imports of one saved light observation or pendulum groups by exact length and source | Imported records are copies. Enter other quantities manually. Preserve interruptions, units and original readings. |
+| Explore Virtual STEM | Eight circuit challenges and free build, 17 diagrams, eight formula lessons and an explorer, six simulations, 41 lesson targets, lesson import and teacher preview | Numerical tests and UI fixtures cover model behavior. Model predictions are distinct from live measurements. |
+| Practise and revise | 16 activities and 64 questions per language, timed or untimed attempts, draft review, explicit submission and revision | Practice only. Spoken exam submission requires a separate confirmation. Dictation uses a supported Android service. |
+| Read and plan | Printed-text review, editable tables, accessible graphs, worksheet checklist, notes and local save | Review OCR before committing. Current checklist bounds are 60 lines of 200 characters and 25 steps. |
+| Access content | English and Hindi interface, adjustable typography, contrast, quiet mode, cue rehearsal and screen-reader semantics | Some source material, tutor passages and reports retain English. Human language and accessibility review remain open. |
+
+## Implemented paths awaiting physical validation
+
+| Path | Dependency and acceptance check | Alternative |
+|---|---|---|
+| Voice input | Bilingual includes finite English and Hindi commands. Standard uses Android 12+ on-device recognition. Check permission denial, noise, echo, Hindi, interruptions and stop behavior. | On-screen controls, keyboard and TalkBack. Use text entry for open responses. |
+| Speech output and vibration | Installed offline voices and vibration hardware. Check decimal units, speed, cue timing and focus. | Exact text and selected-state indicators, tones or quiet mode. |
+| Light, angle, pitch and motion | Actual sensors, microphone or CameraX. Compare fresh samples, cycle count and lost tracking against a reference. | Manual values, explicit gaps or supplied practice. |
+| OCR and optical switch | Printed Latin text and camera. Check digit errors and short/long cover timing across lighting conditions. | Example sheet, manual review and next/previous buttons. Optical input is limited to checklist navigation. |
+| Bluetooth Duo | Two paired Android phones. Test confirmed camera, light and checklist sessions, disconnect and reinvitation. | Single-phone practicals. Confirm a new session after a lost connection. |
+| On-device explanation | Local retrieval works independently. Optional AICore generation needs an installed, eligible model. Check supported answers, refusals and fallback. | Cited local passages and deterministic calculations. |
+
+## Proposed developments
+
+[Next-Generation Capabilities — iQOO 16 and Beyond](../roadmap/) defines experiments and acceptance checks. Landmark gestures, sensor fusion, accelerator profiling and new language packs are outside the current APK.

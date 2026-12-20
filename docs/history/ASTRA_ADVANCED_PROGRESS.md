@@ -1,5 +1,7 @@
 # PlotBack Lab · Astra advanced
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Branch `sprint/astra-advanced` began at `b184a4de9e73a0a1b78b5c6f316cc468432ee090` in a separate worktree. At inspection this matched remote `sprint/experience`. No `sprint/claude-advanced` ref was present. The earlier attached handoffs describe older commits. The Android checkout, current assignment and test outputs govern this record.
 
 ## Feature and verification matrix

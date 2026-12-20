@@ -1,5 +1,7 @@
 # PlotBack Lab release plan
 
+> Historical snapshot · 2026-12-13. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 **Smart Education · 13 December 2026 IST · ₹0 additional spend**
 
 A learner owns their graph, edits and prediction. The phone checks whether the measurement is usable, reads values aloud and helps the learner recover when evidence is lost.

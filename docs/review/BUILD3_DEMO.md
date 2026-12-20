@@ -1,5 +1,7 @@
 # PlotBack Lab • Build 3 demo shot list
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Narrated walkthrough for version 0.8.0. Every step below is runnable on the debug
 APK built in this branch. Shots marked (talkback) should be narrated with TalkBack
 enabled on the physical phone; the rest can be shown on screen.

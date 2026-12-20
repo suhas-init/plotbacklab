@@ -1,5 +1,7 @@
 # Integrating science recovery
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Use sprint/science-recovery based on ba1997d, a child of b184a4d. Integrate this line once. No Astra or Virtual STEM merge was performed. Preserve the newer host work in conflicts.
 
 - MainActivity.kt passes the existing LabAudio to StartScreen. Library.kt places ScienceEntry(model, audio) near home_start. Preserve Astra's navigation and Virtual STEM's separate Home gate. If the host changes StartScreen, pass audio there or call ScienceEntry next to it once.

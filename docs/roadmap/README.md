@@ -1,12 +1,28 @@
-# Future scope · PlotBack Lab
+# Next-Generation Capabilities — iQOO 16 and Beyond
 
-The next milestone is a practical that a learner can repeat independently, even after a missed voice command, a lost connection or a disputed measurement. This roadmap compares the Android source at [e7ecb68](https://github.com/suhas-init/plotbacklab/tree/e7ecb68) with proposed work. The priorities below are recommendations. The [feature matrix](../release/FINAL_FEATURE_MATRIX.md) records the integration baseline.
+PlotBack Lab runs on ordinary compatible Android phones. The [current build](../release/FINAL_FEATURE_MATRIX.md) connects prediction, measurements, audio graphs and saved reasoning in one offline investigation. The immediate priority is to confirm that learners can complete the same task across devices, languages and input methods.
+
+## Proposed iQOO 16 evaluation
+
+If selected for the Grand Finale, the team could test the following enhancements after confirming event rules, hardware, Android runtime support and model licences. No iQOO 16 benchmark or accelerator result is claimed.
+
+| Opportunity | Proposed engineering work | Evidence needed before release |
+|---|---|---|
+| Hardware-accelerated on-device AI | Evaluate a supported local backend for grounded explanations. Retain retrieval and calculation paths. | Verify actual execution backend, answer grounding, refusal rate, peak memory, energy and time to first output. |
+| Advanced real-time computer vision | Improve tracking under variable lighting and detect uncertain instrument digits. | Compare frame timestamps and cycle counts with an independent reference. Measure false accepts, lost tracks and recovery. |
+| Lower-latency speech recognition | Evaluate streaming commands and shorter transitions from speech output to listening. | Compare median and tail latency, false activations and missed commands across English, Hindi, accents and classroom noise. |
+| Enhanced gesture interaction | Trial opt-in landmark gestures alongside the calibrated optical switch. | Test accidental advances and missed commands by lighting, distance, movement and skin tone. Preserve buttons and explicit confirmation. |
+| Multi-sensor fusion | Align camera timestamps with motion data to flag camera shake during pendulum capture. | Use a stationary reference, controlled shake and missing-sensor cases. Check false rejections and retain raw observations. |
+| Higher-performance scientific simulations | Explore larger circuits and finer time steps with responsive spoken navigation. | Compare currents, residuals, interaction delay and sustained thermal load against independent calculations. |
+| Expanded multilingual accessibility | Add reviewed regional-language packs, unit pronunciation and contextual commands. | Match question intent and numerical meaning. Test offline voices, comprehension, screen-reader order and recovery with native speakers. |
+
+Use the same task, build, settings and trial protocol on a baseline Android handset and the evaluation phone. Record OS version, runtime availability, thermal state, language, power mode and assistive technology. Report repeat trials, failures and ranges. Keep a tested offline path for every optional enhancement.
 
 ## 1. Finish a practical with fewer interruptions
 
-| Area | Available in the candidate | Next change and acceptance check |
+| Area | Available now | Next change and acceptance check |
 |---|---|---|
-| Hands-free navigation | Foreground commands, contextual help and numbered choices | Page through long lists and provide structured Science responses. Reach the last item in English and Hindi, recover from silence and return to the original field after interruption. Keep Android consent prompts user-controlled. |
+| Hands-free navigation | Foreground commands, contextual help and numbered choices | Page through long lists and extend structured Science responses to more cases. Reach the last item in English and Hindi, recover from silence and return to the original field after interruption. Keep Android consent prompts user-controlled. |
 | Practice exams | Spoken choices, draft review, confirmation and platform-dependent dictation | Evaluate offline free dictation for descriptive answers. Read back and correct a phrase containing “submit” without triggering submission. Reject late results after timer expiry. |
 | Hindi and regional languages | Bilingual activities, optional Vosk command packs and localized quantities | Review remaining English reports, tutor passages, error states, diagrams and units with Hindi-speaking educators. Require paired content, pronunciation checks and offline voice availability before adding a language. |
 | Audio, haptics and low vision | Shared feedback, rehearsal, typography, focus and contrast controls | Route remaining vibration calls through learner preferences. Verify one announcement per action, no self-triggered commands and equivalent non-audio cues. Check keyboard, Switch Access and TalkBack at 130–200% text size in both orientations. |
@@ -19,7 +35,7 @@ The next milestone is a practical that a learner can repeat independently, even 
 - [Local inference and accelerator evaluation](local-inference.md) covers the existing AICore path, a proposed independent model adapter and a reproducible comparison against retrieval alone.
 - [Camera input and two-phone control](camera-input.md) separates the existing optical switch from proposed landmark gestures and equipment identification.
 
-A Redmi K20 Pro and an iQOO 16 are candidate comparison devices. No comparative benchmark has established that either phone is the limiting factor. Runtime support, model rights, language coverage, implementation work and device performance are separate questions.
+The Redmi K20 Pro is a proposed baseline for the same controlled tasks. Publish comparisons only after repeat measurements on both devices.
 
 ## 3. Extend classroom use
 
@@ -36,6 +52,4 @@ The [21 classroom extensions](classroom-extensions.md) link earlier design refer
 
 **Suggested first trial.** A learner checks a ramp against a level reference, hears the original and corrected readings, bookmarks a point and shares only the evidence they select. Start with synthetic values. Move to a real ramp only after the learner can tell which value was measured and which was calculated.
 
-**Constraints.** The Round 2 deadline limited implementation and testing time. The team has yet to measure model availability, sustained performance, memory pressure and camera reliability across the proposed phones. Low-power operation remains a design goal. Hardware upgrades alone cannot complete the open software work.
-
-**If selected for the offline event**, first confirm the permitted build window and rules for existing code. Record the starting commit, model licences and checksums. Run the examples, then port one decision at a time to Kotlin with equivalent tests. Rebuild, check permissions, and rehearse in airplane mode before demonstrating. A source archive alone cannot activate these proposals.
+**Grand Finale preparation.** Confirm the permitted build window and code reuse rules. Record the starting commit, model licences and checksums. Port one validated example at a time with equivalent Kotlin tests. Rebuild, inspect permissions and rehearse in airplane mode before demonstrating.

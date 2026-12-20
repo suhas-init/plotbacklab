@@ -1,5 +1,7 @@
 # PlotBack Duo: two-phone test (not yet run on hardware)
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 You need two Android phones with the same APK, Bluetooth on, about 1 m apart, a pendulum (string, small bob) and a table. Phone A is the **controller** (you hold it). Phone B is the **station** (propped still, camera facing the swing).
 
 1. **Pair first.** In Android Settings → Bluetooth, pair the two phones. PlotBack lists bonded phones only and never scans. Android may ask to allow "Nearby devices" the first time. Expect: a permission prompt on Android 12 and newer, none on 11 and older.

@@ -1,13 +1,11 @@
-# Hindi curriculum assets: review status
+# Hindi curriculum review
 
 Files: `app/src/main/assets/curriculum/v1/hi/activities.json` (16 activities) and
 `app/src/main/assets/curriculum/v1/hi/questions.json` (64 questions).
 
 ## Status
 
-These translations are machine-drafted by an AI model. They have NOT been reviewed by a native
-Hindi speaker or by a teacher. Treat them as a draft. Do not describe them as verified Hindi in
-the app, the demo or any submission text until the review below is done and recorded here.
+The Hindi translations are AI-assisted drafts. Automated checks establish structural and numerical parity. Native-speaker and science-teacher review is pending. Record both reviews below before claiming language approval.
 
 What is checked automatically (`python3 -I tools/curriculum/check_hi.py`): same ids, order and
 counts as English; same `type`, `correctIndex`, `activityId`, `mode`, `level`, `subject` and

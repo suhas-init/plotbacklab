@@ -1,9 +1,6 @@
 # Curriculum v1 · index
 
-Branch `sprint/curriculum` (from `sprint/integrated` `c3d141c`). Owner: GLM 5.3 Max.
-Assets: `app/src/main/assets/curriculum/v1/activities.json` (16 activities),
-`questions.json` (64 questions). Contract: shared contract v1 in the assignment prompt;
-schema enforced by `tools/curriculum/validate.py`.
+The [source ledger](SOURCES.md) records the original curriculum attribution. The English and Hindi assets follow the v1 schema. The [curriculum validator](../../tools/curriculum/validate.py) checks activity and question structure, with [Hindi parity checks](../../tools/curriculum/check_hi.py) and a [human review plan](HINDI_REVIEW.md).
 
 ## Counts
 
@@ -16,10 +13,7 @@ schema enforced by `tools/curriculum/validate.py`.
 | Questions per activity | exactly 4 (one choice + one spoken required minimum met for all 16) |
 | Route counting | practice 15, partner 1 (dissolve-fair), manual 0, sensor 0 |
 
-No manual or sensor items were delivered: every physical setup in this batch is
-teacher-supplied data (practice) or needs a partner (dissolve-fair). The app reader has no
-verified curriculum-launched sensor route in this branch, so per the assignment a
-worksheet claim of live sensing is not made anywhere.
+Fifteen activities use supplied practice data. The dissolving activity requires a partner. For live readings, open the separate sensor labs from Home. The [evaluator guide](../release/EVALUATOR_GUIDE.md) includes a real light measurement.
 
 ## Activities
 
@@ -89,9 +83,6 @@ data, missing-entry discipline), languages (spoken place-value drills in Hindi a
 medium of instruction), tactile maps (border length versus area with string). All would
 be published only as complete activities with the same validation gate.
 
-## Unresolved source gaps
+## Source verification
 
-Recorded in [SOURCES.md](SOURCES.md): NCERT manual PDFs unreachable from this sandbox
-(TLS failures; verified by search snippets only), vestemlab and LabVerse indexes are
-third-party leads, OpenStax Chemistry 11.1/11.3 do not explicitly teach rate-versus-amount
-of dissolving (so that framing is labelled original teaching text).
+The [ledger](SOURCES.md) distinguishes inspected sources, third-party leads and original teaching text. The initial NCERT manual PDF checks reached search snippets only. Confirm the full edition before attributing a procedure. The comparison of dissolving rate and amount is an original teaching example.

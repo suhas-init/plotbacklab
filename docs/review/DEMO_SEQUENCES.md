@@ -1,5 +1,7 @@
 # Demonstration sequences (real phone, offline)
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 ## 90 seconds
 1. (0:00) Home with TalkBack: hear the three headings. Switch to हिन्दी with the language link; Home reads in Hindi (needs a Hindi voice for audio; text always shows).
 2. (0:15) Practise an exam → pick a subject and level (optional) → Begin practice. Hear a question and its options; choose one; hear it as a draft; confirm. With TalkBack on, the app does not auto-speak over the screen reader; use "Read this step".

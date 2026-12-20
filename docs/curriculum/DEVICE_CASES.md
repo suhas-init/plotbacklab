@@ -1,8 +1,6 @@
 # Curriculum v1 · device cases for a 10-minute teacher rehearsal
 
-An offline phone (airplane mode, TalkBack on, speech installed), one teacher, ten
-minutes. Planned checks are below; automated tests are listed separately. No user
-testing occurred or is implied by this document.
+Prepare an Android phone in airplane mode with TalkBack and offline speech installed. These are planned teacher checks. Record the phone, language, accessibility settings and observed results alongside the [phone checklist](../release/PHYSICAL_DEVICE_CHECKLIST.md).
 
 ## Planned rehearsal checks (10 minutes)
 

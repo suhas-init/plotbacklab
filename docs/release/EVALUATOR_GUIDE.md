@@ -1,0 +1,43 @@
+# Evaluate PlotBack Lab
+
+A blind or low-vision learner predicts a result, hears a series of readings, challenges a suggestion and defends a conclusion. The phone keeps the source, first decision and revision together so a teacher can review the reasoning. Start with supplied data, then try a physical reading. The time windows below are presentation cues. Learners control the pace.
+
+## Prepare the phone
+
+- **Android 8.0 or later.** [Check the APK and signature](VERIFICATION.md). Choose Bilingual for packaged English and Hindi commands, particularly on Android 8–11. Standard uses a compatible Android 12+ on-device recognition service. Both include both interfaces.
+- Finish onboarding. For speech, install the required offline Android text-to-speech voices in advance, turn Quiet mode off and set media volume. **Accessibility → Check this phone** lists detected capabilities without activating them. Turn on airplane mode and disable Wi-Fi.
+- No account, equipment or runtime permission is needed for touch practice. Allow the microphone for hands-free commands or pitch capture, camera for live tracking, worksheet scans or the optical switch, and nearby-device access for paired Bluetooth on Android 12+. The system file picker controls export.
+
+## Film the first minute
+
+| Cue | Action | Expected result |
+|---|---|---|
+| 0–15 s | Show **Start the challenge → Try two pitches → Continue to prediction**. Ask whether a high note proves a mistake. | **Practice examples only** appears. Rehearsal is ungraded. The length changes from 0.5 m to 1 m. |
+| 15–30 s | Enter **2.1** seconds and select **Record my prediction → Play A from here**. Choose A3 and **Commit observations**. | The three periods are 1.42, 1.45 and 1.91 seconds. The third pitch rises. The observation remains open to investigation. |
+| 30–45 s | Choose **Keep → Commit and inspect source → Read evidence**. | The stated calculation, 19.1 ÷ 10, is correct. A rule suggests averaging the first two periods. The source reveals that the swing counter stopped. |
+| 45–60 s | Choose **Repeat → The count is uncertain → Commit reasoning**. | The elapsed time alone cannot establish the period. A3 is preserved, marked as a gap and excluded from the mean. A replacement of 1.435 s would invent a measurement. |
+
+## Finish the investigation in the extended demonstration
+
+1. **Compare.** For this example choose **Controls held → Compare trials**. B contains 2.00, 2.03 and 2.01 s. Use **Hear prediction**, **Hear observation**, **Compare both**, **Locate the difference** and **Explain the difference**. The prediction and B mean share a scale. Expect about 2.0133 s and an absolute difference of about 0.0867 s. The small-angle theoretical period at 1 m is about 2.006 s. It is a separate estimate.
+2. **Inspect.** Try **Jump to gap at point 3**. The missing A partner prevents a numerical pair comparison there. **Explain my findings** leads to a verdict and conclusion. Choose **Supports** and write “B took longer in these runs. I would time A again with an independent counter.” A different conclusion can also be saved. Add uncertainty, viva or next-experiment notes as desired.
+3. **Transfer.** Choose **Save conclusion**. In the new case the swing count is verified and the elapsed seconds are twice that count. Choose **Keep → Save report and review**. The period is 2 s. The count varies across records.
+4. **Teacher review.** In **Teacher replay**, use **Hear summary**, **Jump to evidence or reasoning**, **Read section** and **Next section**. Check the original Keep, the revision to Repeat, the learner’s reason, conclusion and next test. **Export selected (0)** starts disabled. Include one section, preview the selection and cancel the file picker if no copy is needed. Reopen via **Science investigations and replay**. The saved report remains, with no sections preselected.
+
+## Reproduce a recovery or counterexample
+
+| Try | Expect |
+|---|---|
+| Type **1.87** at prediction. Choose **Back to investigations → Close challenge → Resume investigation**. | The same unfinished prediction reopens. Starting another practical creates a separate record. |
+| Under **Science investigations and replay → More evidence puzzles**, choose the case with A3 at 1.91 s and a matching copy. | An independent count verifies ten swings. Keep the unusual reading and investigate conditions. Reject the suggestion to replace it. |
+| Choose the 120 lux source and 102 lux copy. | A fresh, valid source supports **Correct** to 120 lux. The original copy is still evidence. |
+| Deny the microphone prompt. | The touch path remains available. Use visible options, system accessibility controls and **Where am I?** for orientation. |
+
+## Other short checks
+
+- **Real input.** Check for a light sensor. Open **Measure light → Start measuring**. Wait for a fresh lux reading and use **Save reading**. Shade the sensor with a card, wait for a new reading and save again. Expect a lower value under effective shading. Record actual values and lighting conditions. A stale signal needs a new sample. If the sensor is absent, use **Measure an angle** on a steady surface and then a tilted support. Neither path requires camera access.
+- **Circuit.** **Virtual STEM → Build a circuit → Predict the current**. Enter “0.03 A because 6 / 200”, then **Lock prediction and explore**. The open path reads 0 A. Select **Switch 3 · Open → Close switch**. Expect 0.03 A. **Record this result**, add an explanation and review it. Reopen **Studio → Saved work** to check the captured result. This is a simulation.
+- **Hindi and accessibility.** Choose **हिन्दी → चुनौती शुरू करें**. Check the practice label, headings and localized actions with TalkBack. Try high contrast, larger text, speech, tones and vibration. Verify the same three numbers by point navigation. A missing offline voice should leave text and controls available. Printed worksheet content retains its source language.
+- **Foreground voice.** Tap **Hands-free**, grant access, wait for Listening and say “Start practice”. Ask “What can I say?” and “Where am I?”. Expect contextual options and orientation. Follow the [command sequence](VOICE_COVERAGE.md) for the rest of the investigation. Speak only after playback ends.
+
+For the video, let the learner explain why the first answer changed. Show the graph gap, original record and a genuine sensor reading with its unit. Keep the practice label visible. Describe observed device behavior only. The [evidence index](TECHNICAL_EVIDENCE.md) links [the screen test](../../app/src/test/java/org/plotback/lab/science/ScienceScreenTest.kt), [science rules](../../app/src/main/java/org/plotback/lab/science/Journal.kt) and other checks. [Phone validation](PHYSICAL_DEVICE_CHECKLIST.md) covers live timing, speech, pairing and accessibility.

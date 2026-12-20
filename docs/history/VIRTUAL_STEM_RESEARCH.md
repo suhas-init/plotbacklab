@@ -1,5 +1,7 @@
 # Accessible STEM on a shared Android phone
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Research check on 20 December 2026 for the [iQOO Builders Cup India terms](https://iqoobuilderscup.reskilll.com/terms/). The terms list the online prototype build on 16–20 December. They require original work and attribution. The code, classroom examples and figures here are original. No external illustration, simulation code, textbook extract or new binary library ships with this feature.
 
 ## Design decisions and tests

@@ -1,7 +1,8 @@
 # Development archive
 
-Earlier plans and sprint reports describe individual builds. Use the [release record](../release/) for current behavior.
+These snapshots preserve their original evidence and attribution. Dates refer to the last revision before archival. The [earlier review materials](../review/) cover previous prototypes. Use the [release record](../release/) for current behavior.
 
+- [Earlier Round 2 checkpoint](ROUND2_CHECKPOINT.md)
 - [Astra advanced progress](ASTRA_ADVANCED_PROGRESS.md)
 - [Claude task](CLAUDE_TASK.md)
 - [Codex handoff](CODEX_HANDOFF.md)

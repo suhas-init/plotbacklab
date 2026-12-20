@@ -1,5 +1,7 @@
 # PlotBack implementation checklist
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Development branch `sprint/experience`. The release record and commands live in [recovery checks](../review/PROGRESS.md). Completed means implemented with the cited evidence. Hardware observations are tracked separately. The private research remains outside the submission.
 
 ## Medium • Claude recovery

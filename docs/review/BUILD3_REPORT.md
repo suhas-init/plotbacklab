@@ -1,5 +1,7 @@
 # PlotBack Build 3 report
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Branch `glm/build-3-durable-investigations`, 20 Dec 2026. Built on Build 2 (`f669794`).
 App version 0.8.0 (versionCode 8). All verification below ran in a Linux sandbox
 (JDK 21, Android SDK platform 36, build-tools 36.0.0, Gradle 8.13).

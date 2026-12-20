@@ -1,5 +1,7 @@
 # Virtual STEM • implementation log
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Only `sprint/virtual-stem` from `b184a4de9e73a0a1b78b5c6f316cc468432ee090`. No other sprint integrated. This log is the subsystem checkpoint so the shared work log stays untouched.
 
 ## Circuit milestone

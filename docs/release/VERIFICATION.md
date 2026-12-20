@@ -1,0 +1,82 @@
+# Android 0.9.0 verification
+
+**20 December 2026 · Round 2 · PIRATEHUNTERS**
+
+The two installable debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb40711a](https://github.com/suhas-init/plotbacklab/tree/bb049538d212e7100bfb86142d72efcfcb40711a). [f2f0fb1](https://github.com/suhas-init/plotbacklab/commit/f2f0fb14587f75da6b1c54e90806892c73e2d439) adds a test only. Both builds use package `org.plotback.lab`, version code **9**, minimum API **26** (Android 8.0), target and compile API **36**. They support arm64-v8a, armeabi-v7a, x86 and x86_64.
+
+## Choose one APK
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `PlotBack-0.9.0-Bilingual.apk` | 189,453,079 | `d8d15e4a193ede6acb9e5a26637583ca39dc93ba36c2c39edef20703fc9d9477` |
+| `PlotBack-0.9.0-Standard.apk` | 60,857,061 | `5d03ff8b137e690cca67650099f2b4deac985dae17e094a5b7221c590798b120` |
+
+Both include the English and Hindi interfaces. **Bilingual** includes both offline command models. Rehearse model loading, command accuracy and speech playback in airplane mode before recording. **Standard** is the smaller fallback for touch, keyboard, accessibility services and compatible Android 12+ on-device recognition. Both use installed Android voices for speech output. Install the supplied evaluation files directly or follow the source build instructions below. The exact hashes identify the supplied files. Local builds and different signing keys can change the bytes.
+
+**Signature and packaging.** Android Build Tools 36.0.0 verified APK Signature Scheme v2 for both archives. Signer `C=US, O=Android, CN=Android Debug`, RSA 2048. Certificate SHA-256 is `79f1cad01a3182b1c858aedade9d83459aa8e1f17b29f73f545c59e470be385e`. Both ZIP integrity checks passed. The bilingual package includes English and Hindi acoustic models, native Vosk libraries, licence text and both command files, byte-checked against the source. The standard APK omits both models.
+
+**Merged permissions.** Both declare camera, record audio, legacy Bluetooth through API 30, Bluetooth connect, AICore service binding and the app’s non-exported dynamic receiver permission. Neither declares Internet or network-state access. Camera, microphone and paired-device access belong to optional workflows. The practice challenge requires none of those permissions. Android backup is disabled. Exports use the system document picker.
+
+## Redmi K20 Pro on Linux
+
+Use a trusted computer with USB debugging authorized. Check the installed app’s certificate before updating any device containing student work. On a machine with Android Build Tools on PATH, compare the following output with the certificate above. Skip this check only on a fresh device with no installed copy.
+
+```bash
+installed=$(adb -d shell pm path org.plotback.lab | tr -d '\r' | sed -n '1s/^package://p')
+if [ -n "$installed" ]; then
+  existing=$(mktemp --suffix=.apk)
+  adb -d pull "$installed" "$existing" && apksigner verify --print-certs "$existing"
+fi
+```
+
+For a different signing certificate, rebuild using the original signing environment or use a spare phone. Keep the installed app and its data intact. From the directory containing the delivered files, verify the checksum and copy **one** APK to Downloads.
+
+```bash
+sha256sum -c SHA256SUMS && adb -d push PlotBack-0.9.0-Bilingual.apk /sdcard/Download/PlotBackLab.apk
+```
+
+Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. MIUI handles the prompt. For the fallback, substitute `PlotBack-0.9.0-Standard.apk` in the push command. Both variants occupy the same app slot. For an original-key rebuild, run `PLOTBACK_HINDI=1 ./phone.sh --build-only` and transfer `app/build/outputs/apk/PlotBack-Bilingual.apk`. Record the rebuilt hash before testing.
+
+## Verification results
+
+| Check | Result | Scope |
+|---|---|---|
+| Kotlin and Gradle | Standard and bilingual debug assembly passed | Pinned speech archives passed checksum checks. Bilingual used an isolated Gradle output directory. |
+| Full Android test run | 403 passed in 63 suites, zero failures, errors or skips | Actual Gradle XML for the full build. Includes domain, Robolectric, UI, recovery and accessibility checks. |
+| Additional practice command test | 1 passed | [Home to teacher replay](../../app/src/test/java/org/plotback/lab/ScienceCommandJourneyTest.kt) through the actual action registry. This separate test checks which actions require confirmation. |
+| Navigation sweeps | 7,680 actions across 101 locations and 850 English actions across 41 locations, zero missed actions in those sweeps | Seeded interactions, including separate Hindi and 200% text checks. They do not establish complete accessibility coverage. |
+| Android lint | 0 errors, 56 warnings | 35 plural candidates, 10 unused strings, 9 dependency updates and 2 Kotlin extension suggestions. No diagnostic suppression added. |
+| Curriculum | Both validators passed, 37 Python tests passed | 16 activities and 64 questions per language, including structural and numeric parity. [Educator review](../curriculum/HINDI_REVIEW.md) remains open. |
+| Independent circuit comparison | 1,000 generated networks, 6,959 signed-current comparisons, maximum absolute difference 7.022160630754115 × 10⁻¹⁵ A | Numerical solver comparison against a separate implementation. |
+| Offline commands | Both desktop Vosk grammars loaded. 12 of 12 synthetic English commands matched. | Desktop test only. Hindi speech accuracy, accents, echo and device latency require handset trials. |
+| Screens | 41 native Robolectric renders inspected | [Selected gallery](frames/) includes Hindi, narrow and landscape layouts, large text, dark mode and teacher replay. |
+| Roadmap examples | 6 Python tests passed separately | Standalone exercises outside the APK. |
+
+Lint findings concern language inflection, unused resources, library versions and style. The build also flags the legacy Android speech error callback override. Review plural forms with educators and run dependency updates through the same gates. Packaging retained native libraries when symbol stripping was unavailable. Verify device compatibility and install size on the filming device.
+
+## Reproduce
+
+Use Linux x86-64, JDK 21, Android SDK 36, Build Tools 36.0.0 and the Gradle 8.13 wrapper. Set JAVA_HOME and ANDROID_HOME. First-time dependency and model downloads need a connection. The two APK builds share an output path in a normal checkout, so preserve the first file before building the second.
+
+```bash
+mkdir -p build/frames
+PLOTBACK_SCREENSHOTS="$PWD/build/frames" ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --continue
+cp app/build/outputs/apk/debug/app-debug.apk build/PlotBack-Standard.apk
+python3 tools/curriculum/validate.py
+python3 tools/curriculum/check_hi.py
+python3 -B -m unittest discover -s tools/curriculum
+python3 tools/virtualstem/check_networks.py
+python3 -B -m unittest discover -s experiments/future
+PLOTBACK_HINDI=1 ./tools/offline-english.sh
+cp app/build/outputs/apk/debug/app-debug.apk build/PlotBack-Bilingual.apk
+for apk in build/PlotBack-*.apk; do
+  "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
+  "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions "$apk"
+  sha256sum "$apk"
+done
+git diff --check a275ac5
+```
+
+For the desktop speech fixture, install Python Vosk and FFmpeg with flite, then run [the command check](../../tools/check_offline_commands.py) with the extracted English model directory. On the latest checkout the full command includes the additional journey test.
+
+[Hardware acceptance](PHYSICAL_DEVICE_CHECKLIST.md) · [Evaluation route](EVALUATOR_GUIDE.md) · [Source and tests](TECHNICAL_EVIDENCE.md)

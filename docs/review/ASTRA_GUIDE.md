@@ -1,5 +1,7 @@
 # Astra phone guide
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 ## Choose the APK
 
 The standard APK uses [Android on-device recognition](https://developer.android.com/reference/android/speech/SpeechRecognizer#createOnDeviceSpeechRecognizer(android.content.Context)) on supported Android 12+ phones. The larger English APK adds a limited offline English command recognizer for earlier versions and phones reporting no on-device engine. Hindi commands and dictating exam answers require Android's installed offline language support. Both builds keep touch controls.

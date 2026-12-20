@@ -1,6 +1,6 @@
-# Pending device checks
+# Science validation on a physical phone
 
-No phone result is claimed. Record phone, OS, locale, font scale, completed steps, assistance, interruptions and actual times.
+Use the [current demonstration](SCIENCE_DEMO.md) and [APK record](VERIFICATION.md). Record phone, OS, locale, font scale, completed steps, assistance, interruptions and actual times.
 
 1. In airplane mode try the demo in English and Hindi. With TalkBack check headings, focus after each step, decimal and squared units, gap announcements, slow tones, optional touch, quiet mode and missing offline voices. Repeat with keyboard, Switch Access, high contrast, largest text and landscape. Check scrolling with the keyboard open.
 2. Rotate after prediction. Interrupt playback with Home. Kill and reopen the app after each committed decision and from teacher replay. Open the saved stage. Confirm unchanged readings, evidence order, no repeated action and no spontaneous audio.

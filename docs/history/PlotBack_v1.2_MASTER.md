@@ -1,5 +1,7 @@
 # PlotBack Lab v1.2 | Master handover for Codex Web
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 **Project owner** Suhas B Hiremath · **Track** Smart Education · **Event** iQOO Builders Cup, India 2026 · **Snapshot** 13 December 2026, IST · **New spending** ₹0
 
 > Turn a phone into an accessible lab instrument. A learner chooses a physical change, measures its effect, builds a graph and defends a prediction. If the camera fails, help the learner recover. If the learner is wrong, let them discover why.
@@ -22,7 +24,7 @@ This file carries the project decisions, rationale, build sequence, numerical ev
 | Camera | Offline Latin OCR needs two matching captures and explicit acceptance. The live pendulum detector is now verified on synthetic fixtures (error < 2-3%, dropped frames interrupt) but not on a physical camera. |
 | Plan | [Features and validation for all three phases](../review/RELEASE_PLAN.md). |
 | Outstanding | Physical Redmi and TalkBack walkthrough of the new screens, live sensor and camera accuracy, educator and learner observations, organizer portal requirements. Remove the sandbox-only Aliyun mirror block from `settings.gradle.kts` before merging. |
-| Next step | Run the [phone walkthrough](../../README.md#on-the-phone) in airplane mode with TalkBack: save an investigation, kill the app, reopen it, export it as CSV; pass the phone for a peer review; run the pendulum study end to end. |
+| Next step | Run the [phone walkthrough](../release/EVALUATOR_GUIDE.md) in airplane mode with TalkBack: save an investigation, kill the app, reopen it, export it as CSV; pass the phone for a peer review; run the pendulum study end to end. |
 
 **If Suhas says “start”, “continue”, “next” or “go ahead”**, read the current request, applicable repository guidance, this checkpoint and the corresponding milestone. Inspect the real code and tests. Continue the first incomplete, relevant step. Avoid restarting the decision process or recreating working files. A specific bug, question or change request comes first. Do not infer that a question cancels ongoing work.
 

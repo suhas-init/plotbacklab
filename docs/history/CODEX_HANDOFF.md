@@ -1,5 +1,7 @@
 # PlotBack Lab | Codex Cloud handoff
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 **13 December 2026 IST · Android 0.6.0 (6) · pre-shortlist**
 
 Read [the master checkpoint and decision log](PlotBack_v1.2_MASTER.md) first. Continue from the private feature branch `codex/plotback-accessible-demo-0-5` and verify the HEAD of [draft PR #1](https://github.com/suhas-init/plotbacklab/pull/1).

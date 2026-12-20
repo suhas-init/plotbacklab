@@ -1,5 +1,7 @@
 # How to record PlotBack Lab 0.6.0
 
+> Historical snapshot · 2026-12-13. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 **Smart Education · private rehearsal · 13 December 2026 IST**
 
 The question is whether a learner can hear one changed point, locate it, verify the source and decide how to fix the plot. The second proof is a change a reviewer makes to a real phone measurement. Keep the featured graph, input and solution from the same run.

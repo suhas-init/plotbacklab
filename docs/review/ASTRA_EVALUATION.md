@@ -1,5 +1,7 @@
 # Engineering evaluation
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 ## Speech and feedback
 
 The standard build retains Android's on-device recognizer. No ACTION_RECOGNIZE_SPEECH activity or online service fallback is launched. The optional build adds [Vosk Android](https://github.com/alphacep/vosk-api) 0.3.75 and JNA 5.18.1 following the [official demo](https://github.com/alphacep/vosk-android-demo/tree/a5e58ec399135f78325bd3e289849fc3fb57ce96). Its Apache 2.0 license and US English model README are bundled. The build helper pins the archive and SHA-256, extracts the English model and includes it only for that build. Native libraries were inspected for arm64-v8a, armeabi-v7a, x86 and x86_64. The optional APK adds 83,396,249 bytes. First use also copies about 71 MB of model files to app-private no-backup storage. Activation still needs microphone permission.

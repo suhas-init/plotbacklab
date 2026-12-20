@@ -1,5 +1,7 @@
 # PlotBack Lab release evidence
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 ## Version 0.6.0
 
 **13 December 2026 IST · Smart Education · idea stage · ₹0 additional spend**
@@ -51,7 +53,7 @@ Base `ded7db4a7208fde5f8bb035b8a780b0cefd0e023` on main. App source checkpoint `
 | Offline OCR | Latin recognition models and `libmlkit_google_ocr_pipeline.so` in four ABI folders. The device’s actual execution backend is unknown. |
 | Stack | Temurin 21.0.13.1, JVM target 17, Gradle 8.13, AGP 8.13.2, Kotlin 2.2.21, Build Tools 36.0.0, Compose BOM 2025.10.01, Material 3, CameraX 1.5.1, bundled ML Kit 16.0.1. Wrapper checksum unchanged. |
 
-Use the [Linux setup](../../README.md#linux-build-and-install) from the same signing account. A first build resolves dependencies. Run clean only in a disposable checkout because it removes generated build output. Save test XML before the opt-in checks replace it.
+Use the [Linux setup](../../README.md#install-on-android) from the same signing account. A first build resolves dependencies. Run clean only in a disposable checkout because it removes generated build output. Save test XML before the opt-in checks replace it.
 
 ```bash
 git status --short --branch

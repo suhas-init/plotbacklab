@@ -1,5 +1,7 @@
 # PlotBack Lab 0.8.0 integrated checkpoint
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 The two uploaded mail patches applied on top of ab50c5f as 34a98a7 and 259bc8f. Replaying mail patches changes the Git identities of the commits. The uploaded Build 3 report and demo matched the recovered files exactly. The second patch removed the temporary init script but left a repository override in settings.gradle.kts. Commit 020934a restores the original settings. The integration merges the offline tutor at 1149087.
 
 The Ask panel uses the 45-passage tutor. Study questions use the pendulum corpus and dissolving questions use the dissolving corpus. Period squared comes from completed timings only. Manual, mixed and simulated timings carry their origin. Entering a new length alone cannot contribute a zero to the graph or inference. Opening a saved review hides live tutor data. A fresh study clears trials, timing and draft state. The notebook keeps earlier rows after rejected writes and returns the renamed title on reopen.

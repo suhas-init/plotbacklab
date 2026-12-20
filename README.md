@@ -1,71 +1,70 @@
 # PlotBack Lab
 
-**An offline science lab for blind and low-vision students**<br>
-Android 8+ · English / हिन्दी · iQOO Builders Cup India · Smart Education
+**Can you find a faulty experimental reading by ear?**
 
-Can you catch a recording error by ear? In PlotBack, a student can listen to a graph, isolate a suspicious point, check the original reading and explain whether to keep, correct or repeat the trial. Their first prediction stays in the record, even if they change their mind.
+PlotBack Lab is an offline Android science laboratory that enables blind and low-vision students to perform experiments, explore graphs through sound and touch, challenge scientific evidence and independently defend their conclusions.
 
-[Try the science challenge](#on-the-phone) · [Install on Android](#install-on-android) · [Voice commands](docs/release/VOICE_COVERAGE.md) · [Verification](docs/release/ROUND2_INTEGRATION.md)
+**Android 8+ · English / हिन्दी · PIRATEHUNTERS · iQOO Builders Cup India 2026 · Smart Education**
+
+[Try the challenge](docs/release/EVALUATOR_GUIDE.md) · [Install and verify an APK](docs/release/VERIFICATION.md) · [Technical evidence](docs/release/TECHNICAL_EVIDENCE.md) · [Classroom adoption](docs/release/IMPACT_AND_ADOPTION.md)
 
 <p align="center">
-  <img src="docs/virtualstem/frames/vstem-circuit.png" width="30%" alt="Virtual STEM circuit construction workspace">
-  <img src="docs/release/home.png" width="30%" alt="Home with voice controls, Science challenge, Virtual STEM and practicals">
-  <img src="docs/virtualstem/frames/vstem-math.png" width="30%" alt="Mathematics workspace for exploring expressions">
+  <img src="docs/release/home.png" width="31%" alt="Home with the pendulum science challenge and hands-free controls">
+  <img src="docs/release/frames/challenge-graph.png" width="31%" alt="Three trial periods with the first selected and exact values printed above the audio graph">
+  <img src="docs/release/frames/challenge-evidence.png" width="31%" alt="The rule suggests averaging. The source reveals a stopped counter.">
 </p>
 
-*Virtual STEM and Home test renders* · [More layouts and Hindi examples](docs/virtualstem/frames/)
+*Android UI rendered in Robolectric with supplied practice data.* [Hindi, dark theme, replay and more screens](docs/release/frames/)
 
-## On the phone
+## The first minute
 
-1. Open **Home → Science challenge → Practice · pendulum mystery**. No apparatus or sensor permissions are needed for this example.
-2. Predict what happens when the pendulum length doubles. Listen to three points and inspect the one that sounds unusual.
-3. Check the swing count, defend your decision, then compare the trials by ear. Save and replay the investigation to hear how your reasoning changed.
+When someone else reads an instrument or interprets a chart, a student can miss the chance to spot an error and decide what to do about it. PlotBack puts that decision in the student’s hands.
 
-[Full walkthrough](docs/release/SCIENCE_DEMO.md) · [Physical phone checks](docs/release/PHYSICAL_DEVICE_CHECKLIST.md)
+1. Choose **Start the challenge**. Try two pitches, continue and predict what happens when a pendulum doubles in length. No account, equipment, connection or runtime permission is needed for this practice.
+2. Play **1.42, 1.45 and 1.91 seconds**. Inspect A3. Ten swings in 19.1 seconds would give 1.91 seconds per swing. Choose **Keep** and inspect the source.
+3. A rule suggests replacing the high value with an average. The counter stopped. Choose **Repeat** and explain why. The original stays in the report and the graph marks a gap.
+4. Compare the trials, give a conclusion and replay the reasoning. A separate case verifies the same high reading with an independent counter. There, **Keep** is justified.
 
-## Explore the lab
+[Step-by-step walkthrough and video sequence](docs/release/EVALUATOR_GUIDE.md) · [Voice guide](docs/release/VOICE_COVERAGE.md)
 
-| Student goal | Tools |
-|---|---|
-| Collect observations | Light, angle and pitch labs, camera-guided pendulum tracking and two-phone Bluetooth Duo |
-| Read a worksheet | On-device text recognition, editable tables, checklists and audio graphs |
-| Check a conclusion | Original readings, controlled repeats, uncertainty, predictions and teacher replay |
-| Explore a model | Circuit challenges, interactive diagrams, formula lessons and virtual practicals |
-| Practise an exam | Timed or untimed questions, answer review and explicit submission with tutor help locked |
-| Navigate independently | TalkBack labels, typography controls, haptic rehearsal and foreground voice commands |
+## One phone, from measurement to review
 
-**Speech setup.** Install the Android offline text-to-speech voices you need. Finish onboarding, turn Quiet mode off and select **Hands-free**. Grant microphone access and wait for Listening. Try “Help” or “मदद”. Bundled recognition covers a fixed command vocabulary. Free dictation depends on Android. Some controls and system prompts require touch.
+| Classroom task | Working software | What to check on the phone |
+|---|---|---|
+| Collect a reading | Manual entry, light and angle measurements, pitch, CameraX motion tracking and paired Bluetooth Duo | Sensor freshness, timing, mounting, noise, camera framing and pairing |
+| Explore without sight | Exact values, pitch mapping, optional touch cues, headings, contrast and larger text | TalkBack focus, unit pronunciation, vibration and cue separation |
+| Question a result | Locked predictions, source checks, controlled repeats, uncertainty and student-authored explanations | Try the same investigation with measured data and a known control |
+| Explore a model | Interactive DC circuits, diagrams, mathematical expressions and virtual practicals | Compare simulated values with theory and label their origin |
+| Learn and review | 16 activities and 64 practice questions per language, worksheet OCR, checklist, local tutor and selective investigation export | Verify printed text, Hindi terminology, private handover and destination files |
+
+**Offline by design.** Kotlin and Jetpack Compose connect touch, accessibility semantics and foreground voice commands to the same actions. Calculations run locally. Drafts and notebooks stay on the device. The APK requests no Internet permission. The tutor retrieves local passages and can use an available Android on-device model for explanations. Rules and numerical calculations remain separate from generated text.
+
+**Shared phones.** A school can rotate learners through an existing Android station. The [pilot plan](docs/release/IMPACT_AND_ADOPTION.md) covers consent, teacher training, cost assumptions and measuring independent completion. Educational outcomes await a supervised evaluation.
 
 ## Install on Android
 
-For Linux x86-64 with Git, Bash, curl and unzip, connect one unlocked phone, enable USB debugging and approve the computer. The first build requires network access for tools, dependencies and both speech models. Review any Android SDK licence prompts.
+Use the [verified build record](docs/release/VERIFICATION.md) to match the APK, SHA-256 and signing certificate. **Bilingual** bundles English and Hindi command recognition. **Standard** includes both interfaces and uses Android on-device recognition where available. Install local Android speech voices for spoken feedback. Open **Accessibility → Check this phone** to inspect support.
+
+To build locally on Linux x86-64 with Git, Bash, curl and unzip, allow network access for the initial toolchain, dependencies and models. Review Android SDK licences.
 
 ```bash
 git clone https://github.com/suhas-init/plotbacklab.git
 cd plotbacklab
-PLOTBACK_HINDI=1 ./phone.sh
+PLOTBACK_HINDI=1 ./phone.sh --build-only
 ```
 
-This builds one debug APK with English and Hindi command models, checks its signature and both model assets, then installs it over USB. The APK is saved at `app/build/outputs/apk/PlotBack-Bilingual.apk`. For a build without installation use `PLOTBACK_HINDI=1 ./phone.sh --build-only`. For the smaller platform-recognition build use `./phone.sh` without the variable.
+Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to Downloads. Updates must use the installed app’s signing key. Preserve existing work by rebuilding in the original signing environment if certificates differ.
 
-Android updates require the same signing key. If installation reports a signature mismatch, preserve student work and use the original signing environment or a spare device. Uninstalling erases local data.
+## Engineering readiness
 
-## Future scope
+[Verification and checksums](docs/release/VERIFICATION.md) · [Coverage by feature](docs/release/FINAL_FEATURE_MATRIX.md) · [Physical acceptance checks](docs/release/PHYSICAL_DEVICE_CHECKLIST.md)
 
-[Development roadmap](docs/roadmap/) · [On-device AI](docs/roadmap/local-inference.md) · [Camera and Duo proposals](docs/roadmap/camera-input.md)
+403 tests passed in the full Android run, plus one additional command journey. Both curriculum validators and 37 curriculum tests passed. Automated checks exercise the practice journey, recovery, numerical rules, navigation and representative layouts. Physical validation covers real speech, TalkBack, sensors, camera timing and two-phone sessions. Accessibility conformance, handset performance and classroom outcomes require separate evidence.
 
-The roadmap separates working features, device-dependent behavior and proposed experiments.
-[21 proposed classroom extensions](docs/roadmap/classroom-extensions.md) · [Standalone design experiments outside the APK](experiments/future/)
+## Next-Generation Capabilities — iQOO 16 and Beyond
 
-## Engineering and evidence
+The [Grand Finale roadmap](docs/roadmap/) proposes hardware-accelerated on-device AI, real-time computer vision, lower-latency speech recognition, enhanced gestures, multi-sensor fusion, higher-performance simulations and more languages. Each proposal has a validation target. The core lab remains usable on ordinary compatible Android phones. iQOO 16 optimization and benchmarks are future work.
 
-The Kotlin and Jetpack Compose app uses local storage and requests no Internet permission. The [integration report](docs/release/ROUND2_INTEGRATION.md) records 399 passing tests across 63 suites on the integrated candidate. Real microphones, TalkBack, camera timing and Bluetooth still need handset checks.
+[Release guides](docs/release/) · [Curriculum and sources](docs/curriculum/INDEX.md) · [Virtual STEM](docs/virtualstem/) · [Design history](docs/history/)
 
-| Guide | Contents |
-|---|---|
-| [Release record](docs/release/) | Feature coverage, limitations, test results and device scripts |
-| [Curriculum](docs/curriculum/INDEX.md) | Activities, question design and sources |
-| [Virtual STEM](docs/virtualstem/) | Interactive lessons and rendered examples |
-| [Development history](docs/history/) | Earlier decisions, implementation reports and handoffs |
-
-Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk speech models](https://alphacephei.com/vosk/models)
+Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk speech models and licences](https://alphacephei.com/vosk/models)

@@ -1,8 +1,6 @@
 # Curriculum v1 · source ledger and equations
 
-Owner: GLM 5.3 Max, branch `sprint/curriculum`. Every claim below was either opened
-this session or is marked otherwise. No board approval is implied anywhere in the
-assets; lessons labelled "PlotBack original practice" are independently authored.
+The original curriculum ledger was prepared by GLM 5.3 Max on `sprint/curriculum`. The checked column identifies the evidence for each reference. “PlotBack original practice” marks independently authored lessons. The ledger makes no claim of board endorsement.
 
 ## Ledger
 

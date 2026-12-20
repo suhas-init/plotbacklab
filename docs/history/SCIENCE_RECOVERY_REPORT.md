@@ -1,5 +1,7 @@
 # Scientific independence recovery
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 The recovery line extends the approved experience checkout through the original uncertainty commit. Only the dedicated science branch was pushed. Home → Science challenge opens a private practice and measurement workflow. A second route appears in the existing Evidence Challenge and faulty trial introductions.
 
 ## Evidence and limitations

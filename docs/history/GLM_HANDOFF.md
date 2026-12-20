@@ -1,5 +1,7 @@
 # PlotBack Lab • GLM 5.3 working brief and Build 3 assignment
 
+> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+
 Suhas here. Treat this document as my prompt for one substantial implementation run. Work in [suhas-init/plotbacklab](https://github.com/suhas-init/plotbacklab) on top of [Build 2](https://github.com/suhas-init/plotbacklab/commit/f669794). Read the assignment at the end before starting. You have permission to research public sources, edit the project, run tests and create a reviewable feature branch in the connected repository. Keep submission, public releases and paid services under my control. Use Z.ai's included tools. Conserve my separate $50 Reskilll credits.
 
 ## Who I am and what I want
