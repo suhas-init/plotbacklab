@@ -136,6 +136,15 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
         }
     } else {
         val fromFaulty = hub.returnToFaulty
+        val hand = hub.hand
+        if (!fromFaulty && !controller.busy && !model.exam.inProgress && hub.light?.active != true && hand != null) {
+            DuoSwitch(model, audio, hand, false)
+            if (hand.invited || hand.active) {
+                LinkAction(stringResource(R.string.du_disconnect)) { hub.disconnect() }
+                DuoTicks(hub)
+                return
+            }
+        }
         if (!fromFaulty && !controller.busy) DuoLightPanel(model, audio)
         if (!fromFaulty && controller.phase.terminal && controller.phase != RunPhase.DONE) {
             Body(stringResource(R.string.du_length_help))
@@ -234,8 +243,14 @@ private fun StationView(model: LabModel, hub: DuoHub, audio: LabAudio) {
     if (station.confirmed && station.link == Link.UP) {
         Label(stringResource(R.string.du_cam_station, station.phase.lowercase()))
         Body(stringResource(R.string.du_station_help))
-        if (station.phase == "IDLE" && !model.camera.active) DuoLightPanel(model, audio)
-        if (hub.light?.active != true) CameraLab(model, audio)
+        val hand = hub.hand
+        if (!model.exam.inProgress && station.phase == "IDLE" && !model.camera.active && hub.light?.active != true &&
+            hand != null && (hand.invited || hand.active)) {
+            DuoSwitch(model, audio, hand, true)
+        } else {
+            if (station.phase == "IDLE" && !model.camera.active) DuoLightPanel(model, audio)
+            if (hub.light?.active != true) CameraLab(model, audio)
+        }
     }
     LinkAction(stringResource(R.string.du_disc_stop)) { hub.disconnect(); listening = false }
     LinkAction(stringResource(R.string.du_change_role)) { hub.changeRole() }

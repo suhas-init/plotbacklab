@@ -185,7 +185,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         val a = exam.attempt
                         audio.read(a?.let { it.answerText(it.index, true) ?: it.answerText(it.index) } ?: tr("No answer", "उत्तर नहीं"))
                     }
-                    q in listOf("repeat", "repeat instructions", "निर्देश दोहराएँ", "दोहराएँ", "दोहराओ") ->
+                    q in listOf("repeat", "फिर से", "repeat instructions", "निर्देश दोहराएँ", "दोहराएँ", "दोहराओ") ->
                         audio.read(session.lastSpoken.ifBlank { screen() })
                     q in listOf("read this screen", "स्क्रीन पढ़ें", "read observations", "अवलोकन पढ़ें") -> speak(screen())
                     q in listOf("read instructions", "निर्देश पढ़ें", "read current value", "मान पढ़ें") ->
@@ -234,7 +234,8 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                     "मौजूदा विकल्पों के लिए मदद बोलें। फिर विकल्प एक, अगला, वापस, होम या सुनना बंद करें बोलें। ऑडियो के दौरान सुनना रुकता है।"))
                 Body(registry.snapshot().joinToString(" · ") { it.label })
             }
-            if (registry.recognizer != null) Body("English commands · Vosk offline. First use loads the model. Say Help for numbered options.")
+            if (registry.recognizer != null) Body(tr("Offline English commands only. Say Help for numbered options. Dictation needs Android support.",
+                "केवल ऑफ़लाइन हिंदी कमांड। विकल्पों के लिए मदद बोलें। बोले हुए उत्तर के लिए Android का समर्थन चाहिए।"))
             LinkAction(tr("Hands-free · say Help", "बिना छुए · मदद बोलें"), !busy) {
                 session.stop()
                 when (engine.support()) {

@@ -38,7 +38,7 @@ private val numbers = listOf("one first एक पहला पहली पह�
 private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
 private val aliases = listOf(
     "open science|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
-    "open virtual|open virtual stem|virtual stem|वर्चुअल स्टेम खोलें|वर्चुअल स्टेम",
+    "open virtual|आभासी प्रयोगशाला खोलें|open virtual stem|virtual stem|वर्चुअल स्टेम खोलें|वर्चुअल स्टेम",
     "open circuit|build a circuit|परिपथ बनाएँ|परिपथ खोलें",
     "open diagrams|explore a diagram|आरेख खोजें|आरेख खोलें",
     "open math|mathematics workspace|गणित कार्यक्षेत्र|गणित खोलें",
@@ -54,7 +54,7 @@ private val aliases = listOf(
     "save investigation|save report and review|रिपोर्ट सहेजें और समीक्षा करें|जाँच सहेजें",
     "time left|remaining time|how much time is left|कितना समय बचा है|समय बताओ",
     "dictate answer|answer by voice|आवाज़ से उत्तर दें|उत्तर बोलें",
-    "skip|skip question|छोड़ें", "timed practice|समयबद्ध अभ्यास",
+    "skip|skip question|प्रश्न छोड़ें|छोड़ें", "timed practice|समय वाला अभ्यास|समयबद्ध अभ्यास",
     "read results|read my results aloud|मेरे परिणाम पढ़कर सुनाएँ|परिणाम सुनाएँ",
     "ten minutes|10 minutes|10 मिनट", "twenty minutes|20 minutes|20 मिनट",
     "thirty minutes|30 minutes|30 मिनट", "forty five minutes|45 minutes|45 मिनट",

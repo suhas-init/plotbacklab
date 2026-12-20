@@ -12,6 +12,8 @@ internal enum class DuoRole { NONE, LEARNER, STATION }
  * run into one immutable observation. It never touches camera frames.
  */
 internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
+    var hand by mutableStateOf<HandLink?>(null)
+        private set
     var light by mutableStateOf<PairedLight?>(null)
         private set
     var savedLight by mutableStateOf<InvestigationDoc?>(null)
@@ -36,6 +38,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
     private val cameraBridge = object : StationCamera {
         override fun begin(cycles: Int): String? {
             val c = camera ?: return "camera_unavailable"
+            if (hand?.active == true || hand?.invited == true) return "camera_unavailable"
             if (light?.active == true) return "light_in_progress"
             if (!screenOpen) return "station_screen_closed"
             if (!cameraAllowed()) return "camera_permission"
@@ -86,25 +89,32 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
         link?.close()
         link = next
         peerName = name
+        hand = HandLink(role == DuoRole.STATION, sender)
         light = PairedLight(role == DuoRole.STATION, clock::elapsedMs, sender)
         next.onLine = { line ->
             if (link === next) {
-                if (line.startsWith("L1 ")) {
+                if (line.startsWith("L1 ") || line.startsWith("G1 ")) {
                     val allowed = controller?.let { it.link == Link.UP && !it.busy && !returnToFaulty } == true ||
                         station?.let { it.link == Link.UP && it.confirmed && it.phase == "IDLE" } == true
-                    if (allowed && screenOpen) light?.receive(line)
+                    if (allowed && screenOpen) {
+                        if (line.startsWith("G1 ")) {
+                            if (light?.active != true && camera?.active != true) hand?.receive(line)
+                        } else if (hand?.active != true && hand?.invited != true) light?.receive(line)
+                    }
                 } else {
                     controller?.onLine(line)
                     station?.onLine(line)
                 }
             }
         }
-        next.onDown = { if (link === next) { link = null; light = null; controller?.linkDown(); station?.linkDown() } }
+        next.onDown = { if (link === next) { link = null; hand?.stop(false); hand = null; light = null; controller?.linkDown(); station?.linkDown() } }
         controller?.linkUp()
         station?.linkUp()
     }
 
     fun disconnect() {
+        hand?.stop(false)
+        hand = null
         light = null
         val l = link
         link = null

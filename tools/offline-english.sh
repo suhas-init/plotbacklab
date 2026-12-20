@@ -21,4 +21,19 @@ root="$folder/vosk-android-demo-$sha"
 assets="$root/models/src/main/assets"
 cp "$root/COPYING" "$assets/Vosk-Apache-2.0.txt"
 printf '%s\n' "$sha" > "$assets/model-en-us/uuid"
+if [[ ${PLOTBACK_HINDI:-0} == 1 ]]; then
+    hindi="$cache/hi.zip"
+    digest_hi=7c50a10866889f0ac21d912c20537a055a597ed09fc1d3e5bcd798f9f0017e48
+    if [[ ! -f "$hindi" ]]; then
+        curl --fail --location --proto '=https' --proto-redir '=https' \
+            https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip -o "$folder/hi.zip"
+        echo "$digest_hi  $folder/hi.zip" | sha256sum -c -
+        mv "$folder/hi.zip" "$hindi"
+    fi
+    echo "$digest_hi  $hindi" | sha256sum -c -
+    unzip -q "$hindi" -d "$folder"
+    mv "$folder/vosk-model-small-hi-0.22" "$assets/model-hi"
+    echo "$digest_hi" > "$assets/model-hi/uuid"
+    echo 'Vosk small Hindi model 0.22, Alpha Cephei, Apache 2.0. https://alphacephei.com/vosk/models' > "$assets/model-hi/NOTICE.txt"
+fi
 ./gradlew -PenglishAssets="$assets" :app:assembleDebug

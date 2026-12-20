@@ -127,3 +127,15 @@ make checklist
 finish checklist
 save checklist
 review steps
+physics
+chemistry
+biology
+geography
+maths
+primary
+middle
+secondary
+senior secondary
+free build
+predict the current
+read checked lines

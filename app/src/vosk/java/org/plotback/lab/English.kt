@@ -16,10 +16,14 @@ import org.vosk.android.SpeechService
 import java.io.File
 import java.util.concurrent.Executors
 
-internal fun bundledEnglish(context: Context): Recognizer = EnglishCommands(context.applicationContext)
+internal fun bundledCommands(context: Context, hindi: Boolean): Recognizer? {
+    val folder = if (hindi) "model-hi" else "model-en-us"
+    if (context.assets.list(folder).isNullOrEmpty()) return null
+    return OfflineCommands(context.applicationContext, folder, if (hindi) "commands-hi.txt" else "commands.txt")
+}
 
 /** Foreground command recognition only. No answer dictation or persistent audio. */
-private class EnglishCommands(private val context: Context) : Recognizer, AutoCloseable {
+private class OfflineCommands(private val context: Context, private val folderName: String, private val commands: String) : Recognizer, AutoCloseable {
     private var model: Model? = null
     private var service: SpeechService? = null
     private var decoder: org.vosk.Recognizer? = null
@@ -28,7 +32,7 @@ private class EnglishCommands(private val context: Context) : Recognizer, AutoCl
     private var closed = false
     private val main = Handler(Looper.getMainLooper())
     private val grammar by lazy {
-        val phrases = context.assets.open("commands.txt").bufferedReader().use { it.readLines() }
+        val phrases = context.assets.open(commands).bufferedReader().use { it.readLines() }
         org.json.JSONArray(phrases).toString()
     }
 
@@ -80,7 +84,7 @@ private class EnglishCommands(private val context: Context) : Recognizer, AutoCl
         if (loading || closed) return fail(Fail.BUSY)
         loading = true
         loader.execute {
-            val loaded = runCatching { Model(unpack(context).path) }.getOrNull()
+            val loaded = runCatching { Model(unpack(context, folderName).path) }.getOrNull()
             main.post {
                 loading = false
                 if (closed) loaded?.close()
@@ -107,9 +111,9 @@ private class EnglishCommands(private val context: Context) : Recognizer, AutoCl
 
     companion object {
         private val loader = Executors.newSingleThreadExecutor()
-        private fun unpack(context: Context): File {
+        private fun unpack(context: Context, folderName: String): File {
             val assets = context.assets
-            val version = assets.open("model-en-us/uuid").bufferedReader().use { it.readText().trim() }
+            val version = assets.open("$folderName/uuid").bufferedReader().use { it.readText().trim() }
             val folder = File(context.noBackupFilesDir, "commands-$version")
             val marker = File(folder, "complete")
             if (marker.isFile) return folder
@@ -122,7 +126,7 @@ private class EnglishCommands(private val context: Context) : Recognizer, AutoCl
                     children.forEach { copy("$path/$it", File(target, it)) }
                 }
             }
-            copy("model-en-us", folder)
+            copy(folderName, folder)
             check(marker.createNewFile())
             return folder
         }

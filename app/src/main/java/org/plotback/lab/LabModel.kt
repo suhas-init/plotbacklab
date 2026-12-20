@@ -326,6 +326,7 @@ class LabModel : ViewModel() {
         rainDraft.text != rain.points.getOrNull(rain.selected)?.toString().orEmpty()
 
     fun interrupt() {
+        if (duo.hand?.active == true) duo.hand?.stop()
         pause()
         faulty.interrupt()
         exam.interrupt()

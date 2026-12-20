@@ -148,6 +148,11 @@ private fun Checklist(model: LabModel, audio: LabAudio) {
         saveNote.value()
         audio.read(s.readSteps())
     }
+    if (!model.exam.inProgress) {
+        var showSwitch by remember { mutableStateOf(false) }
+        Toggle(tr("Camera hand switch", "हाथ से कैमरा नियंत्रण"), showSwitch) { showSwitch = it }
+        if (showSwitch) HandPanel(audio) { saveNote.value(); moveSheet(s, it, audio) }
+    }
     Label(stringResource(R.string.sh_all_steps))
     s.steps.forEachIndexed { k, st ->
         val mark = if (s.isDone(k)) stringResource(R.string.sh_state_done) else stringResource(R.string.sh_state_open)

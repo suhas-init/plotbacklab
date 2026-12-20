@@ -32,7 +32,6 @@ import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import org.plotback.lab.domain.*
 import org.plotback.lab.examcorner.OnDeviceRecognizer
-import org.plotback.lab.examcorner.VoiceSupport
 import org.plotback.lab.curriculum.fromAssets
 
 class MainActivity : ComponentActivity() {
@@ -79,10 +78,7 @@ class MainActivity : ComponentActivity() {
         model.exam.useBank(org.plotback.lab.curriculum.CurriculumReader.fromAssets(this, (AppLanguage.saved(this) ?: AppLanguage.ENGLISH).tag))
         val dictation = OnDeviceRecognizer(this, model.language.tag + "-IN")
         model.exam.recognizer = dictation
-        if (model.language == AppLanguage.ENGLISH &&
-            dictation.support() in setOf(VoiceSupport.TOO_OLD, VoiceSupport.NO_ENGINE)) {
-            voiceActions.recognizer = bundledEnglish(this)
-        }
+        voiceActions.recognizer = bundledCommands(this, model.language == AppLanguage.HINDI)
         model.attachStore(NotebookStore(this))
         model.attachDrafts(FileDraftStore(java.io.File(filesDir, "drafts")))
         setContent { Lab(model, feedback) }
