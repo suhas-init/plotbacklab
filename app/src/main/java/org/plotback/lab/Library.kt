@@ -49,7 +49,7 @@ val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTI
     LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
-fun StartScreen(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
+fun StartScreen(model: LabModel, audio: LabAudio, studio: () -> Unit, open: (LabPage) -> Unit) {
     val sensors = LocalContext.current.getSystemService(SensorManager::class.java)
     val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
     val resume = resumeText(model)
@@ -62,12 +62,14 @@ fun StartScreen(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     LinkAction(stringResource(R.string.set_language_link, other.nativeName)) { (activity as? MainActivity)?.switchLanguage(other) }
     Display(stringResource(R.string.home_what))
     // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
-    Label(stringResource(R.string.home_start))
+    Label(tr("Investigate and build", "जाँचें और बनाएँ"))
     org.plotback.lab.science.ScienceEntry(model, audio)
+    Action(stringResource(R.string.vstem_virtual_stem), false, onClick = studio)
+    Label(stringResource(R.string.home_start))
     for (item in listOf(LabPage.FAULTY, LabPage.STUDY, measure, LabPage.DUO)) {
         TaskRow(item, open, featured = item == LabPage.FAULTY)
     }
-    if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
+    if (measure == LabPage.TILT) Body(tr("No light sensor detected. Try tilt or pendulum practice.", "प्रकाश सेंसर नहीं मिला। झुकाव या लोलक का अभ्यास करें।"))
     Label(stringResource(R.string.home_practise))
     for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.EVIDENCE)) TaskRow(item, open)
     Label(stringResource(R.string.home_data))

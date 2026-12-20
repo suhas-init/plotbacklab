@@ -1,0 +1,508 @@
+<resources>
+    <string name="vstem_a_6_volt_supply_gives_0_04_amperes_infer_the_resistanc" formatted="false">A 6 volt supply gives 0.04 amperes. Infer the resistance, then inspect it.</string>
+    <string name="vstem_a_bob_hangs_from_a_fixed_pivot" formatted="false">A bob hangs from a fixed pivot.</string>
+    <string name="vstem_a_closed_conducting_path_is_needed_in_a_single_resisti" formatted="false">A closed conducting path is needed. In a single resistive loop, current equals voltage divided by resistance.</string>
+    <string name="vstem_a_closed_path_for_conventional_current" formatted="false">A closed path for conventional current.</string>
+    <string name="vstem_a_leaf_cell_inside_a_rigid_wall" formatted="false">A leaf cell inside a rigid wall.</string>
+    <string name="vstem_a_model_string_carries_waves_at_330_m_s_wavelength_equ" formatted="false">A model string carries waves at 330 m/s. Wavelength equals speed divided by frequency. Amplitude changes displacement, not pitch. Tone level stays fixed.</string>
+    <string name="vstem_a_pollen_tube_can_grow_through_the_style" formatted="false">A pollen tube can grow through the style.</string>
+    <string name="vstem_a_ray_meets_a_plane_mirror" formatted="false">A ray meets a plane mirror.</string>
+    <string name="vstem_a_selective_boundary_surrounds_the_contents" formatted="false">A selective boundary surrounds the contents.</string>
+    <string name="vstem_absorbs_most_nutrients" formatted="false">Absorbs most nutrients.</string>
+    <string name="vstem_absorbs_remaining_water_and_salts" formatted="false">Absorbs remaining water and salts.</string>
+    <string name="vstem_acceleration_in_m_s" formatted="false">Acceleration in m/s²</string>
+    <string name="vstem_activity" formatted="false">Activity</string>
+    <string name="vstem_add" formatted="false">Add</string>
+    <string name="vstem_add_component" formatted="false">Add component</string>
+    <string name="vstem_add_one_battery" formatted="false">Add one battery.</string>
+    <string name="vstem_aerobic_respiration_produces_atp_here" formatted="false">Aerobic respiration produces ATP here.</string>
+    <string name="vstem_ammeter" formatted="false">Ammeter</string>
+    <string name="vstem_amperes" formatted="false">amperes</string>
+    <string name="vstem_amplitude_in_millimetres" formatted="false">Amplitude in millimetres</string>
+    <string name="vstem_an_animal_cell_has_no_rigid_cell_wall" formatted="false">An animal cell has no rigid cell wall.</string>
+    <string name="vstem_an_ideal_voltmeter_draws_no_current_place_it_in_parall" formatted="false">An ideal voltmeter draws no current. Place it in parallel, an ammeter in series.</string>
+    <string name="vstem_an_imaginary_perpendicular_at_the_point_of_incidence" formatted="false">An imaginary perpendicular at the point of incidence.</string>
+    <string name="vstem_animal_cell" formatted="false">Animal cell</string>
+    <string name="vstem_anther" formatted="false">Anther</string>
+    <string name="vstem_apply_value" formatted="false">Apply value</string>
+    <string name="vstem_area_of_a_circle" formatted="false">Area of a circle</string>
+    <string name="vstem_arithmetic_mean" formatted="false">Arithmetic mean</string>
+    <string name="vstem_arrows_show_conventional_current_a_negative_value_mean" formatted="false">Arrows show conventional current. A negative value means flow or drop in reverse. The battery delivers power.</string>
+    <string name="vstem_at_a_plane_mirror_the_incident_and_reflected_angles_ar" formatted="false">At a plane mirror the incident and reflected angles are equal, measured from the normal.</string>
+    <string name="vstem_atomic_model" formatted="false">Atomic model</string>
+    <string name="vstem_back" formatted="false">Back</string>
+    <string name="vstem_balanced" formatted="false">Balanced</string>
+    <string name="vstem_base" formatted="false">base</string>
+    <string name="vstem_base_alt" formatted="false">Base</string>
+    <string name="vstem_battery" formatted="false">Battery</string>
+    <string name="vstem_blood_takes_up_oxygen_here_outside_the_heart" formatted="false">Blood takes up oxygen here, outside the heart.</string>
+    <string name="vstem_bob" formatted="false">Bob</string>
+    <string name="vstem_bookmark_region" formatted="false">Bookmark region</string>
+    <string name="vstem_boundary" formatted="false">Boundary</string>
+    <string name="vstem_boundary_try_a_different_direction" formatted="false">Boundary. Try a different direction.</string>
+    <string name="vstem_build_a_circuit" formatted="false">Build a circuit</string>
+    <string name="vstem_cancel_connection" formatted="false">Cancel connection</string>
+    <string name="vstem_cannot_divide_by_zero_change_the_denominator" formatted="false">Cannot divide by zero. Change the denominator.</string>
+    <string name="vstem_cannot_open_lesson_choose_a_plotback_lesson_json_up_to" formatted="false">Cannot open lesson. Choose a PlotBack lesson JSON up to 16 KB.</string>
+    <string name="vstem_cannot_read_this_copy_try_another" formatted="false">Cannot read this copy. Try another.</string>
+    <string name="vstem_carbon_dioxide_enters_through_stomata" formatted="false">Carbon dioxide enters through stomata.</string>
+    <string name="vstem_carries_negative_charge" formatted="false">Carries negative charge.</string>
+    <string name="vstem_cell_membrane" formatted="false">Cell membrane</string>
+    <string name="vstem_cell_wall" formatted="false">Cell wall</string>
+    <string name="vstem_cellulose_provides_support_outside_the_membrane" formatted="false">Cellulose provides support outside the membrane.</string>
+    <string name="vstem_central_vacuole" formatted="false">Central vacuole</string>
+    <string name="vstem_centre" formatted="false">centre</string>
+    <string name="vstem_check_parentheses_numbers_and_operators_use_explicit_m" formatted="false">Check parentheses, numbers and operators. Use explicit multiplication.</string>
+    <string name="vstem_check_reasoning" formatted="false">Check reasoning</string>
+    <string name="vstem_check_wiring" formatted="false">Check wiring</string>
+    <string name="vstem_chewing_breaks_food_into_pieces" formatted="false">Chewing breaks food into pieces.</string>
+    <string name="vstem_chloroplast" formatted="false">Chloroplast</string>
+    <string name="vstem_chloroplasts_contain_chlorophyll" formatted="false">Chloroplasts contain chlorophyll.</string>
+    <string name="vstem_chloroplasts_use_light_to_help_turn_water_and_carbon_d" formatted="false">Chloroplasts use light to help turn water and carbon dioxide into sugars. Oxygen is released.</string>
+    <string name="vstem_circuit_schematic_numbered_parts_and_connections_are_l" formatted="false">Circuit schematic. Numbered parts and connections are listed below.</string>
+    <string name="vstem_circuit_updated" formatted="false">Circuit updated</string>
+    <string name="vstem_classroom_materials" formatted="false">Classroom materials</string>
+    <string name="vstem_close_particles_can_move_past_one_another" formatted="false">Close particles can move past one another.</string>
+    <string name="vstem_close_switch" formatted="false">Close switch</string>
+    <string name="vstem_closed" formatted="false">Closed</string>
+    <string name="vstem_closed_contacts_conduct" formatted="false">Closed contacts conduct.</string>
+    <string name="vstem_collection" formatted="false">Collection</string>
+    <string name="vstem_compare_branch_currents_through_two_parallel_100_ohm_r" formatted="false">Compare branch currents through two parallel 100 ohm resistors.</string>
+    <string name="vstem_compare_spacing_in_three_states_of_matter" formatted="false">Compare spacing in three states of matter.</string>
+    <string name="vstem_compare_the_drops_across_100_and_200_ohms_in_series" formatted="false">Compare the drops across 100 and 200 ohms in series.</string>
+    <string name="vstem_complete_all_four_fields_to_preview_use_only_the_virtu" formatted="false">Complete all four fields to preview. Use only the virtual equipment.</string>
+    <string name="vstem_complete_the_loop" formatted="false">Complete the loop</string>
+    <string name="vstem_completed" formatted="false">Completed</string>
+    <string name="vstem_condensation" formatted="false">Condensation</string>
+    <string name="vstem_conducting_loop" formatted="false">Conducting loop</string>
+    <string name="vstem_confirm" formatted="false">Confirm</string>
+    <string name="vstem_confluence" formatted="false">Confluence</string>
+    <string name="vstem_connect_from" formatted="false">Connect from</string>
+    <string name="vstem_connect_to" formatted="false">Connect to</string>
+    <string name="vstem_connected" formatted="false">Connected</string>
+    <string name="vstem_connecting_from" formatted="false">Connecting from</string>
+    <string name="vstem_contains" formatted="false">Contains</string>
+    <string name="vstem_contains_chromosomes" formatted="false">Contains chromosomes.</string>
+    <string name="vstem_contains_most_of_the_genetic_material" formatted="false">Contains most of the genetic material.</string>
+    <string name="vstem_contains_ovules" formatted="false">Contains ovules.</string>
+    <string name="vstem_contains_two_electrons_in_helium" formatted="false">Contains two electrons in helium.</string>
+    <string name="vstem_continue_editing" formatted="false">Continue editing</string>
+    <string name="vstem_continue_learning" formatted="false">Continue learning</string>
+    <string name="vstem_controls_movement_into_and_out_of_the_cell" formatted="false">Controls movement into and out of the cell.</string>
+    <string name="vstem_cooling_can_produce_droplets" formatted="false">Cooling can produce droplets.</string>
+    <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">Copies stay on this phone. Opening one first saves your current draft for that activity.</string>
+    <string name="vstem_copy_saved_on_this_phone" formatted="false">Copy saved on this phone.</string>
+    <string name="vstem_could_not_write_choose_another_folder" formatted="false">Could not write. Choose another folder.</string>
+    <string name="vstem_create_or_resume_a_lesson" formatted="false">Create or resume a lesson</string>
+    <string name="vstem_crest" formatted="false">Crest</string>
+    <string name="vstem_cytoplasm" formatted="false">Cytoplasm</string>
+    <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">DC simulation • Never wire real equipment</string>
+    <string name="vstem_decrease" formatted="false">Decrease</string>
+    <string name="vstem_delete_copy" formatted="false">Delete copy</string>
+    <string name="vstem_delete_copy_alt" formatted="false">Delete copy?</string>
+    <string name="vstem_denominator" formatted="false">denominator</string>
+    <string name="vstem_denominator_alt" formatted="false">Denominator</string>
+    <string name="vstem_density" formatted="false">Density</string>
+    <string name="vstem_density_and_buoyancy" formatted="false">Density and buoyancy</string>
+    <string name="vstem_density_mass_volume_a_less_dense_object_rises_and_floa" formatted="false">Density = mass / volume. A less dense object rises and floats. Equal densities give neutral buoyancy. Rigid objects, uniform fluid, no trapped air or surface tension.</string>
+    <string name="vstem_digestive_system" formatted="false">Digestive system</string>
+    <string name="vstem_directional_map" formatted="false">Directional map</string>
+    <string name="vstem_discard_import" formatted="false">Discard import</string>
+    <string name="vstem_disconnect" formatted="false">Disconnect</string>
+    <string name="vstem_disconnected" formatted="false">Disconnected</string>
+    <string name="vstem_displacement_is_zero" formatted="false">Displacement is zero.</string>
+    <string name="vstem_distance_cannot_be_negative" formatted="false">Distance cannot be negative.</string>
+    <string name="vstem_distance_final_speed_in_m_s_dots_one_second_apart" formatted="false">Distance • final speed in m/s • dots one second apart</string>
+    <string name="vstem_divide_total_distance_d_in_metres_by_elapsed_time_t_in" formatted="false">Divide total distance d in metres by elapsed time t in seconds.</string>
+    <string name="vstem_document_picker_unavailable_use_the_on_screen_text" formatted="false">Document picker unavailable. Use the on-screen text.</string>
+    <string name="vstem_document_saved" formatted="false">Document saved.</string>
+    <string name="vstem_down" formatted="false">Down</string>
+    <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">Each branch gets 6 V. The two 0.06 A currents add to 0.12 A.</string>
+    <string name="vstem_earlier_result" formatted="false">Earlier result</string>
+    <string name="vstem_edit_a_copy" formatted="false">Edit a copy</string>
+    <string name="vstem_electron" formatted="false">Electron</string>
+    <string name="vstem_end_fraction" formatted="false">end fraction</string>
+    <string name="vstem_end_group" formatted="false">end group</string>
+    <string name="vstem_end_power" formatted="false">end power</string>
+    <string name="vstem_end_root" formatted="false">end root</string>
+    <string name="vstem_enter_a_finite_number" formatted="false">Enter a finite number.</string>
+    <string name="vstem_enter_a_positive_number" formatted="false">Enter a positive number.</string>
+    <string name="vstem_enter_a_positive_starting_value_a_and_a_final_value_b" formatted="false">Enter a positive starting value a and a final value b in the same unit.</string>
+    <string name="vstem_enter_part" formatted="false">Enter part</string>
+    <string name="vstem_equal_within_tolerance" formatted="false">Equal within tolerance</string>
+    <string name="vstem_equals" formatted="false">equals</string>
+    <string name="vstem_equilibrium" formatted="false">Equilibrium</string>
+    <string name="vstem_equivalent_to_the_other_hydrogen" formatted="false">Equivalent to the other hydrogen.</string>
+    <string name="vstem_estimate_current_through_200_ohms_at_6_volts_before_cl" formatted="false">Estimate current through 200 ohms at 6 volts before closing the switch.</string>
+    <string name="vstem_evaporation" formatted="false">Evaporation</string>
+    <string name="vstem_exit_part" formatted="false">Exit part</string>
+    <string name="vstem_explore_a_diagram" formatted="false">Explore a diagram</string>
+    <string name="vstem_exponent" formatted="false">exponent</string>
+    <string name="vstem_exponent_alt" formatted="false">Exponent</string>
+    <string name="vstem_export_lesson" formatted="false">Export lesson</string>
+    <string name="vstem_expression_explorer" formatted="false">Expression explorer</string>
+    <string name="vstem_expression_or_equation" formatted="false">Expression or equation</string>
+    <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">Extension within the modelled elastic range</string>
+    <string name="vstem_far" formatted="false">far</string>
+    <string name="vstem_file_picker_unavailable_enter_the_lesson_manually" formatted="false">File picker unavailable. Enter the lesson manually.</string>
+    <string name="vstem_find_a_region" formatted="false">Find a region</string>
+    <string name="vstem_find_the_broken_link" formatted="false">Find the broken link</string>
+    <string name="vstem_first" formatted="false">first</string>
+    <string name="vstem_first_shell" formatted="false">First shell</string>
+    <string name="vstem_fixed_point_of_suspension" formatted="false">Fixed point of suspension.</string>
+    <string name="vstem_floats" formatted="false">Floats</string>
+    <string name="vstem_flow_schematic_viewed_from_the_front_body_right_is_on" formatted="false">Flow schematic viewed from the front. Body right is on your left.</string>
+    <string name="vstem_fluid_density_in_kg_per_cubic_metre" formatted="false">Fluid density in kg per cubic metre</string>
+    <string name="vstem_follow_pollen_transfer_and_tube_growth_in_a_flower" formatted="false">Follow pollen transfer and tube growth in a flower.</string>
+    <string name="vstem_follow_process" formatted="false">Follow process</string>
+    <string name="vstem_for_this_ideal_spring_extension_force_stiffness_only_t" formatted="false">For this ideal spring, extension = force / stiffness. Only the chosen linear range of 0 to 10 newtons is modelled.</string>
+    <string name="vstem_force_in_newtons" formatted="false">Force in newtons</string>
+    <string name="vstem_forces_act_either_side_of_a_pivot" formatted="false">Forces act either side of a pivot.</string>
+    <string name="vstem_forms_two_covalent_bonds" formatted="false">Forms two covalent bonds.</string>
+    <string name="vstem_free_build" formatted="false">Free build</string>
+    <string name="vstem_frequency_in_hertz" formatted="false">Frequency in hertz</string>
+    <string name="vstem_fulcrum" formatted="false">Fulcrum</string>
+    <string name="vstem_gas" formatted="false">Gas</string>
+    <string name="vstem_gas_particles_have_large_gaps_between_them" formatted="false">Gas particles have large gaps between them.</string>
+    <string name="vstem_go_east_to_the_park_then_north_to_the_library" formatted="false">Go east to the park, then north to the library.</string>
+    <string name="vstem_go_to_bookmark" formatted="false">Go to bookmark</string>
+    <string name="vstem_history" formatted="false">History</string>
+    <string name="vstem_home" formatted="false">Home</string>
+    <string name="vstem_how_can_a_smaller_force_balance_a_larger_one" formatted="false">How can a smaller force balance a larger one?</string>
+    <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">How does the evidence support or change your prediction?</string>
+    <string name="vstem_human_heart" formatted="false">Human heart</string>
+    <string name="vstem_ideal_string_has_constant_length" formatted="false">Ideal string has constant length.</string>
+    <string name="vstem_import_lesson" formatted="false">Import lesson</string>
+    <string name="vstem_incidence_in_degrees" formatted="false">Incidence in degrees</string>
+    <string name="vstem_incident_from_above_left" formatted="false">Incident from above left</string>
+    <string name="vstem_incident_ray" formatted="false">Incident ray</string>
+    <string name="vstem_includes_fluid_and_structures_outside_the_nucleus_with" formatted="false">Includes fluid and structures outside the nucleus within the membrane.</string>
+    <string name="vstem_incomplete_path_connect_both_ends_of_a_load_back_to_th" formatted="false">Incomplete path. Connect both ends of a load back to the battery.</string>
+    <string name="vstem_increase" formatted="false">Increase</string>
+    <string name="vstem_increase_its_perpendicular_distance_from_the_pivot" formatted="false">Increase its perpendicular distance from the pivot.</string>
+    <string name="vstem_independent_practice" formatted="false">Independent practice</string>
+    <string name="vstem_initial_speed_in_m_s" formatted="false">Initial speed in m/s</string>
+    <string name="vstem_inside" formatted="false">Inside</string>
+    <string name="vstem_inspect_or_select_a_part" formatted="false">Inspect or select a part</string>
+    <string name="vstem_instructions_for_the_virtual_activity" formatted="false">Instructions for the virtual activity</string>
+    <string name="vstem_invalid_values_undo_or_restart" formatted="false">Invalid values. Undo or restart.</string>
+    <string name="vstem_is_the_molecule_straight_or_bent" formatted="false">Is the molecule straight or bent?</string>
+    <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">Join the free ends. What will 6 volts do across 200 ohms?</string>
+    <string name="vstem_keep_for_comparison" formatted="false">Keep for comparison</string>
+    <string name="vstem_keep_in_history" formatted="false">Keep in history</string>
+    <string name="vstem_keep_lesson" formatted="false">Keep lesson</string>
+    <string name="vstem_keep_the_original_values_and_fix_the_loop_to_record_un" formatted="false">Keep the original values and fix the loop to record. Undo or restart to recover.</string>
+    <string name="vstem_kilograms_per_cubic_metre" formatted="false">kilograms per cubic metre</string>
+    <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">Labels and numbers always remain available. Use device volume at a low setting. Automatic notes pause for touch exploration, quiet mode and active playback.</string>
+    <string name="vstem_lamp" formatted="false">Lamp</string>
+    <string name="vstem_lamp_lit" formatted="false">Lamp lit</string>
+    <string name="vstem_lamp_off" formatted="false">Lamp off</string>
+    <string name="vstem_large_intestine" formatted="false">Large intestine</string>
+    <string name="vstem_large_print_pdf" formatted="false">Large print PDF</string>
+    <string name="vstem_leaf" formatted="false">Leaf</string>
+    <string name="vstem_learning_objective" formatted="false">Learning objective</string>
+    <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">Leaves at the same angle to the normal.</string>
+    <string name="vstem_left" formatted="false">Left</string>
+    <string name="vstem_left_alt" formatted="false">left</string>
+    <string name="vstem_left_and_right_moments_in_newton_metres" formatted="false">Left and right moments in newton metres</string>
+    <string name="vstem_left_arm_in_decimetres" formatted="false">Left arm in decimetres</string>
+    <string name="vstem_left_atrium" formatted="false">Left atrium</string>
+    <string name="vstem_left_hydrogen" formatted="false">Left hydrogen</string>
+    <string name="vstem_left_load" formatted="false">Left load</string>
+    <string name="vstem_left_mass_in_kg" formatted="false">Left mass in kg</string>
+    <string name="vstem_left_side_down" formatted="false">Left side down</string>
+    <string name="vstem_left_to_right" formatted="false">Left to right</string>
+    <string name="vstem_left_ventricle" formatted="false">Left ventricle</string>
+    <string name="vstem_lesson_editor" formatted="false">Lesson editor</string>
+    <string name="vstem_lesson_saved_on_this_phone" formatted="false">Lesson saved on this phone.</string>
+    <string name="vstem_lesson_title" formatted="false">Lesson title</string>
+    <string name="vstem_lever_and_balance" formatted="false">Lever and balance</string>
+    <string name="vstem_lever_and_fulcrum" formatted="false">Lever and fulcrum</string>
+    <string name="vstem_library" formatted="false">Library</string>
+    <string name="vstem_light_energy_helps_make_sugars" formatted="false">Light energy helps make sugars.</string>
+    <string name="vstem_light_reflection" formatted="false">Light reflection</string>
+    <string name="vstem_light_the_lamp" formatted="false">Light the lamp</string>
+    <string name="vstem_liquid" formatted="false">Liquid</string>
+    <string name="vstem_liquid_changes_into_vapour" formatted="false">Liquid changes into vapour.</string>
+    <string name="vstem_lock_prediction_and_explore" formatted="false">Lock prediction and explore</string>
+    <string name="vstem_long_move" formatted="false">Long move</string>
+    <string name="vstem_low_middle_and_high_mark_left_centre_and_right_rising" formatted="false">Low, middle and high mark left, centre and right. Rising means an increase. Repeated low notes mean a boundary. Within a column, a bigger upward step indicates a longer move.</string>
+    <string name="vstem_lower" formatted="false">lower</string>
+    <string name="vstem_lungs" formatted="false">Lungs</string>
+    <string name="vstem_maintains_a_potential_difference" formatted="false">Maintains a potential difference.</string>
+    <string name="vstem_mass_in_grams" formatted="false">Mass in grams</string>
+    <string name="vstem_mass_moves_along_an_arc" formatted="false">Mass moves along an arc.</string>
+    <string name="vstem_mathematics_workspace" formatted="false">Mathematics workspace</string>
+    <string name="vstem_maximum_negative_displacement" formatted="false">Maximum negative displacement.</string>
+    <string name="vstem_maximum_positive_displacement" formatted="false">Maximum positive displacement.</string>
+    <string name="vstem_may_attract_pollinators" formatted="false">May attract pollinators.</string>
+    <string name="vstem_measure_from_pivot_to_bob_centre" formatted="false">Measure from pivot to bob centre.</string>
+    <string name="vstem_measure_perpendicular_sides_a_and_b_of_a_right_triangl" formatted="false">Measure perpendicular sides a and b of a right triangle in metres. Find hypotenuse c.</string>
+    <string name="vstem_measure_radius_r_from_centre_to_edge_in_metres" formatted="false">Measure radius r from centre to edge in metres.</string>
+    <string name="vstem_mechanical_wave" formatted="false">Mechanical wave</string>
+    <string name="vstem_metres" formatted="false">metres</string>
+    <string name="vstem_metres_per_second" formatted="false">metres per second</string>
+    <string name="vstem_middle" formatted="false">middle</string>
+    <string name="vstem_minus" formatted="false">minus</string>
+    <string name="vstem_mirror" formatted="false">Mirror</string>
+    <string name="vstem_mitochondrion" formatted="false">Mitochondrion</string>
+    <string name="vstem_mixes_food_with_acid_and_enzymes" formatted="false">Mixes food with acid and enzymes.</string>
+    <string name="vstem_moment_mass_9_81_horizontal_distance_in_metres_equal_o" formatted="false">Moment = mass × 9.81 × horizontal distance in metres. Equal opposing moments balance a weightless horizontal beam. Tilt shows direction only.</string>
+    <string name="vstem_most_are_absorbed_in_the_small_intestine" formatted="false">Most are absorbed in the small intestine.</string>
+    <string name="vstem_most_is_in_the_nucleus_mitochondria_also_have_dna" formatted="false">Most is in the nucleus. Mitochondria also have DNA.</string>
+    <string name="vstem_mouth" formatted="false">Mouth</string>
+    <string name="vstem_mouth_alt" formatted="false">Mouth</string>
+    <string name="vstem_muscular_waves_move_food" formatted="false">Muscular waves move food.</string>
+    <string name="vstem_my_answer" formatted="false">My answer</string>
+    <string name="vstem_my_answer_and_evidence" formatted="false">My answer and evidence</string>
+    <string name="vstem_my_prediction" formatted="false">My prediction</string>
+    <string name="vstem_my_prediction_and_why" formatted="false">My prediction and why</string>
+    <string name="vstem_my_response_for_the_teacher" formatted="false">My response for the teacher</string>
+    <string name="vstem_mystery_resistance" formatted="false">Mystery resistance</string>
+    <string name="vstem_near" formatted="false">near</string>
+    <string name="vstem_negative" formatted="false">negative</string>
+    <string name="vstem_negative_zero_volts" formatted="false">negative, zero volts</string>
+    <string name="vstem_neutral_buoyancy" formatted="false">Neutral buoyancy</string>
+    <string name="vstem_neutral_helium_4_a_shell_represents_energy_not_a_fixed" formatted="false">Neutral helium-4. A shell represents energy, not a fixed orbit.</string>
+    <string name="vstem_next_crest" formatted="false">Next crest</string>
+    <string name="vstem_next_line" formatted="false">Next line</string>
+    <string name="vstem_next_region" formatted="false">Next region</string>
+    <string name="vstem_next_term" formatted="false">Next term</string>
+    <string name="vstem_no_conducting_loop_a_voltmeter_cannot_complete_it" formatted="false">No conducting loop. A voltmeter cannot complete it.</string>
+    <string name="vstem_no_match_clear_the_search_field" formatted="false">No match. Clear the search field.</string>
+    <string name="vstem_normal" formatted="false">Normal</string>
+    <string name="vstem_normal_perpendicular_to_mirror" formatted="false">Normal perpendicular to mirror</string>
+    <string name="vstem_north_is_up_follow_the_street_from_school_to_library" formatted="false">North is up. Follow the street from school to library.</string>
+    <string name="vstem_nucleus" formatted="false">Nucleus</string>
+    <string name="vstem_numbered_key" formatted="false">Numbered key</string>
+    <string name="vstem_numerator" formatted="false">numerator</string>
+    <string name="vstem_numerator_alt" formatted="false">Numerator</string>
+    <string name="vstem_object_and_fluid_in_kg_per_cubic_metre" formatted="false">Object and fluid in kg per cubic metre</string>
+    <string name="vstem_observation_and_review" formatted="false">Observation and review</string>
+    <string name="vstem_oesophagus" formatted="false">Oesophagus</string>
+    <string name="vstem_offline_practice_simulations_only_no_sensor_readings" formatted="false">Offline practice • Simulations only. No sensor readings.</string>
+    <string name="vstem_ohm_s_law" formatted="false">Ohm’s law</string>
+    <string name="vstem_ohms" formatted="false">ohms</string>
+    <string name="vstem_one_ideal_battery_up_to_12_parts_and_18_links_lamps_us" formatted="false">One ideal battery, up to 12 parts and 18 links. Lamps use fixed resistance. Ideal wires and ammeters have zero resistance. Voltmeters draw no current. Floating voltage or current split between ideal bypasses can be undetermined.</string>
+    <string name="vstem_one_possible_route_through_the_water_cycle" formatted="false">One possible route through the water cycle.</string>
+    <string name="vstem_one_wavelength" formatted="false">One wavelength.</string>
+    <string name="vstem_open" formatted="false">Open</string>
+    <string name="vstem_open_switch" formatted="false">Open switch</string>
+    <string name="vstem_opened_a_working_copy_original_kept" formatted="false">Opened a working copy. Original kept.</string>
+    <string name="vstem_ovary" formatted="false">Ovary</string>
+    <string name="vstem_overview" formatted="false">Overview</string>
+    <string name="vstem_oxygen" formatted="false">Oxygen</string>
+    <string name="vstem_parallel_comparison" formatted="false">Parallel comparison</string>
+    <string name="vstem_park" formatted="false">Park</string>
+    <string name="vstem_particle_arrangements" formatted="false">Particle arrangements</string>
+    <string name="vstem_particles_vibrate_around_stable_positions" formatted="false">Particles vibrate around stable positions.</string>
+    <string name="vstem_parts_of_a_flower" formatted="false">Parts of a flower</string>
+    <string name="vstem_pendulum_apparatus" formatted="false">Pendulum apparatus</string>
+    <string name="vstem_pendulum_period" formatted="false">Pendulum period</string>
+    <string name="vstem_percent" formatted="false">percent</string>
+    <string name="vstem_percentage_change" formatted="false">Percentage change</string>
+    <string name="vstem_petal" formatted="false">Petal</string>
+    <string name="vstem_photosynthesis" formatted="false">Photosynthesis</string>
+    <string name="vstem_pi" formatted="false">pi</string>
+    <string name="vstem_pivot" formatted="false">Pivot</string>
+    <string name="vstem_plant_cell" formatted="false">Plant cell</string>
+    <string name="vstem_play_frequency" formatted="false">Play frequency</string>
+    <string name="vstem_playback_off_check_studio_mode_and_quiet_mode" formatted="false">Playback off. Check studio mode and quiet mode.</string>
+    <string name="vstem_plus" formatted="false">plus</string>
+    <string name="vstem_pollen_lands_on_the_stigma" formatted="false">Pollen lands on the stigma.</string>
+    <string name="vstem_positive" formatted="false">positive</string>
+    <string name="vstem_practice_map" formatted="false">Practice map</string>
+    <string name="vstem_precipitation" formatted="false">Precipitation</string>
+    <string name="vstem_predict_distance_travelled_as_time_increases" formatted="false">Predict distance travelled as time increases.</string>
+    <string name="vstem_predict_the_current" formatted="false">Predict the current</string>
+    <string name="vstem_predict_the_reflected_angle_inspect_the_rays_relative" formatted="false">Predict the reflected angle. Inspect the rays relative to the normal.</string>
+    <string name="vstem_predict_the_tilt_try_matching_the_moments_with_differe" formatted="false">Predict the tilt. Try matching the moments with different masses.</string>
+    <string name="vstem_predict_what_doubling_the_force_does_to_extension" formatted="false">Predict what doubling the force does to extension.</string>
+    <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">Predict what happens to wavelength as frequency doubles.</string>
+    <string name="vstem_prepare_a_prompt_linked_to_one_activity_only_the_lesso" formatted="false">Prepare a prompt linked to one activity. Only the lesson text and activity code are exported. Keep personal information out.</string>
+    <string name="vstem_preview_lesson" formatted="false">Preview lesson</string>
+    <string name="vstem_previous_region" formatted="false">Previous region</string>
+    <string name="vstem_previous_term" formatted="false">Previous term</string>
+    <string name="vstem_print_is_flat_the_preparation_guide_explains_how_to_ad" formatted="false">Print is flat. The preparation guide explains how to add textures. Use the text version with a screen reader.</string>
+    <string name="vstem_produces_pollen_grains" formatted="false">Produces pollen grains.</string>
+    <string name="vstem_provides_light_energy" formatted="false">Provides light energy.</string>
+    <string name="vstem_pumps_blood_to_the_body" formatted="false">Pumps blood to the body.</string>
+    <string name="vstem_pumps_blood_to_the_lungs" formatted="false">Pumps blood to the lungs.</string>
+    <string name="vstem_pythagorean_theorem" formatted="false">Pythagorean theorem</string>
+    <string name="vstem_rays_coincide_with_the_normal_and_travel_in_opposite_d" formatted="false">Rays coincide with the normal and travel in opposite directions.</string>
+    <string name="vstem_read_circuit" formatted="false">Read circuit</string>
+    <string name="vstem_read_expression" formatted="false">Read expression</string>
+    <string name="vstem_read_on_request_no_automatic_sounds" formatted="false">Read on request • no automatic sounds</string>
+    <string name="vstem_read_result" formatted="false">Read result</string>
+    <string name="vstem_receives_blood_from_the_lungs" formatted="false">Receives blood from the lungs.</string>
+    <string name="vstem_receives_blood_returning_from_the_body" formatted="false">Receives blood returning from the body.</string>
+    <string name="vstem_receives_pollen" formatted="false">Receives pollen.</string>
+    <string name="vstem_record_this_result" formatted="false">Record this result</string>
+    <string name="vstem_redo" formatted="false">Redo</string>
+    <string name="vstem_reflected_ray" formatted="false">Reflected ray</string>
+    <string name="vstem_reflected_towards_upper_right" formatted="false">Reflected towards upper right</string>
+    <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">Reflection from normal • angle between arms in degrees</string>
+    <string name="vstem_reflection_question" formatted="false">Reflection question</string>
+    <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">Reflects the ray at the point of incidence.</string>
+    <string name="vstem_rehearse_the_cues" formatted="false">Rehearse the cues</string>
+    <string name="vstem_remove" formatted="false">Remove</string>
+    <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">Remove duplicate or invalid links.</string>
+    <string name="vstem_repair_the_meter" formatted="false">Repair the meter</string>
+    <string name="vstem_repeat_description" formatted="false">Repeat description</string>
+    <string name="vstem_repeat_process" formatted="false">Repeat process</string>
+    <string name="vstem_replace_the_editor_draft_saved_lessons_stay_unchanged" formatted="false">Replace the editor draft? Saved lessons stay unchanged.</string>
+    <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">Resistance is voltage divided by current. 6 divided by 0.04 gives 150 ohms.</string>
+    <string name="vstem_resistor" formatted="false">Resistor</string>
+    <string name="vstem_restart" formatted="false">Restart</string>
+    <string name="vstem_review_explanation" formatted="false">Review explanation</string>
+    <string name="vstem_review_imported_instructions_before_saving_virtual_act" formatted="false">Review imported instructions before saving. Virtual activities only.</string>
+    <string name="vstem_right" formatted="false">Right</string>
+    <string name="vstem_right_alt" formatted="false">right</string>
+    <string name="vstem_right_arm_in_decimetres" formatted="false">Right arm in decimetres</string>
+    <string name="vstem_right_atrium" formatted="false">Right atrium</string>
+    <string name="vstem_right_hydrogen" formatted="false">Right hydrogen</string>
+    <string name="vstem_right_load" formatted="false">Right load</string>
+    <string name="vstem_right_mass_in_kg" formatted="false">Right mass in kg</string>
+    <string name="vstem_right_side_down" formatted="false">Right side down</string>
+    <string name="vstem_right_to_left" formatted="false">Right to left</string>
+    <string name="vstem_right_ventricle" formatted="false">Right ventricle</string>
+    <string name="vstem_river_system" formatted="false">River system</string>
+    <string name="vstem_roots" formatted="false">Roots</string>
+    <string name="vstem_same_unit" formatted="false">same unit</string>
+    <string name="vstem_save_a_copy" formatted="false">Save a copy</string>
+    <string name="vstem_save_a_copy_and_restart_this_activity" formatted="false">Save a copy and restart this activity?</string>
+    <string name="vstem_save_a_copy_inside_an_activity_to_see_it_here" formatted="false">Save a copy inside an activity to see it here.</string>
+    <string name="vstem_save_lesson_response" formatted="false">Save lesson response</string>
+    <string name="vstem_save_new_lesson" formatted="false">Save new lesson</string>
+    <string name="vstem_saved_response" formatted="false">Saved response</string>
+    <string name="vstem_saved_work" formatted="false">Saved work</string>
+    <string name="vstem_schematic_not_to_scale" formatted="false">Schematic, not to scale</string>
+    <string name="vstem_school" formatted="false">School</string>
+    <string name="vstem_second" formatted="false">second</string>
+    <string name="vstem_seconds" formatted="false">seconds</string>
+    <string name="vstem_select_each_resistor_and_compare_its_voltage_and_curre" formatted="false">Select each resistor and compare its voltage and current before recording.</string>
+    <string name="vstem_series_comparison" formatted="false">Series comparison</string>
+    <string name="vstem_series_resistances_add_at_0_02_a_the_drops_are_2_and_4" formatted="false">Series resistances add. At 0.02 A the drops are 2 and 4 volts.</string>
+    <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">Shares an electron pair with oxygen.</string>
+    <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">Short circuit. Remove the direct path across the battery. Check for an ammeter in parallel.</string>
+    <string name="vstem_short_move" formatted="false">Short move</string>
+    <string name="vstem_simple_circuit" formatted="false">Simple circuit</string>
+    <string name="vstem_simulation_no_sensor_data" formatted="false">Simulation • No sensor data</string>
+    <string name="vstem_sinks" formatted="false">Sinks</string>
+    <string name="vstem_small_intestine" formatted="false">Small intestine</string>
+    <string name="vstem_small_swings_only_l_is_pivot_to_bob_centre_in_metres_g" formatted="false">Small swings only. L is pivot to bob centre in metres. Gravity g is about 9.81 metres per second squared here.</string>
+    <string name="vstem_snapshot_of_a_transverse_wave" formatted="false">Snapshot of a transverse wave.</string>
+    <string name="vstem_solid" formatted="false">Solid</string>
+    <string name="vstem_sound_and_touch" formatted="false">Sound and touch</string>
+    <string name="vstem_source" formatted="false">Source</string>
+    <string name="vstem_speech_and_short_mono_tones" formatted="false">Speech and short mono tones</string>
+    <string name="vstem_speech_and_touch_cues_enable_touch_in_settings" formatted="false">Speech and touch cues • enable touch in Settings</string>
+    <string name="vstem_speed" formatted="false">Speed</string>
+    <string name="vstem_spring_extension" formatted="false">Spring extension</string>
+    <string name="vstem_square_metres" formatted="false">square metres</string>
+    <string name="vstem_square_root_of" formatted="false">square root of</string>
+    <string name="vstem_start_at_low_device_volume_one_short_tone_fixed_level" formatted="false">Start at low device volume. One short tone, fixed level.</string>
+    <string name="vstem_start_at_the_western_end" formatted="false">Start at the western end.</string>
+    <string name="vstem_start_group" formatted="false">start group</string>
+    <string name="vstem_start_lesson" formatted="false">Start lesson</string>
+    <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">Start with a working loop. Change one value or remove a part.</string>
+    <string name="vstem_stem" formatted="false">Stem</string>
+    <string name="vstem_stiffness_in_newtons_per_metre" formatted="false">Stiffness in newtons per metre</string>
+    <string name="vstem_stigma" formatted="false">Stigma</string>
+    <string name="vstem_stomach" formatted="false">Stomach</string>
+    <string name="vstem_stone" formatted="false">Stone</string>
+    <string name="vstem_stop_sound" formatted="false">Stop sound</string>
+    <string name="vstem_stores_cell_sap_and_helps_maintain_pressure" formatted="false">Stores cell sap and helps maintain pressure.</string>
+    <string name="vstem_straight_line_motion" formatted="false">Straight line motion</string>
+    <string name="vstem_string" formatted="false">String</string>
+    <string name="vstem_studio" formatted="false">Studio</string>
+    <string name="vstem_style" formatted="false">Style</string>
+    <string name="vstem_sun" formatted="false">Sun</string>
+    <string name="vstem_supports_the_rotating_beam" formatted="false">Supports the rotating beam.</string>
+    <string name="vstem_switch" formatted="false">Switch</string>
+    <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">Switch open. Close it and check the return path.</string>
+    <string name="vstem_take_up_water_from_the_soil" formatted="false">Take up water from the soil.</string>
+    <string name="vstem_teacher_lessons" formatted="false">Teacher lessons</string>
+    <string name="vstem_teacher_preparation_ordinary_printing_is_flat_add_rais" formatted="false">Teacher preparation. Ordinary printing is flat. Add raised string to outlines and distinct textures to key regions. Leave gaps between lines, let glue dry and read the numbered key aloud. Check each route together. This is not embossed Braille.</string>
+    <string name="vstem_text_alternative" formatted="false">Text alternative</string>
+    <string name="vstem_text_only_app_sounds_off" formatted="false">Text only • app sounds off</string>
+    <string name="vstem_the_left_ventricle_pumps_into_the_aorta" formatted="false">The left ventricle pumps into the aorta.</string>
+    <string name="vstem_the_main_channel_begins_here" formatted="false">The main channel begins here.</string>
+    <string name="vstem_the_northern_stop" formatted="false">The northern stop.</string>
+    <string name="vstem_the_path_breaks_and_the_lamp_goes_out" formatted="false">The path breaks and the lamp goes out.</string>
+    <string name="vstem_the_pattern_repeats" formatted="false">The pattern repeats.</string>
+    <string name="vstem_the_river_enters_the_lake" formatted="false">The river enters the lake.</string>
+    <string name="vstem_the_setup_changed_this_observation_is_from_the_earlier" formatted="false">The setup changed. This observation is from the earlier setup.</string>
+    <string name="vstem_the_switch_is_closed_which_missing_connection_stops_th" formatted="false">The switch is closed. Which missing connection stops the current?</string>
+    <string name="vstem_the_two_streams_join" formatted="false">The two streams join.</string>
+    <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">The voltmeter blocks current. Rewire it across the resistor.</string>
+    <string name="vstem_they_meet_at_a_confluence" formatted="false">They meet at a confluence.</string>
+    <string name="vstem_this_stream_feeds_the_main_river" formatted="false">This stream feeds the main river.</string>
+    <string name="vstem_time_in_seconds" formatted="false">Time in seconds</string>
+    <string name="vstem_times" formatted="false">times</string>
+    <string name="vstem_trace_a_simplified_food_pathway" formatted="false">Trace a simplified food pathway.</string>
+    <string name="vstem_trace_path" formatted="false">Trace path</string>
+    <string name="vstem_trace_the_water_supply_to_a_sunlit_leaf" formatted="false">Trace the water supply to a sunlit leaf.</string>
+    <string name="vstem_trace_water_downhill_into_a_lake" formatted="false">Trace water downhill into a lake.</string>
+    <string name="vstem_transfers_electrical_energy_into_heat_and_light" formatted="false">Transfers electrical energy into heat and light.</string>
+    <string name="vstem_travels_toward_the_mirror" formatted="false">Travels toward the mirror.</string>
+    <string name="vstem_tributary" formatted="false">Tributary</string>
+    <string name="vstem_trough" formatted="false">Trough</string>
+    <string name="vstem_turn_north_here" formatted="false">Turn north here.</string>
+    <string name="vstem_turns_the_beam_anticlockwise" formatted="false">Turns the beam anticlockwise.</string>
+    <string name="vstem_turns_the_beam_clockwise" formatted="false">Turns the beam clockwise.</string>
+    <string name="vstem_two_hydrogen_atoms_bond_to_oxygen_at_about_104_5_degre" formatted="false">Two hydrogen atoms bond to oxygen at about 104.5 degrees.</string>
+    <string name="vstem_two_lone_pairs_on_oxygen_help_explain_the_bent_shape" formatted="false">Two lone pairs on oxygen help explain the bent shape.</string>
+    <string name="vstem_two_protons_and_two_electrons_have_opposite_total_char" formatted="false">Two protons and two electrons have opposite total charges of equal magnitude.</string>
+    <string name="vstem_two_protons_and_two_neutrons" formatted="false">Two protons and two neutrons.</string>
+    <string name="vstem_undefined_in_this_real_number_model_check_roots_and_po" formatted="false">Undefined in this real number model. Check roots and powers.</string>
+    <string name="vstem_undetermined" formatted="false">undetermined</string>
+    <string name="vstem_undo" formatted="false">Undo</string>
+    <string name="vstem_unequal" formatted="false">Unequal</string>
+    <string name="vstem_up" formatted="false">Up</string>
+    <string name="vstem_upper" formatted="false">upper</string>
+    <string name="vstem_use_a_number_inside_the_stated_range" formatted="false">Use a number inside the stated range.</string>
+    <string name="vstem_use_mass_m_in_kilograms_from_a_balance_and_volume_v_in" formatted="false">Use mass m in kilograms from a balance and volume V in cubic metres.</string>
+    <string name="vstem_use_smaller_values_or_a_shorter_expression" formatted="false">Use smaller values or a shorter expression.</string>
+    <string name="vstem_use_sqrt_pi_and_single_letters_write_2_x_one_equals_si" formatted="false">Use + − * / ^ % sqrt( ) pi and single letters. Write 2*x. One equals sign checks both sides to numerical tolerance.</string>
+    <string name="vstem_use_the_measured_current_i_in_amperes_and_resistance_r" formatted="false">Use the measured current I in amperes and resistance R in ohms for an ohmic resistor.</string>
+    <string name="vstem_use_the_normal_perpendicular_to_the_mirror" formatted="false">Use the normal, perpendicular to the mirror.</string>
+    <string name="vstem_use_three_readings_a_b_and_c_in_the_same_unit" formatted="false">Use three readings a, b and c in the same unit.</string>
+    <string name="vstem_value_of" formatted="false">Value of</string>
+    <string name="vstem_virtual_practicals" formatted="false">Virtual practicals</string>
+    <string name="vstem_virtual_stem" formatted="false">Virtual STEM</string>
+    <string name="vstem_voltmeter" formatted="false">Voltmeter</string>
+    <string name="vstem_volts" formatted="false">volts</string>
+    <string name="vstem_volume_in_cubic_centimetres" formatted="false">Volume in cubic centimetres</string>
+    <string name="vstem_water_cycle" formatted="false">Water cycle</string>
+    <string name="vstem_water_falls_as_rain_or_snow" formatted="false">Water falls as rain or snow.</string>
+    <string name="vstem_water_gathers_in_lakes_and_seas" formatted="false">Water gathers in lakes and seas.</string>
+    <string name="vstem_water_molecule" formatted="false">Water molecule</string>
+    <string name="vstem_water_vapour_condenses_into_droplets" formatted="false">Water vapour condenses into droplets.</string>
+    <string name="vstem_watts" formatted="false">watts</string>
+    <string name="vstem_wave_lab" formatted="false">Wave lab</string>
+    <string name="vstem_wavelength_1_5_metre_span_at_330_m_s" formatted="false">Wavelength • 1.5 metre span at 330 m/s</string>
+    <string name="vstem_what_forms_cloud_droplets" formatted="false">What forms cloud droplets?</string>
+    <string name="vstem_what_gas_supplies_carbon_for_sugars" formatted="false">What gas supplies carbon for sugars?</string>
+    <string name="vstem_what_if_the_switch_opens" formatted="false">What if the switch opens?</string>
+    <string name="vstem_what_separates_consecutive_crests" formatted="false">What separates consecutive crests?</string>
+    <string name="vstem_where_are_most_nutrients_absorbed" formatted="false">Where are most nutrients absorbed?</string>
+    <string name="vstem_where_do_streams_meet" formatted="false">Where do streams meet?</string>
+    <string name="vstem_where_does_length_end" formatted="false">Where does length end?</string>
+    <string name="vstem_where_does_pollen_land" formatted="false">Where does pollen land?</string>
+    <string name="vstem_where_is_most_dna_found_here" formatted="false">Where is most DNA found here?</string>
+    <string name="vstem_which_chamber_pumps_to_the_body" formatted="false">Which chamber pumps to the body?</string>
+    <string name="vstem_which_is_easily_compressed" formatted="false">Which is easily compressed?</string>
+    <string name="vstem_which_line_defines_both_angles" formatted="false">Which line defines both angles?</string>
+    <string name="vstem_which_stop_connects_the_school_and_library" formatted="false">Which stop connects the school and library?</string>
+    <string name="vstem_which_structure_captures_light" formatted="false">Which structure captures light?</string>
+    <string name="vstem_which_switch_state_will_light_a_60_ohm_lamp" formatted="false">Which switch state will light a 60 ohm lamp?</string>
+    <string name="vstem_why_is_the_atom_neutral" formatted="false">Why is the atom neutral?</string>
+    <string name="vstem_widely_separated_particles_move_freely_between_collisi" formatted="false">Widely separated particles move freely between collisions.</string>
+    <string name="vstem_will_the_object_rise_sink_or_remain_suspended_change_i" formatted="false">Will the object rise, sink or remain suspended? Change its mass or volume.</string>
+    <string name="vstem_wire" formatted="false">Wire</string>
+    <string name="vstem_wire_a_loop_predict_the_current_and_test_your_reasonin" formatted="false">Wire a loop, predict the current and test your reasoning.</string>
+    <string name="vstem_with_constant_acceleration_distance_here_is_initial_sp" formatted="false">With constant acceleration, distance here is initial speed times time plus half the acceleration times time squared. No reversal or drag.</string>
+    <string name="vstem_wood_block" formatted="false">Wood block</string>
+    <string name="vstem_xylem_carries_water_towards_leaves" formatted="false">Xylem carries water towards leaves.</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "format": "plotback-lesson-1",
+  "name": "Balance puzzle",
+  "target": "lab:0",
+  "goal": "Make equal moments with unequal masses.",
+  "steps": "In the virtual lever lab, compare the initial moments. Increase only the left mass by one kilogram. Then change the right arm to restore balance.",
+  "question": "Which distance restored balance? Use the moments to explain why."
+}

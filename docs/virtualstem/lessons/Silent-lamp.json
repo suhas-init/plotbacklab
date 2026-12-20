@@ -1,0 +1,8 @@
+{
+  "format": "plotback-lesson-1",
+  "name": "The silent lamp",
+  "target": "circuit:3",
+  "goal": "Explain how a closed switch changes lamp power.",
+  "steps": "Use the simulated lamp only. Predict, close the switch and inspect the lamp.",
+  "question": "Which two readings show that the lamp now receives power?"
+}
