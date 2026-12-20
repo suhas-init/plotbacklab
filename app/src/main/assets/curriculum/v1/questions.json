@@ -203,7 +203,7 @@
         "Plant Q, because it gained three centimetres in one day",
         "They grew equally fast"
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "explanation": "Plant P gained eight centimetres in two days, which is four centimetres per day; Plant Q gained three centimetres in one day, three per day, so Q is slower per day.",
       "rubric": [
         "Compute growth per day for both plants.",
