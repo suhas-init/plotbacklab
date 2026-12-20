@@ -9,7 +9,7 @@ This branch is independent. Base commit `b184a4de9e73a0a1b78b5c6f316cc468432ee09
 - All new app code is under `app/src/main/java/org/plotback/lab/virtualstem/`. Tests mirror it under `app/src/test/java/`. Both `values/strings_vstem.xml` and `values-hi/strings_vstem.xml` are required. The three `VIRTUAL_STEM_*.md` files are the subsystem records.
 - `Studio.kt` handles entry, snapshots and common review. `Circuit.kt`, `CircuitLab.kt` and `Artwork.kt` own the electrical model, UI and shared vector renderer. `Atlas.kt`, `Diagram.kt` and `Handout.kt` own the region graph and classroom output. `Expr.kt` and `MathLab.kt` own mathematical grammar and lessons. `Science.kt` and `PracticalLab.kt` own simulations. `Cues.kt` exposes optional feedback. `Teacher.kt` and `Lesson.kt` implement local lesson authoring and exchange.
 
-The optional independent circuit oracle is in `tools/virtualstem/` and uses only JDK 21, the project Kotlin runtime and Python 3.10 or newer. Sample lesson files and rendered evidence are under [docs/virtualstem](docs/virtualstem/README.md). Neither directory ships inside the APK.
+The optional independent circuit oracle is in `tools/virtualstem/` and uses only JDK 21, the project Kotlin runtime and Python 3.10 or newer. Sample lesson files and rendered evidence are under [docs/virtualstem](../virtualstem/README.md). Neither directory ships inside the APK.
 
 ## Future command adapter
 

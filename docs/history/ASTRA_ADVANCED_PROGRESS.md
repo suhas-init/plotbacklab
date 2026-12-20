@@ -48,7 +48,7 @@ git diff --cached --check
 ./tools/offline-english.sh
 ```
 
-The full test command needs network access during setup. For the selected run only, a temporary Gradle init script excluded the unavailable native Robolectric runtime from unit-test configurations. Explicit Gradle test filters selected all plain JUnit suites, including both classes in PeerStudyTest. The test-only org.json dependency provides real JSON on the JVM. No production dependencies were replaced. Selected-run XML is separate from attempted full-run logs. Re-run without the temporary script when the mirror is available. See [the recovery procedure](docs/review/PROGRESS.md) for API 35.
+The full test command needs network access during setup. For the selected run only, a temporary Gradle init script excluded the unavailable native Robolectric runtime from unit-test configurations. Explicit Gradle test filters selected all plain JUnit suites, including both classes in PeerStudyTest. The test-only org.json dependency provides real JSON on the JVM. No production dependencies were replaced. Selected-run XML is separate from attempted full-run logs. Re-run without the temporary script when the mirror is available. See [the recovery procedure](../review/PROGRESS.md) for API 35.
 
 Both APKs keep package org.plotback.lab, version 0.9.0 (9), minimum API 26 and target API 36. Both passed apksigner v2 verification. The merged manifests request camera, microphone, Bluetooth through API 30, Bluetooth Connect, AICore binding and the package's receiver permission. Neither requests INTERNET. Model downloads happen on the build computer. Device airplane-mode testing remains open.
 
@@ -63,4 +63,4 @@ Both APKs keep package org.plotback.lab, version 0.9.0 (9), minimum API 26 and t
 - Consume immutable `duo.LightComparison` from `hub.light?.result` only on DONE. Units are lux. A is the room reference and B the experimental condition. Percentages are per device and nullable for a zero baseline. L1 messages are separate from unchanged v1 camera JSON. No raw frames or microphone recordings travel between phones.
 - Keep SQLite schema 1. Existing documents omit optional graphData. Graph rows retain null Y, explicit origin, both line lists and a separate confirmed reference. Saved Duo documents store baseline as X, changed condition as Y and a row per phone. Do not transform these into assessment answers.
 - Continue to gate help with helpAllowed and facts.locked. Voice registrations are limited to enabled controls. Keep assessment submission, destructive dialog acceptance and permission grants touch-only.
-- [Command reference and physical testing](docs/review/ASTRA_GUIDE.md) and [engineering evaluation](docs/review/ASTRA_EVALUATION.md) cover the remaining work.
+- [Command reference and physical testing](../review/ASTRA_GUIDE.md) and [engineering evaluation](../review/ASTRA_EVALUATION.md) cover the remaining work.

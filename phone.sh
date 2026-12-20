@@ -83,9 +83,24 @@ if [[ ${1:-} == --video ]]; then
     exit 0
 fi
 
-./gradlew :app:assembleDebug
+if [[ ${PLOTBACK_HINDI:-0} == 1 ]]; then
+    ./tools/offline-english.sh
+else
+    ./gradlew :app:assembleDebug
+fi
 apk=app/build/outputs/apk/debug/app-debug.apk
 "$sdk/build-tools/36.0.0/apksigner" verify "$apk"
+if [[ ${PLOTBACK_HINDI:-0} == 1 ]]; then
+    unzip -Z1 "$apk" > "$scratch/assets"
+    for lang in en-us hi; do
+        grep -qx "assets/model-$lang/am/final.mdl" "$scratch/assets" || {
+            echo "Missing speech model $lang" >&2
+            exit 1
+        }
+    done
+    cp "$apk" app/build/outputs/apk/PlotBack-Bilingual.apk
+    apk=app/build/outputs/apk/PlotBack-Bilingual.apk
+fi
 echo "Verified $apk"
 sha256sum "$apk"
 if [[ ${1:-} == --build-only ]]; then

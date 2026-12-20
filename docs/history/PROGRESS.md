@@ -1,6 +1,6 @@
 # PlotBack implementation checklist
 
-Development branch `sprint/experience`. The release record and commands live in [recovery checks](docs/review/PROGRESS.md). Completed means implemented with the cited evidence. Hardware observations are tracked separately. The private research remains outside the submission.
+Development branch `sprint/experience`. The release record and commands live in [recovery checks](../review/PROGRESS.md). Completed means implemented with the cited evidence. Hardware observations are tracked separately. The private research remains outside the submission.
 
 ## Medium • Claude recovery
 
@@ -33,7 +33,7 @@ Development branch `sprint/experience`. The release record and commands live in 
 ## Medium • routine verification
 
 - Partial — Rerun compile, full tests, lint, APK, screenshots, validators, staged diff, permissions, signature, version, size and checksum after advanced changes. Preserve baseline APK and compatible storage.
-- Blocked — Physical [TalkBack](docs/review/TALKBACK_CHECKLIST.md), [two phones](docs/review/DUO_TEST_SCRIPT.md), Hindi voice present and absent, Switch Access, camera, sensors, offline operation and signed upgrade. Requires devices.
+- Blocked — Physical [TalkBack](../review/TALKBACK_CHECKLIST.md), [two phones](../review/DUO_TEST_SCRIPT.md), Hindi voice present and absent, Switch Access, camera, sensors, offline operation and signed upgrade. Requires devices.
 - Pending — Fix observed regressions and record before/after evidence. Preserve signing keys privately and protect local data.
 
 ## Extra High • final audit

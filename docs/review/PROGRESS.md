@@ -9,7 +9,7 @@ Branch `sprint/experience`. Updated after each step. Automated = Gradle/Robolect
 
 The uploaded local HEAD matched the fetched branch. Two changed files, ExamHub.kt and domain/HindiText.kt, were recovered. The first compile reproduced both invalid translated constants. The exam document kind now uses its historical identifier. Locale changes update the translated notice and answer presentation. Selection and submitted-answer status use typed state. The student’s own text never becomes a missing-answer marker.
 
-The first 18 rendered screens exposed an English title and English demonstration warning in Hindi. The recovery adds the localized faulty-trial title, Hindi sheet example, spoken progress and warning detection, spoken mathematical operators and units, and translation of tutor controls and playback errors. Hindi translations are machine-drafted. Native review is still needed. The 45-passage tutor uses an English lexicon. The panel tells Hindi users how to use the English source material. See [project checklist](../../PROGRESS.md).
+The first 18 rendered screens exposed an English title and English demonstration warning in Hindi. The recovery adds the localized faulty-trial title, Hindi sheet example, spoken progress and warning detection, spoken mathematical operators and units, and translation of tutor controls and playback errors. Hindi translations are machine-drafted. Native review is still needed. The 45-passage tutor uses an English lexicon. The panel tells Hindi users how to use the English source material. See [project checklist](../history/PROGRESS.md).
 
 ### Route checks
 

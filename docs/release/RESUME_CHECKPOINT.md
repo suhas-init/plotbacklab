@@ -9,3 +9,7 @@ Use the Git branch sprint/round2-rc. The app and tests are at 4533e80d6df2ed7c40
 The local cloud checkout is /workspace/rc. Standalone evidence and the three variant files are under /workspace/delivery. A separate preservation copy under checkpoint-64a5d69 holds the earlier APKs, tests and screenshots from before the wording update. Rebuild from Git if the workspace is unavailable. No process or running server is required.
 
 Final gate passed on the synchronized source. The unfiltered Gradle run executed 399 tests across 63 suites with zero failed, errored or skipped. Lint reported 0 errors and 52 warnings. Debug packaging passed. The evidence archive includes the final XML, lint reports, 53 native renderings, model checks and APK inspection records. No new feature work is in progress.
+
+## Repository presentation update
+
+The Round 2 candidate supersedes the earlier main snapshot. Its app sources are unchanged. Current verification guides live in docs/release and prior sprint materials in docs/history. The Linux phone helper now supports PLOTBACK_HINDI=1 and checks both packaged acoustic models before installation. Use the README for current paths. Keep the pinned RC for comparison.

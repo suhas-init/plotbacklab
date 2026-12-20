@@ -2,7 +2,7 @@
 
 Open **Home → Virtual STEM** in the Android app. This branch adds offline simulations, diagrams, mathematics and teacher-authored lessons. The captured numbers are model outputs. All frames are synthetic Robolectric or Android canvas renders, with no pupil data.
 
-[Build and verification](../../VIRTUAL_STEM_PROGRESS.md) · [Integration and demo](../../VIRTUAL_STEM_INTEGRATION.md) · [Research](../../VIRTUAL_STEM_RESEARCH.md)
+[Build and verification](../history/VIRTUAL_STEM_PROGRESS.md) · [Integration and demo](../history/VIRTUAL_STEM_INTEGRATION.md) · [Research](../history/VIRTUAL_STEM_RESEARCH.md)
 
 ## Sample lessons
 
