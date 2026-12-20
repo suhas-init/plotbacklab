@@ -242,7 +242,7 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
         }
         return
     }
-    Display(book.experiment)
+    Display(book.experimentName)
     Body(book.instruction())
     val reading = if (book.active) liveReading(light, book) else Reading(status = "Measurement paused.")
     val statusLine = sensorStatusText(reading.status)

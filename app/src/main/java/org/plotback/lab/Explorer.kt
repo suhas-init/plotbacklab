@@ -63,7 +63,7 @@ fun Explorer(
         if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         say(result.second)
     }
-    val name = if (series.kind == Quantity.PERIOD) "${current.name} · ${current.point.x.number()} cm" else current.name
+    val name = if (series.kind == Quantity.PERIOD) tr("${current.name} · ${current.point.x.number()} cm", "${current.name} · ${current.point.x.number()} सेमी") else current.name
     val comparison = evidenceComparison ?: series.compare(current)
     val largeText = LocalDensity.current.fontScale > 1.35f
     val readout = remember { BringIntoViewRequester() }
@@ -79,11 +79,11 @@ fun Explorer(
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, controlShape).padding(12.dp)
             .bringIntoViewRequester(readout).clearAndSetSemantics {
-            contentDescription = evidenceComparison?.let { "$name. ${index + 1} of ${marks.size}. $it" }
+            contentDescription = evidenceComparison?.let { tr("$name. ${index + 1} of ${marks.size}. $it", "$name। ${index + 1} / ${marks.size}। $it") }
                 ?: series.description(current)
             liveRegion = LiveRegionMode.Polite
         }) {
-            Text("$name  ·  ${index + 1} of ${marks.size}", color = c.tertiary,
+            Text(tr("$name  ·  ${index + 1} of ${marks.size}", "$name  ·  ${index + 1} / ${marks.size}"), color = c.tertiary,
                 fontWeight = FontWeight.Bold, fontSize = 18.sp, lineHeight = 24.sp)
             ReadingValue("${series.value(current)} ${series.kind.unit}", c.tertiary)
         }
@@ -100,49 +100,49 @@ fun Explorer(
             }
         }
     }
-    PairActions("Previous point", "Next point", { step(index - 1) }, { step(index + 1) },
+    PairActions(tr("Previous point", "पिछला बिंदु"), tr("Next point", "अगला बिंदु"), { step(index - 1) }, { step(index + 1) },
         index > 0, index < marks.lastIndex)
-    Action(if (audio.cursor == null) "Play graph" else "Restart graph", enabled = !model.quiet, icon = Glyph.Play) {
+    Action(if (audio.cursor == null) tr("Play graph", "ग्राफ़ बजाएँ") else tr("Restart graph", "ग्राफ़ फिर बजाएँ"), enabled = !model.quiet, icon = Glyph.Play) {
         audio.playTones(series.frequencies, highlight = true)
     }
-    PairActions("Read point", if (current.reference == null && evidenceComparison == null) "Compare readings" else "Compare with source",
+    PairActions(tr("Read point", "बिंदु पढ़ें"), if (current.reference == null && evidenceComparison == null) tr("Compare readings", "पठन की तुलना करें") else tr("Compare with source", "स्रोत से तुलना करें"),
         { audio.read(series.description(current)) }, {
             view.comparison = true
             if (!model.quiet) audio.read(comparison)
         }, !model.quiet)
-    Toggle("Graph tools: jump, pin and compare", view.tools) { view.tools = it }
+    Toggle(tr("Graph tools: jump, pin and compare", "ग्राफ़ उपकरण: कूदें, पिन करें और तुलना करें"), view.tools) { view.tools = it }
     if (view.tools) {
         Panel {
-            Label("Find and compare")
-            PairActions("Jump to highest", "Jump to lowest",
+            Label(tr("Find and compare", "खोजें और तुलना करें"))
+            PairActions(tr("Jump to highest", "सबसे ऊँचे पर जाएँ"), tr("Jump to lowest", "सबसे नीचे पर जाएँ"),
                 { jump(GraphTools.jumpToExtreme(series, true, current.id)) },
                 { jump(GraphTools.jumpToExtreme(series, false, current.id)) })
-            PairActions("Jump to biggest change", "Read overview",
+            PairActions(tr("Jump to biggest change", "सबसे बड़े बदलाव पर जाएँ"), tr("Read overview", "सारांश पढ़ें"),
                 { jump(GraphTools.largestChange(series)) }, { say(GraphTools.overview(series)) },
                 firstEnabled = marks.size > 1)
-            if (pinned == null) Action("Pin this reading as A", false) {
+            if (pinned == null) Action(tr("Pin this reading as A", "इस पठन को A के रूप में पिन करें"), false) {
                 view.pin = current.id
-                say("Pinned ${current.name} as A at ${series.value(current)} ${series.kind.spoken}.")
+                say(tr("Pinned ${current.name} as A at ${series.value(current)} ${series.kind.spoken}.", "${current.name} को A के रूप में पिन किया: ${series.value(current)} ${series.kind.say}।"))
             } else {
-                Action("Compare this reading with A", false, enabled = pinned.id != current.id) {
+                Action(tr("Compare this reading with A", "इस पठन की A से तुलना करें"), false, enabled = pinned.id != current.id) {
                     say(GraphTools.compare(series, pinned, current))
                 }
-                PairActions("Jump to A", "Clear pin A", { jump(pinned to "Pinned reading A. ${series.description(pinned)}") },
-                    { view.pin = null; say("Pin cleared.") })
+                PairActions(tr("Jump to A", "A पर जाएँ"), tr("Clear pin A", "पिन A हटाएँ"), { jump(pinned to tr("Pinned reading A. ${series.description(pinned)}", "पिन किया गया पठन A। ${series.description(pinned)}")) },
+                    { view.pin = null; say(tr("Pin cleared.", "पिन हटाया गया।")) })
             }
             if (announcement.isNotEmpty()) Notice(announcement)
         }
     }
-    if (edit != null) Action("Edit value", false, focusKey = "edit", icon = Glyph.Edit, onClick = edit)
+    if (edit != null) Action(tr("Edit value", "मान बदलें"), false, focusKey = "edit", icon = Glyph.Edit, onClick = edit)
     actions()
     if (!view.large && largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor, view.touch && !audio.touchExploration) { i ->
         if (marks[i].id != current.id) select(marks[i].id)
     }
-    Toggle("Large point view", view.large) {
+    Toggle(tr("Large point view", "बड़ा बिंदु दृश्य"), view.large) {
         view.large = it
         showReadout = it
     }
-    Toggle("Show all points", view.list) { view.list = it }
+    Toggle(tr("Show all points", "सभी बिंदु दिखाएँ"), view.list) { view.list = it }
     if (view.list) {
         Column(Modifier.selectableGroup()) {
             marks.forEachIndexed { i, mark ->
@@ -151,34 +151,36 @@ fun Explorer(
                 }
             }
         }
-        Action("Read all points", false, !model.quiet) {
+        Action(tr("Read all points", "सभी बिंदु पढ़ें"), false, !model.quiet) {
             audio.read(marks.joinToString(" ") { series.description(it) })
         }
     }
-    Label("Listen and compare")
-    Body("Higher tones mean larger values. Points play at equal intervals in ${series.kind.horizontal.lowercase()} order.")
-    PairActions("Play point", "Show scale", {
+    Label(tr("Listen and compare", "सुनें और तुलना करें"))
+    Body(tr("Higher tones mean larger values. Points play at equal intervals in ${series.kind.horizontal.lowercase()} order.",
+        "ऊँचे स्वर का मतलब बड़ा मान है। बिंदु ${series.kind.axis} के क्रम में बराबर अंतराल पर बजते हैं।"))
+    PairActions(tr("Play point", "बिंदु बजाएँ"), tr("Show scale", "पैमाना दिखाएँ"), {
         audio.playTones(listOf(series.scale.hz(current.point.y)))
     }, { view.scale = !view.scale }, !model.quiet)
     if (view.scale) {
-        Body("${series.kind.horizontal}. Vertical scale ${series.scale.label()} ${series.kind.spoken}. " +
-            "Low to high, 330 to 660 hertz.")
+        Body(tr("${series.kind.horizontal}. Vertical scale ${series.scale.label()} ${series.kind.spoken}. Low to high, 330 to 660 hertz.",
+            "${series.kind.axis}। ऊर्ध्वाधर पैमाना ${series.scale.label()} ${series.kind.say}। नीचे से ऊपर, 330 से 660 हर्ट्ज़।"))
     }
     if (previous?.size == marks.size) {
-        Action("Play previous graph", false, !model.quiet) {
+        Action(tr("Play previous graph", "पिछला ग्राफ़ बजाएँ"), false, !model.quiet) {
             audio.playTones(previous.map { series.scale.hz(it.toDouble()) })
         }
-        Body("Both versions use the same scale. Previous values in millimetres: ${previous.joinToString()}.")
+        Body(tr("Both versions use the same scale. Previous values in millimetres: ${previous.joinToString()}.", "दोनों संस्करण एक ही पैमाने का उपयोग करते हैं। पिछले मान मिलीमीटर में: ${previous.joinToString()}।"))
     }
-    Toggle("Slower tones", model.slowTones) { audio.stop(); model.slowTones = it }
+    Toggle(tr("Slower tones", "धीमे स्वर"), model.slowTones) { audio.stop(); model.slowTones = it }
     if (audio.touchExploration) {
-        Body("Touch the graph is unavailable while TalkBack is on. Use Previous point, Next point and the jump actions.")
+        Body(tr("Touch the graph is unavailable while TalkBack is on. Use Previous point, Next point and the jump actions.", "TalkBack चालू होने पर ग्राफ़ छूना उपलब्ध नहीं है। पिछला बिंदु, अगला बिंदु और कूदने वाले बटन उपयोग करें।"))
     } else {
-        Toggle("Touch the graph to hear points", view.touch) { view.touch = it }
-        if (view.touch) Body("Slide a finger across the graph. It snaps to the nearest point with its pitch" +
-            (if (model.touchCues) " and a short tick." else "."))
+        Toggle(tr("Touch the graph to hear points", "बिंदु सुनने के लिए ग्राफ़ छुएँ"), view.touch) { view.touch = it }
+        if (view.touch) Body(tr("Slide a finger across the graph. It snaps to the nearest point with its pitch" +
+            (if (model.touchCues) " and a short tick." else "."),
+            "ग्राफ़ पर उंगली फिराएँ। यह सबसे पास के बिंदु पर उसके स्वर के साथ रुकता है" + (if (model.touchCues) " और हल्की टिक देता है।" else "।")))
     }
-    Action("Rehearse sound and touch cues", false, enabled = !model.quiet) {
+    Action(tr("Rehearse sound and touch cues", "ध्वनि और स्पर्श संकेत आज़माएँ"), false, enabled = !model.quiet) {
         scope.launch {
             audio.playTones(listOf(330.0, 495.0, 660.0))
             delay(900)
@@ -188,8 +190,9 @@ fun Explorer(
             delay(400)
             haptic.performHapticFeedback(HapticFeedbackType.Reject)
         }
-        announcement = "Rehearsal: three rising tones, then a short tick for a new point, a firmer buzz for a confirmed jump, " +
-            "and a double buzz for a warning. Your phone's touch feedback setting can mute the buzzes."
+        announcement = tr("Rehearsal: three rising tones, then a short tick for a new point, a firmer buzz for a confirmed jump, " +
+            "and a double buzz for a warning. Your phone's touch feedback setting can mute the buzzes.",
+            "अभ्यास: तीन चढ़ते स्वर, फिर नए बिंदु के लिए हल्की टिक, पुष्ट छलांग के लिए कड़ा कंपन और चेतावनी के लिए दोहरा कंपन। आपके फ़ोन की स्पर्श प्रतिक्रिया सेटिंग कंपन बंद कर सकती है।")
     }
 }
 
@@ -201,7 +204,8 @@ private fun Chart(series: Series, selected: Int, playing: Int?, touch: Boolean =
     val period = series.kind == Quantity.PERIOD
     val spaced = period || series.kind == Quantity.TIME2
     Column(Modifier.fillMaxWidth().clearAndSetSemantics {
-        contentDescription = "Graph. ${series.kind.spoken} by ${series.kind.horizontal}. Use Show all points for exact values."
+        contentDescription = tr("Graph. ${series.kind.spoken} by ${series.kind.horizontal}. Use Show all points for exact values.",
+            "ग्राफ़। ${series.kind.axis} के अनुसार ${series.kind.say}। सटीक मान के लिए सभी बिंदु दिखाएँ चुनें।")
     }) {
         val horizontalFractions = marks.indices.map { i -> if (spaced) series.horizontal.fraction(marks[i].point.x).toFloat() else (i + .5f) / marks.size }
         val touchModifier = if (!touch) Modifier else Modifier.pointerInput(marks.size, spaced) {
@@ -264,8 +268,17 @@ private fun Chart(series: Series, selected: Int, playing: Int?, touch: Boolean =
                 }
             }
         }
-        val x = if (period) "Length ${series.horizontal.label()} cm" else series.kind.horizontal
+        val x = if (period) tr("Length ${series.horizontal.label()} cm", "लंबाई ${series.horizontal.label()} सेमी") else series.kind.axis
         Text("$x  ·  ${series.scale.label()} ${series.kind.unit}", Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp),
             color = c.onSurfaceVariant, fontSize = 16.sp, lineHeight = 22.sp)
     }
+}
+
+/** Horizontal axis name in the language of the screen. Hindi is machine-drafted. */
+internal val Quantity.axis: String get() = if (!Spoken.hindi) horizontal else when (this) {
+    Quantity.RAIN -> "महीना"
+    Quantity.LIGHT, Quantity.ANGLE -> "पठन"
+    Quantity.PERIOD -> "लंबाई (सेमी)"
+    Quantity.TIME2 -> "लंबाई (मी)"
+    Quantity.DISSOLVING -> "जाँच"
 }

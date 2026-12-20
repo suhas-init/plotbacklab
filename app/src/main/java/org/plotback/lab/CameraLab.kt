@@ -39,12 +39,21 @@ import org.plotback.lab.domain.*
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
-internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
-    "Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory."
-else "Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still."
+/** Picks the English or Hindi wording for text built outside a composable. Hindi is machine-drafted, not yet reviewed by a Hindi speaker. */
+internal fun tr(en: String, hi: String) = if (Spoken.hindi) hi else en
 
-internal const val tableDirections = "Show only three upright lines in one column. June, July and August, once each. " +
-    "On each line put the month, a whole number from 0 to 9999 and mm, separated by spaces. No title. Take two views."
+private fun firstSavedNote() = tr("First reading saved. Reposition the phone slightly and capture again.", "पहला पठन सहेजा गया। फ़ोन को थोड़ा खिसकाएँ और फिर से लें।")
+private fun settingsHint() = tr("Open Android settings, then Apps, PlotBack Lab and Permissions.", "Android सेटिंग्स खोलें, फिर ऐप्स, PlotBack Lab और अनुमतियाँ।")
+
+internal fun cameraInstructions(page: LabPage) = if (page == LabPage.READER)
+    tr("Point the rear camera at a flat, well-lit lab sheet with printed English instructions. Scans stay in memory.",
+        "पिछले कैमरे को सपाट, अच्छी रोशनी वाली प्रयोग-पत्रक पर रखें जिस पर अंग्रेज़ी निर्देश छपे हों। स्कैन केवल मेमोरी में रहते हैं।")
+else tr("Use a dark bob on a light thread against a bright plain wall. Support the phone, face the swing side-on and keep the bob still.",
+    "हल्के धागे पर गहरा गोलक लें और पीछे चमकीली सादी दीवार रखें। फ़ोन को सहारा दें, झूले को बगल से देखें और गोलक को स्थिर रखें।")
+
+internal val tableDirections get() = tr("Show only three upright lines in one column. June, July and August, once each. " +
+    "On each line put the month, a whole number from 0 to 9999 and mm, separated by spaces. No title. Take two views.",
+    "केवल तीन सीधी पंक्तियाँ एक स्तंभ में दिखाएँ: जून, जुलाई और अगस्त, एक-एक बार। हर पंक्ति में महीना, 0 से 9999 तक की पूर्ण संख्या और mm लिखें, बीच में खाली जगह रखें। कोई शीर्षक नहीं। दो दृश्य लें।")
 
 class CameraSession {
     var active by mutableStateOf(false)
@@ -80,7 +89,7 @@ class CameraSession {
     fun start() {
         session++
         active = true
-        status = "Starting camera…"
+        status = tr("Starting camera…", "कैमरा शुरू हो रहा है…")
         if (mode == LabPage.CAMERA) completed = emptyList()
     }
     fun chooseMotionMode(practice: Boolean) {
@@ -115,9 +124,9 @@ class CameraSession {
         session++
         status = if (mode == LabPage.CAMERA && practiceMode) {
             practice = practice.copy(running = false, ready = false)
-            "Camera paused. Kept ${practice.periods.size} confirmed swings."
-        } else if (mode == LabPage.CAMERA) "Stopped. Attempt excluded. Restart from zero with $goal swings."
-            else "Capture stopped. Restart the camera to scan."
+            tr("Camera paused. Kept ${practice.periods.size} confirmed swings.", "कैमरा रुका। ${practice.periods.size} पुष्ट झूले रखे गए।")
+        } else if (mode == LabPage.CAMERA) tr("Stopped. Attempt excluded. Restart from zero with $goal swings.", "रुका। प्रयास शामिल नहीं है। $goal झूलों के साथ शून्य से फिर शुरू करें।")
+            else tr("Capture stopped. Restart the camera to scan.", "कैप्चर रुक गया। स्कैन करने के लिए कैमरा फिर शुरू करें।")
     }
     fun clearPage() {
         suspendCapture()
@@ -132,7 +141,7 @@ class CameraSession {
         tableMode = true
         lines = emptyList()
         line = 0
-        status = "First reading saved. Reposition the phone slightly and capture again."
+        status = firstSavedNote()
     }
     fun receive(token: Int, page: PrintedPage) {
         if (!active || token != session || mode != LabPage.READER) return
@@ -152,22 +161,22 @@ class CameraSession {
                 useReaderTable()
             }
             candidate?.source != read.source ->
-                status = "The two views disagree. First reading kept. Recapture the second view or start over."
+                status = tr("The two views disagree. First reading kept. Recapture the second view or start over.", "दोनों दृश्य मेल नहीं खाते। पहला पठन रखा गया है। दूसरा दृश्य फिर से लें या नए सिरे से शुरू करें।")
             else -> {
                 confirmedView = read
-                status = "Both views agree. Check each number against the original before accepting."
+                status = tr("Both views agree. Check each number against the original before accepting.", "दोनों दृश्य मेल खाते हैं। स्वीकार करने से पहले हर संख्या को मूल से मिलाएँ।")
             }
         }
     }
 
     fun summary() = when {
-        lines.isNotEmpty() -> "Line ${line + 1} of ${lines.size}. ${lines[line]}"
+        lines.isNotEmpty() -> tr("Line ${line + 1} of ${lines.size}. ${lines[line]}", "पंक्ति ${line + 1} / ${lines.size}। ${lines[line]}")
         tableMode && confirmedView != null -> "$status " + requireNotNull(confirmedView).source.rows.joinToString(" ") {
-            "${it.month}, ${it.mm} millimetres."
+            tr("${it.month}, ${it.mm} millimetres.", "${it.month}, ${it.mm} मिलीमीटर।")
         }
-        mode == LabPage.CAMERA && practiceMode && practice.periods.size == goal -> "Practice complete. $goal full swings counted."
-        mode == LabPage.CAMERA && completed.isNotEmpty() -> "$goal swings took ${completed.sum().fmt()} seconds. " +
-            "Mean period ${completed.average().fmt()} seconds."
+        mode == LabPage.CAMERA && practiceMode && practice.periods.size == goal -> tr("Practice complete. $goal full swings counted.", "अभ्यास पूरा। $goal पूरे झूले गिने गए।")
+        mode == LabPage.CAMERA && completed.isNotEmpty() -> tr("$goal swings took ${completed.sum().fmt()} seconds. Mean period ${completed.average().fmt()} seconds.",
+            "$goal झूलों में ${completed.sum().fmt()} सेकंड लगे। औसत आवर्तकाल ${completed.average().fmt()} सेकंड।")
         else -> status
     }
 }
@@ -176,24 +185,24 @@ class CameraSession {
 private fun TableReview(state: CameraSession, audio: LabAudio, accept: (RainSource) -> Unit) {
     val second = requireNotNull(state.confirmedView)
     val first = requireNotNull(state.candidate)
-    Label("Check the teacher table")
+    Label(tr("Check the teacher table", "शिक्षक की तालिका जाँचें"))
     Notice(state.status)
     Panel {
-        second.source.rows.forEach { Body("${it.month} · ${it.mm} millimetres") }
+        second.source.rows.forEach { Body(tr("${it.month} · ${it.mm} millimetres", "${it.month} · ${it.mm} मिलीमीटर")) }
     }
-    Action("Read these values", false) { audio.read(state.summary()) }
-    Body("Both scans can make the same mistake.")
+    Action(tr("Read these values", "ये मान पढ़ें"), false) { audio.read(state.summary()) }
+    Body(tr("Both scans can make the same mistake.", "दोनों स्कैन एक ही गलती कर सकते हैं।"))
     var details by remember { mutableStateOf(false) }
-    Toggle("Show recognized lines", details) { details = it }
+    Toggle(tr("Show recognized lines", "पहचानी गई पंक्तियाँ दिखाएँ"), details) { details = it }
     if (details) {
         for ((i, read) in listOf(first, second).withIndex()) {
-            Label("View ${i + 1}")
+            Label(tr("View ${i + 1}", "दृश्य ${i + 1}"))
             read.originals.forEach { Body(it) }
-            Action("Read view ${i + 1}", false) { audio.read(read.originals.joinToString(". ")) }
+            Action(tr("Read view ${i + 1}", "दृश्य ${i + 1} पढ़ें"), false) { audio.read(read.originals.joinToString(". ")) }
         }
     }
-    Action("Use this table") { accept(second.source) }
-    LinkAction("Start over") { audio.stop(); state.clearPage() }
+    Action(tr("Use this table", "यह तालिका उपयोग करें")) { accept(second.source) }
+    LinkAction(tr("Start over", "फिर से शुरू करें")) { audio.stop(); state.clearPage() }
 }
 
 @Composable
@@ -209,7 +218,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
         if (model.dataStarted) replacing = source else model.importTable(source)
     }
     replacing?.let { source ->
-        ConfirmDialog("Replace rainfall work, drafts and answers?", "Replace lesson", { replacing = null }) {
+        ConfirmDialog(tr("Replace rainfall work, drafts and answers?", "वर्षा का काम, मसौदे और उत्तर बदलें?"), tr("Replace lesson", "पाठ बदलें"), { replacing = null }) {
             replacing = null
             model.importTable(source)
         }
@@ -221,7 +230,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
         if (model.page == page) {
             granted = it
             state.denied = !it
-            state.status = if (it) state.directions else "Camera access is off. Use Android settings or the example."
+            state.status = if (it) state.directions else tr("Camera access is off. Use Android settings or the example.", "कैमरा अनुमति बंद है। Android सेटिंग्स या उदाहरण का उपयोग करें।")
         }
     }
     LifecycleResumeEffect(Unit) {
@@ -232,51 +241,51 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
         }
         onPauseOrDispose { state.suspendCapture() }
     }
-    Display(if (table) "Scan a table" else page.title)
-    if (!reader) SourceLabel("Live camera · Experimental")
+    Display(if (table) tr("Scan a table", "तालिका स्कैन करें") else pageTitle(page))
+    if (!reader) SourceLabel(tr("Live camera · Experimental", "लाइव कैमरा · प्रयोगात्मक"))
     if (reader && state.lines.isNotEmpty()) {
         if (!table) Action(stringResource(R.string.sh_from_scan)) { audio.stop(); model.sheetFromScan() }
-        if (state.candidate != null) Action("Use in Data Lab") { audio.stop(); state.useReaderTable() }
+        if (state.candidate != null) Action(tr("Use in Data Lab", "डेटा लैब में उपयोग करें")) { audio.stop(); state.useReaderTable() }
         ReadingPanel(state.lines, audio, state, model) { state.clearPage() }
         return
     }
     val result = !reader && (state.completed.isNotEmpty() ||
         state.practiceMode && state.practice.periods.size == state.goal)
-    if (table) SourceLabel("Experimental · on-device text recognition")
+    if (table) SourceLabel(tr("Experimental · on-device text recognition", "प्रयोगात्मक · डिवाइस पर पाठ पहचान"))
     if (table && state.confirmedView != null) {
         TableReview(state, audio, ::use)
     } else if (result) {
-        Label(if (state.practiceMode) "Practice complete" else "Timed result")
+        Label(if (state.practiceMode) tr("Practice complete", "अभ्यास पूरा") else tr("Timed result", "समयबद्ध परिणाम"))
         Panel { StatusText(state.summary()) }
         if (state.practiceMode) {
             PracticeBreaks(state.practice)
-            Action("New practice") { state.restartPractice() }
-            LinkAction("Choose timed run") { state.chooseMotionMode(false) }
+            Action(tr("New practice", "नया अभ्यास")) { state.restartPractice() }
+            LinkAction(tr("Choose timed run", "समयबद्ध दौर चुनें")) { state.chooseMotionMode(false) }
         } else {
-            state.completed.forEachIndexed { i, t -> Body("Swing ${i + 1} · ${t.fmt()} seconds") }
-            Action("New measurement") { state.completed = emptyList(); state.prepare(page) }
+            state.completed.forEachIndexed { i, t -> Body(tr("Swing ${i + 1} · ${t.fmt()} seconds", "झूला ${i + 1} · ${t.fmt()} सेकंड")) }
+            Action(tr("New measurement", "नया माप")) { state.completed = emptyList(); state.prepare(page) }
         }
     } else if (!state.active) {
         if (!reader) MotionSetup(state)
-        if (state.status != state.directions && (!state.denied || state.status.startsWith("Open Android"))) {
-            Notice(state.status, warning = !state.status.startsWith("First reading saved"))
+        if (state.status != state.directions && (!state.denied || state.status == settingsHint())) {
+            Notice(state.status, warning = state.status != firstSavedNote())
         }
         Panel { Body(state.directions) }
         if (!granted) {
             if (state.denied) {
-                Notice("Camera access is off. Allow access in Android settings.", true)
-                Action("Android settings") {
+                Notice(tr("Camera access is off. Allow access in Android settings.", "कैमरा अनुमति बंद है। Android सेटिंग्स में अनुमति दें।"), true)
+                Action(tr("Android settings", "Android सेटिंग्स")) {
                     val uri = android.net.Uri.fromParts("package", context.packageName, null)
                     val settings = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, uri)
                     if (runCatching { context.startActivity(settings) }.isFailure)
-                        state.status = "Open Android settings, then Apps, PlotBack Lab and Permissions."
+                        state.status = settingsHint()
                 }
-            } else Action("Allow camera") { request.launch(Manifest.permission.CAMERA) }
+            } else Action(tr("Allow camera", "कैमरे की अनुमति दें")) { request.launch(Manifest.permission.CAMERA) }
         } else {
             val startLabel = when {
-                table && state.candidate != null -> "Start second view"
-                !reader && state.practiceMode && state.practice.periods.isNotEmpty() -> "Continue practice"
-                else -> "Start camera"
+                table && state.candidate != null -> tr("Start second view", "दूसरा दृश्य शुरू करें")
+                !reader && state.practiceMode && state.practice.periods.isNotEmpty() -> tr("Continue practice", "अभ्यास जारी रखें")
+                else -> tr("Start camera", "कैमरा शुरू करें")
             }
             Action(startLabel) {
                 audio.stop()
@@ -284,8 +293,8 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
             }
         }
         if (table && state.candidate != null) {
-            LinkAction("Read first view") { audio.read(requireNotNull(state.candidate).originals.joinToString(". ")) }
-            LinkAction("Start over") { audio.stop(); state.clearPage() }
+            LinkAction(tr("Read first view", "पहला दृश्य पढ़ें")) { audio.read(requireNotNull(state.candidate).originals.joinToString(". ")) }
+            LinkAction(tr("Start over", "फिर से शुरू करें")) { audio.stop(); state.clearPage() }
         }
     } else {
         key(state.session) {
@@ -295,33 +304,33 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
                 if (reason != null) state.status = reason
             }
         }
-        Action(if (!reader && state.practiceMode) "Pause practice" else "Stop camera", false) {
+        Action(if (!reader && state.practiceMode) tr("Pause practice", "अभ्यास रोकें") else tr("Stop camera", "कैमरा बंद करें"), false) {
             audio.stop()
             state.suspendCapture()
         }
     }
     if (table) {
-        if (model.dataStarted) LinkAction("Return to my lesson") { model.back() }
-        Action("Use example table", false) { use(RainSource.example) }
-    } else if (!granted) Action("Explore a data table", false) { model.navigate(LabPage.DATA) }
+        if (model.dataStarted) LinkAction(tr("Return to my lesson", "मेरे पाठ पर लौटें")) { model.back() }
+        Action(tr("Use example table", "उदाहरण तालिका उपयोग करें"), false) { use(RainSource.example) }
+    } else if (!granted) Action(tr("Explore a data table", "डेटा तालिका देखें"), false) { model.navigate(LabPage.DATA) }
 }
 
 @Composable
 private fun MotionSetup(state: CameraSession) {
     var restart by remember { mutableStateOf(false) }
     var newGoal by remember { mutableStateOf<Int?>(null) }
-    Label("Choose a run")
+    Label(tr("Choose a run", "दौर चुनें"))
     Column(Modifier.selectableGroup()) {
-        Option("Timed run", !state.practiceMode) { state.chooseMotionMode(false) }
-        Option("Camera practice", state.practiceMode) { state.chooseMotionMode(true) }
+        Option(tr("Timed run", "समयबद्ध दौर"), !state.practiceMode) { state.chooseMotionMode(false) }
+        Option(tr("Camera practice", "कैमरा अभ्यास"), state.practiceMode) { state.chooseMotionMode(true) }
     }
     if (state.practiceMode) {
-        Body("Keep confirmed swings through interruptions. Only the count is saved.")
+        Body(tr("Keep confirmed swings through interruptions. Only the count is saved.", "रुकावट के बाद भी पुष्ट झूले रखे जाते हैं। केवल गिनती सहेजी जाती है।"))
         if (state.practice.periods.isNotEmpty()) {
             Body("${state.practice.periods.size} of ${state.goal} full swings kept.")
-            LinkAction("Start practice from zero") { restart = true }
+            LinkAction(tr("Start practice from zero", "अभ्यास शून्य से शुरू करें")) { restart = true }
         }
-    } else Body("Time one continuous run. An interruption requires a fresh attempt.")
+    } else Body(tr("Time one continuous run. An interruption requires a fresh attempt.", "एक लगातार दौर का समय मापें। रुकावट आने पर नया प्रयास करना होगा।"))
     Column(Modifier.selectableGroup()) {
         for (goal in listOf(3, 10)) {
             Option("$goal swings", state.goal == goal) {
@@ -337,7 +346,7 @@ private fun MotionSetup(state: CameraSession) {
             }
         }
     }
-    if (restart) ConfirmDialog("Clear the confirmed practice swings?", "Start from zero", {
+    if (restart) ConfirmDialog(tr("Clear the confirmed practice swings?", "पुष्ट अभ्यास झूले हटाएँ?"), tr("Start from zero", "शून्य से शुरू करें"), {
         restart = false
         newGoal = null
     }) {
@@ -352,9 +361,9 @@ private fun MotionSetup(state: CameraSession) {
 private fun PracticeBreaks(practice: Tracking) {
     if (practice.breaks.isEmpty()) return
     var visible by remember { mutableStateOf(false) }
-    Toggle("Show recent interruptions", visible) { visible = it }
+    Toggle(tr("Show recent interruptions", "हाल की रुकावटें दिखाएँ"), visible) { visible = it }
     if (visible) practice.breaks.forEach {
-        Body("After ${it.count} confirmed swings. ${it.reason}")
+        Body(tr("After ${it.count} confirmed swings. ${it.reason}", "${it.count} पुष्ट झूलों के बाद। ${it.reason}"))
     }
 }
 
@@ -364,19 +373,19 @@ internal fun ReadingPanel(lines: List<String>, audio: LabAudio, state: CameraSes
     val index = state.line
     val selected = "Line ${index + 1} of ${lines.size}. ${lines[index]}"
     Panel {
-        Label("Recognized text")
+        Label(tr("Recognized text", "पहचाना गया पाठ"))
         Text(selected, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color = androidx.compose.material3.MaterialTheme.colorScheme.primary, fontSize = 23.sp, lineHeight = 32.sp)
-        Action("Read line") { audio.read(selected) }
-        PairActions("Previous line", "Next line", { audio.stop(); state.line = index - 1 },
+        Action(tr("Read line", "पंक्ति पढ़ें")) { audio.read(selected) }
+        PairActions(tr("Previous line", "पिछली पंक्ति"), tr("Next line", "अगली पंक्ति"), { audio.stop(); state.line = index - 1 },
             { audio.stop(); state.line = index + 1 }, index > 0, index < lines.lastIndex)
-        Action("Continue from this line", false) { audio.read(lines.drop(index).joinToString("\n")) }
-        Action("Read whole page", false) { audio.read(lines.joinToString("\n")) }
-        if (model != null) Toggle("Slower speech", model.slowSpeech) { audio.stop(); model.slowSpeech = it }
-        Action("Stop reading", false) { audio.stop() }
+        Action(tr("Continue from this line", "इस पंक्ति से आगे पढ़ें"), false) { audio.read(lines.drop(index).joinToString("\n")) }
+        Action(tr("Read whole page", "पूरा पृष्ठ पढ़ें"), false) { audio.read(lines.joinToString("\n")) }
+        if (model != null) Toggle(tr("Slower speech", "धीमी आवाज़"), model.slowSpeech) { audio.stop(); model.slowSpeech = it }
+        Action(tr("Stop reading", "पढ़ना रोकें"), false) { audio.stop() }
     }
-    Body("Check numbers and equations against the original or an accessible electronic copy.")
-    Action("Clear and scan again", false) { audio.stop(); clear() }
+    Body(tr("Check numbers and equations against the original or an accessible electronic copy.", "संख्याओं और समीकरणों को मूल या सुलभ इलेक्ट्रॉनिक प्रति से मिलाएँ।"))
+    Action(tr("Clear and scan again", "साफ़ करें और फिर स्कैन करें"), false) { audio.stop(); clear() }
 }
 
 @Composable
@@ -439,7 +448,7 @@ private fun Capture(
                             }
                         }
                     } catch (_: RuntimeException) {
-                        main.execute { if (live && state.active && state.session == token) failure = "Could not analyse camera frames." }
+                        main.execute { if (live && state.active && state.session == token) failure = tr("Could not analyse camera frames.", "कैमरा फ़्रेम का विश्लेषण नहीं हो सका।") }
                     } finally {
                         frame.close()
                     }
@@ -449,10 +458,10 @@ private fun Capture(
             controller.bindToLifecycle(owner)
             val init = controller.initializationFuture
             init.addListener({
-                if (live && token == state.session && runCatching { init.get() }.isFailure) failure = "Camera unavailable."
+                if (live && token == state.session && runCatching { init.get() }.isFailure) failure = tr("Camera unavailable.", "कैमरा उपलब्ध नहीं है।")
             }, main)
         } catch (_: RuntimeException) {
-            failure = "Could not start the rear camera."
+            failure = tr("Could not start the rear camera.", "पिछला कैमरा शुरू नहीं हो सका।")
         }
         onDispose {
             live = false
@@ -488,7 +497,7 @@ private fun Capture(
             delay(12000)
             if (busy && live && token == state.session) {
                 still.close()
-                reset("Reading timed out. Reframe and start again.")
+                reset(tr("Reading timed out. Reframe and start again.", "पठन का समय समाप्त हुआ। फ़्रेम ठीक करें और फिर शुरू करें।"))
             }
         }
     }
@@ -496,7 +505,7 @@ private fun Capture(
         while (true) {
             delay(1000)
             if ((!reader || !ready) && SystemClock.elapsedRealtime() - lastFrame > 8000) {
-                failure = "Camera signal unavailable. Close other camera apps and retry."
+                failure = tr("Camera signal unavailable. Close other camera apps and retry.", "कैमरा संकेत उपलब्ध नहीं है। अन्य कैमरा ऐप बंद करके फिर प्रयास करें।")
                 break
             }
         }
@@ -509,16 +518,16 @@ private fun Capture(
     if (reader) {
         CameraPreview(preview)
         val status = when {
-            busy -> "Reading page…"
-            ready -> "Preview started. Centre the print and hold steady."
-            else -> "Starting camera…"
+            busy -> tr("Reading page…", "पृष्ठ पढ़ा जा रहा है…")
+            ready -> tr("Preview started. Centre the print and hold steady.", "प्रीव्यू शुरू हुआ। छपाई को बीच में रखें और स्थिर पकड़ें।")
+            else -> tr("Starting camera…", "कैमरा शुरू हो रहा है…")
         }
         SideEffect { state.status = status }
         StatusText(status)
         val capture = when {
-            !state.tableMode -> "Scan and read"
-            state.candidate == null -> "Capture first view"
-            else -> "Capture second view"
+            !state.tableMode -> tr("Scan and read", "स्कैन करें और पढ़ें")
+            state.candidate == null -> tr("Capture first view", "पहला दृश्य लें")
+            else -> tr("Capture second view", "दूसरा दृश्य लें")
         }
         Action(capture, enabled = ready && !busy) {
             if (busy || state.session != token || !state.active) return@Action
@@ -537,58 +546,58 @@ private fun Capture(
             try {
                 controller.takePicture(Dispatchers.Default.asExecutor(), object : ImageCapture.OnImageCapturedCallback() {
                     override fun onError(exception: ImageCaptureException) {
-                        main.execute { finish(null, "Could not take a picture. Try again.") }
+                        main.execute { finish(null, tr("Could not take a picture. Try again.", "चित्र नहीं लिया जा सका। फिर प्रयास करें।")) }
                     }
                     override fun onCaptureSuccess(image: ImageProxy) {
                         still.recognize(image) { text, error -> main.execute { finish(text, error) } }
                     }
                 })
             } catch (_: RuntimeException) {
-                finish(null, "Camera unavailable. Try again.")
+                finish(null, tr("Camera unavailable. Try again.", "कैमरा उपलब्ध नहीं है। फिर प्रयास करें।"))
             }
         }
     } else {
         val count = tracking.periods.size
         val message = when {
-            tracking.interrupted -> "Stopped after $count swings. ${tracking.message} " +
-                "Attempt excluded. Let the bob rest and retry from zero."
-            else -> "${tracking.message} $count of $goal swings confirmed."
+            tracking.interrupted -> tr("Stopped after $count swings. ${tracking.message} Attempt excluded. Let the bob rest and retry from zero.",
+                "$count झूलों के बाद रुका। ${tracking.message} प्रयास शामिल नहीं है। गोलक को स्थिर होने दें और शून्य से फिर प्रयास करें।")
+            else -> tr("${tracking.message} $count of $goal swings confirmed.", "${tracking.message} $goal में से $count झूले पुष्ट हुए।")
         }
         SideEffect { state.status = message }
         val latestBreak = tracking.breaks.lastOrNull()
-        Label(if (practiceMode) "Camera practice" else "Timed run")
+        Label(if (practiceMode) tr("Camera practice", "कैमरा अभ्यास") else tr("Timed run", "समयबद्ध दौर"))
         if (practiceMode && latestBreak != null && !tracking.running) {
-            Notice("${latestBreak.reason} Kept ${latestBreak.count} confirmed swings. " +
-                "Let the bob rest before continuing.", warning = true)
+            Notice(tr("${latestBreak.reason} Kept ${latestBreak.count} confirmed swings. Let the bob rest before continuing.",
+                "${latestBreak.reason} ${latestBreak.count} पुष्ट झूले रखे गए। आगे बढ़ने से पहले गोलक को स्थिर होने दें।"), warning = true)
         }
         StatusText(message, announce = tracking.interrupted || tracking.ready)
-        ReadingValue("$count of $goal")
+        ReadingValue(tr("$count of $goal", "$count / $goal"))
         val action = when {
-            tracking.interrupted -> "Retry from zero"
-            tracking.running -> if (practiceMode) "Pause and recalibrate" else "Stop and recalibrate"
-            practiceMode && (count > 0 || latestBreak != null) -> "Resume counting"
-            practiceMode -> "Start counting"
-            else -> "Start timing"
+            tracking.interrupted -> tr("Retry from zero", "शून्य से फिर प्रयास करें")
+            tracking.running -> if (practiceMode) tr("Pause and recalibrate", "रोकें और फिर से कैलिब्रेट करें") else tr("Stop and recalibrate", "रोकें और फिर से कैलिब्रेट करें")
+            practiceMode && (count > 0 || latestBreak != null) -> tr("Resume counting", "गिनती फिर शुरू करें")
+            practiceMode -> tr("Start counting", "गिनती शुरू करें")
+            else -> tr("Start timing", "समय मापना शुरू करें")
         }
         Action(action, enabled = tracking.interrupted || tracking.running || ready && tracking.ready) {
             audio.stop()
             when {
                 tracking.interrupted -> state.start()
-                tracking.running -> reset(if (practiceMode) null else "Stopped manually. Start a fresh attempt.")
+                tracking.running -> reset(if (practiceMode) null else tr("Stopped manually. Start a fresh attempt.", "हाथ से रोका गया। नया प्रयास शुरू करें।"))
                 else -> tracking = trial.start()
             }
         }
-        Action("Hear tracking status", false) { audio.read(message) }
+        Action(tr("Hear tracking status", "ट्रैकिंग स्थिति सुनें"), false) { audio.read(message) }
         CameraPreview(preview)
-        Body(if (practiceMode) "Practice counts swings. Use a timed run to measure the period."
-            else "Check timing against a stopwatch. Interrupted attempts are excluded.")
+        Body(if (practiceMode) tr("Practice counts swings. Use a timed run to measure the period.", "अभ्यास में झूले गिने जाते हैं। आवर्तकाल मापने के लिए समयबद्ध दौर चुनें।")
+            else tr("Check timing against a stopwatch. Interrupted attempts are excluded.", "समय को स्टॉपवॉच से मिलाएँ। रुकावट वाले प्रयास शामिल नहीं होते।"))
     }
 }
 
 @Composable
 private fun CameraPreview(preview: PreviewView) {
     AndroidView({ preview }, Modifier.fillMaxWidth().height(222.dp).clip(RoundedCornerShape(12.dp))
-        .clearAndSetSemantics { contentDescription = "Rear camera preview" })
+        .clearAndSetSemantics { contentDescription = tr("Rear camera preview", "पिछले कैमरे का प्रीव्यू") })
 }
 /** One still at a time. CameraX owns the proxy until the worker has copied its pixels. */
 private class StillReader : AutoCloseable {
@@ -601,7 +610,7 @@ private class StillReader : AutoCloseable {
     }
 
     fun recognize(image: ImageProxy, complete: (PrintedPage?, String) -> Unit) {
-        val failure = "Could not read this image. Try a clearer view."
+        val failure = tr("Could not read this image. Try a clearer view.", "यह चित्र पढ़ा नहीं जा सका। अधिक स्पष्ट दृश्य आज़माएँ।")
         val rotation: Int
         val bitmap: android.graphics.Bitmap
         try {
@@ -633,7 +642,7 @@ private class StillReader : AutoCloseable {
                 try {
                     val lines = task.result.textBlocks.flatMap { it.lines }.filter { it.text.isNotBlank() }
                     if (lines.size > 200 || lines.sumOf { it.text.length } > 16000) {
-                        complete(null, "Too much text at once. Scan one section at a time.")
+                        complete(null, tr("Too much text at once. Scan one section at a time.", "एक साथ बहुत अधिक पाठ है। एक बार में एक भाग स्कैन करें।"))
                         return@addOnCompleteListener
                     }
                     val rows = lines.map { line ->
@@ -645,7 +654,7 @@ private class StillReader : AutoCloseable {
                     val turned = rotation == 90 || rotation == 270
                     val page = PrintedPage(if (turned) bitmap.height else bitmap.width,
                         if (turned) bitmap.width else bitmap.height, rotation, rows)
-                    complete(page, "No text found. Reframe and try again.")
+                    complete(page, tr("No text found. Reframe and try again.", "कोई पाठ नहीं मिला। फ़्रेम ठीक करके फिर प्रयास करें।"))
                 } catch (_: RuntimeException) {
                     complete(null, failure)
                 }
