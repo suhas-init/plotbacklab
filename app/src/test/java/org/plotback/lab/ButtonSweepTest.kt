@@ -37,6 +37,17 @@ class ButtonSweepTest {
     private fun scrolled(n: SemanticsNodeInteraction): SemanticsNodeInteraction =
         try { n.performScrollTo() } catch (e: AssertionError) { if (e.message?.contains("Scroll") == true) n else throw e }
 
+    private val violations = LinkedHashSet<String>()
+    private fun audit(where: String, nodes: List<androidx.compose.ui.semantics.SemanticsNode>) {
+        val minPx = 47 * ui.activity.resources.displayMetrics.density
+        for (n in nodes) {
+            val name = label(n)
+            if (name == "?" || name.isBlank()) violations += "$where: a control has no spoken name at ${n.boundsInRoot}"
+            val b = n.size
+            if (b.width < minPx || b.height < minPx) violations += "$where: '$name' is ${b.width}x${b.height}px, under 47dp"
+        }
+    }
+
     private var performed = 0
     private var missed = 0
     private val locations = LinkedHashSet<String>()
@@ -50,6 +61,7 @@ class ButtonSweepTest {
             val nodes = ui.onAllNodes(clickable).fetchSemanticsNodes()
             val fields = ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes()
             assertTrue("${page.name} seed $seed: no actions at all after $path", nodes.isNotEmpty())
+            audit(model.location, nodes)
             try {
                 if (fields.isNotEmpty() && rnd.nextInt(100) < 35) {
                     val i = rnd.nextInt(fields.size)
@@ -80,6 +92,7 @@ class ButtonSweepTest {
 
     @Test fun everyPageSurvivesRandomPressesInEnglish() {
         for (page in LabPage.entries) for (seed in 1..2) walk(page, seed, 25)
+        assertTrue("Controls without a name or under 47dp: ${violations.take(20)}", violations.isEmpty())
         println("SWEEP en performed=$performed missed=$missed locations=${locations.size}")
         assertTrue("too few presses worked: $performed vs $missed", performed > missed * 2)
     }
@@ -94,7 +107,16 @@ class ButtonSweepTest {
         for (page in listOf(LabPage.FAULTY, LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.DATA, LabPage.STUDY, LabPage.EVIDENCE,
             LabPage.DISSOLVE, LabPage.SIM, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.DUO, LabPage.READER, LabPage.CAMERA, LabPage.EXPERIMENTS))
             for (seed in 11..16) walk(page, seed, 80)
+        assertTrue("Controls without a name or under 47dp: ${violations.take(20)}", violations.isEmpty())
         println("SWEEP deep performed=$performed missed=$missed locations=${locations.size} ${locations.take(60)}")
         assertTrue("too few presses worked: $performed vs $missed", performed > missed * 2)
+    }
+
+    @Test fun longRoutesSurviveRandomPressesAtTwoHundredPercentText() {
+        org.robolectric.RuntimeEnvironment.setFontScale(2.0f)
+        ui.activityRule.scenario.recreate(); ui.waitForIdle()
+        for (page in listOf(LabPage.HOME, LabPage.FAULTY, LabPage.EXAM, LabPage.SHEET, LabPage.ACTIVITIES, LabPage.DATA))
+            for (seed in 21..22) walk(page, seed, 40)
+        assertTrue("Controls without a name or under 47dp: ${violations.take(20)}", violations.isEmpty())
     }
 }

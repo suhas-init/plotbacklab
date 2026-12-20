@@ -6,7 +6,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 | Item | Result |
 |---|---|
-| Unit and Robolectric tests | 303 run, 0 failures, 1 skipped (`ScreenshotProbe`, runs only with `PLOTBACK_SCREENSHOTS=<dir>`) (`./gradlew :app:testDebugUnitTest`) |
+| Unit and Robolectric tests | 308 run, 0 failures, 1 skipped (`ScreenshotProbe`, runs only with `PLOTBACK_SCREENSHOTS=<dir>`) (`./gradlew :app:testDebugUnitTest`) |
 | Lint | `lintDebug` passes |
 | Curriculum validator | 16 activities, 64 questions OK; 36 validator tests OK; `check_hi.py` OK (Hindi parity) |
 | `git diff --check` | clean |
@@ -25,7 +25,8 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 | Examination Corner | `examcorner/*`, `ExamHub`, `ExamLab` | Home → Practise an exam | `ExamAttemptTest` (18), `ExamUiTest` (11) | pending | See "Exam voice" below |
 | Activity sheets (16 activities, search, subject and level filters, bookmarks, prediction, spoken steps, evidence, reflection, save, resume) | `ActivityBook`, `ActivitiesLab` | Home → Activity sheets | `ExamUiTest.activityJourney…`, `activityProgressSurvives…` | pending | Links to existing tools for 9 activities; the other 7 are supplied-data activities with no tool |
 | Lab sheet checklist (printed sheet → checked text → numbered, speakable checklist → observation per step → save and reopen) | `SheetChecklist.kt` (parser + session), `SheetLab.kt`, `CameraLab` button | Home → Practise → Lab sheet checklist; or Read a lab sheet → Make a checklist from this sheet | `SheetChecklistTest` (12: parser, wrapped lines, warnings, corrections, restore, corrupt draft, full route with original kept, scan route, typed fallback, resume) | **camera OCR on a real printed sheet pending** | OCR is the existing ML Kit Latin recogniser; text is untrusted until the student confirms it; printed warnings are shown from the sheet's own words, PlotBack does not judge safety |
-| Button sweep (seeded random presses and synthetic typed values on every page, English and Hindi) | `ButtonSweepTest` | n/a | 7,680+ presses on 16 pages and 60 distinct screen states, 0 crashes | n/a | Camera start skipped (no camera under Robolectric); random, so it finds crashes and dead ends, not wrong wording |
+| Page contract (every page has a title, description and readback; every Home and All-experiments entry opens and Back returns) | `PageContractTest` | n/a | 4 tests; found and fixed: Exam and Activity sheets were missing from All experiments | n/a | |
+| Button sweep (seeded random presses and synthetic typed values on every page, English and Hindi) | `ButtonSweepTest` | n/a | 7,680+ presses on 16 pages and 60 distinct screen states, 0 crashes; every pressable control has a spoken name and is at least 47dp (dialog buttons were 40dp, fixed); also run in Hindi and at 200% text | n/a | Camera start skipped (no camera under Robolectric); random, so it finds crashes and dead ends, not wrong wording |
 | Curriculum (GLM) | `assets/curriculum/v1`, `curriculum/Curriculum.kt` | Both of the above | validator, `CurriculumReaderTest`, `ExamUiTest.shippedCurriculum…` | n/a | Merged from `origin/sprint/curriculum` @ 678fa3e |
 | English and Hindi | `res/values*`, `AppLanguage`, `Labels`, `assets/curriculum/v1/hi` | First launch, Home language link, Accessibility → Language | `LocalizationTest` (keys, placeholders, numbers, Devanagari), `HindiCurriculumTest`, `IntroUiTest` | Hindi TTS voice and TalkBack pending | See "Hindi coverage" |
 | First-launch introduction | `Onboarding` | First launch; Accessibility → Run the introduction again | `IntroUiTest` | pending | Does not ask for any permission |
@@ -50,7 +51,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 ## Curriculum finding
 
-`seedling-total-vs-rate` had `correctIndex` 1 (Plant Q) although the explanation shows Plant P grows faster per day (4 against 3 cm/day). Fixed to 0 in English and Hindi here, with a regression test. The same fix was pushed (no force) to `sprint/curriculum` as `8854d5a` with `tools/curriculum/test_answer_keys.py`; merge that branch to bring both in line.
+`seedling-total-vs-rate` had `correctIndex` 1 (Plant Q) although the explanation shows Plant P grows faster per day (4 against 3 cm/day). Fixed to 0 in English and Hindi here, with a regression test. The same fix was pushed (no force) to `sprint/curriculum` as `8854d5a` with `tools/curriculum/test_answer_keys.py`; `sprint/curriculum` is now merged into `sprint/experience` (merge commit after `c4da858`), so both branches agree.
 
 ## Not done in this sprint
 

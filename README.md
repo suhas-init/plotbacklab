@@ -11,10 +11,10 @@ Can you catch a dropped zero by ear? Plot three months of rain, change July from
 | Claim | Status |
 |---|---|
 | Works offline, no INTERNET permission | Verified in the APK manifest |
-| 303 automated tests run (1 opt-in screenshot test skipped), 0 failures; lint passes | Measured on this commit |
+| 308 automated tests run (1 opt-in screenshot test skipped), 0 failures; lint passes | Measured on this commit |
 | 16 activities and 64 practice questions reachable in the app, in English and Hindi | Tests load both banks and open the screens |
 | Hindi curriculum text | **Machine-drafted, not reviewed by a Hindi speaker** |
-| Hindi interface | Home, Exam Corner, Activity sheets, Accessibility, introduction. Other screens are still English |
+| Hindi interface | Home, Exam Corner, Activity sheets, Lab sheet checklist, Accessibility, introduction, faulty-trial screens (not the sentences it generates), Hindi graph readback. Machine-drafted, not reviewed by a Hindi speaker. Other screens are still English |
 | Practice exam: drafts, confirm, review, submit, saved result | Tested with a fake recogniser and clock |
 | Dictated answers | **Not tested on a phone**; needs Android 12+, an offline speech pack and the microphone permission |
 | Two-phone Duo | Protocol and state machine tested with a fake link. **Not tested on two phones** |

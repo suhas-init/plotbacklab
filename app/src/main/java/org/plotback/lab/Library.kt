@@ -106,9 +106,9 @@ private fun SavedInvestigations(model: LabModel) {
                 TextButton({
                     model.renameSaved(id, draft)
                     model.renamePrompt = null
-                }) { Text("Save name") }
+                }, Modifier.heightIn(min = 48.dp)) { Text("Save name") }
             },
-            dismissButton = { TextButton({ model.renamePrompt = null }) { Text("Cancel") } })
+            dismissButton = { TextButton({ model.renamePrompt = null }, Modifier.heightIn(min = 48.dp)) { Text("Cancel") } })
     }
     model.deletePrompt?.let { id ->
         val current = model.saved.firstOrNull { it.id == id } ?: return
@@ -126,7 +126,7 @@ fun Library(open: (LabPage) -> Unit) {
     for ((title, pages) in listOf(
         "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
         "Investigate" to listOf(LabPage.FAULTY, LabPage.STUDY, LabPage.DISSOLVE),
-        "Practise" to listOf(LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
+        "Practise" to listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
         "Use the camera" to listOf(LabPage.READER, LabPage.SHEET, LabPage.CAMERA, LabPage.DUO)
     )) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

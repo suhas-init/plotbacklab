@@ -301,8 +301,8 @@ fun Lab(model: LabModel, audio: LabAudio) {
 internal fun ConfirmDialog(title: String, confirm: String, cancel: () -> Unit, accept: () -> Unit) {
     AlertDialog(onDismissRequest = cancel, shape = cardShape, containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(title, Modifier.verticalScroll(rememberScrollState()), fontWeight = FontWeight.Bold) },
-        confirmButton = { TextButton(accept) { Text(confirm) } },
-        dismissButton = { TextButton(cancel) { Text("Keep work") } })
+        confirmButton = { TextButton(accept, Modifier.heightIn(min = 48.dp)) { Text(confirm) } },
+        dismissButton = { TextButton(cancel, Modifier.heightIn(min = 48.dp)) { Text("Keep work") } })
 }
 
 @Composable
@@ -476,7 +476,7 @@ private fun ColumnScope.PendulumLesson(model: LabModel, audio: LabAudio, clearPr
         Stage.REVIEW -> Review(model)
     }
     if (lesson.stage != Stage.INTRO) {
-        TextButton(clearPrompt, Modifier.align(Alignment.CenterHorizontally)) {
+        TextButton(clearPrompt, Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
             Text("Clear session", fontSize = 16.sp)
         }
     }
