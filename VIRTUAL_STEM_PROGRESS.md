@@ -15,3 +15,7 @@ Seven focused tests passed on the first milestone, including the API 35 Compose 
 ## Diagram milestone
 
 Seventeen original illustrated schematics, stable numbered keys, direction cones, explicit structure and related links, ordered processes where meaningful, search, region bookmarks and independent questions. Diagrams simplify proportions. Functional relationships and labels are in the nonvisual key. Nine focused tests passed including the map path, boundary and circuit workflows. Human review of Hindi terminology and classroom diagrams is pending.
+
+## Mathematics milestone
+
+A bounded recursive-descent parser supports decimal arithmetic, powers, square roots, fractions, postfix percent, explicit multiplication, up to eight single-letter variables, pi and a top-level equality check (absolute or relative tolerance 1e-10). No code execution, symbolic solving or unit inference. Preorder traversal, grouped readback, editable workspace, history, substitution and eight guided formulas. Thirteen focused tests passed, including division by zero, invalid grammar, power precedence and a Compose navigation and undo sequence.

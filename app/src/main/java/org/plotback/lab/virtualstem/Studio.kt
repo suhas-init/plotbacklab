@@ -143,6 +143,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                     audio.error?.let { Notice(it,true) }
                     when (route) {
                         "hub" -> Landing()
+                        "math" -> formulas().forEachIndexed { i,f -> Action(f.title,false) { go("math:$i") } }
                         "diagram" -> atlas().forEachIndexed { i,fig -> Action(fig.title,false) { go("diagram:$i") } }
                         "saved" -> Saved()
                         "circuit" -> circuits().forEachIndexed { i,label ->
@@ -150,6 +151,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                         }
                         else -> when (page) {
                             "circuit" -> CircuitLab()
+                            "math" -> MathLab()
                             "diagram" -> Diagram()
                         }
                     }
@@ -166,6 +168,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
 internal fun Studio.title(r: String) = when (r.substringBefore(':')) {
     "circuit" -> if (':' in r) circuits()[r.substringAfter(':').toInt()] else s(R.string.vstem_build_a_circuit)
     "diagram" -> if (':' in r) atlas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_explore_a_diagram)
+    "math" -> if (':' in r) formulas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_mathematics_workspace)
     "saved" -> s(R.string.vstem_saved_work)
     else -> s(R.string.vstem_virtual_stem)
 }
@@ -180,6 +183,7 @@ private fun Studio.Landing() {
         Body(s(R.string.vstem_wire_a_loop_predict_the_current_and_test_your_reasonin))
     }
     Action(title("diagram"),false) { go("diagram") }
+    Action(title("math"),false) { go("math") }
     Action(title("saved"),false) { go("saved") }
 }
 

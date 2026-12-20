@@ -44,6 +44,19 @@ class StudioUiTest {
         click("Follow process · 1 / 3")
         ui.onNodeWithText("1. School, left, lower. Start at the western end.").assertExists()
     }
+    @Test fun mathTree() {
+        click("Virtual STEM")
+        click("Mathematics workspace")
+        click("Expression explorer")
+        click("Numerator")
+        click("Exit part")
+        click("Denominator")
+        frame("math")
+        type("2/0")
+        ui.onNodeWithText("Cannot divide by zero. Change the denominator.").assertExists()
+        click("Undo")
+        ui.onNodeWithText("Denominator").assertExists()
+    }
     @Test fun switchAndReopen() {
         ui.runOnIdle { ui.activity.model.appearance=Appearance.NIGHT; ui.activity.model.highContrast=false }
         click("Virtual STEM")
