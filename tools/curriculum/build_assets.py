@@ -381,7 +381,7 @@ QUESTIONS = [
            ["Plant P, because it gained eight centimetres",
             "Plant Q, because it gained three centimetres in one day",
             "They grew equally fast"],
-           1,
+           0,
            "Plant P gained eight centimetres in two days, which is four centimetres per day; Plant Q gained three centimetres in one day, three per day, so Q is slower per day.",
            ["Compute growth per day for both plants.",
             "Divide growth by the actual days.",
