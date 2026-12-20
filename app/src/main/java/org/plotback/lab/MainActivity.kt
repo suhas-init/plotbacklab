@@ -378,6 +378,7 @@ private fun Settings(model: LabModel, audio: LabAudio, done: () -> Unit, clear: 
     var checking by remember { mutableStateOf(false) }
     var testPoint by remember { mutableIntStateOf(0) }
     Display(stringResource(R.string.set2_title))
+    DeviceReadiness(audio)
     val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
     Panel {
         Label(stringResource(R.string.set_language), MaterialTheme.colorScheme.primary)

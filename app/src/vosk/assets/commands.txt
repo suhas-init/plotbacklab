@@ -139,3 +139,7 @@ senior secondary
 free build
 predict the current
 read checked lines
+open science challenge
+read evidence
+resume investigation
+read entire investigation

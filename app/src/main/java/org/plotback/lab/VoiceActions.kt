@@ -5,6 +5,7 @@ import org.plotback.lab.examcorner.*
 
 internal data class SpokenAction(val label: String, val key: String, val choice: Boolean, val run: () -> Unit)
 internal class VoiceActions(val session: VoiceSession = VoiceSession()) {
+    var science = false
     var recognizer: Recognizer? = null
     var cancelTurn: (() -> Unit)? = null
     val controls = linkedMapOf<Any, SpokenAction>()
@@ -37,7 +38,7 @@ private val numbers = listOf("one first एक पहला पहली पह�
     "sixteen सोलह", "seventeen सत्रह", "eighteen अठारह", "nineteen उन्नीस", "twenty बीस")
 private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
 private val aliases = listOf(
-    "open science|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
+    "open science|open science challenge|start the challenge|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
     "open virtual|आभासी प्रयोगशाला खोलें|open virtual stem|virtual stem|वर्चुअल स्टेम खोलें|वर्चुअल स्टेम",
     "open circuit|build a circuit|परिपथ बनाएँ|परिपथ खोलें",
     "open diagrams|explore a diagram|आरेख खोजें|आरेख खोलें",
@@ -45,6 +46,10 @@ private val aliases = listOf(
     "open simulations|virtual practicals|आभासी प्रयोग|आभासी प्रयोग खोलें",
     "open lessons|teacher lessons|शिक्षक के पाठ|पाठ खोलें",
     "read section|भाग सुनें", "read comparison|तुलना सुनें",
+    "resume investigation|science resume|जाँच जारी रखें",
+    "read evidence|science evidence|प्रमाण सुनें",
+    "read point|replay this point|यह बिंदु दोहराएँ",
+    "read entire investigation|पूरी जाँच सुनें",
     "example sheet|try the example sheet|उदाहरण शीट आज़माएँ",
     "make checklist|i checked the text make my checklist|मैंने पाठ जाँच लिया मेरी चेकलिस्ट बनाएँ|चेकलिस्ट बनाएँ",
     "mark step done|चरण पूरा चिह्नित करें|चरण पूरा",
@@ -80,6 +85,9 @@ private val aliases = listOf(
     "pause|रोकें|pause simulation|pause measuring|माप रोकें", "confirm|confirm this answer|इस उत्तर की पुष्टि करें"
 ).map { it.split('|') }
 
+internal fun SpokenAction.needsConfirmation(science: Boolean) =
+    key in setOf("science.commit","science.save") || (science && choice)
+
 internal fun resolveVoice(raw: String, actions: List<SpokenAction>): SpokenAction? {
     val q = words(raw).removePrefix("please ")
     if (q.isEmpty()) return null
@@ -92,6 +100,13 @@ internal fun resolveVoice(raw: String, actions: List<SpokenAction>): SpokenActio
     if (q == "open saved work" || q == "open saved" || q == "सहेजा काम खोलें") return actions.filter { it.key == "saved" || it.label in listOf("Saved work", "सहेजा हुआ काम") }.singleOrNull()
     if (q == "graph tools") return actions.singleOrNull { it.label.startsWith("Graph tools:") }
     val terms = aliases.firstOrNull { q in it } ?: listOf(q, q.removePrefix("open ").removeSuffix(" खोलें"))
+    if (q in listOf("compare readings","रीडिंग की तुलना करें","मापों की तुलना करें")) {
+        actions.singleOrNull { it.label == "Read comparison" || it.label == "तुलना सुनें" }?.let { return it }
+    }
+    if (q in listOf("next","अगला","आगे","save investigation","जाँच सहेजें")) {
+        val saving = q == "save investigation" || q == "जाँच सहेजें"
+        actions.singleOrNull { it.key == "science.save" || (!saving && it.key == "science.commit") }?.let { return it }
+    }
     val exact = actions.filter { words(it.label) == q || words(it.key) == q }
     return exact.ifEmpty { actions.filter { words(it.label) in terms || words(it.key) in terms } }.singleOrNull()
 }

@@ -23,7 +23,7 @@ class ScienceScreenTest {
     }
 
     @Test fun challengeHasHeadingAndRecoversPredictionDraft() {
-        tap("Science challenge")
+        tap("Start the challenge")
         tap("Practice · pendulum mystery")
         ui.onNodeWithText("Try the cues").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         ui.onNodeWithText("Try two pitches").assertHasClickAction()
@@ -42,7 +42,7 @@ class ScienceScreenTest {
             ui.onAllNodes(hasSetTextAction())[index].performScrollTo().performTextReplacement(text)
             ui.waitForIdle()
         }
-        tap("Science challenge")
+        tap("Start the challenge")
         tap("Practice · pendulum mystery")
         tap("Continue to prediction")
         type("2.1")

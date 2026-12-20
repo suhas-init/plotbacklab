@@ -1,7 +1,5 @@
 package org.plotback.lab
 
-import android.hardware.Sensor
-import android.hardware.SensorManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,7 +13,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -54,32 +51,39 @@ val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTI
 
 @Composable
 fun StartScreen(model: LabModel, audio: LabAudio, studio: () -> Unit, open: (LabPage) -> Unit) {
-    val sensors = LocalContext.current.getSystemService(SensorManager::class.java)
-    val measure = if (sensors?.getDefaultSensor(Sensor.TYPE_LIGHT) != null) LabPage.LIGHT else LabPage.TILT
-    val resume = resumeText(model)
-    if (resume != null) {
-        HomeSection(stringResource(R.string.home_continue))
-        Action(resume, focusKey = "resume", icon = Glyph.Next) { model.navigate(requireNotNull(model.lastTask), resume = true) }
-    }
-    val activity = androidx.activity.compose.LocalActivity.current
-    val other = if (model.language == AppLanguage.ENGLISH) AppLanguage.HINDI else AppLanguage.ENGLISH
-    LinkAction(stringResource(R.string.set_language_link, other.nativeName)) { (activity as? MainActivity)?.switchLanguage(other) }
-    HomeBanner()
-    // Grouped by what the student is trying to do, so a screen reader hears a short list under each heading.
-    HomeSection(tr("Investigate and build", "जाँचें और बनाएँ"))
     org.plotback.lab.science.ScienceEntry(model, audio, featured = true)
-    StudioButton(stringResource(R.string.vstem_virtual_stem), science = false, onClick = studio)
-    HomeSection(stringResource(R.string.home_start))
-    for (item in listOf(LabPage.FAULTY, LabPage.STUDY, measure, LabPage.DUO)) {
-        TaskRow(item, open, featured = item == LabPage.FAULTY)
+    resumeText(model)?.let { resume ->
+        Action(resume, false, focusKey = "resume", icon = Glyph.Next) {
+            model.lastTask?.let { model.navigate(it, resume = true) }
+        }
     }
-    if (measure == LabPage.TILT) Body(tr("No light sensor detected. Try tilt or pendulum practice.", "प्रकाश सेंसर नहीं मिला। झुकाव या लोलक का अभ्यास करें।"))
-    HomeSection(stringResource(R.string.home_practise))
-    for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.EVIDENCE)) TaskRow(item, open)
-    HomeSection(stringResource(R.string.home_data))
-    TaskRow(LabPage.DATA, open)
-    LinkAction(pageTitle(LabPage.READER), card = LabPage.READER) { open(LabPage.READER) }
-    TaskRow(LabPage.EXPERIMENTS, open)
+    Label(stringResource(R.string.home_what))
+    @Composable fun group(name: String, pages: List<LabPage>) {
+        HomeSection(name)
+        Column(Modifier.fillMaxWidth().labCard()) {
+            pages.forEachIndexed { i, page ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                RegisterVoice(pageTitle(page), page.title) { open(page) }
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).anchor(page.name)
+                    .clickable(role = Role.Button) { open(page) }.padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LabIcon(page)
+                    Text(pageTitle(page), Modifier.weight(1f), fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold)
+                    LabGlyph(Glyph.Next, MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+    }
+    group(tr("Investigate","जाँचें"), listOf(LabPage.FAULTY, LabPage.EVIDENCE))
+    group(tr("Experiment","प्रयोग करें"), listOf(LabPage.STUDY, LabPage.LIGHT, LabPage.TILT, LabPage.SOUND, LabPage.CAMERA, LabPage.DUO, LabPage.EXPERIMENTS))
+    HomeSection(tr("Explore","खोजें"))
+    StudioButton(stringResource(R.string.vstem_virtual_stem), science = false, onClick = studio)
+    Body(tr("Build circuits, explore diagrams or work with equations.", "परिपथ बनाएँ, आरेख देखें या समीकरण हल करें।"))
+    LinkAction(pageTitle(LabPage.DATA), card = LabPage.DATA) { open(LabPage.DATA) }
+    group(tr("Learn and practise","सीखें और अभ्यास करें"), listOf(LabPage.ACTIVITIES, LabPage.EXAM, LabPage.SHEET, LabPage.READER))
+    HomeSection(tr("My work","मेरा काम"))
+    if (model.saved.isEmpty()) Body(tr("Saved lab notebooks will appear here. Challenge reports stay in Science challenge.",
+        "सहेजी प्रयोग कॉपियाँ यहाँ दिखेंगी। चुनौती की रिपोर्ट विज्ञान चुनौती में मिलेंगी।"))
     SavedInvestigations(model)
 }
 
@@ -93,7 +97,7 @@ private fun SavedInvestigations(model: LabModel) {
         model.storeNotice.contains("damaged"))
     model.saved.forEach { item ->
         Panel {
-            Body(item.title + " · " + item.readings + (if (item.readings == 1) " record" else " records"),
+            Body(item.title + " · " + item.readings + tr(if (item.readings == 1) " record" else " records", " रिकॉर्ड"),
                 MaterialTheme.colorScheme.onSurface)
             Body(item.experiment, MaterialTheme.colorScheme.onSurfaceVariant)
             Action(tr("Open ", "खोलें ") + item.title.take(40), false, focusKey = "saved") { model.openSaved(item.id) }
@@ -312,32 +316,41 @@ private fun HomeSection(title: String) {
 }
 
 @Composable
-private fun HomeBanner() {
+internal fun ChallengeCard(audio: LabAudio, launch: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    val contrast = c.background == Color.Black || c.background == Color.White
-    val ink = if (contrast) c.onPrimary else Color.White
-    val tones = if (contrast) listOf(c.primary, c.primary)
-        else listOf(Color(0xFF102442), Color(0xFF114F62))
-    Row(Modifier.fillMaxWidth().background(Brush.linearGradient(tones), cardShape).padding(18.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.home_what), Modifier.weight(1f).semantics { heading() },
-            color = ink, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
-        if (LocalDensity.current.fontScale <= 1.25f) {
-            Spacer(Modifier.width(10.dp))
-            Canvas(Modifier.size(82.dp, 64.dp)) {
-                val accent = if (contrast) ink else Color(0xFF6DF4D0)
-                val points = listOf(.71f, .43f, .57f, .19f, .33f)
-                var last: Offset? = null
-                points.forEachIndexed { i, h ->
-                    val p = Offset(size.width * (.06f + i * .22f), h * size.height)
-                    drawLine(ink.copy(alpha = .24f), p, p.copy(y = size.height * .92f),
-                        6.dp.toPx(), StrokeCap.Round)
-                    last?.let { drawLine(accent, it, p, 2.5.dp.toPx()) }
-                    drawCircle(ink, 4.dp.toPx(), p)
-                    last = p
+    val name = tr("Science challenge","विज्ञान चुनौती")
+    val brief = tr("Listen to three pendulum readings. Check the source and defend your decision.",
+        "लोलक के तीन माप सुनें। स्रोत जाँचें और अपने निर्णय का कारण बताएँ।")
+    val question = tr("Can you spot an unusual reading by ear?", "क्या आप सुनकर असामान्य माप पहचान सकते हैं?")
+    val help = tr("Start the challenge and choose the pendulum mystery. Predict first. Higher tones mean longer periods. Check the count before you decide to keep, correct or repeat.",
+        "चुनौती शुरू कर लोलक की पहेली चुनें। पहले अनुमान दें। ऊँचा सुर अधिक समय बताता है। रखने, सुधारने या दोहराने से पहले गिनती जाँचें।")
+    var show by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().background(c.primaryContainer, cardShape).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(name, Modifier.weight(1f).semantics { heading() }, color = c.primary,
+                fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.Bold)
+            if (LocalDensity.current.fontScale < 1.4f) {
+                // A pendulum at three positions. The arc shows the same pivot and length.
+                Canvas(Modifier.size(82.dp,54.dp)) {
+                    val pivot = Offset(size.width / 2, 5.dp.toPx())
+                    val r = size.height * .74f
+                    drawLine(c.primary, pivot - Offset(15.dp.toPx(),0f), pivot + Offset(15.dp.toPx(),0f), 3.dp.toPx(), StrokeCap.Round)
+                    drawArc(c.primary, 42f, 96f, false, pivot - Offset(r,r), Size(2*r,2*r), style = Stroke(1.dp.toPx()))
+                    for (i in -1..1) {
+                        val end = pivot + Offset(r*sin(.8f*i),r*cos(.8f*i))
+                        drawLine(c.primary, pivot, end, 1.6.dp.toPx())
+                        drawCircle(c.primary, 6.dp.toPx(), end)
+                        if (i != 0) drawCircle(c.primaryContainer, 4.dp.toPx(), end)
+                    }
                 }
             }
         }
+        Text(question, color = c.onPrimaryContainer, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold)
+        Body(brief, c.onPrimaryContainer)
+        Action(tr("Start the challenge","चुनौती शुरू करें"), focusKey = "science.open", icon = Glyph.Next, onClick = launch)
+        Action(tr("Hear how it works","तरीका सुनें"), false, icon = Glyph.Read) { show = true; audio.read(help) }
+        if (show) Body(help,c.onPrimaryContainer)
     }
 }
 

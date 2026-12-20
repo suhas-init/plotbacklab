@@ -88,6 +88,8 @@ class Feedback(context: Context) : LabAudio {
         private set
     /** Language tag of the voice we look for: the student's app language, never a silent fallback to another one. */
     val wanted: String = AppLanguage.saved(app)?.tag ?: "en"
+    internal var offlineLanguages by mutableStateOf(emptySet<String>())
+        private set
     private var track: AudioTrack? = null
     private var speech: TextToSpeech? = null
     private var focus: AudioFocusRequest? = null
@@ -156,8 +158,10 @@ class Feedback(context: Context) : LabAudio {
     private fun initialize(status: Int) {
         val engine = speech ?: return
         voice = try {
-            val local = engine.voices.orEmpty().filter { it.locale.language == wanted &&
+            val installed = engine.voices.orEmpty().filter {
                 !it.isNetworkConnectionRequired && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
+            offlineLanguages = installed.map { it.locale.language }.toSet()
+            val local = installed.filter { it.locale.language == wanted }
                 .sortedWith(compareBy({ it.locale != Locale.getDefault() },
                     { it.locale.country != Locale.getDefault().country }, { it.name }))
             when {

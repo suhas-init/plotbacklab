@@ -70,7 +70,9 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
     }
     val cue = LocalCue.current
     val module = settings == null
+    val onHome = !module && model.page == LabPage.HOME && !model.settings
     val route = model.location
+    val science = module && registry.science
     val location = if (module) title else route
     val examVisible = !module && !model.settings && model.page == LabPage.EXAM
     val stage = if (examVisible) exam.stage else null
@@ -83,7 +85,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
     val review = if (examVisible) reviewId(exam) else null
     LaunchedEffect(session.active, session.turn, location, stage, review, audio.playing, busy, model.quiet) {
         if (!session.active) return@LaunchedEffect
-        if (model.quiet || session.turn >= 30) {
+        if (model.quiet || session.turn >= (if (science) 48 else 30)) {
             session.stop(interrupted)
             return@LaunchedEffect
         }
@@ -110,7 +112,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
             session.lastSpoken = ""
             if (!audio.touchExploration && audio.voice == VoiceState.AVAILABLE && model.page != LabPage.EXAM) {
                 val guide = if (module) tr("Say help for options.", "विकल्पों के लिए मदद बोलें।") else when (model.page) {
-                    LabPage.HOME -> tr("Say open experiments or help.", "प्रयोग खोलें या मदद बोलें।")
+                    LabPage.HOME -> tr("Say open science challenge or help.", "विज्ञान चुनौती खोलें या मदद बोलें।")
                     LabPage.EXPERIMENTS -> tr("Say open pitch for listening practice, or list options.", "पिच खोलें या विकल्प बताओ बोलें।")
                     LabPage.SOUND -> tr("Say start practice. After two tones say higher, lower or the same. Then say review.",
                         "अभ्यास शुरू करें बोलें। दो स्वर सुनकर ऊँचा, नीचा या समान बोलें। फिर समीक्षा बोलें।")
@@ -125,11 +127,13 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
         session.note = if (session.submission.waiting) tr("Confirm submission or cancel", "जमा करने की पुष्टि करें या रद्द करें")
             else if (session.pending != null) tr("Confirm or cancel", "पुष्टि करें या रद्द करें")
             else tr("Listening", "सुन रहा है")
+        if (session.pending != null) session.note = session.pending!!.label + tr(" · Confirm or cancel"," · पुष्टि करें या रद्द करें")
         fun miss() {
             cue(Cue.ERROR)
             session.submission.reset()
             session.pending = null
-            if (++session.misses >= 2) session.stop(interrupted)
+            if (++session.misses >= 2) session.stop(tr("No clear command. Move to a quieter place or use touch. Tap Hands-free to retry.",
+                "कमांड साफ़ नहीं सुनी। शांत जगह या स्पर्श आज़माएँ। फिर बिना छुए दबाएँ।"))
             else { session.turn++; audio.read(retry) }
         }
         try {
@@ -153,6 +157,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                 session.pending = null
                 session.note = tr("Processing", "जाँच जारी है")
                 val controls = registry.snapshot()
+                if (pending != null && pending !in snapshot) { miss(); return@begin }
                 val choices = controls.filter { it.choice }.ifEmpty { controls }
                 val submit = session.submission.consume(q, review.takeIf { pending == null })
                 fun screen() = when {
@@ -172,7 +177,10 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                     }
                     submit == SubmissionGate.Result.CANCEL -> speak(tr("Cancelled", "रद्द किया"))
                     pending != null -> {
-                        if (q in listOf("confirm", "yes", "हाँ", "पुष्टि करें") && pending in controls) pending.run()
+                        if (q in listOf("confirm", "पुष्टि करें") && pending in controls) {
+                            pending.run()
+                            if (pending.choice && !audio.touchExploration) speak(tr("Selected. ", "चुना। ") + pending.label)
+                        }
                         else audio.read(tr("Cancelled", "रद्द किया"))
                     }
                     q in listOf("cancel", "रद्द करें") && examVisible && stage == Stage.CONFIRMING ->
@@ -192,7 +200,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         audio.read(session.lastSpoken.ifBlank { screen() })
                     q in listOf("read this screen", "स्क्रीन पढ़ें", "read observations", "अवलोकन पढ़ें") -> speak(screen())
                     q in listOf("read instructions", "निर्देश पढ़ें", "read current value", "मान पढ़ें") ->
-                        if (model.settings) speak(title) else (resolveVoice(q, controls)?.run ?: { speak(screen()) })()
+                        if (model.settings || science) speak(title) else (resolveVoice(q, controls)?.run ?: { speak(screen()) })()
                     q in listOf("help", "what can i say", "क्या बोलूँ", "list options", "मदद", "विकल्प बताओ", "विकल्प बताएँ") -> {
                         val options = choices.mapIndexed { i, a -> "${i+1}. ${a.label}" }.joinToString(". ")
                         val others = if (controls == choices) "" else controls.filterNot { it.choice }.joinToString(". ") { it.label }
@@ -203,7 +211,8 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         val action = resolveVoice(q, snapshot)
                         if (action == null || action !in controls) { miss(); return@begin }
                         session.lastSpoken = ""
-                        if (cautious.containsMatchIn(words(action.label)) && !(examVisible && action.choice)) {
+                        if (action.needsConfirmation(science) ||
+                            (cautious.containsMatchIn(words(action.label)) && !(examVisible && action.choice))) {
                             session.pending = action
                             audio.read(action.label + tr(". Say confirm or cancel.", "। पुष्टि करें या रद्द करें।"))
                         } else {
@@ -216,8 +225,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         }
                     }
                 }
-                session.misses = 0
-                session.turn++
+                if (session.active) { session.misses = 0; session.turn++ }
             }
             delay(10000)
             turns.cancel()
@@ -225,6 +233,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
         } finally { turns.cancel() }
     }
     CompositionLocalProvider(LocalActions provides null) {
+        val activity = androidx.activity.compose.LocalActivity.current as? MainActivity
         if (session.active) LinkAction(tr("Stop listening", "सुनना बंद करें") + " · " + session.note) {
             turns.cancel()
             session.stop()
@@ -233,8 +242,11 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
             var directory by remember { mutableStateOf(false) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                LinkAction(tr("What can I say?", "क्या बोलूँ?")) { directory = !directory }
-                LinkAction(tr("Hands-free · say Help", "बिना छुए · मदद बोलें"), !busy) {
+                if (onHome) {
+                    val other = if (model.language == AppLanguage.HINDI) AppLanguage.ENGLISH else AppLanguage.HINDI
+                    LinkAction(other.nativeName) { activity?.switchLanguage(other) }
+                }
+                LinkAction(tr("Hands-free", "बिना छुए"), !busy) {
                     session.stop()
                     when (engine.support()) {
                         VoiceSupport.NEEDS_PERMISSION -> permission.launch(Manifest.permission.RECORD_AUDIO)
@@ -242,6 +254,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         else -> session.stop(unavailable)
                     }
                 }
+                LinkAction(if (onHome) tr("Voice help","आवाज़ मदद") else tr("What can I say?", "क्या बोलूँ?")) { directory = !directory }
             }
             if (directory) {
                 Body(tr("Say Help for current options, then Option one, Next, Back, Home or Stop listening. Commands pause during playback.",
