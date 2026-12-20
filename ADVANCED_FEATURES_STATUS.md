@@ -1,0 +1,19 @@
+# Advanced features and attribution
+
+## Local speech
+
+The standard variant uses Android on-device recognition on compatible devices. The English build uses the existing pinned [Alpha Cephei Android demo model](https://github.com/alphacep/vosk-android-demo/tree/a5e58ec399135f78325bd3e289849fc3fb57ce96). The bilingual build additionally packages [vosk-model-small-hi-0.22](https://alphacephei.com/vosk/models) listed under Apache 2.0. Archive SHA-256 values in tools/offline-english.sh are checked before extraction. The Hindi hash is a pin of the HTTPS download, not an independent publisher signature. The APK carries license text. Run with PLOTBACK_HINDI=1 to include Hindi. No runtime download. Model files unpack privately by version. Only the app's selected language is loaded. Finite commands and Android free dictation remain distinct. Switching languages recreates the Activity and releases the old decoder.
+
+English and Hindi grammar load and vocabulary checks use desktop Vosk 0.3.45. Empty audio yielded empty results with both models. Synthetic speech is a development check only. Accent, rate, device microphone, TTS, app interruptions and false-positive rates remain unmeasured. Bilingual strings and spoken quantities need human and classroom review.
+
+## Hand switch and Duo
+
+The implemented optical switch is deliberately limited to confirmed worksheet navigation. It is a timing and brightness detector, with no anatomical hand or pose classification. CameraX samples 100 luma values per frame. Ten clear frames calibrate a bright background. At least four dark frames, 90 percent dark samples, mean below a third of baseline, and three clear frames are required. The measured interval includes release confirmation. A short interval (300–950 ms) advances and a long one (1200–2500 ms) goes back. A 900 ms cooldown suppresses bounce. Gaps over 350 ms invalidate calibration. Low light, autofocus, exposure adjustment and shadows can cause misses or unintended movement. There is no confidence probability. No measurement, answer, deletion or submission is mapped.
+
+Duo G1 is an optional extension. A learner with an open checklist requests control on the confirmed link. The station must explicitly start the camera. A fresh UUID, exact next sequence and two permitted event names restrict replay on that link. No camera frames, notes or worksheet text are sent. Both phones need this version. Disconnect and re-invite on errors. This is an ordered Bluetooth channel, without application-level acknowledgements or automatic reconnect. Cancel manually if an older station does not respond.
+
+Google Maven lists MediaPipe Tasks Vision and the [Hand Landmarker model](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/android) was reachable after network propagation. The float16 task alone was 7,819,105 bytes. The binary model redistribution terms, runtime ABI and manifest effects and device accuracy were not independently cleared. No landmark runtime or weights ship. Avoided an untested native dependency on the release path.
+
+## Offline science tutor
+
+The app retains the local 45-passage retrieval path, limited Hindi summaries and glossary, source disclosure and Kotlin calculations. The optional ML Kit GenAI Prompt 1.0.0 client uses Android AICore only if the model is already available. GroundedPrompt limits inputs, OutputValidator rejects unsupported content and fallback reasons preserve the retrieved answer. Help is locked during practice exams, peer checks and relevant viva screens. Retrieval coverage is bounded and language support is incomplete. There is no second model runtime, bundled generative weight, verified model output on a Redmi, or measured accelerator backend. Downloadable status is not availability. Do not describe this build as GPU or NPU accelerated.
