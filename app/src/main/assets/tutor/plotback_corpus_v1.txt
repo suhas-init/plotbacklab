@@ -243,7 +243,7 @@ source: OpenStax, University Physics Volume 1, 3.5 Free Fall
 url: https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall
 locator: Section 3.5
 provenance: curricular
-checked: opened 2026-12-20
+checked: search summary 2026-12-20, page not read in full
 
 id: GRV-02
 topic: gravity
@@ -258,7 +258,7 @@ source: OpenStax, University Physics Volume 1, 3.5 Free Fall
 url: https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall
 locator: Section 3.5
 provenance: curricular
-checked: opened 2026-12-20
+checked: search summary 2026-12-20, page not read in full
 
 id: B2-PEN-01
 topic: pendulum
