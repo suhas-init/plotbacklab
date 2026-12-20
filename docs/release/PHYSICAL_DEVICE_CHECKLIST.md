@@ -1,5 +1,7 @@
 # Phone acceptance record
 
+[Print a one-session observation sheet](PHONE_TRIAL.md) · [Review the consent and measurement plan](IMPACT_AND_ADOPTION.md)
+
 **Physical validation pending.** Use the [verified artifacts](VERIFICATION.md) and [walkthrough](EVALUATOR_GUIDE.md). Record date, APK SHA-256, device and MIUI version, language, local speech engines, headset and assistive technology. Use disposable work. Log observed versus expected behavior, assistance, recovery and exact failure steps.
 
 1. Check the original app signing certificate before updating. Preserve private work and the original key. If certificates differ, rebuild the matching revision with the original local debug key or use a spare phone. Do not uninstall to resolve a signature mismatch.
