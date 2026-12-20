@@ -121,6 +121,17 @@ class ExamUiTest {
         assertFalse(helpLocked())
     }
 
+    @Test fun unansweredClosedQuestionsPointToTheirActivitySheet() {
+        open(); click("Begin practice")
+        ui.runOnUiThread { hub.act { it.review() } }; ui.waitForIdle()
+        click("Submit and see results"); clickDialog("Submit")
+        ui.onNodeWithText("Worth revising").assertExists()
+        val first = hub.bank.activities.first()
+        ui.onAllNodesWithText(first.title).onFirst().performScrollTo().performClick(); ui.waitForIdle()
+        assertEquals(LabPage.ACTIVITIES, model.page)
+        assertEquals(first.id, model.activity)
+    }
+
     @Test fun savedResultCanBeReopened() {
         open(); click("Begin practice")
         ui.runOnUiThread { hub.act { it.review() } }; ui.waitForIdle()

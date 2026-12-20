@@ -6,12 +6,12 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 | Item | Result |
 |---|---|
-| Unit and Robolectric tests | 274, 0 failures, 0 skipped (`./gradlew :app:testDebugUnitTest`) |
+| Unit and Robolectric tests | 275, 0 failures, 0 skipped (`./gradlew :app:testDebugUnitTest`) |
 | Lint | `lintDebug` passes |
 | Curriculum validator | 16 activities, 64 questions OK; 36 validator tests OK; `check_hi.py` OK (Hindi parity) |
 | `git diff --check` | clean |
-| APK | debug, v2-signed with the Android debug key, 58,664,529 bytes, min SDK 26, target 36 |
-| APK SHA-256 | `501376ce1b57c20ab2214d0d20397c29639a45b16dc1ce28060dd855c5d69a86` (the commit that adds this file may change it; rebuild prints the final value) |
+| APK | debug, v2-signed with the Android debug key, 59,604,966 bytes, min SDK 26, target 36 |
+| APK SHA-256 | `c5e28b85f4d5338bf9b7e0a2f0838215b2cfdb49edad374cc7f25b5bb9058c6e` (code unchanged by documentation edits; `./phone.sh --build-only` prints the value for your build) |
 | Permissions | CAMERA, BLUETOOTH (API 30 and below), BLUETOOTH_CONNECT, RECORD_AUDIO, AICore bind. **No INTERNET.** |
 | Contrast | 4 themes × 15 text pairs ≥ 4.5:1, controls and focus ring ≥ 3:1, high contrast ≥ 7:1 for essential text (`ContrastTest`) |
 
@@ -43,7 +43,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 ## Exam voice
 
 - Done: on-device recogniser only (`createOnDeviceSpeechRecognizer`, API 31+), no cloud, no audio kept, one finite turn, stale and duplicate callbacks dropped, draft shown as "I heard…" until confirmed, permission/engine/language errors explained, typed answer always available, expiry never promotes a draft, no voice submit.
-- Not done: spoken navigation commands in the UI. `VoiceCommands` (English) exists and is tested at the state-machine level but is not wired to a listening loop. Hindi commands not implemented. Exam results do not yet suggest topics for revision.
+- Not done: spoken navigation commands in the UI. `VoiceCommands` (English) exists and is tested at the state-machine level but is not wired to a listening loop. Hindi commands not implemented. Results list the activities whose closed questions were wrong or unanswered (a local rule using only the student's answers) and open their sheets.
 
 ## Curriculum finding
 

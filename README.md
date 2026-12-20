@@ -11,7 +11,7 @@ Can you catch a dropped zero by ear? Plot three months of rain, change July from
 | Claim | Status |
 |---|---|
 | Works offline, no INTERNET permission | Verified in the APK manifest |
-| 274 automated tests pass; lint passes | Measured on this commit |
+| 275 automated tests pass; lint passes | Measured on this commit |
 | 16 activities and 64 practice questions reachable in the app, in English and Hindi | Tests load both banks and open the screens |
 | Hindi curriculum text | **Machine-drafted, not reviewed by a Hindi speaker** |
 | Hindi interface | Home, Exam Corner, Activity sheets, Accessibility, introduction. Other screens are still English |

@@ -241,4 +241,6 @@
     <string name="intro_read_point" formatted="true">Read this point aloud</string>
     <string name="set_contrast" formatted="true">High contrast</string>
     <string name="exam_where" formatted="true">%1$s. %2$d of %3$d questions answered.</string>
+    <string name="exam_revise" formatted="true">Worth revising</string>
+    <string name="exam_revise_note" formatted="true">These activities had questions that were wrong or not answered. This uses only your answers.</string>
 </resources>

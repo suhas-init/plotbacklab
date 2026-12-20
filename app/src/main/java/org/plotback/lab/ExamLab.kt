@@ -42,7 +42,7 @@ internal fun ExamLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) 
         Stage.QUESTION, Stage.CONFIRMING, Stage.LISTENING -> QuestionScreen(hub, a, model, audio)
         Stage.REVIEW, Stage.TIME_UP -> ReviewScreen(hub, a, audio)
         Stage.INTERRUPTED -> Paused(hub, a, audio)
-        Stage.SUBMITTED -> Results(hub, a, model, audio)
+        Stage.SUBMITTED -> Results(hub, a, model, audio, open)
     }
     if (a.message.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(a.message, a.stage == Stage.TIME_UP)
     if (hub.warning.isNotBlank() && a.stage != Stage.SUBMITTED) Notice(hub.warning, true)
@@ -208,11 +208,20 @@ private fun Paused(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
 }
 
 @Composable
-private fun Results(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAudio) {
+private fun Results(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val r = a.result() ?: return
     Display(stringResource(R.string.exam_results))
     SourceLabel(stringResource(R.string.exam_notice))
     Body(stringResource(R.string.exam_results_summary, r.correct, r.closed, r.spoken, r.unanswered))
+    // A transparent local rule: an activity is listed when any of its closed questions was wrong or left unanswered.
+    val weak = r.items.filter { it.correct != true && hub.bank.questions.firstOrNull { q -> q.id == it.view.id }?.type == QType.CHOICE }
+        .mapNotNull { item -> hub.bank.questions.firstOrNull { it.id == item.view.id }?.activityId }.distinct()
+        .mapNotNull { hub.bank.activity(it) }
+    if (weak.isNotEmpty()) {
+        Label(stringResource(R.string.exam_revise))
+        Body(stringResource(R.string.exam_revise_note))
+        weak.forEach { act -> LinkAction(act.title) { hub.discard(); model.activity = act.id; open(LabPage.ACTIVITIES) } }
+    }
     r.items.forEach { item ->
         Panel {
             Label(stringResource(R.string.exam_result_q, item.view.number))

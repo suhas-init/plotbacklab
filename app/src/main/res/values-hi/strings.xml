@@ -240,4 +240,6 @@
     <string name="intro_read_point" formatted="true">यह बिंदु पढ़कर सुनाएँ</string>
     <string name="set_contrast" formatted="true">उच्च कंट्रास्ट</string>
     <string name="exam_where" formatted="true">%1$s। %3$d में से %2$d प्रश्नों के उत्तर दिए गए।</string>
+    <string name="exam_revise" formatted="true">दोबारा देखने योग्य</string>
+    <string name="exam_revise_note" formatted="true">इन गतिविधियों के कुछ प्रश्न गलत थे या उनका उत्तर नहीं दिया गया। यह केवल आपके उत्तरों पर आधारित है।</string>
 </resources>
