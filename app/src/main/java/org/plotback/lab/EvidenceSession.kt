@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import org.plotback.lab.domain.*
 
 internal enum class EvidenceStep(val title: String) {
-    GRAPH("Notebook"), EDIT("Edit notebook"), VIVA("Short viva"), RESULT("Viva result"), REPEAT("Repeat measurement")
+    GRAPH("Notebook"), EDIT(tx("Edit notebook")), VIVA(tx("Short viva")), RESULT(tx("Viva result")), REPEAT(tx("Repeat measurement"))
 }
 
 /** Everything needed to reopen an evidence notebook exactly as it was left. */
@@ -31,13 +31,13 @@ internal class EvidenceBook private constructor(
         fun fromLight(readings: List<Mark>): EvidenceBook {
             require(readings.isNotEmpty())
             val source = readings.map {
-                EvidencePoint(it.point.y, if (it.capture == null) "Missing sensor time." else it.capture.warning)
+                EvidencePoint(it.point.y, if (it.capture == null) tx("Missing sensor time.") else it.capture.warning)
             }
-            return EvidenceBook("Saved light readings", source, source.map { requireNotNull(it.lux) }, false)
+            return EvidenceBook(tx("Saved light readings"), source, source.map { requireNotNull(it.lux) }, false)
         }
 
         fun practiceSet() = listOf(12.0, 120.0, null).shuffled().mapIndexed { index, middle ->
-            EvidenceBook("Practice ${index + 1} of 3",
+            EvidenceBook(tx("Practice %s of 3", index + 1),
                 listOf(EvidencePoint(120.0), EvidencePoint(middle), EvidencePoint(120.0)),
                 listOf(120.0, 12.0, 120.0), true)
         }
@@ -79,7 +79,7 @@ internal class EvidenceBook private constructor(
     val current get() = source[selected]
     val comparison get() = current.compare(entries[selected])
     val graph get() = Series(Quantity.LIGHT, entries.mapIndexed { index, value ->
-        Mark(index, "Reading ${index + 1}", Point(index + 1.0, value))
+        Mark(index, tx("Reading %s", index + 1), Point(index + 1.0, value))
     }, source.mapNotNull { it.lux?.let { lux -> Point(0.0, lux) } })
 
     fun select(index: Int) {
@@ -107,7 +107,7 @@ internal class EvidenceBook private constructor(
         if (step != EvidenceStep.EDIT) return
         revise(draftLux ?: return)
         review()
-        notice = "Saved reading ${selected + 1} in the notebook."
+        notice = tx("Saved reading %s in the notebook.", selected + 1)
     }
 
     fun undo() {
@@ -116,7 +116,7 @@ internal class EvidenceBook private constructor(
         revisions = revisions.dropLast(1)
         selected = index
         entries = entries.toMutableList().apply { set(index, value) }
-        notice = "Edit undone. Reading ${index + 1}. $comparison"
+        notice = tx("Edit undone. Reading %s. %s", index + 1, comparison)
     }
 
     fun beginViva() {
@@ -139,7 +139,7 @@ internal class EvidenceBook private constructor(
         if (!answer.justified || answer.decision != Decision.CORRECT) return
         revise(requireNotNull(current.lux))
         review()
-        notice = "Corrected reading ${selected + 1} in the notebook."
+        notice = tx("Corrected reading %s in the notebook.", selected + 1)
     }
 
     fun beginRepeat() {
@@ -168,21 +168,20 @@ internal class EvidenceBook private constructor(
         selected, step, answers, savedId)
 
     fun summary(): String {
-        val point = "Reading ${selected + 1}. $comparison"
+        val point = tx("Reading %s. %s", selected + 1, comparison)
         return "$title. " + when (step) {
-            EvidenceStep.GRAPH -> "$point Compare the notebook with the source and start the viva."
-            EvidenceStep.EDIT -> "Edit reading ${selected + 1}. Draft ${draft.text} lux."
-            EvidenceStep.VIVA -> "$point Keep, correct or repeat? Choose a reason."
+            EvidenceStep.GRAPH -> tx("%s Compare the notebook with the source and start the viva.", point)
+            EvidenceStep.EDIT -> tx("Edit reading %s. Draft %s lux.", selected + 1, draft.text)
+            EvidenceStep.VIVA -> tx("%s Keep, correct or repeat? Choose a reason.", point)
             EvidenceStep.RESULT -> answers.last().summary()
-            EvidenceStep.REPEAT -> "Repeat reading ${selected + 1} under the same conditions. Save a new observation."
+            EvidenceStep.REPEAT -> tx("Repeat reading %s under the same conditions. Save a new observation.", selected + 1)
         }
     }
 }
 
-internal fun VivaAnswer.summary() = "Reading ${index + 1}. ${source.compare(entry)} " +
-    "You chose ${decision.label}. ${reason.label} " +
-    (if (justified) "Supported. " else "Review your answer. ") + explanation +
-    (repeatLux?.let { " New observation ${it.measured()} lux." } ?: "")
+internal fun VivaAnswer.summary() = tx("Reading %s. %s You chose %s. %s ", index + 1, source.compare(entry), decision.label, reason.label) +
+    (if (justified) "Supported. " else tx("Review your answer. ")) + explanation +
+    (repeatLux?.let { tx(" New observation %s lux.", it.measured()) } ?: "")
 
 internal class EvidenceSession {
     var practice = EvidenceBook.practiceSet()
@@ -196,7 +195,7 @@ internal class EvidenceSession {
     val location get() = peer?.let { "${it.title} · ${it.step.title}" }
         ?: current?.let { "${it.title} · ${it.step.title}" } ?: LabPage.EVIDENCE.title
     fun summary() = peer?.summary()
-        ?: current?.summary() ?: "Evidence Challenge. Use saved light readings or choose a practice notebook."
+        ?: current?.summary() ?: tx("Evidence Challenge. Use saved light readings or choose a practice notebook.")
     fun hasNewReadings(values: List<Mark>) = values.isNotEmpty() && values != snapshot
 
     fun startLive(values: List<Mark>) {

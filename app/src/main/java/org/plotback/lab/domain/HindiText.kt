@@ -396,5 +396,47 @@ object HindiText {
         "Find the faulty trial · %s" to "गलत परीक्षण खोजें · %s",
         "Light readings" to "प्रकाश माप",
         "Angle readings" to "कोण माप",
+        // EvidenceSession.kt
+        "Corrected reading %s in the notebook." to "सुधारा गया माप %s नोटबुक में लिखा गया।",
+        "Edit notebook" to "नोटबुक बदलें",
+        "Edit reading %s. Draft %s lux." to "माप %s बदलें। प्रारूप %s लक्स।",
+        "Edit undone. Reading %s. %s" to "बदलाव वापस किया। माप %s। %s",
+        "Evidence Challenge. Use saved light readings or choose a practice notebook." to
+            "प्रमाण चुनौती। सहेजे प्रकाश माप उपयोग करें या अभ्यास नोटबुक चुनें।",
+        "Missing sensor time." to "यंत्र का समय नहीं मिला।",
+        " New observation %s lux." to " नया अवलोकन %s लक्स।",
+        "Practice %s of 3" to "अभ्यास %s / 3",
+        "Reading %s" to "माप %s",
+        "Reading %s. %s" to "माप %s। %s",
+        "Reading %s. %s You chose %s. %s " to "माप %s। %s आपने %s चुना। %s ",
+        "Repeat measurement" to "माप दोहराएँ",
+        "Repeat reading %s under the same conditions. Save a new observation." to
+            "माप %s को वैसी ही स्थितियों में दोहराएँ। नया अवलोकन सहेजें।",
+        "Review your answer. " to "अपना उत्तर समीक्षा करें। ",
+        "Saved light readings" to "सहेजे प्रकाश माप",
+        "Saved reading %s in the notebook." to "माप %s नोटबुक में सहेजा गया।",
+        "%s Compare the notebook with the source and start the viva." to
+            "%s नोटबुक को स्रोत से मिलाएँ और मौखिक जाँच शुरू करें।",
+        "Short viva" to "छोटी मौखिक जाँच",
+        "%s Keep, correct or repeat? Choose a reason." to "%s रखें, सुधारें या दोहराएँ? कारण चुनें।",
+        "Viva result" to "मौखिक जाँच का परिणाम",
+        // domain/Evidence.kt
+        "Correct the copy to %s lux. The instrument record stays intact." to
+            "प्रति को %s लक्स पर सुधारें। यंत्र का रिकॉर्ड अपरिवर्तित रहता है।",
+        "Keep the entry. Both values agree. You still need a controlled test to explain why." to
+            "प्रविष्टि रखें। दोनों मान मेल खाते हैं। फिर भी कारण समझाने के लिए नियंत्रित प्रयोग चाहिए।",
+        "Notebook %s lux. %s" to "नोटबुक %s लक्स। %s",
+        "Repeat under the same conditions. A new reading cannot prove the old value." to
+            "वैसी ही स्थितियों में दोहराएँ। नई माप पुराने मान को साबित नहीं कर सकती।",
+        "Sensor time unavailable." to "यंत्र का समय उपलब्ध नहीं।",
+        "Source missing." to "स्रोत नहीं मिला।",
+        "Source %s lux." to "स्रोत %s लक्स।",
+        "Stale evidence. The sample was over five seconds old at capture." to
+            "पुराना प्रमाण। नमूना लेने के समय वह पाँच सेकंड से ज़्यादा पुराना था।",
+        "Stale evidence. This sensor event was already saved." to "पुराना प्रमाण। यह यंत्र-घटना पहले ही सहेजी जा चुकी है।",
+        "The notebook differs from a reliable source." to "नोटबुक भरोसेमंद स्रोत से अलग है।",
+        "The notebook matches a reliable source." to "नोटबुक भरोसेमंद स्रोत से मेल खाती है।",
+        "The shape of the graph proves the value." to "ग्राफ़ का आकार मान साबित करता है।",
+        "The source is missing or stale." to "स्रोत नहीं मिला या पुराना है।",
     )
 }
