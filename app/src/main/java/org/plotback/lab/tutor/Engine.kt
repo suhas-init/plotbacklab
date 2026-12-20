@@ -13,8 +13,21 @@ sealed interface Response {
 
 /** Routes numeric questions to Kotlin and concept questions to retrieval. */
 class TutorEngine(private val retriever: Retriever) {
+    internal fun glossary(lab: String) = retriever.passages.filter { lab in it.labs && it.id in Bilingual.notes }
+
+    internal fun related(lab: String, passage: Passage) = retriever.passages.filter {
+        lab in it.labs && it.level == passage.level && it.topic == passage.topic && it.id != passage.id
+    }.take(2)
+
     fun respond(question: String, lab: String, facts: ExperimentFacts?): Response {
-        val trimmed = question.trim().take(240)
+        val trimmed = Bilingual.translate(question.trim().take(240))
+            ?: return Response.NoAnswer("यह प्रश्न उपलब्ध नोट्स में नहीं मिला। दूसरा प्रश्न चुनें।", Retrieval.Reason.OFF_TOPIC)
+        if (trimmed.any(Char::isDigit) && Regex("[0-9]{10,}").containsMatchIn(trimmed))
+            return Response.NoAnswer(NOT_COVERED, Retrieval.Reason.LOW_CONFIDENCE)
+        if (trimmed in setOf("period", "pendulum", "light", "sound", "graph") && question.any { it.code in 0x900..0x97F }) {
+            val options = retriever.passages.filter { lab in it.labs && (it.topic == trimmed || trimmed in it.question.lowercase()) }.take(3)
+            if (options.size > 1) return Response.Clarify("कौन सा प्रश्न पूछना है?", options)
+        }
         if (facts != null && ExperimentAnswerer.isDataQuestion(trimmed)) {
             return when (val a = ExperimentAnswerer.answer(trimmed, facts)) {
                 is FactAnswer.Computed -> Response.Data(a)

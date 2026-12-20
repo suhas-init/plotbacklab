@@ -28,7 +28,16 @@ internal object DuoTransport {
 internal fun DuoLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val hub = model.duo
     val context = LocalContext.current
+    hub.savedLight?.let { doc ->
+        Display(doc.title)
+        Body(doc.summaryLine)
+        Action(tr("Read comparison", "तुलना पढ़ें")) { audio.read(doc.summaryLine) }
+        ExportAction(doc) { }
+        Action(tr("Close comparison", "तुलना बंद करें"), false) { hub.savedLight = null }
+        return
+    }
     DisposableEffect(Unit) {
+        hub.screenOpen = true
         hub.cameraAllowed = {
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
         }
@@ -79,6 +88,7 @@ private fun BluetoothGate(hub: DuoHub, content: @Composable (BluetoothDuo) -> Un
 
 @Composable
 private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (LabPage) -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val controller = hub.controller ?: return
     val context = LocalContext.current
     var chosen by remember { mutableStateOf<android.bluetooth.BluetoothDevice?>(null) }
@@ -107,7 +117,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                     ConfirmDialog(stringResource(R.string.du_connect_ask, bt.peerName(device)),
                         stringResource(R.string.du_connect), { chosen = null }) {
                         chosen = null
-                        pairing = context.resources.getString(R.string.du_connecting, bt.peerName(device))
+                        pairing = resources.getString(R.string.du_connecting, bt.peerName(device))
                         bt.connect(device, { link, name -> pairing = ""; hub.attach(link, name) }, { error -> pairing = ""; hub.notice = error })
                     }
                 }
@@ -116,6 +126,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
         }
     } else {
         val fromFaulty = hub.returnToFaulty
+        if (!fromFaulty && !controller.busy) DuoLightPanel(model, audio)
         if (!fromFaulty && controller.phase.terminal && controller.phase != RunPhase.DONE) {
             Body(stringResource(R.string.du_length_help))
             NumericEntry(hub.lengthDraft, stringResource(R.string.st_length_label), false, stringResource(R.string.st_unit_m))
@@ -127,7 +138,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                     Option(stringResource(R.string.du_3), hub.cycles == 3) { hub.cycles = 3 }
                 }
                 val length = if (fromFaulty) model.faulty.metres else Strict.decimal(hub.lengthDraft.text)
-                Action(stringResource(R.string.du_start_run), enabled = length != null, focusKey = tx("Start a run")) {
+                Action(stringResource(R.string.du_start_run), enabled = length != null && hub.light?.active != true, focusKey = tx("Start a run")) {
                     hub.metres = length
                     audio.stop()
                     controller.startRun(hub.cycles)
@@ -145,6 +156,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
             }
             RunPhase.GOING, RunPhase.TIMING -> {
                 Body(stringResource(R.string.du_timing))
+                Body(tr("Confirmed swings", "पुष्ट झूले") + " · " + controller.cyclesSoFar)
                 Action(stringResource(R.string.du_cancel_run), false, focusKey = tx("Cancel this run")) { controller.cancelRun() }
             }
             RunPhase.CANCELLING -> Body(stringResource(R.string.du_cancelling))
@@ -159,7 +171,7 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
                         if (observation != null && model.faulty.acceptExternal(result.seconds, result.cycles, Provenance.DUO)) {
                             hub.returnToFaulty = false
                             open(LabPage.FAULTY)
-                        } else hub.notice = context.resources.getString(R.string.du_could_not_use)
+                        } else hub.notice = resources.getString(R.string.du_could_not_use)
                     }
                 } else {
                     Action(stringResource(R.string.du_keep_timing), focusKey = tx("Keep this timing in the list")) { hub.accept(result, hub.metres) }
@@ -212,7 +224,8 @@ private fun StationView(model: LabModel, hub: DuoHub, audio: LabAudio) {
     if (station.confirmed && station.link == Link.UP) {
         Label(stringResource(R.string.du_cam_station, station.phase.lowercase()))
         Body(stringResource(R.string.du_station_help))
-        CameraLab(model, audio)
+        if (station.phase == "IDLE" && !model.camera.active) DuoLightPanel(model, audio)
+        if (hub.light?.active != true) CameraLab(model, audio)
     }
     LinkAction(stringResource(R.string.du_disc_stop)) { hub.disconnect(); listening = false }
     LinkAction(stringResource(R.string.du_change_role)) { hub.changeRole() }

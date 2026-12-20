@@ -203,7 +203,7 @@ private fun Result(book: EvidenceBook) {
 
 @Composable
 private fun RepeatMeasurement(book: EvidenceBook, model: LabModel, audio: LabAudio) {
-    val res = LocalContext.current.resources
+    val res = androidx.compose.ui.platform.LocalResources.current
     Display(stringResource(R.string.ev_repeat_n, book.selected + 1))
     if (book.practice) {
         Body(stringResource(R.string.ev_sim_14))

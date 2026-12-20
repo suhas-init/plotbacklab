@@ -22,6 +22,7 @@ import kotlinx.coroutines.delay
 /** Printed lab sheet to a speakable checklist: source, check the text, work through the steps, review and save. */
 @Composable
 internal fun SheetLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
+    model.graph?.let { GraphPanel(model, audio, it); return }
     model.sheetDoc?.let { doc ->
         Display(doc.title)
         SourceLabel(stringResource(R.string.sh_saved_note))
@@ -51,6 +52,12 @@ private fun sheetOriginText(o: SheetOrigin) = stringResource(when (o) {
 private fun Source(model: LabModel, open: (LabPage) -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     Body(stringResource(R.string.sh_intro))
+    Body(tr("Create a graph here. Enter column names with units, then values on separate lines.",
+        "यहाँ ग्राफ़ बनाएँ। इकाई सहित स्तंभों के नाम और फिर अलग पंक्तियों में मान लिखें।"))
+    TableBuilder(model)
+    LinkAction(tr("Try a practice table", "अभ्यास तालिका आज़माएँ")) {
+        model.sheet.load(listOf(tr("Time(s),Height(cm)", "समय(s),ऊँचाई(cm)"), "0,0", "2,4", "5,4"), SheetOrigin.EXAMPLE)
+    }
     Action(stringResource(R.string.sh_scan)) { open(LabPage.READER) }
     Body(stringResource(R.string.sh_scan_note))
     val desc = stringResource(R.string.sh_type_label)
@@ -82,6 +89,7 @@ private fun Review(model: LabModel, audio: LabAudio) {
             }
         }
     }
+    ChooseTable(model, audio)
     val preview = s.preview()
     if (preview.steps.isEmpty()) {
         Notice(stringResource(R.string.sh_no_steps), true)

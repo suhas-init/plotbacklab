@@ -104,7 +104,7 @@ internal fun DissolveLab(model: LabModel, audio: LabAudio, study: DissolveStudy,
 @Composable
 private fun PendulumCapture(model: LabModel, audio: LabAudio, study: PendulumStudy) {
     val haptic = LocalHapticFeedback.current
-    val res = LocalContext.current.resources
+    val res = androidx.compose.ui.platform.LocalResources.current
     Body(stringResource(R.string.st_measure_length, study.cycles))
     NumericEntry(study.lengthDraft, stringResource(R.string.st_length_label), false, stringResource(R.string.st_unit_m))
     if (study.lengthDraft.text.isNotEmpty() &&
@@ -159,7 +159,7 @@ private fun PendulumCapture(model: LabModel, audio: LabAudio, study: PendulumStu
 @Composable
 private fun DissolveCapture(model: LabModel, audio: LabAudio, study: DissolveStudy) {
     val haptic = LocalHapticFeedback.current
-    val res = LocalContext.current.resources
+    val res = androidx.compose.ui.platform.LocalResources.current
     Body(stringResource(R.string.st_dis_help))
     Label(stringResource(R.string.st_condition))
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -203,7 +203,7 @@ private fun DissolveCapture(model: LabModel, audio: LabAudio, study: DissolveStu
 @Composable
 private fun AssessmentStages(model: LabModel, audio: LabAudio, study: GuidedStudy) {
     val assessment = study.assessment
-    val res = LocalContext.current.resources
+    val res = androidx.compose.ui.platform.LocalResources.current
     if (!assessment.submitted) {
         Display(stringResource(R.string.st_practice_assess))
         Body(stringResource(R.string.st_answer_every))

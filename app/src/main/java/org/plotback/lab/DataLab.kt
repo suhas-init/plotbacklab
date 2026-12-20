@@ -26,7 +26,7 @@ private fun Resources.month(m: String) = when (m) {
 private fun Resources.answer(index: Int) = if (index == TIE) getString(R.string.dl_tie) else month(months[index])
 private fun Resources.describe(source: RainSource) =
     getString(if (source.scanned) R.string.dl_src_scanned else R.string.dl_src_example)
-@Composable private fun res(): Resources = LocalContext.current.resources
+@Composable private fun res(): Resources = androidx.compose.ui.platform.LocalResources.current
 
 private fun RainLesson.table() = rows.joinToString(" ") { tx("%s, %s millimetres.", it.month, it.mm) }
 private fun RainLesson.saved(r: Resources) = points.getOrNull(selected)?.let {

@@ -56,7 +56,10 @@ internal fun TutorPanel(
         if (query.isEmpty()) null else (engineOverride ?: TutorRuntime.load(context)).respond(query, lab, facts)
     }
     val focus = remember { FocusRequester() }
-    val spoken = response?.let { spokenText(it) }
+    val hindiNote = (response as? Response.Concept)?.passage?.let { Bilingual.notes[it.id] }
+        ?.takeIf { org.plotback.lab.domain.Spoken.hindi }
+    val spoken = if (hindiNote != null)
+        hindiNote.second + " स्रोत। " + response.passage.citation else response?.let { spokenText(it) }
     LaunchedEffect(response) {
         if (response != null) {
             focus.requestFocus()
@@ -71,7 +74,17 @@ internal fun TutorPanel(
     Panel {
         Label(tx("Offline lab help"))
         if (org.plotback.lab.domain.Spoken.hindi) {
-            Body("अभी प्रश्न और स्रोत अंग्रेज़ी में हैं। नीचे दिया प्रश्न चुनें या अंग्रेज़ी में लिखें।")
+            Body("हिन्दी या अंग्रेज़ी में पूछें। मूल स्रोत अंग्रेज़ी में हैं।")
+        }
+        var glossary by remember { mutableStateOf(false) }
+        Toggle(tr("Science glossary", "विज्ञान शब्दावली"), glossary) { glossary = it }
+        if (glossary) {
+            val terms = (engineOverride ?: TutorRuntime.load(context)).glossary(lab)
+            if (terms.isEmpty()) Body(tr("No terms here. Try a question below.", "यहाँ शब्द नहीं हैं। नीचे प्रश्न चुनें।"))
+            terms.forEach { passage ->
+                val word = Bilingual.notes.getValue(passage.id).first
+                LinkAction("$word · ${passage.question}") { ask(passage.question) }
+            }
         }
         suggestedQuestions(page, facts).forEach { Action(it, false) { ask(it) } }
         OutlinedTextField(input, {
@@ -84,6 +97,7 @@ internal fun TutorPanel(
             Column(Modifier.fillMaxWidth().focusRequester(focus).focusable(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (response) {
                     is Response.Concept -> {
+                        if (hindiNote != null) Notice(hindiNote.second)
                         Notice(response.passage.text + " Source. " + response.passage.citation + ".")
                         Disclosure(response.passage)
                     }
@@ -107,6 +121,9 @@ internal fun TutorPanel(
             }
             if (spoken != null) Action(tx("Read answer"), false, !quiet) { audio.read(spoken) }
             if (response is Response.Concept) {
+                val related = (engineOverride ?: TutorRuntime.load(context)).related(lab, response.passage)
+                if (related.isNotEmpty()) Label(tr("Explore next", "आगे जानें"))
+                related.forEach { next -> LinkAction(tr("Related · ", "संबंधित · ") + next.question) { ask(next.question) } }
                 val observations = if (facts != null && !facts.locked && personal.containsMatchIn(query.lowercase()))
                     facts.readings.take(3).map { "Reading ${it.number}: ${it.shown.toPlainString()} ${facts.spokenUnit}." } else emptyList()
                 key(query, revision, lab) {
@@ -114,7 +131,7 @@ internal fun TutorPanel(
                 }
             }
         }
-        Action("Close help", false) { onClose() }
+        Action(tr("Close help", "सहायता बंद करें"), false) { onClose() }
     }
 }
 

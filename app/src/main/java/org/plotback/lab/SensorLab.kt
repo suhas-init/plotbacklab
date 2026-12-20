@@ -229,7 +229,7 @@ private fun noticeText(notice: String): String = when {
 fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val light = page == LabPage.LIGHT
     val unit = book.kind.say
-    val haptic = LocalHapticFeedback.current
+    val cue = LocalCue.current
     val values = book.values
     val c = MaterialTheme.colorScheme
     if (book.exploring && values.isNotEmpty()) {
@@ -261,7 +261,7 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
     }
     val timer = book.timer
     fun confirm(ok: Boolean) {
-        if (ok && model.touchCues && light) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        cue(if (ok) Cue.SAVED else Cue.WARNING)
     }
     LaunchedEffect(timer) {
         if (timer != null) {

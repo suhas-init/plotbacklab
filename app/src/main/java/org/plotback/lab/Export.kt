@@ -31,6 +31,16 @@ internal fun investigationCsv(doc: InvestigationDoc): String {
     line("Units", doc.units)
     line("Practice copy", if (doc.practice) "yes" else "no")
     line()
+    doc.graphData?.let(SheetGraph::decode)?.let { graph ->
+        line("Original line", "Corrected line")
+        graph.source.forEachIndexed { i, row -> line(row, graph.corrected.getOrNull(i).orEmpty()) }
+        line(graph.xName, graph.yName, "Confirmed X", "Confirmed Y")
+        graph.points.forEachIndexed { i, p ->
+            val ref = graph.reference[i]
+            line(p.x.number(), p.y?.number() ?: "missing", ref.x.number(), ref.y?.number() ?: "missing")
+        }
+        return sb.toString()
+    }
     line("Record", "Value", "Units", "Origin", "Quality at capture",
         "Elapsed ns at capture", "Saved ns at capture", "Reused sensor event")
     doc.readings.forEach { item ->

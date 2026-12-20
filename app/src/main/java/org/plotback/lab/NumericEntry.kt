@@ -35,7 +35,7 @@ fun NumericEntry(draft: Draft, label: String, integer: Boolean, unit: String) {
     val valid = if (integer) millimetres(text) != null else coordinate(text) != null
     val invalid = text.isNotEmpty() && !valid
     val reason = if (integer) "Use one to four digits, 0 to 9999." else
-        "Use a decimal number with a dot or comma, up to 16 characters."
+        tr("Use a decimal number with a dot or comma, up to 16 characters.", "बिंदु या अल्पविराम सहित अधिकतम 16 अक्षरों की दशमलव संख्या लिखें।")
     Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, lineHeight = 24.sp,
         fontWeight = FontWeight.SemiBold)
     OutlinedTextField(text, { draft.text = it }, modifier = Modifier.fillMaxWidth().anchor("coordinate-" + label.first()).semantics {
@@ -53,7 +53,7 @@ fun NumericEntry(draft: Draft, label: String, integer: Boolean, unit: String) {
             imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
         supportingText = if (invalid) ({ Text(reason) }) else null)
-    LinkAction(if (draft.buttons) "Hide value controls" else "Adjust without keyboard") {
+    LinkAction(if (draft.buttons) tr("Hide value controls", "मान के बटन छिपाएँ") else tr("Adjust without keyboard", "बिना कीबोर्ड के बदलें")) {
         focus.clearFocus()
         draft.buttons = !draft.buttons
     }
@@ -69,11 +69,11 @@ fun NumericEntry(draft: Draft, label: String, integer: Boolean, unit: String) {
     val up = input?.let { update(it + amount) }
     val down = input?.let { update(it - amount) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (input != null) Notice("Draft ${input.toPlainString()} $unit")
+        if (input != null) Notice(tr("Draft ", "मसौदा ") + "${input.toPlainString()} $unit")
         val next = steps[(steps.indexOf(draft.step) + 1) % steps.size]
-        Action("Step ${draft.step} · change to $next", false) { draft.step = next }
-        PairActions("Add ${draft.step}", "Subtract ${draft.step}",
+        Action(tr("Step ${draft.step} · change to $next", "कदम ${draft.step} · $next करें"), false) { draft.step = next }
+        PairActions(tr("Add ${draft.step}", "${draft.step} जोड़ें"), tr("Subtract ${draft.step}", "${draft.step} घटाएँ"),
             { draft.text = requireNotNull(up) }, { draft.text = requireNotNull(down) }, up != null, down != null)
-        PairActions("Set zero", "Reset draft", { draft.text = "0" }, { draft.text = "" })
+        PairActions(tr("Set zero", "शून्य रखें"), tr("Reset draft", "मसौदा मिटाएँ"), { draft.text = "0" }, { draft.text = "" })
     }
 }

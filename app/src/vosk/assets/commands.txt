@@ -1,0 +1,86 @@
+open experiments
+open pitch
+open pendulum
+open examination
+start practice
+read instructions
+repeat
+speak slower
+where am i
+list options
+option one
+option two
+option three
+option four
+next
+previous
+back
+home
+read current value
+save reading
+repeat measurement
+read graph
+next point
+previous point
+highest point
+lowest point
+read my answer
+change answer
+review
+pause
+resume
+stop speaking
+stop listening
+help
+higher
+lower
+the same
+replay pair
+read result
+settings
+confirm
+cancel
+[unk]
+open light
+open angle
+open activities
+open worksheet
+open duo
+open evidence
+open tutor
+open camera
+open data
+open study
+open saved
+save graph copy
+play a pair
+read point
+pin point
+compare points
+play graph
+graph tools
+open pitch lab
+next pair
+begin practice
+start measuring
+pause measuring
+stop audio
+read answer
+speak table
+select the second option
+option five
+option six
+option seven
+option eight
+option nine
+option ten
+option eleven
+option twelve
+option thirteen
+option fourteen
+option fifteen
+option sixteen
+option seventeen
+option eighteen
+option nineteen
+option twenty

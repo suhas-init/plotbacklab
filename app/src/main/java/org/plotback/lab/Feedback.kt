@@ -92,13 +92,18 @@ class Feedback(context: Context) : LabAudio {
     private var speech: TextToSpeech? = null
     private var focus: AudioFocusRequest? = null
     private var generation = 0L
+    internal var beforePlayback: (() -> Unit)? = null
+    internal var interrupted: (() -> Unit)? = null
     private var closed = false
     private var utterance: String? = null
     private val queue = ArrayDeque<String>()
     private var serial = 0L
     private var whenDone: (() -> Unit)? = null
     private val noisy = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = stop()
+        override fun onReceive(context: Context, intent: Intent) {
+            interrupted?.invoke()
+            stop()
+        }
     }
     private val listener = object : UtteranceProgressListener() {
         override fun onStart(id: String) = Unit
@@ -118,7 +123,7 @@ class Feedback(context: Context) : LabAudio {
         override fun onError(id: String) {
             main.post { if (id == utterance) failVoice() }
         }
-        @Suppress("OVERRIDE_DEPRECATION")
+        @Deprecated("Required by TextToSpeech")
         override fun onStop(id: String, interrupted: Boolean) {
             main.post { if (id == utterance) stop() }
         }
@@ -177,11 +182,15 @@ class Feedback(context: Context) : LabAudio {
             error = tx("App audio is off. Change Quiet mode in Accessibility.")
             return false
         }
+        beforePlayback?.invoke()
         val token = generation
         val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(attributes).setWillPauseWhenDucked(true)
             .setOnAudioFocusChangeListener({ change ->
-                if (token == generation && change < 0) stop()
+                if (token == generation && change < 0) {
+                    interrupted?.invoke()
+                    stop()
+                }
             }, main).build()
         if (runCatching { manager?.requestAudioFocus(request) }.getOrNull() != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             error = tx("Audio busy. Try again when other playback stops.")
