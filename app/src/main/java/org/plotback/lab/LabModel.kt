@@ -262,6 +262,7 @@ class LabModel : ViewModel() {
             page == LabPage.STUDY -> if (study.back()) navigate(parent)
             page == LabPage.FAULTY -> navigate(parent)
             page == LabPage.ACTIVITIES && activityDoc != null -> activityDoc = null
+            page == LabPage.DUO && duo.savedLight != null -> duo.savedLight = null
             page == LabPage.SHEET && graph != null -> graph = null
             page == LabPage.SHEET && sheetDoc != null -> sheetDoc = null
             page == LabPage.ACTIVITIES && activity != null -> {
@@ -421,6 +422,10 @@ class LabModel : ViewModel() {
                 navigate(LabPage.ACTIVITIES, resume = true)
                 activity = null
                 activityDoc = doc
+            }
+            DUO_LIGHT -> {
+                duo.savedLight = doc
+                navigate(LabPage.DUO, resume = true)
             }
             GRAPH_KIND -> {
                 val savedGraph = doc.graphData?.let(SheetGraph::decode)

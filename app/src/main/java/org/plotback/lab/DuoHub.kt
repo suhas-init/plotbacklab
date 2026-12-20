@@ -12,6 +12,9 @@ internal enum class DuoRole { NONE, LEARNER, STATION }
  * run into one immutable observation. It never touches camera frames.
  */
 internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
+    var light by mutableStateOf<PairedLight?>(null)
+        private set
+    var savedLight by mutableStateOf<InvestigationDoc?>(null)
     var role by mutableStateOf(DuoRole.NONE)
         private set
     var notice by mutableStateOf("")
@@ -82,13 +85,26 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
         link?.close()
         link = next
         peerName = name
-        next.onLine = { line -> if (link === next) { controller?.onLine(line); station?.onLine(line) } }
-        next.onDown = { if (link === next) { link = null; controller?.linkDown(); station?.linkDown() } }
+        light = PairedLight(role == DuoRole.STATION, clock::elapsedMs, sender)
+        next.onLine = { line ->
+            if (link === next) {
+                if (line.startsWith("L1 ")) {
+                    val allowed = controller?.let { it.link == Link.UP && !it.busy && !returnToFaulty } == true ||
+                        station?.let { it.link == Link.UP && it.confirmed && it.phase == "IDLE" } == true
+                    if (allowed && screenOpen) light?.receive(line)
+                } else {
+                    controller?.onLine(line)
+                    station?.onLine(line)
+                }
+            }
+        }
+        next.onDown = { if (link === next) { link = null; light = null; controller?.linkDown(); station?.linkDown() } }
         controller?.linkUp()
         station?.linkUp()
     }
 
     fun disconnect() {
+        light = null
         val l = link
         link = null
         l?.close()
@@ -99,6 +115,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
     val connected get() = link != null
 
     fun tick() {
+        light?.tick()
         controller?.tick()
         station?.tick()
         station?.let { observeCamera(it) }
@@ -127,6 +144,7 @@ internal class DuoHub(private val clock: MonotonicClock = DeviceClock) {
     }
 
     fun clear() {
+        savedLight = null
         changeRole()
         accepted.clear(); acceptedRuns.clear(); lengthDraft.reset(); metres = null; returnToFaulty = false
     }
