@@ -59,6 +59,7 @@
     <string name="vstem_chloroplasts_use_light_to_help_turn_water_and_carbon_d" formatted="false">Chloroplasts use light to help turn water and carbon dioxide into sugars. Oxygen is released.</string>
     <string name="vstem_circuit_schematic_numbered_parts_and_connections_are_l" formatted="false">Circuit schematic. Numbered parts and connections are listed below.</string>
     <string name="vstem_circuit_updated" formatted="false">Circuit updated</string>
+    <string name="vstem_classroom_materials" formatted="false">Classroom materials</string>
     <string name="vstem_close_particles_can_move_past_one_another" formatted="false">Close particles can move past one another.</string>
     <string name="vstem_close_switch" formatted="false">Close switch</string>
     <string name="vstem_closed" formatted="false">Closed</string>
@@ -87,6 +88,7 @@
     <string name="vstem_cooling_can_produce_droplets" formatted="false">Cooling can produce droplets.</string>
     <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">Copies stay on this phone. Opening one first saves your current draft for that activity.</string>
     <string name="vstem_copy_saved_on_this_phone" formatted="false">Copy saved on this phone.</string>
+    <string name="vstem_could_not_write_choose_another_folder" formatted="false">Could not write. Choose another folder.</string>
     <string name="vstem_crest" formatted="false">Crest</string>
     <string name="vstem_cytoplasm" formatted="false">Cytoplasm</string>
     <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">DC simulation • Never wire real equipment</string>
@@ -106,6 +108,8 @@
     <string name="vstem_distance_cannot_be_negative" formatted="false">Distance cannot be negative.</string>
     <string name="vstem_distance_final_speed_in_m_s_dots_one_second_apart" formatted="false">Distance • final speed in m/s • dots one second apart</string>
     <string name="vstem_divide_total_distance_d_in_metres_by_elapsed_time_t_in" formatted="false">Divide total distance d in metres by elapsed time t in seconds.</string>
+    <string name="vstem_document_picker_unavailable_use_the_on_screen_text" formatted="false">Document picker unavailable. Use the on-screen text.</string>
+    <string name="vstem_document_saved" formatted="false">Document saved.</string>
     <string name="vstem_down" formatted="false">Down</string>
     <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">Each branch gets 6 V. The two 0.06 A currents add to 0.12 A.</string>
     <string name="vstem_earlier_result" formatted="false">Earlier result</string>
@@ -181,6 +185,7 @@
     <string name="vstem_lamp_lit" formatted="false">Lamp lit</string>
     <string name="vstem_lamp_off" formatted="false">Lamp off</string>
     <string name="vstem_large_intestine" formatted="false">Large intestine</string>
+    <string name="vstem_large_print_pdf" formatted="false">Large print PDF</string>
     <string name="vstem_leaf" formatted="false">Leaf</string>
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">Leaves at the same angle to the normal.</string>
     <string name="vstem_left" formatted="false">Left</string>
@@ -232,6 +237,7 @@
     <string name="vstem_mouth_alt" formatted="false">Mouth</string>
     <string name="vstem_muscular_waves_move_food" formatted="false">Muscular waves move food.</string>
     <string name="vstem_my_answer" formatted="false">My answer</string>
+    <string name="vstem_my_answer_and_evidence" formatted="false">My answer and evidence</string>
     <string name="vstem_my_prediction" formatted="false">My prediction</string>
     <string name="vstem_my_prediction_and_why" formatted="false">My prediction and why</string>
     <string name="vstem_mystery_resistance" formatted="false">Mystery resistance</string>
@@ -297,6 +303,7 @@
     <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">Predict what happens to wavelength as frequency doubles.</string>
     <string name="vstem_previous_region" formatted="false">Previous region</string>
     <string name="vstem_previous_term" formatted="false">Previous term</string>
+    <string name="vstem_print_is_flat_the_preparation_guide_explains_how_to_ad" formatted="false">Print is flat. The preparation guide explains how to add textures. Use the text version with a screen reader.</string>
     <string name="vstem_produces_pollen_grains" formatted="false">Produces pollen grains.</string>
     <string name="vstem_provides_light_energy" formatted="false">Provides light energy.</string>
     <string name="vstem_pumps_blood_to_the_body" formatted="false">Pumps blood to the body.</string>
@@ -388,6 +395,8 @@
     <string name="vstem_switch" formatted="false">Switch</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">Switch open. Close it and check the return path.</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">Take up water from the soil.</string>
+    <string name="vstem_teacher_preparation_ordinary_printing_is_flat_add_rais" formatted="false">Teacher preparation. Ordinary printing is flat. Add raised string to outlines and distinct textures to key regions. Leave gaps between lines, let glue dry and read the numbered key aloud. Check each route together. This is not embossed Braille.</string>
+    <string name="vstem_text_alternative" formatted="false">Text alternative</string>
     <string name="vstem_text_only_app_sounds_off" formatted="false">Text only • app sounds off</string>
     <string name="vstem_the_left_ventricle_pumps_into_the_aorta" formatted="false">The left ventricle pumps into the aorta.</string>
     <string name="vstem_the_main_channel_begins_here" formatted="false">The main channel begins here.</string>

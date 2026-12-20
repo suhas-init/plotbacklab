@@ -175,6 +175,7 @@ internal fun Studio.Diagram() {
         for(j in matches) Option(label(j),i==j,description(j)) { move(j) }
     }
     Body(fig.source)
+    PrintOptions()
     Label(s(R.string.vstem_independent_practice))
     Body(fig.question)
     Field("answer",s(R.string.vstem_my_answer))

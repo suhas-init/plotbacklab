@@ -27,3 +27,7 @@ Lever moments, transverse waves, reflected rays, buoyancy, Hooke extension and c
 ## Audio and feedback milestone
 
 Use the existing mono LabAudio path. Relative position, boundary, transition and magnitude cues require opt-in. Touch exploration suppresses automatic tones. Stop sound, quiet mode and a text-only preference are available. Manual rehearsal is distinct from automatic cues. Physical output level, headset routing and TalkBack timing remain unmeasured. Eighteen focused tests passed, including persisted text-only selection. Adjusted the lever label supports, map arrows and selected-component indicators after frame review.
+
+## Classroom export milestone
+
+Android CreateDocument exports a numbered monochrome worksheet with large print or an equivalent UTF-8 key, question and preparation instructions. Flat print needs manual adaptation. No tagged PDF or embossed Braille claim. Robolectric returned a closed document at PdfDocument.startPage, so the native probe exercises the shared page renderer on bitmap canvases. Inspected plant cell EN/HI and map guide output. Nineteen focused tests passed. Actual document provider and PDF writes remain on the device checklist.

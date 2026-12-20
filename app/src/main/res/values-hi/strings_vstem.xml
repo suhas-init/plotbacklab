@@ -59,6 +59,7 @@
     <string name="vstem_chloroplasts_use_light_to_help_turn_water_and_carbon_d" formatted="false">हरितलवक प्रकाश की सहायता से जल और कार्बन डाइऑक्साइड से शर्करा बनाते हैं। ऑक्सीजन निकलती है।</string>
     <string name="vstem_circuit_schematic_numbered_parts_and_connections_are_l" formatted="false">परिपथ आरेख। क्रमांकित घटक और जोड़ नीचे सूचीबद्ध हैं।</string>
     <string name="vstem_circuit_updated" formatted="false">परिपथ बदला</string>
+    <string name="vstem_classroom_materials" formatted="false">कक्षा सामग्री</string>
     <string name="vstem_close_particles_can_move_past_one_another" formatted="false">पास के कण एक दूसरे के आगे बढ़ सकते हैं।</string>
     <string name="vstem_close_switch" formatted="false">स्विच बंद करें</string>
     <string name="vstem_closed" formatted="false">बंद</string>
@@ -87,6 +88,7 @@
     <string name="vstem_cooling_can_produce_droplets" formatted="false">ठंडा होने से बूँदें बन सकती हैं।</string>
     <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">प्रतियाँ इस फ़ोन पर रहती हैं। खोलने से पहले उस गतिविधि का वर्तमान काम सहेजा जाता है।</string>
     <string name="vstem_copy_saved_on_this_phone" formatted="false">प्रति इस फ़ोन में सहेजी गई।</string>
+    <string name="vstem_could_not_write_choose_another_folder" formatted="false">लिख नहीं सके। दूसरा फ़ोल्डर चुनें।</string>
     <string name="vstem_crest" formatted="false">शिखर</string>
     <string name="vstem_cytoplasm" formatted="false">कोशिका द्रव्य</string>
     <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">डीसी सिमुलेशन • वास्तविक उपकरण न जोड़ें</string>
@@ -106,6 +108,8 @@
     <string name="vstem_distance_cannot_be_negative" formatted="false">दूरी ऋणात्मक नहीं हो सकती।</string>
     <string name="vstem_distance_final_speed_in_m_s_dots_one_second_apart" formatted="false">दूरी • अंतिम चाल मीटर प्रति सेकंड में • बिंदुओं का अंतर एक सेकंड</string>
     <string name="vstem_divide_total_distance_d_in_metres_by_elapsed_time_t_in" formatted="false">कुल दूरी d मीटर में और समय t सेकंड में लें।</string>
+    <string name="vstem_document_picker_unavailable_use_the_on_screen_text" formatted="false">दस्तावेज़ चयन उपलब्ध नहीं। स्क्रीन का पाठ इस्तेमाल करें।</string>
+    <string name="vstem_document_saved" formatted="false">दस्तावेज़ सहेजा गया।</string>
     <string name="vstem_down" formatted="false">नीचे</string>
     <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">हर शाखा पर 6 वोल्ट हैं। दो 0.06 ऐम्पियर धाराओं का योग 0.12 ऐम्पियर है।</string>
     <string name="vstem_earlier_result" formatted="false">पहले का परिणाम</string>
@@ -181,6 +185,7 @@
     <string name="vstem_lamp_lit" formatted="false">बल्ब जल रहा है</string>
     <string name="vstem_lamp_off" formatted="false">बल्ब बुझा है</string>
     <string name="vstem_large_intestine" formatted="false">बड़ी आँत</string>
+    <string name="vstem_large_print_pdf" formatted="false">बड़े अक्षरों की पीडीएफ</string>
     <string name="vstem_leaf" formatted="false">पत्ती</string>
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">अभिलंब से समान कोण पर लौटती है।</string>
     <string name="vstem_left" formatted="false">बाएँ</string>
@@ -232,6 +237,7 @@
     <string name="vstem_mouth_alt" formatted="false">मुहाना</string>
     <string name="vstem_muscular_waves_move_food" formatted="false">पेशीय तरंगें भोजन बढ़ाती हैं।</string>
     <string name="vstem_my_answer" formatted="false">मेरा उत्तर</string>
+    <string name="vstem_my_answer_and_evidence" formatted="false">मेरा उत्तर और प्रमाण</string>
     <string name="vstem_my_prediction" formatted="false">मेरा अनुमान</string>
     <string name="vstem_my_prediction_and_why" formatted="false">मेरा अनुमान और कारण</string>
     <string name="vstem_mystery_resistance" formatted="false">अज्ञात प्रतिरोध</string>
@@ -297,6 +303,7 @@
     <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">आवृत्ति दोगुनी होने पर तरंगदैर्घ्य में बदलाव का अनुमान लगाएँ।</string>
     <string name="vstem_previous_region" formatted="false">पिछला भाग</string>
     <string name="vstem_previous_term" formatted="false">पिछला पद</string>
+    <string name="vstem_print_is_flat_the_preparation_guide_explains_how_to_ad" formatted="false">छपाई सपाट है। निर्देशों से बनावट जोड़ें। स्क्रीन रीडर के लिए पाठ संस्करण लें।</string>
     <string name="vstem_produces_pollen_grains" formatted="false">परागकण बनाता है।</string>
     <string name="vstem_provides_light_energy" formatted="false">प्रकाश ऊर्जा देता है।</string>
     <string name="vstem_pumps_blood_to_the_body" formatted="false">शरीर को रक्त भेजता है।</string>
@@ -388,6 +395,8 @@
     <string name="vstem_switch" formatted="false">स्विच</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">स्विच खुला है। इसे बंद करके वापसी का पथ जाँचें।</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">मिट्टी से जल लेती हैं।</string>
+    <string name="vstem_teacher_preparation_ordinary_printing_is_flat_add_rais" formatted="false">शिक्षक की तैयारी। सामान्य छपाई सपाट होती है। रूपरेखा पर डोरी और मुख्य भागों पर अलग बनावट लगाएँ। रेखाओं में जगह छोड़ें, गोंद सूखने दें और क्रमांकित सूची पढ़ें। हर पथ साथ जाँचें। यह उभरी ब्रेल नहीं है।</string>
+    <string name="vstem_text_alternative" formatted="false">पाठ विकल्प</string>
     <string name="vstem_text_only_app_sounds_off" formatted="false">केवल पाठ • ऐप की आवाज़ बंद</string>
     <string name="vstem_the_left_ventricle_pumps_into_the_aorta" formatted="false">बायाँ निलय महाधमनी में रक्त भेजता है।</string>
     <string name="vstem_the_main_channel_begins_here" formatted="false">मुख्य धारा यहाँ शुरू होती है।</string>
