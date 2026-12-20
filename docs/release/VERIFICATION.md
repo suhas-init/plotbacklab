@@ -2,16 +2,22 @@
 
 **20 December 2026 · Round 2 · PIRATEHUNTERS**
 
-The two installable debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb40711a](https://github.com/suhas-init/plotbacklab/tree/bb049538d212e7100bfb86142d72efcfcb40711a). [f2f0fb1](https://github.com/suhas-init/plotbacklab/commit/f2f0fb14587f75da6b1c54e90806892c73e2d439) adds a test only. Both builds use package `org.plotback.lab`, version code **9**, minimum API **26** (Android 8.0), target and compile API **36**. They support arm64-v8a, armeabi-v7a, x86 and x86_64.
+The two reference debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb40711a](https://github.com/suhas-init/plotbacklab/tree/bb049538d212e7100bfb86142d72efcfcb40711a). [f2f0fb1](https://github.com/suhas-init/plotbacklab/commit/f2f0fb14587f75da6b1c54e90806892c73e2d439) adds a test only. Both builds use package `org.plotback.lab`, version code **9**, minimum API **26** (Android 8.0), target and compile API **36**. They support arm64-v8a, armeabi-v7a, x86 and x86_64.
 
-## Choose one APK
+## Identify your APK
+
+**Have a file from the competition?** Run `sha256sum your-file.apk` and `apksigner verify --print-certs your-file.apk`. Compare the results with the sender’s trusted fingerprint and certificate. A filename or version number alone cannot identify the submitted binary.
+
+**Building from source?** Use the [Linux build instructions](../../README.md#install-on-android) or [reproduce the checks](#reproduce). A local signing key changes the certificate and APK hash. The reference APKs below are separate build records. This repository does not host those binaries.
+
+## Reference builds
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
 | `PlotBack-0.9.0-Bilingual.apk` | 189,453,079 | `d8d15e4a193ede6acb9e5a26637583ca39dc93ba36c2c39edef20703fc9d9477` |
 | `PlotBack-0.9.0-Standard.apk` | 60,857,061 | `5d03ff8b137e690cca67650099f2b4deac985dae17e094a5b7221c590798b120` |
 
-Both include the English and Hindi interfaces. **Bilingual** includes both offline command models. Rehearse model loading, command accuracy and speech playback in airplane mode before recording. **Standard** is the smaller fallback for touch, keyboard, accessibility services and compatible Android 12+ on-device recognition. Both use installed Android voices for speech output. Install the supplied evaluation files directly or follow the source build instructions below. The exact hashes identify the supplied files. Local builds and different signing keys can change the bytes.
+Both include the English and Hindi interfaces. **Bilingual** includes both offline command models. Check command recognition and speech playback in airplane mode. **Standard** is the smaller fallback for touch, keyboard, accessibility services and compatible Android 12+ on-device recognition. Both use installed Android voices for speech output.
 
 **Signature and packaging.** Android Build Tools 36.0.0 verified APK Signature Scheme v2 for both archives. Signer `C=US, O=Android, CN=Android Debug`, RSA 2048. Certificate SHA-256 is `79f1cad01a3182b1c858aedade9d83459aa8e1f17b29f73f545c59e470be385e`. Both ZIP integrity checks passed. The bilingual package includes English and Hindi acoustic models, native Vosk libraries, licence text and both command files, byte-checked against the source. The standard APK omits both models.
 
@@ -19,7 +25,7 @@ Both include the English and Hindi interfaces. **Bilingual** includes both offli
 
 ## Redmi K20 Pro on Linux
 
-Use a trusted computer with USB debugging authorized. Check the installed app’s certificate before updating any device containing student work. On a machine with Android Build Tools on PATH, compare the following output with the certificate above. Skip this check only on a fresh device with no installed copy.
+Use a trusted computer with USB debugging authorized. Check the installed app’s certificate before updating any device containing student work. On a machine with Android Build Tools on PATH, compare the following output with the certificate of the candidate APK. Skip this check only on a fresh device with no installed copy.
 
 ```bash
 installed=$(adb -d shell pm path org.plotback.lab | tr -d '\r' | sed -n '1s/^package://p')
@@ -29,7 +35,7 @@ if [ -n "$installed" ]; then
 fi
 ```
 
-For a different signing certificate, rebuild using the original signing environment or use a spare phone. Keep the installed app and its data intact. Save the selected APK and SHA256SUMS in the same directory. Verify the selected file and copy it to Downloads.
+For a different signing certificate, rebuild using the original signing environment or use a spare phone. Keep the installed app and its data intact. For one of the two reference APKs, save it and [SHA256SUMS](SHA256SUMS) in the same directory under the exact names shown. Verify the selected file and copy it to Downloads.
 
 ```bash
 apk=PlotBack-0.9.0-Bilingual.apk
@@ -41,7 +47,7 @@ Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. M
 
 ## Installation readiness
 
-Both APKs are available as evaluation artifacts. In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. Installation and launch remain unverified. Before filming, install on the target phone, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
+In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. That run did not verify installation or launch. To check a target handset, install the chosen build, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
 
 ## Verification results
 
@@ -58,7 +64,7 @@ Both APKs are available as evaluation artifacts. In the cloud Android 11 emulato
 | Screens | 41 native Robolectric renders inspected | [Selected gallery](frames/) includes Hindi, narrow and landscape layouts, large text, dark mode and teacher replay. |
 | Roadmap examples | 6 Python tests passed separately | Standalone exercises outside the APK. |
 
-Lint findings concern language inflection, unused resources, library versions and style. The build also flags the legacy Android speech error callback override. Review plural forms with educators and run dependency updates through the same gates. Packaging retained native libraries when symbol stripping was unavailable. Verify device compatibility and install size on the filming device.
+Lint findings concern language inflection, unused resources, library versions and style. The build also flags the legacy Android speech error callback override. Review plural forms with educators and run dependency updates through the same gates. Packaging retained native libraries when symbol stripping was unavailable. Verify compatibility and install size on the target phone.
 
 ## Reproduce
 

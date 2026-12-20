@@ -1,51 +1,63 @@
-# PlotBack Lab
+![PlotBack Lab — Hear the graph. Question the result.](docs/media/plotback.svg)
 
-**Can you find a faulty experimental reading by ear?**
+**PlotBack Lab** is an offline Android science lab for blind and low-vision learners. A student can hear a graph, challenge a faulty measurement and show a teacher exactly why they changed their mind.
 
-PlotBack Lab is an offline Android science laboratory that enables blind and low-vision students to perform experiments, explore graphs through sound and touch, challenge scientific evidence and independently defend their conclusions.
+**Android 8+** · **English / हिन्दी** · **PIRATEHUNTERS** · iQOO Builders Cup India 2026 · Smart Education
 
-**Android 8+ · English / हिन्दी · PIRATEHUNTERS · iQOO Builders Cup India 2026 · Smart Education**
+**[Hear three readings · 3 s WAV](docs/media/trial-a.wav?raw=true)** · **[Watch the investigation · 35 s MP4](docs/media/pendulum.mp4?raw=true)** · [Transcript](docs/media/) · [Try it on Android](docs/release/EVALUATOR_GUIDE.md)
 
-[Try the challenge](docs/release/EVALUATOR_GUIDE.md) · [Install and verify an APK](docs/release/VERIFICATION.md) · [Technical evidence](docs/release/TECHNICAL_EVIDENCE.md) · [Classroom adoption](docs/release/IMPACT_AND_ADOPTION.md)
+# Would you keep the third reading?
 
-<p align="center">
-  <img src="docs/release/home.png" width="31%" alt="Home with the pendulum science challenge and hands-free controls">
-  <img src="docs/release/frames/challenge-graph.png" width="31%" alt="Three trial periods with the first selected and exact values printed above the audio graph">
-  <img src="docs/release/frames/challenge-evidence.png" width="31%" alt="The rule suggests averaging. The source reveals a stopped counter.">
+A student times a pendulum. The first two notes sound almost alike. The third jumps higher. A higher note means a longer time per swing.
+
+| Trial A | First | Second | Third |
+|---|---:|---:|---:|
+| Seconds per swing | 1.42 | 1.45 | 1.91 |
+
+The log says **10 swings in 19.1 seconds**. The arithmetic works. The app’s rule suggests replacing the high reading with the average of the first two. What would you check first?
+
+<details>
+<summary><strong>Inspect the counter and decide</strong></summary>
+
+**The counter stopped.** We know the elapsed time but lost the count. The average, 1.435 seconds, would invent a measurement. Choose **Repeat**. PlotBack preserves the original entry, leaves a gap in the graph and excludes the reading from the mean.
+
+**Now change one fact.** In a second puzzle, an independent counter confirms all ten swings. **Keep** the same 1.91 seconds and investigate why it was high. Both decisions depend on the source of the reading.
+
+[Open the two cases on Android](docs/release/EVALUATOR_GUIDE.md) · [Read the decision rules](app/src/main/java/org/plotback/lab/science/Experiment.kt)
+
+</details>
+
+## From the student’s first prediction to teacher replay
+
+<p>
+  <a href="docs/release/frames/challenge-graph.png"><img src="docs/release/frames/challenge-graph.png" width="32%" alt="Inspect trial A. Three bars show the periods and Play A from here starts the tones."></a>
+  <a href="docs/release/frames/challenge-evidence.png"><img src="docs/release/frames/challenge-evidence.png" width="32%" alt="Check new evidence. The learner can compare the suggested average with the counter log."></a>
+  <a href="docs/release/frames/challenge-summary.png"><img src="docs/release/frames/challenge-summary.png" width="32%" alt="Teacher replay preserves the prediction, original decision, revised decision and explanation."></a>
 </p>
 
-*Android UI rendered in Robolectric with supplied practice data.* [Hindi, dark theme, replay and more screens](docs/release/frames/)
+*Android 0.9.0 practice screens rendered in Robolectric. The [narrated preview](docs/media/) combines these renders with the app’s tones and a separate evidence puzzle.* [See Hindi, high contrast and large text](docs/release/frames/)
 
-## The first minute
+1. **Predict.** Choose **Start the challenge → Try two pitches → Continue to prediction**. What happens to the period when the pendulum doubles in length? Record a prediction before seeing the result.
+2. **Investigate.** Select **Play A from here**. Step through the exact values, inspect the source and give a reason for keeping or revising the first decision.
+3. **Defend.** Compare the trials, write a conclusion and propose a new test. **Teacher replay** keeps the reasoning in order. The learner chooses which sections to export.
 
-When someone else reads an instrument or interprets a chart, a student can miss the chance to spot an error and decide what to do about it. PlotBack puts that decision in the student’s hands.
+Touch practice needs no account, equipment, connection or runtime permissions. [Follow the full walkthrough](docs/release/EVALUATOR_GUIDE.md) or [use voice commands](docs/release/VOICE_COVERAGE.md).
 
-1. Choose **Start the challenge**. Try two pitches, continue and predict what happens when a pendulum doubles in length. No account, equipment, connection or runtime permission is needed for this practice.
-2. Play **1.42, 1.45 and 1.91 seconds**. Inspect A3. Ten swings in 19.1 seconds would give 1.91 seconds per swing. Choose **Keep** and inspect the source.
-3. A rule suggests replacing the high value with an average. The counter stopped. Choose **Repeat** and explain why. The original stays in the report and the graph marks a gap.
-4. Compare the trials, give a conclusion and replay the reasoning. A separate case verifies the same high reading with an independent counter. There, **Keep** is justified.
+## Beyond the practice data
 
-[Step-by-step walkthrough and video sequence](docs/release/EVALUATOR_GUIDE.md) · [Voice guide](docs/release/VOICE_COVERAGE.md)
-
-## One phone, from measurement to review
-
-| Classroom task | Working software | What to check on the phone |
+| Try this | What the phone does | Inspect |
 |---|---|---|
-| Collect a reading | Manual entry, light and angle measurements, pitch, CameraX motion tracking and paired Bluetooth Duo | Sensor freshness, timing, mounting, noise, camera framing and pairing |
-| Explore without sight | Exact values, pitch mapping, optional touch cues, headings, contrast and larger text | TalkBack focus, unit pronunciation, vibration and cue separation |
-| Question a result | Locked predictions, source checks, controlled repeats, uncertainty and student-authored explanations | Try the same investigation with measured data and a known control |
-| Explore a model | Interactive DC circuits, diagrams, mathematical expressions and virtual practicals | Compare simulated values with theory and label their origin |
-| Learn and review | 16 activities and 64 practice questions per language, worksheet OCR, checklist, local tutor and selective investigation export | Verify printed text, Hindi terminology, private handover and destination files |
+| Shade the light sensor | Save fresh lux readings, then import one into an investigation with its source. | [Sensor checks](docs/release/PHYSICAL_DEVICE_CHECKLIST.md) |
+| Close a virtual switch | Predict current, close a 6 V circuit with 200 Ω resistance and compare the simulated result with 0.03 A. | [Virtual STEM](docs/virtualstem/) |
+| Share a classroom phone | Use English or Hindi activities, spoken values, contrast controls and selective export. | [16 activities and 64 questions per language](docs/curriculum/INDEX.md) · [Classroom pilot plan](docs/release/IMPACT_AND_ADOPTION.md) |
 
-**Offline by design.** Kotlin and Jetpack Compose connect touch, accessibility semantics and foreground voice commands to the same actions. Calculations run locally. Drafts and notebooks stay on the device. The APK requests no Internet permission. The tutor retrieves local passages and can use an available Android on-device model for explanations. Rules and numerical calculations remain separate from generated text.
-
-**Shared phones.** A school can rotate learners through an existing Android station. The [pilot plan](docs/release/IMPACT_AND_ADOPTION.md) covers consent, teacher training, cost assumptions and measuring independent completion. Educational outcomes await a supervised evaluation.
+**Offline and private.** Kotlin and Jetpack Compose connect touch, keyboard and foreground voice commands to the same actions. The [manifest](app/src/main/AndroidManifest.xml) removes Internet access. Notebooks stay on the device. Anyone sharing the same Android profile may see saved work. Calculations and evidence rules run locally, independently of optional model explanations.
 
 ## Install on Android
 
-Use the [verified build record](docs/release/VERIFICATION.md) to match the APK, SHA-256 and signing certificate. **Bilingual** bundles English and Hindi command recognition. **Standard** includes both interfaces and uses Android on-device recognition where available. Install local Android speech voices for spoken feedback. Open **Accessibility → Check this phone** to inspect support.
+Already have an APK? [Check its identity and signing key](docs/release/VERIFICATION.md) before updating a phone with saved work. The two recorded hashes identify specific reference builds. This repository distributes the source.
 
-To build locally on Linux x86-64 with Git, Bash, curl and unzip, allow network access for the initial toolchain, dependencies and models. Review Android SDK licences.
+For the bilingual build on Linux x86-64, start with Git, Bash, curl and unzip. Review the Android SDK licences. The [build script](phone.sh) downloads missing tools, dependencies and speech models on first use.
 
 ```bash
 git clone https://github.com/suhas-init/plotbacklab.git
@@ -53,18 +65,17 @@ cd plotbacklab
 PLOTBACK_HINDI=1 ./phone.sh --build-only
 ```
 
-Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to Downloads. Updates must use the installed app’s signing key. Preserve existing work by rebuilding in the original signing environment if certificates differ.
+Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install offline Android voices for speech output. Open **Accessibility → Check this phone**. Both builds include both interfaces. Bilingual bundles English and Hindi command recognition. Standard uses compatible Android on-device recognition.
 
-## Engineering readiness
+## Inspect the evidence
 
-[Verification and checksums](docs/release/VERIFICATION.md) · [Coverage by feature](docs/release/FINAL_FEATURE_MATRIX.md) · [Physical acceptance checks](docs/release/PHYSICAL_DEVICE_CHECKLIST.md)
+| Question | Where to check |
+|---|---|
+| Does the investigation survive an interruption? | [Draft recovery and replay tests](app/src/test/java/org/plotback/lab/science/ScienceScreenTest.kt) · [Investigation journal](app/src/main/java/org/plotback/lab/science/Journal.kt) |
+| Can voice commands complete the journey? | [Command dispatch test](app/src/test/java/org/plotback/lab/ScienceCommandJourneyTest.kt) · [Speech test limits](docs/release/VERIFICATION.md) |
+| How do sensors, graphs and storage fit together? | [Architecture and source map](docs/release/TECHNICAL_EVIDENCE.md) · [Feature readiness](docs/release/FINAL_FEATURE_MATRIX.md) |
+| What remains to be tested? | [Handset protocol](docs/release/PHYSICAL_DEVICE_CHECKLIST.md) · [Round 2 criteria](docs/release/ROUND2_REVIEW.md) · [Future iQOO 16 work](docs/roadmap/) |
 
-403 tests passed in the full Android run, plus one additional command journey. Both curriculum validators and 37 curriculum tests passed. Automated checks exercise the practice journey, recovery, numerical rules, navigation and representative layouts. Physical validation covers real speech, TalkBack, sensors, camera timing and two-phone sessions. Accessibility conformance, handset performance and classroom outcomes require separate evidence.
+The [0.9.0 verification record](docs/release/VERIFICATION.md) reports **403 Android tests across 63 suites**, one additional command journey and **37 curriculum tests**. Real-device speech, TalkBack, sensor accuracy and classroom outcomes need separate evaluation.
 
-## Next-Generation Capabilities — iQOO 16 and Beyond
-
-The [Grand Finale roadmap](docs/roadmap/) proposes hardware-accelerated on-device AI, real-time computer vision, lower-latency speech recognition, enhanced gestures, multi-sensor fusion, higher-performance simulations and more languages. Each proposal has a validation target. The core lab remains usable on ordinary compatible Android phones. iQOO 16 optimization and benchmarks are future work.
-
-[Release guides](docs/release/) · [Curriculum and sources](docs/curriculum/INDEX.md) · [Virtual STEM](docs/virtualstem/) · [Design history](docs/history/)
-
-Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk speech models and licences](https://alphacephei.com/vosk/models)
+Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk models and licences](https://alphacephei.com/vosk/models) · [Release guides](docs/release/) · [Project history](docs/history/)

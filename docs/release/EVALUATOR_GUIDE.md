@@ -2,13 +2,15 @@
 
 A blind or low-vision learner predicts a result, hears a series of readings, challenges a suggestion and defends a conclusion. The phone keeps the source, first decision and revision together so a teacher can review the reasoning. Start with supplied data, then try a physical reading. The time windows below are presentation cues. Learners control the pace.
 
+[Hear trial A](../media/trial-a.wav?raw=true) · [Watch the 35-second example](../media/pendulum.mp4?raw=true) · [Read the descriptive transcript](../media/)
+
 ## Prepare the phone
 
 - **Android 8.0 or later.** [Check the APK and signature](VERIFICATION.md). Choose Bilingual for packaged English and Hindi commands, particularly on Android 8–11. Standard uses a compatible Android 12+ on-device recognition service. Both include both interfaces.
 - Finish onboarding. For speech, install the required offline Android text-to-speech voices in advance, turn Quiet mode off and set media volume. **Accessibility → Check this phone** lists detected capabilities without activating them. Turn on airplane mode and disable Wi-Fi.
 - No account, equipment or runtime permission is needed for touch practice. Allow the microphone for hands-free commands or pitch capture, camera for live tracking, worksheet scans or the optical switch, and nearby-device access for paired Bluetooth on Android 12+. The system file picker controls export.
 
-## Film the first minute
+## Try the first minute
 
 | Cue | Action | Expected result |
 |---|---|---|
@@ -40,4 +42,4 @@ A blind or low-vision learner predicts a result, hears a series of readings, cha
 - **Hindi and accessibility.** Choose **हिन्दी → चुनौती शुरू करें**. Check the practice label, headings and localized actions with TalkBack. Try high contrast, larger text, speech, tones and vibration. Verify the same three numbers by point navigation. A missing offline voice should leave text and controls available. Printed worksheet content retains its source language.
 - **Foreground voice.** Tap **Hands-free**, grant access, wait for Listening and say “Start practice”. Ask “What can I say?” and “Where am I?”. Expect contextual options and orientation. Follow the [command sequence](VOICE_COVERAGE.md) for the rest of the investigation. Speak only after playback ends.
 
-For the video, let the learner explain why the first answer changed. Show the graph gap, original record and a genuine sensor reading with its unit. Keep the practice label visible. Describe observed device behavior only. The [evidence index](TECHNICAL_EVIDENCE.md) links [the screen test](../../app/src/test/java/org/plotback/lab/science/ScienceScreenTest.kt), [science rules](../../app/src/main/java/org/plotback/lab/science/Journal.kt) and other checks. [Phone validation](PHYSICAL_DEVICE_CHECKLIST.md) covers live timing, speech, pairing and accessibility.
+When demonstrating the app, let the learner explain why the answer changed. Keep practice data clearly labelled and show live measurements separately with their units. The [evidence index](TECHNICAL_EVIDENCE.md) links [the screen test](../../app/src/test/java/org/plotback/lab/science/ScienceScreenTest.kt), [science rules](../../app/src/main/java/org/plotback/lab/science/Journal.kt) and other checks. [Phone validation](PHYSICAL_DEVICE_CHECKLIST.md) covers live timing, speech, pairing and accessibility.

@@ -14,3 +14,9 @@ The starting revision was `a275ac5bfca004aa6a19cfcca109a2e889903d10` on main. Th
 | Presentation | Inspected 41 test renders, selected [screens](frames/), updated the evaluation route, [adoption plan](IMPACT_AND_ADOPTION.md), [technical evidence](TECHNICAL_EVIDENCE.md) and [roadmap](../roadmap/). Earlier counts and branch instructions remain dated history. |
 
 The packaged-model desktop check matched 14 synthetic English practice phrases. A separate Android 11 software emulator attempt stopped before installation because the system services were still starting. No classroom or physical handset results, competition submission or public APK release are recorded here. Use the [verified APK record](VERIFICATION.md) and [phone checklist](PHYSICAL_DEVICE_CHECKLIST.md) before recording.
+
+## Reviewer materials
+
+Documentation update based on [a96d979](https://github.com/suhas-init/plotbacklab/commit/a96d979f44357f3f74fa84719998916ef7416c18). The [three tones and narrated example](../media/) let a reviewer try the decision before installing the app. The preview distinguishes the stopped counter from the independent count in a separate puzzle. It uses synthetic narration and existing UI renders. Application code, build inputs and the original test results are unchanged.
+
+The two curriculum validators, 37 curriculum tests and six roadmap tests passed again. The WAV was rendered with the Kotlin scale and tone functions. Video, audio and English subtitles were checked separately. The [reference checksums](SHA256SUMS) transcribe the existing build record. Matching a separately signed submission still requires its own trusted fingerprint. The next engineering check remains the [handset protocol](PHYSICAL_DEVICE_CHECKLIST.md).
