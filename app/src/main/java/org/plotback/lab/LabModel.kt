@@ -24,6 +24,10 @@ class Exploration {
     var list by mutableStateOf(false)
     var comparison by mutableStateOf(false)
     var scale by mutableStateOf(false)
+    /** Stable id of the pinned reading A, or null. Cleared when its source disappears. */
+    var pin by mutableStateOf<Int?>(null)
+    var tools by mutableStateOf(false)
+    var touch by mutableStateOf(false)
 }
 
 internal const val FAULTY_DRAFT = "faulty-v1"
@@ -66,6 +70,7 @@ class LabModel : ViewModel() {
     var bootMarker: () -> Long = { 0L }
     internal val faulty = FaultySession(DeviceClock) { bootMarker() }
     internal var drafts: DraftStore? = null
+    internal val duo = DuoHub()
     val pitch = PitchSession()
     val camera = CameraSession()
     val xDraft = Draft()
@@ -104,6 +109,7 @@ class LabModel : ViewModel() {
         page == LabPage.STUDY -> "Pendulum study · ${study.stage.title.lowercase()}"
         page == LabPage.DISSOLVE -> "Dissolving study · ${dissolve.stage.title.lowercase()}"
         page == LabPage.EVIDENCE -> evidence.location
+        page == LabPage.DUO -> "Two-phone pendulum · ${duo.role.name.lowercase()}"
         page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
             (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
         page == LabPage.LIGHT && light.exploring -> "Light readings"
@@ -122,6 +128,7 @@ class LabModel : ViewModel() {
         LabPage.SIM -> "Continue pendulum · ${lesson.stage.name.lowercase()}"
         LabPage.STUDY -> "Continue pendulum study · ${study.stage.title.lowercase()}"
         LabPage.DISSOLVE -> "Continue dissolving study · ${dissolve.stage.title.lowercase()}"
+        LabPage.DUO -> if (duo.role != DuoRole.NONE) "Continue two-phone pendulum" else null
         LabPage.FAULTY -> if (faulty.inProgress) "Continue faulty trial · ${faulty.stage.title.lowercase()}" else null
         LabPage.EVIDENCE -> when {
             evidence.peer != null -> "Continue peer challenge"
@@ -144,6 +151,7 @@ class LabModel : ViewModel() {
         LabPage.SIM -> lesson.stage != Stage.INTRO
         LabPage.STUDY -> study.inProgress
         LabPage.FAULTY -> faulty.inProgress
+        LabPage.DUO -> duo.role != DuoRole.NONE
         LabPage.DISSOLVE -> dissolve.inProgress
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
         LabPage.CAMERA -> camera.completed.isNotEmpty() || camera.active || camera.practice.periods.isNotEmpty()
@@ -422,6 +430,7 @@ class LabModel : ViewModel() {
         study.clear()
         dissolve.clear()
         faulty.clear()
+        duo.clear()
         pitch.clear()
         camera.clearSession()
         // Saved investigations live in the local store and survive a session clear.

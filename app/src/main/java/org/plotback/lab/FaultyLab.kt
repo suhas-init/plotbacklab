@@ -125,6 +125,10 @@ private fun Measure(model: LabModel, session: FaultySession, audio: LabAudio, op
             Body("Length ${session.metres?.number()} metres. Hold the bob at a small angle. I will count down three, two, one, go, " +
                 "then stay quiet. Count the complete cycles yourself, then press Stop after ten.")
             Action("Start countdown") { session.beginCountdown() }
+            LinkAction("Use a second phone as the camera station") {
+                model.duo.returnToFaulty = true
+                open(LabPage.DUO)
+            }
             LinkAction("Camera timing is experimental. Open the motion tracker") { open(LabPage.CAMERA) }
         }
         MeasurePhase.COUNTDOWN -> {

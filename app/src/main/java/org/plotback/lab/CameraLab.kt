@@ -59,6 +59,11 @@ class CameraSession {
     var denied by mutableStateOf(false)
     var completed by mutableStateOf<List<Double>>(emptyList())
     var tableMode by mutableStateOf(false)
+    /** Two-phone station hooks: published by the live tracker, read by the Duo camera station. */
+    var trackerReady by mutableStateOf(false)
+    var trackerInterrupted by mutableStateOf(false)
+    var trackerRunning by mutableStateOf(false)
+    var remoteStart by mutableIntStateOf(0)
     var candidate by mutableStateOf<TableRead?>(null)
         private set
     var confirmedView by mutableStateOf<TableRead?>(null)
@@ -393,6 +398,7 @@ private fun Capture(
     val practiceMode = state.practiceMode
     val trial = remember { MotionTrial(goal, !reader && practiceMode, state.practice) }
     var tracking by remember { mutableStateOf(trial.snapshot()) }
+    var handledStart by remember { mutableIntStateOf(state.remoteStart) }
     var failure by remember { mutableStateOf<String?>(null) }
     var ready by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -454,6 +460,25 @@ private fun Capture(
             controller.unbind()
             preview.controller = null
             worker.shutdown()
+        }
+    }
+    if (!reader) {
+        SideEffect {
+            state.trackerReady = ready && tracking.ready && !tracking.running
+            state.trackerRunning = tracking.running
+            state.trackerInterrupted = tracking.interrupted
+        }
+        DisposableEffect(Unit) {
+            onDispose {
+                state.trackerReady = false
+                state.trackerRunning = false
+            }
+        }
+        LaunchedEffect(state.remoteStart) {
+            if (state.remoteStart > handledStart) {
+                handledStart = state.remoteStart
+                if (!practiceMode && ready && tracking.ready) tracking = trial.start()
+            }
         }
     }
     LaunchedEffect(busy) {

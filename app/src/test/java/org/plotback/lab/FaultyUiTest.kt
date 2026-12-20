@@ -120,4 +120,43 @@ class FaultyUiTest {
         assertFalse(a.grade.decisionOk)
         ui.onNodeWithText("A value from a formula is not a measurement", substring = true).assertExists()
     }
+
+    private fun toGraph() {
+        ui.runOnUiThread {
+            val f = model.faulty
+            f.begin(FaultMode.PRACTICE)
+            repeat(f.queue.size) {
+                val r = f.currentRecord!!
+                f.chooseMeaning(r.expectedMeaning)
+                r.truePeriod?.let { f.enterDerived(it.toString()) } ?: f.cannotDeriveYet()
+                f.decide(r.expectedDecision); f.giveReason(r.fault, ""); f.commit(Confidence.HIGH); f.nextRecord()
+            }
+            f.transferDraft.text = "1.5"; f.submitTransfer(); f.toGraph()
+        }
+        ui.waitForIdle()
+    }
+
+    @Test fun graphToolsJumpPinAndCompareWithExactSignedDifference() {
+        open()
+        toGraph()
+        ui.onNodeWithText(ExampleGraph.LABEL).assertExists()
+        click("Graph tools: jump, pin and compare")
+        click("Jump to highest")
+        ui.onNodeWithText("Highest.", substring = true).assertExists()
+        click("Pin this reading as A")
+        ui.onNodeWithText("Pinned Length 1 m as A", substring = true).assertExists()
+        click("Jump to lowest")
+        click("Compare this reading with A")
+        ui.onNodeWithText("3 seconds squared lower", substring = true).assertExists()
+        click("Clear pin A")
+        ui.onNodeWithText("Pin this reading as A").assertExists()
+    }
+
+    @Test fun graphOffersAnotherObservationAndStatesTheAudioSpacing() {
+        open()
+        toGraph()
+        ui.onNodeWithText("The picture spaces points by the real length.", substring = true).assertExists()
+        ui.onNodeWithText("Line of best fit", substring = true).assertExists()
+        ui.onNodeWithText("Continue to my explanation").assertExists()
+    }
 }

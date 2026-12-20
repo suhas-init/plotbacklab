@@ -82,6 +82,7 @@ internal fun LabModel.readback(): String = when (page) {
     } else lesson.summary()
     LabPage.STUDY -> study.summary()
     LabPage.FAULTY -> faulty.readback()
+    LabPage.DUO -> duo.statusSummary()
     LabPage.DISSOLVE -> dissolve.summary()
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")
     LabPage.EXPERIMENTS -> experiments.joinToString(". ") { it.title }
@@ -210,6 +211,7 @@ fun Lab(model: LabModel, audio: LabAudio) {
                                     LabPage.STUDY -> StudyLab(model, audio, model.study, ::open)
                                     LabPage.DISSOLVE -> DissolveLab(model, audio, model.dissolve, ::open)
                                     LabPage.FAULTY -> FaultyLab(model, audio, ::open)
+                                    LabPage.DUO -> DuoLab(model, audio, ::open)
                                     LabPage.SOUND -> PitchLab(audio, model.pitch)
                                     LabPage.READER, LabPage.CAMERA -> CameraLab(model, audio)
                                     LabPage.SIM -> PendulumLesson(model, audio) {

@@ -1,6 +1,10 @@
 package org.plotback.lab
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.background
@@ -9,6 +13,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -43,6 +48,21 @@ fun Explorer(
         select(marks[i].id)
         if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
     }
+    var announcement by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
+    val pinned = GraphTools.resolvePin(series, view.pin)
+    LaunchedEffect(marks.map { it.id }, view.pin) { if (view.pin != null && pinned == null) view.pin = null }
+    fun say(text: String) {
+        announcement = text
+        if (!model.quiet) audio.read(text)
+    }
+    fun jump(result: Pair<Mark, String>?) {
+        if (result == null) return
+        audio.stop()
+        select(result.first.id)
+        if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+        say(result.second)
+    }
     val name = if (series.kind == Quantity.PERIOD) "${current.name} · ${current.point.x.number()} cm" else current.name
     val comparison = evidenceComparison ?: series.compare(current)
     val largeText = LocalDensity.current.fontScale > 1.35f
@@ -72,7 +92,13 @@ fun Explorer(
                 fontSize = 17.sp, lineHeight = 25.sp)
         }
         current.capture?.warning?.let { Body(it, c.error) }
-        if (!view.large && !largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor)
+        if (!view.large && !largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor, view.touch && !audio.touchExploration) { i ->
+            if (marks[i].id != current.id) {
+                select(marks[i].id)
+                if (!model.quiet) audio.playTones(listOf(series.scale.hz(marks[i].point.y)))
+                if (model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            }
+        }
     }
     PairActions("Previous point", "Next point", { step(index - 1) }, { step(index + 1) },
         index > 0, index < marks.lastIndex)
@@ -84,9 +110,34 @@ fun Explorer(
             view.comparison = true
             if (!model.quiet) audio.read(comparison)
         }, !model.quiet)
+    Toggle("Graph tools: jump, pin and compare", view.tools) { view.tools = it }
+    if (view.tools) {
+        Panel {
+            Label("Find and compare")
+            PairActions("Jump to highest", "Jump to lowest",
+                { jump(GraphTools.jumpToExtreme(series, true, current.id)) },
+                { jump(GraphTools.jumpToExtreme(series, false, current.id)) })
+            PairActions("Jump to biggest change", "Read overview",
+                { jump(GraphTools.largestChange(series)) }, { say(GraphTools.overview(series)) },
+                firstEnabled = marks.size > 1)
+            if (pinned == null) Action("Pin this reading as A", false) {
+                view.pin = current.id
+                say("Pinned ${current.name} as A at ${series.value(current)} ${series.kind.spoken}.")
+            } else {
+                Action("Compare this reading with A", false, enabled = pinned.id != current.id) {
+                    say(GraphTools.compare(series, pinned, current))
+                }
+                PairActions("Jump to A", "Clear pin A", { jump(pinned to "Pinned reading A. ${series.description(pinned)}") },
+                    { view.pin = null; say("Pin cleared.") })
+            }
+            if (announcement.isNotEmpty()) Notice(announcement)
+        }
+    }
     if (edit != null) Action("Edit value", false, focusKey = "edit", icon = Glyph.Edit, onClick = edit)
     actions()
-    if (!view.large && largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor)
+    if (!view.large && largeText) Chart(series, current.id, if (model.reduceMotion) null else audio.cursor, view.touch && !audio.touchExploration) { i ->
+        if (marks[i].id != current.id) select(marks[i].id)
+    }
     Toggle("Large point view", view.large) {
         view.large = it
         showReadout = it
@@ -120,10 +171,30 @@ fun Explorer(
         Body("Both versions use the same scale. Previous values in millimetres: ${previous.joinToString()}.")
     }
     Toggle("Slower tones", model.slowTones) { audio.stop(); model.slowTones = it }
+    if (audio.touchExploration) {
+        Body("Touch the graph is unavailable while TalkBack is on. Use Previous point, Next point and the jump actions.")
+    } else {
+        Toggle("Touch the graph to hear points", view.touch) { view.touch = it }
+        if (view.touch) Body("Slide a finger across the graph. It snaps to the nearest point with its pitch" +
+            (if (model.touchCues) " and a short tick." else "."))
+    }
+    Action("Rehearse sound and touch cues", false, enabled = !model.quiet) {
+        scope.launch {
+            audio.playTones(listOf(330.0, 495.0, 660.0))
+            delay(900)
+            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+            delay(400)
+            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+            delay(400)
+            haptic.performHapticFeedback(HapticFeedbackType.Reject)
+        }
+        announcement = "Rehearsal: three rising tones, then a short tick for a new point, a firmer buzz for a confirmed jump, " +
+            "and a double buzz for a warning. Your phone's touch feedback setting can mute the buzzes."
+    }
 }
 
 @Composable
-private fun Chart(series: Series, selected: Int, playing: Int?) {
+private fun Chart(series: Series, selected: Int, playing: Int?, touch: Boolean = false, onTouch: (Int) -> Unit = {}) {
     val c = MaterialTheme.colorScheme
     val marks = series.marks
     val rain = series.kind == Quantity.RAIN
@@ -132,7 +203,19 @@ private fun Chart(series: Series, selected: Int, playing: Int?) {
     Column(Modifier.fillMaxWidth().clearAndSetSemantics {
         contentDescription = "Graph. ${series.kind.spoken} by ${series.kind.horizontal}. Use Show all points for exact values."
     }) {
-        Canvas(Modifier.fillMaxWidth().height(124.dp).padding(vertical = 12.dp)) {
+        val horizontalFractions = marks.indices.map { i -> if (spaced) series.horizontal.fraction(marks[i].point.x).toFloat() else (i + .5f) / marks.size }
+        val touchModifier = if (!touch) Modifier else Modifier.pointerInput(marks.size, spaced) {
+            fun nearest(x: Float): Int {
+                val pad = 12.dp.toPx()
+                val xs = horizontalFractions.map { if (spaced) pad + (size.width - 2 * pad) * it else it * size.width }
+                return xs.indices.minBy { kotlin.math.abs(xs[it] - x) }
+            }
+            detectDragGestures(onDragStart = { onTouch(nearest(it.x)) }) { change, _ -> onTouch(nearest(change.position.x)) }
+        }.pointerInput(marks.size, spaced) {
+            detectTapGestures { onTouch(horizontalFractions.indices.minBy { i ->
+                kotlin.math.abs((if (spaced) 12.dp.toPx() + (size.width - 24.dp.toPx()) * horizontalFractions[i] else horizontalFractions[i] * size.width) - it.x) }) }
+        }
+        Canvas(Modifier.fillMaxWidth().height(124.dp).padding(vertical = 12.dp).then(touchModifier)) {
             val base = size.height * (1 - series.scale.fraction(0.0)).toFloat()
             val pad = 12.dp.toPx()
             fun position(i: Int): Offset {
