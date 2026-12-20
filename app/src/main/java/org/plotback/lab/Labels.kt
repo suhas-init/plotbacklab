@@ -56,6 +56,7 @@ private fun pageRes(p: LabPage): Pair<Int, Int> = when (p) {
     LabPage.FAULTY -> R.string.page_faulty_title to R.string.page_faulty_desc
     LabPage.EXAM -> R.string.page_exam_title to R.string.page_exam_desc
     LabPage.ACTIVITIES -> R.string.page_activities_title to R.string.page_activities_desc
+    LabPage.SHEET -> R.string.page_sheet_title to R.string.page_sheet_desc
 }
 
 @Composable

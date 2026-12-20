@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -234,6 +235,7 @@ fun CameraLab(model: LabModel, audio: LabAudio) {
     Display(if (table) "Scan a table" else page.title)
     if (!reader) SourceLabel("Live camera · Experimental")
     if (reader && state.lines.isNotEmpty()) {
+        if (!table) Action(stringResource(R.string.sh_from_scan)) { audio.stop(); model.sheetFromScan() }
         if (state.candidate != null) Action("Use in Data Lab") { audio.stop(); state.useReaderTable() }
         ReadingPanel(state.lines, audio, state, model) { state.clearPage() }
         return

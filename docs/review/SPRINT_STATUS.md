@@ -6,7 +6,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 | Item | Result |
 |---|---|
-| Unit and Robolectric tests | 288 run, 0 failures, 1 skipped (`ScreenshotProbe`, runs only with `PLOTBACK_SCREENSHOTS=<dir>`) (`./gradlew :app:testDebugUnitTest`) |
+| Unit and Robolectric tests | 303 run, 0 failures, 1 skipped (`ScreenshotProbe`, runs only with `PLOTBACK_SCREENSHOTS=<dir>`) (`./gradlew :app:testDebugUnitTest`) |
 | Lint | `lintDebug` passes |
 | Curriculum validator | 16 activities, 64 questions OK; 36 validator tests OK; `check_hi.py` OK (Hindi parity) |
 | `git diff --check` | clean |
@@ -24,6 +24,8 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 | PlotBack Duo (two phones, Bluetooth Classic RFCOMM, same APK) | `duo/*`, `DuoLab`, `DuoHub` | Home → Start a practical → two-phone pendulum | `DuoProtocolTest`, `DuoUiTest` with a fake link | **pending, needs two phones** (`DUO_TEST_SCRIPT.md`) | Bonded devices only; camera frames never leave the station |
 | Examination Corner | `examcorner/*`, `ExamHub`, `ExamLab` | Home → Practise an exam | `ExamAttemptTest` (18), `ExamUiTest` (11) | pending | See "Exam voice" below |
 | Activity sheets (16 activities, search, subject and level filters, bookmarks, prediction, spoken steps, evidence, reflection, save, resume) | `ActivityBook`, `ActivitiesLab` | Home → Activity sheets | `ExamUiTest.activityJourney…`, `activityProgressSurvives…` | pending | Links to existing tools for 9 activities; the other 7 are supplied-data activities with no tool |
+| Lab sheet checklist (printed sheet → checked text → numbered, speakable checklist → observation per step → save and reopen) | `SheetChecklist.kt` (parser + session), `SheetLab.kt`, `CameraLab` button | Home → Practise → Lab sheet checklist; or Read a lab sheet → Make a checklist from this sheet | `SheetChecklistTest` (12: parser, wrapped lines, warnings, corrections, restore, corrupt draft, full route with original kept, scan route, typed fallback, resume) | **camera OCR on a real printed sheet pending** | OCR is the existing ML Kit Latin recogniser; text is untrusted until the student confirms it; printed warnings are shown from the sheet's own words, PlotBack does not judge safety |
+| Button sweep (seeded random presses and synthetic typed values on every page, English and Hindi) | `ButtonSweepTest` | n/a | 7,680+ presses on 16 pages and 60 distinct screen states, 0 crashes | n/a | Camera start skipped (no camera under Robolectric); random, so it finds crashes and dead ends, not wrong wording |
 | Curriculum (GLM) | `assets/curriculum/v1`, `curriculum/Curriculum.kt` | Both of the above | validator, `CurriculumReaderTest`, `ExamUiTest.shippedCurriculum…` | n/a | Merged from `origin/sprint/curriculum` @ 678fa3e |
 | English and Hindi | `res/values*`, `AppLanguage`, `Labels`, `assets/curriculum/v1/hi` | First launch, Home language link, Accessibility → Language | `LocalizationTest` (keys, placeholders, numbers, Devanagari), `HindiCurriculumTest`, `IntroUiTest` | Hindi TTS voice and TalkBack pending | See "Hindi coverage" |
 | First-launch introduction | `Onboarding` | First launch; Accessibility → Run the introduction again | `IntroUiTest` | pending | Does not ask for any permission |
@@ -52,7 +54,7 @@ Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the
 
 ## Not done in this sprint
 
-Camera setup guidance (left/right/closer), hand-gesture control, printed-sheet-to-checklist workflow (no sheet code exists; not started, recorded as a blocker of time, not a failure), tutor extensions (Hindi retrieval, independent fixtures, extra local model runtime, hierarchical retrieval comparison), additional Duo uses, central audio coordinator and haptic cue vocabulary beyond the existing touch cues, mathematics workspace, diagram explorer, hands-free assistant, teacher replay, glossary, bold text and line-spacing controls, full-screen audit at 200% font on all screens, screenshot review. Research with sources was not produced. Nothing in this list is claimed anywhere in the app or README.
+Camera setup guidance (left/right/closer), hand-gesture control, tutor extensions (Hindi retrieval, independent fixtures, extra local model runtime, hierarchical retrieval comparison), additional Duo uses, central audio coordinator and haptic cue vocabulary beyond the existing touch cues, mathematics workspace, diagram explorer, hands-free assistant, teacher replay, glossary, bold text and line-spacing controls, full-screen audit at 200% font on all screens, screenshot review. Research with sources was not produced. Nothing in this list is claimed anywhere in the app or README.
 
 ## Pending physical checks
 

@@ -457,4 +457,54 @@
     <string name="fs_explain" formatted="true">आपका स्पष्टीकरण</string>
     <string name="fs_done" formatted="true">सहेजा गया</string>
     <string name="fs_review" formatted="true">समीक्षा</string>
+    <string name="page_sheet_title">प्रयोगशाला शीट चेकलिस्ट</string>
+    <string name="page_sheet_desc">छपी हुई प्रयोगशाला शीट को ऐसी चेकलिस्ट बनाएँ जिसे आप सुन सकें, टिक कर सकें और सहेज सकें।</string>
+    <string name="sh_saved_note">सहेजी गई चेकलिस्ट · केवल पढ़ने के लिए। मूल स्कैन की पंक्तियाँ चरणों के नीचे रखी हैं।</string>
+    <string name="sh_back_new">प्रयोगशाला शीट चेकलिस्ट पर वापस</string>
+    <string name="sh_origin_camera">कैमरे से पहचाना गया पाठ · हर पंक्ति जाँचें</string>
+    <string name="sh_origin_typed">आपने टाइप किया</string>
+    <string name="sh_origin_example">उदाहरण शीट · स्कैन नहीं की गई, आपका अपना काम नहीं</string>
+    <string name="sh_intro">छपी हुई शीट को ऐप में लाएँ, पाठ जाँचें, फिर क्रमांकित चरणों पर एक-एक करके काम करें। सब कुछ इसी फ़ोन पर रहता है।</string>
+    <string name="sh_scan">छपी हुई शीट स्कैन करें</string>
+    <string name="sh_scan_note">कैमरा छपी हुई अंग्रेज़ी पढ़ता है। स्कैन किया पाठ गलत हो सकता है, इसलिए भरोसा करने से पहले आप उसे जाँचते हैं।</string>
+    <string name="sh_type_label">शीट का पाठ टाइप या पेस्ट करें, हर पंक्ति अलग</string>
+    <string name="sh_use_typed">मेरा टाइप किया पाठ इस्तेमाल करें</string>
+    <string name="sh_use_example">उदाहरण शीट आज़माएँ</string>
+    <string name="sh_review_note">हर पंक्ति को शीट से मिलाएँ। गलतियाँ सुधारें, खासकर संख्याएँ और इकाइयाँ। आपका मूल स्कैन बदला नहीं जाता।</string>
+    <string name="sh_trimmed">शीट %1$d पंक्तियों से लंबी थी या कुछ पंक्तियाँ %2$d अक्षरों से लंबी थीं। अतिरिक्त पाठ काट दिया गया।</string>
+    <string name="sh_line_of">पंक्ति %1$d / %2$d</string>
+    <string name="sh_line_desc">पंक्ति %1$d, पहचाना गया पाठ। सुधारने के लिए बदलें।</string>
+    <string name="sh_line_label">पहचाना गया पाठ</string>
+    <string name="sh_original">मूल स्कैन: %1$s</string>
+    <string name="sh_restore">पंक्ति %1$d मूल रूप में लौटाएँ</string>
+    <string name="sh_read_line">पंक्ति %1$d पढ़ें</string>
+    <string name="sh_no_steps">कोई क्रमांकित चरण नहीं मिला। पंक्तियों में 1. या Step 1 जैसे क्रमांक जोड़ें, या हर पंक्ति को एक चरण मानें।</string>
+    <string name="sh_each_line">हर पंक्ति को एक चरण मानें</string>
+    <string name="sh_found">%1$d चरण और %2$d छपी चेतावनियाँ मिलीं।</string>
+    <string name="sh_irregular">छपे हुए चरण क्रमांक छूटते या दोहराते हैं। आगे बढ़ने से पहले शीट देखें।</string>
+    <string name="sh_confirm">मैंने पाठ जाँच लिया। मेरी चेकलिस्ट बनाएँ</string>
+    <string name="sh_start_over">फिर से शुरू करें</string>
+    <string name="sh_warnings">छपी चेतावनियाँ</string>
+    <string name="sh_warning_note">ये शब्द शीट से लिए गए हैं। PlotBack ने इन्हें जाँचा नहीं है। अपने शिक्षक या बड़े की बात मानें।</string>
+    <string name="sh_step_of">चरण %1$d / %2$d</string>
+    <string name="sh_step_warning">इस चरण में छपी चेतावनी के शब्द हैं। इसे ध्यान से पढ़ें।</string>
+    <string name="sh_note_label">इस चरण में मैंने क्या देखा</string>
+    <string name="sh_mark_done">चरण पूरा चिह्नित करें</string>
+    <string name="sh_mark_undone">चरण पूरा नहीं चिह्नित करें</string>
+    <string name="sh_next">अगला चरण</string>
+    <string name="sh_read_step">यह चरण पढ़कर सुनाएँ</string>
+    <string name="sh_where">चरण %1$d / %2$d। %3$d चरण पूरे।</string>
+    <string name="sh_all_steps">सभी चरण</string>
+    <string name="sh_state_done">पूरा</string>
+    <string name="sh_state_open">पूरा नहीं</string>
+    <string name="sh_step_row">चरण %1$d: %2$s · %3$s</string>
+    <string name="sh_finish">चेकलिस्ट समाप्त करें (%1$d / %2$d पूरे)</string>
+    <string name="sh_back_check">पाठ जाँच पर वापस</string>
+    <string name="sh_complete">चेकलिस्ट पूरी हुई</string>
+    <string name="sh_summary">%1$d / %2$d चरण पूरे चिह्नित। %3$d पंक्तियाँ सुधारी गईं।</string>
+    <string name="sh_no_note">कोई अवलोकन नहीं लिखा।</string>
+    <string name="sh_save">चेकलिस्ट इस फ़ोन पर सहेजें</string>
+    <string name="sh_back_checklist">चेकलिस्ट पर वापस</string>
+    <string name="sh_another">दूसरी शीट शुरू करें</string>
+    <string name="sh_from_scan">इस शीट से चेकलिस्ट बनाएँ</string>
 </resources>

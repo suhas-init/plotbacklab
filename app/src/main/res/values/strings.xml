@@ -458,4 +458,54 @@
     <string name="fs_explain" formatted="true">Your explanation</string>
     <string name="fs_done" formatted="true">Saved</string>
     <string name="fs_review" formatted="true">Review</string>
+    <string name="page_sheet_title">Lab sheet checklist</string>
+    <string name="page_sheet_desc">Turn a printed lab sheet into a checklist you can hear, tick and save.</string>
+    <string name="sh_saved_note">Saved checklist · read only. The original scan lines are kept below the steps.</string>
+    <string name="sh_back_new">Back to the lab sheet checklist</string>
+    <string name="sh_origin_camera">Camera text recognition · check every line</string>
+    <string name="sh_origin_typed">Typed by you</string>
+    <string name="sh_origin_example">Example sheet · not scanned, not your own work</string>
+    <string name="sh_intro">Get the printed sheet into the app, check the text, then work through the numbered steps one at a time. Everything stays on this phone.</string>
+    <string name="sh_scan">Scan a printed sheet</string>
+    <string name="sh_scan_note">The camera reads printed English. Scanned text can be wrong, so you check it before anything is trusted.</string>
+    <string name="sh_type_label">Type or paste the sheet text, one line per line</string>
+    <string name="sh_use_typed">Use my typed text</string>
+    <string name="sh_use_example">Try the example sheet</string>
+    <string name="sh_review_note">Compare each line with the sheet. Fix mistakes, especially numbers and units. Your original scan is kept unchanged.</string>
+    <string name="sh_trimmed">The sheet was longer than %1$d lines or had lines longer than %2$d characters. The extra text was cut.</string>
+    <string name="sh_line_of">Line %1$d of %2$d</string>
+    <string name="sh_line_desc">Line %1$d, recognised text. Edit to correct it.</string>
+    <string name="sh_line_label">Recognised text</string>
+    <string name="sh_original">Original scan: %1$s</string>
+    <string name="sh_restore">Restore original line %1$d</string>
+    <string name="sh_read_line">Read line %1$d</string>
+    <string name="sh_no_steps">No numbered steps were found. Add numbers such as 1. or Step 1 to the lines, or use each line as a step.</string>
+    <string name="sh_each_line">Use each line as a step</string>
+    <string name="sh_found">Found %1$d steps and %2$d printed warnings.</string>
+    <string name="sh_irregular">The printed step numbers skip or repeat. Check the sheet before you continue.</string>
+    <string name="sh_confirm">I checked the text. Make my checklist</string>
+    <string name="sh_start_over">Start over</string>
+    <string name="sh_warnings">Printed warnings</string>
+    <string name="sh_warning_note">These words come from the sheet. PlotBack has not checked them. Follow your teacher or adult helper.</string>
+    <string name="sh_step_of">Step %1$d of %2$d</string>
+    <string name="sh_step_warning">This step contains printed warning words. Read it carefully.</string>
+    <string name="sh_note_label">What I observed in this step</string>
+    <string name="sh_mark_done">Mark step done</string>
+    <string name="sh_mark_undone">Mark step not done</string>
+    <string name="sh_next">Next step</string>
+    <string name="sh_read_step">Read this step aloud</string>
+    <string name="sh_where">Step %1$d of %2$d. %3$d steps done.</string>
+    <string name="sh_all_steps">All steps</string>
+    <string name="sh_state_done">done</string>
+    <string name="sh_state_open">not done</string>
+    <string name="sh_step_row">Step %1$d: %2$s · %3$s</string>
+    <string name="sh_finish">Finish checklist (%1$d of %2$d done)</string>
+    <string name="sh_back_check">Back to checking the text</string>
+    <string name="sh_complete">Checklist finished</string>
+    <string name="sh_summary">%1$d of %2$d steps marked done. %3$d lines corrected.</string>
+    <string name="sh_no_note">No observation written.</string>
+    <string name="sh_save">Save checklist on this phone</string>
+    <string name="sh_back_checklist">Back to the checklist</string>
+    <string name="sh_another">Start another sheet</string>
+    <string name="sh_from_scan">Make a checklist from this sheet</string>
 </resources>

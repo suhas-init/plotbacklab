@@ -47,6 +47,9 @@ class ScreenshotProbe {
         ui.runOnUiThread { model.appearance = Appearance.NIGHT }; shot("home-night")
         ui.runOnUiThread { model.navigate(LabPage.EXAM) }; shot("exam-intro-night")
         ui.onNodeWithText("Begin practice").performScrollTo().performClick(); shot("exam-question-night")
+        ui.runOnUiThread { model.exam.discard(); model.appearance = Appearance.PAPER; model.navigate(LabPage.SHEET) }; shot("sheet-source-light")
+        ui.onNodeWithText("Try the example sheet").performScrollTo().performClick(); shot("sheet-review-light")
+        ui.onNodeWithText("I checked the text. Make my checklist").performScrollTo().performClick(); shot("sheet-checklist-light")
         ui.runOnUiThread { model.appearance = Appearance.PAPER; model.navigate(LabPage.ACTIVITIES) }; shot("activities-light")
         ui.runOnUiThread { model.activity = "pendulum-count" }; shot("activity-sheet-light")
         ui.runOnUiThread { model.language = AppLanguage.HINDI; model.textScale = TextScale.EXTRA }
@@ -56,6 +59,7 @@ class ScreenshotProbe {
         ui.runOnUiThread { model.navigate(LabPage.EXAM) }
         shot("exam-hindi-large")
         ui.onNodeWithText("अभ्यास शुरू करें").performScrollTo().performClick(); shot("exam-question-hindi-large")
+        ui.runOnUiThread { model.navigate(LabPage.SHEET) }; shot("sheet-checklist-hindi-large")
         ui.runOnUiThread { model.exam.discard(); model.textScale = TextScale.STANDARD; model.navigate(LabPage.FAULTY) }; shot("faulty-hindi")
         ui.onNodeWithText("दिए गए मापों से अभ्यास करें").performScrollTo().performClick(); shot("faulty-case-hindi")
         ui.activityRule.scenario.onActivity { it.getSharedPreferences(AppLanguage.PREFS, 0).edit().remove(AppLanguage.KEY).commit() }

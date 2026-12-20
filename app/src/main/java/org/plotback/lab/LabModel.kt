@@ -82,6 +82,11 @@ class LabModel : ViewModel() {
     /** Activity sheet currently open, by curriculum id. */
     var activity by mutableStateOf<String?>(null)
     internal val book = ActivityBook()
+    internal val sheet = SheetSession()
+    /** Saved lab-sheet checklist being reviewed, read only. */
+    internal var sheetDoc by mutableStateOf<InvestigationDoc?>(null)
+    internal fun sheetSaved(doc: InvestigationDoc) { lastSavedDoc = doc }
+
     /** Saved activity sheet being reviewed, read only. */
     internal var activityDoc by mutableStateOf<InvestigationDoc?>(null)
     val pitch = PitchSession()
@@ -130,6 +135,12 @@ class LabModel : ViewModel() {
             "Activity · " + (a?.title ?: "sheet") + " · " + p.stage.title.lowercase() +
                 (if (p.stage == AStage.STEPS && a != null) " ${p.step.coerceIn(0, a.steps.lastIndex) + 1} of ${a.steps.size}" else "")
         } ?: "Activity sheets"
+        page == LabPage.SHEET -> sheetDoc?.let { "Saved lab sheet · " + it.title } ?: when (sheet.stage) {
+            SheetStage.SOURCE -> "Lab sheet checklist"
+            SheetStage.REVIEW -> "Lab sheet · check the text"
+            SheetStage.CHECKLIST -> "Lab sheet · step ${sheet.current + 1} of ${sheet.steps.size}"
+            SheetStage.DONE -> "Lab sheet · finished"
+        }
         page == LabPage.FAULTY -> "Find the faulty trial · ${faulty.stage.title.lowercase()}" +
             (if (faulty.stage == FaultStage.CASE) " ${faulty.caseStep.title.lowercase()}" else "")
         page == LabPage.LIGHT && light.exploring -> "Light readings"
@@ -151,6 +162,7 @@ class LabModel : ViewModel() {
         LabPage.DUO -> if (duo.role != DuoRole.NONE) "Continue two-phone pendulum" else null
         LabPage.EXAM -> if (exam.inProgress) "Continue practice exam" else null
         LabPage.ACTIVITIES -> book.inProgress?.let { id -> "Continue activity · " + (exam.bank.activity(id)?.title ?: "sheet") }
+        LabPage.SHEET -> if (sheet.inProgress) "Continue lab sheet checklist" else null
         LabPage.FAULTY -> if (faulty.inProgress) "Continue faulty trial · ${faulty.stage.title.lowercase()}" else null
         LabPage.EVIDENCE -> when {
             evidence.peer != null -> "Continue peer challenge"
@@ -175,6 +187,7 @@ class LabModel : ViewModel() {
         LabPage.FAULTY -> faulty.inProgress
         LabPage.EXAM -> exam.inProgress
         LabPage.ACTIVITIES -> book.inProgress != null
+        LabPage.SHEET -> sheet.inProgress
         LabPage.DUO -> duo.role != DuoRole.NONE
         LabPage.DISSOLVE -> dissolve.inProgress
         LabPage.SOUND -> pitch.frequency != 440 || pitch.second != 0
@@ -247,6 +260,7 @@ class LabModel : ViewModel() {
             page == LabPage.STUDY -> if (study.back()) navigate(parent)
             page == LabPage.FAULTY -> navigate(parent)
             page == LabPage.ACTIVITIES && activityDoc != null -> activityDoc = null
+            page == LabPage.SHEET && sheetDoc != null -> sheetDoc = null
             page == LabPage.ACTIVITIES && activity != null -> {
                 activity = null
                 focus.name = "Activity sheets"
@@ -254,6 +268,15 @@ class LabModel : ViewModel() {
             page == LabPage.DISSOLVE -> if (dissolve.back()) navigate(parent)
             else -> navigate(parent)
         }
+    }
+
+    /** Copies the scanned lines into a checklist. The scan itself stays untouched in the sheet session. */
+    fun sheetFromScan() {
+        val lines = camera.lines.toList()
+        if (lines.isEmpty()) return
+        sheet.load(lines, SheetOrigin.CAMERA)
+        sheetDoc = null
+        navigate(LabPage.SHEET)
     }
 
     fun scanTable() {
@@ -395,6 +418,10 @@ class LabModel : ViewModel() {
                 activity = null
                 activityDoc = doc
             }
+            SHEET_KIND -> {
+                navigate(LabPage.SHEET, resume = true)
+                sheetDoc = doc
+            }
             EXAM_KIND -> {
                 navigate(LabPage.EXAM, resume = true)
                 exam.viewing = doc
@@ -417,6 +444,9 @@ class LabModel : ViewModel() {
         book.store = store
         book.onSaveFailed = { storeNotice = "Activity progress could not be saved on this phone. Free some space." }
         book.restore(exam.bank.activities.map { it.id }.toSet())
+        sheet.store = store
+        sheet.onSaveFailed = { storeNotice = "Checklist progress could not be saved on this phone. Free some space." }
+        if (sheet.restore()) lastTask = LabPage.SHEET
         exam.store = store
         exam.onSaveFailed = { storeNotice = "Practice answers could not be saved on this phone. Free some space." }
         exam.restore()

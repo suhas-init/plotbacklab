@@ -6,6 +6,7 @@
 3. (0:35) A written question: dictate an answer (or type); hear "I heard…"; confirm. Open Review; Submit; hear the results and the teacher rubric.
 4. (0:60) Home → Find the faulty trial → supplied readings: answer one record, see that no solution was shown first.
 5. (1:15) Activity sheets → search "pendulum" → show prediction and spoken steps.
+6. (1:35) Lab sheet checklist → Try the example sheet (say it is not scanned) → correct one line → confirm → mark a step, write an observation → Save. With a real printed sheet, use Scan a printed sheet instead.
 
 Say only what was shown. Do not claim Duo unless two phones were used.
 

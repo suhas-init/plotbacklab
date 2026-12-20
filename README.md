@@ -11,7 +11,7 @@ Can you catch a dropped zero by ear? Plot three months of rain, change July from
 | Claim | Status |
 |---|---|
 | Works offline, no INTERNET permission | Verified in the APK manifest |
-| 288 automated tests run (1 opt-in screenshot test skipped), 0 failures; lint passes | Measured on this commit |
+| 303 automated tests run (1 opt-in screenshot test skipped), 0 failures; lint passes | Measured on this commit |
 | 16 activities and 64 practice questions reachable in the app, in English and Hindi | Tests load both banks and open the screens |
 | Hindi curriculum text | **Machine-drafted, not reviewed by a Hindi speaker** |
 | Hindi interface | Home, Exam Corner, Activity sheets, Accessibility, introduction. Other screens are still English |
@@ -34,6 +34,7 @@ Full list, limits and pending checks: [Sprint status](docs/review/SPRINT_STATUS.
 
 - **Measure light** in lux or **Measure an angle** from face up. Angle requires five consistent samples. Save a reference, predict, change the light or tilt and save again. **Save in 3 seconds** leaves both hands free. Keep up to 12 readings per sensor. **Explore readings** selects an earlier point without changing it. **Continue** on Home resumes saved work with measurement paused.
 - **Explore a data table** opens a fictional example. **Scan a table** is experimental. Use the bundled English text recognizer on three printed lines. Check two captures against the original before importing. A tie is a possible answer. **Adjust without keyboard** includes step size, add, subtract, zero and reset.
+- **Lab sheet checklist** turns printed sheet text (camera scan, typed, or a labelled example) into numbered steps. You check and correct each recognised line first (the original scan is kept unchanged), then tick steps, write an observation per step, and save. Printed warning words are shown first from the sheet itself. Camera recognition on a real sheet has not been tested on a phone.
 - **Read a lab sheet** steps through printed English by line. Check numbers and equations against an accessible original. **Use in Data Lab** appears for a supported table. A fresh second view is still required.
 - **All experiments** also offers **Pendulum lab** for three simulated lengths, editable coordinates and a locked prediction. Practice keeps complete swings on pause. An interrupted timed run needs ten fresh cycles. **Pitch lab** plays absolute frequencies from 220 to 880 Hz. Start with low media volume. **Motion tracker** is experimental. Support the phone side-on to a dark bob against a bright wall. Use three or ten complete swings. Camera practice keeps confirmed swings after a break and waits for a fresh calibration. Timed runs restart from zero after a break. Check timing against an independent timer.
 

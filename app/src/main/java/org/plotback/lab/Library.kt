@@ -41,10 +41,11 @@ enum class LabPage(val title: String, val description: String) {
     DUO("Two-phone pendulum", "One phone watches the pendulum, the other starts the run and hears the timing."),
     FAULTY("Find the faulty trial", "Time a pendulum, spot a recording error, decide whether to repeat and explain why."),
     EXAM("Practise an exam", "Answer practice questions at your own pace. Untimed or timed, by touch, keyboard or voice."),
-    ACTIVITIES("Activity sheets", "Safe hands-on activities with setup, prediction, evidence and reflection.")
+    ACTIVITIES("Activity sheets", "Safe hands-on activities with setup, prediction, evidence and reflection."),
+    SHEET("Lab sheet checklist", "Turn a printed lab sheet into a checklist you can hear, tick and save.")
 }
 
-val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTIVITIES, LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
+val experiments = listOf(LabPage.FAULTY, LabPage.DUO, LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.EVIDENCE, LabPage.LIGHT, LabPage.TILT, LabPage.SIM, LabPage.STUDY,
     LabPage.DISSOLVE, LabPage.SOUND, LabPage.READER, LabPage.CAMERA)
 
 @Composable
@@ -66,7 +67,7 @@ fun StartScreen(model: LabModel, open: (LabPage) -> Unit) {
     }
     if (measure == LabPage.TILT) Body("No light sensor detected. Try tilt or pendulum practice.")
     Label(stringResource(R.string.home_practise))
-    for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.EVIDENCE)) TaskRow(item, open)
+    for (item in listOf(LabPage.EXAM, LabPage.ACTIVITIES, LabPage.SHEET, LabPage.EVIDENCE)) TaskRow(item, open)
     Label(stringResource(R.string.home_data))
     TaskRow(LabPage.DATA, open)
     LinkAction(pageTitle(LabPage.READER), card = LabPage.READER) { open(LabPage.READER) }
@@ -126,7 +127,7 @@ fun Library(open: (LabPage) -> Unit) {
         "Measure" to listOf(LabPage.LIGHT, LabPage.TILT),
         "Investigate" to listOf(LabPage.FAULTY, LabPage.STUDY, LabPage.DISSOLVE),
         "Practise" to listOf(LabPage.EVIDENCE, LabPage.SIM, LabPage.SOUND),
-        "Use the camera" to listOf(LabPage.READER, LabPage.CAMERA, LabPage.DUO)
+        "Use the camera" to listOf(LabPage.READER, LabPage.SHEET, LabPage.CAMERA, LabPage.DUO)
     )) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Label(title, MaterialTheme.colorScheme.primary)
@@ -272,6 +273,10 @@ internal fun LabIcon(page: LabPage) {
                 drawRect(c, p(15, 12), Size(28 * u, 34 * u), style = Stroke(3 * u))
                 line(p(21, 22), p(24, 25)); line(p(24, 25), p(30, 18))
                 line(p(21, 35), p(24, 38)); line(p(24, 38), p(30, 31))
+            }
+            LabPage.SHEET -> {
+                drawRect(c, p(15, 10), Size(28 * u, 38 * u), style = Stroke(3 * u))
+                for (y in listOf(20, 29, 38)) { drawRect(c, p(20, y - 3), Size(5 * u, 5 * u), style = Stroke(2 * u)); line(p(29, y), p(38, y)) }
             }
             LabPage.DUO -> {
                 drawRect(c, p(8, 16), Size(18 * u, 26 * u), style = Stroke(3 * u))
