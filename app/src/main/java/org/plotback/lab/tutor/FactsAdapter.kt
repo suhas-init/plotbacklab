@@ -22,3 +22,14 @@ fun SensorNotebook.toFacts(lab: String, locked: Boolean = false): ExperimentFact
         locked = locked
     )
 }
+
+/**
+ * Read-only facts for the help panel. Evidence Challenge is locked because it is a decision exercise;
+ * a future assessment or peer-answer page must return a locked snapshot too (or null) before it is shown help.
+ */
+internal fun tutorFacts(model: org.plotback.lab.LabModel, page: org.plotback.lab.LabPage): ExperimentFacts? = when (page) {
+    org.plotback.lab.LabPage.LIGHT -> model.light.toFacts("LIGHT")
+    org.plotback.lab.LabPage.TILT -> model.tilt.toFacts("TILT")
+    org.plotback.lab.LabPage.EVIDENCE -> ExperimentFacts("EVIDENCE", "light", "lux", "lux", Origin.SENSOR, emptyList(), locked = true)
+    else -> null
+}
