@@ -101,6 +101,9 @@ private fun Intro(hub: ExamHub, model: LabModel) {
 
 @Composable
 private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio: LabAudio) {
+    // Attempt fields are plain Kotlin values. Observe the hub revision here as well as
+    // in the parent so strong skipping cannot hide a finished prompt or a new draft.
+    hub.rev
     val view = a.view
     val questionOf = stringResource(R.string.exam_q_of, view.number, view.total)
     val heardText = if (a.stage == Stage.CONFIRMING) a.answerText(a.index, forDraft = true).orEmpty() else ""
