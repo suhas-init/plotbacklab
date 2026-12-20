@@ -239,4 +239,5 @@
     <string name="home_what" formatted="true">आप क्या करना चाहेंगे?</string>
     <string name="intro_read_point" formatted="true">यह बिंदु पढ़कर सुनाएँ</string>
     <string name="set_contrast" formatted="true">उच्च कंट्रास्ट</string>
+    <string name="exam_where" formatted="true">%1$s। %3$d में से %2$d प्रश्नों के उत्तर दिए गए।</string>
 </resources>

@@ -240,4 +240,5 @@
     <string name="home_what" formatted="true">What would you like to do?</string>
     <string name="intro_read_point" formatted="true">Read this point aloud</string>
     <string name="set_contrast" formatted="true">High contrast</string>
+    <string name="exam_where" formatted="true">%1$s. %2$d of %3$d questions answered.</string>
 </resources>

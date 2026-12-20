@@ -1,9 +1,27 @@
 # PlotBack Lab
 
-**Android 0.7.0 (7) · Smart Education · Build 2**
+**Android 0.9.0 (9) · Smart Education · Sprint build**
 Can you catch a dropped zero by ear? Plot three months of rain, change July from 80 to 8 mm, compare with the untouched source and undo. Only the middle tone should move. Decide which month leads in the source table, lock your answer and reveal the explanation.
 
 [Phone recording guide](docs/review/FINAL_DEMO.md) · [Build evidence and phone checks](docs/review/CHECKLIST.md) · [Three-phase release plan](docs/review/RELEASE_PLAN.md) · [Editable practice sheet](docs/review/table.html)
+
+
+## Sprint 0.9.0 claims (what is verified and what is not)
+
+| Claim | Status |
+|---|---|
+| Works offline, no INTERNET permission | Verified in the APK manifest |
+| 274 automated tests pass; lint passes | Measured on this commit |
+| 16 activities and 64 practice questions reachable in the app, in English and Hindi | Tests load both banks and open the screens |
+| Hindi curriculum text | **Machine-drafted, not reviewed by a Hindi speaker** |
+| Hindi interface | Home, Exam Corner, Activity sheets, Accessibility, introduction. Other screens are still English |
+| Practice exam: drafts, confirm, review, submit, saved result | Tested with a fake recogniser and clock |
+| Dictated answers | **Not tested on a phone**; needs Android 12+, an offline speech pack and the microphone permission |
+| Two-phone Duo | Protocol and state machine tested with a fake link. **Not tested on two phones** |
+| TalkBack behaviour | **Not observed on a device** |
+| Official exam use | Practice only; official use depends on institutional approval |
+
+Full list, limits and pending checks: [Sprint status](docs/review/SPRINT_STATUS.md) · [TalkBack checklist](docs/review/TALKBACK_CHECKLIST.md) · [Duo test script](docs/review/DUO_TEST_SCRIPT.md) · [Demo sequences](docs/review/DEMO_SEQUENCES.md)
 
 ## On the phone
 

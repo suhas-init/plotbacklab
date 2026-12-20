@@ -157,6 +157,10 @@ private fun QuestionScreen(hub: ExamHub, a: ExamAttempt, model: LabModel, audio:
     PairActions(stringResource(R.string.nav_previous), stringResource(R.string.nav_next), { audio.stop(); hub.act { it.previous() } }, { audio.stop(); hub.act { it.next() } },
         firstEnabled = a.index > 0)
     PairActions(stringResource(R.string.exam_skip), stringResource(R.string.exam_review_all), { audio.stop(); hub.act { it.skip() } }, { audio.stop(); hub.act { it.review() } })
+    val whereText = stringResource(R.string.exam_where, questionOf, a.total - a.unansweredCount(), a.total)
+    var where by remember(a.index) { mutableStateOf("") }
+    LinkAction(stringResource(R.string.where_am_i)) { where = whereText; if (canSpeak) audio.read(whereText) }
+    if (where.isNotEmpty()) Notice(where)
     if (a.config.timed) LinkAction(stringResource(R.string.exam_time_left)) {
         val say = a.timeLeftSpoken()
         hub.warning = say

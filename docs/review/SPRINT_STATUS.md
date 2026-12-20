@@ -1,0 +1,62 @@
+# PlotBack Lab sprint status
+
+Branch `sprint/experience`, version 0.9.0 (code 9). Everything below is what the code and tests show. **No physical phone, TalkBack, Bluetooth pair, camera or speech engine was used in this sprint.** Those checks are listed as pending.
+
+## Measured
+
+| Item | Result |
+|---|---|
+| Unit and Robolectric tests | 274, 0 failures, 0 skipped (`./gradlew :app:testDebugUnitTest`) |
+| Lint | `lintDebug` passes |
+| Curriculum validator | 16 activities, 64 questions OK; 36 validator tests OK; `check_hi.py` OK (Hindi parity) |
+| `git diff --check` | clean |
+| APK | debug, v2-signed with the Android debug key, 58,664,529 bytes, min SDK 26, target 36 |
+| APK SHA-256 | `501376ce1b57c20ab2214d0d20397c29639a45b16dc1ce28060dd855c5d69a86` (the commit that adds this file may change it; rebuild prints the final value) |
+| Permissions | CAMERA, BLUETOOTH (API 30 and below), BLUETOOTH_CONNECT, RECORD_AUDIO, AICore bind. **No INTERNET.** |
+| Contrast | 4 themes × 15 text pairs ≥ 4.5:1, controls and focus ring ≥ 3:1, high contrast ≥ 7:1 for essential text (`ContrastTest`) |
+
+## Evidence table
+
+| Feature | Where | How a student opens it | Automated check | Physical check | Known limit |
+|---|---|---|---|---|---|
+| Find the faulty trial (3 cases, mistyped total, transfer, T² fit, saved review) | `FaultySession`, `FaultyLab`, `domain/FaultyTrial` | Home → Find the faulty trial | `FaultyTrialTest`, `FaultySessionTest`, `FaultyUiTest` | pending | Live timing uses the manual stopwatch route; camera route needs the tracker |
+| Graph tools (extrema with ties, largest change, pin A / compare B, touch snapping) | `domain/GraphTools`, `Explorer` | Explore readings | `GraphToolsTest` | TalkBack touch exploration pending | Haptic strength not tuned on a phone |
+| PlotBack Duo (two phones, Bluetooth Classic RFCOMM, same APK) | `duo/*`, `DuoLab`, `DuoHub` | Home → Start a practical → two-phone pendulum | `DuoProtocolTest`, `DuoUiTest` with a fake link | **pending, needs two phones** (`DUO_TEST_SCRIPT.md`) | Bonded devices only; camera frames never leave the station |
+| Examination Corner | `examcorner/*`, `ExamHub`, `ExamLab` | Home → Practise an exam | `ExamAttemptTest` (18), `ExamUiTest` (11) | pending | See "Exam voice" below |
+| Activity sheets (16 activities, search, subject and level filters, bookmarks, prediction, spoken steps, evidence, reflection, save, resume) | `ActivityBook`, `ActivitiesLab` | Home → Activity sheets | `ExamUiTest.activityJourney…`, `activityProgressSurvives…` | pending | Links to existing tools for 9 activities; the other 7 are supplied-data activities with no tool |
+| Curriculum (GLM) | `assets/curriculum/v1`, `curriculum/Curriculum.kt` | Both of the above | validator, `CurriculumReaderTest`, `ExamUiTest.shippedCurriculum…` | n/a | Merged from `origin/sprint/curriculum` @ 678fa3e |
+| English and Hindi | `res/values*`, `AppLanguage`, `Labels`, `assets/curriculum/v1/hi` | First launch, Home language link, Accessibility → Language | `LocalizationTest` (keys, placeholders, numbers, Devanagari), `HindiCurriculumTest`, `IntroUiTest` | Hindi TTS voice and TalkBack pending | See "Hindi coverage" |
+| First-launch introduction | `Onboarding` | First launch; Accessibility → Run the introduction again | `IntroUiTest` | pending | Does not ask for any permission |
+| Accessibility starting points, text size, undo, restore defaults | `Preferences.kt`, Settings | Accessibility | `IntroUiTest.textSizeAndProfiles…` | pending | Bold text and custom line spacing not added |
+| Palette | `Visuals.kt palette()` | everywhere | `ContrastTest` | outdoor glare pending | |
+
+## Hindi coverage (honest)
+
+- Translated and localised through Android resources: Home, all page titles and descriptions, Exam Corner, Activity sheets, Accessibility language/text size/starting points, introduction, voice status.
+- Hindi curriculum: all 16 activities and 64 questions (`assets/curriculum/v1/hi`). **Machine-drafted. Not reviewed by a Hindi speaker or teacher.** Review notes: `docs/curriculum/HINDI_REVIEW.md`.
+- **Not yet translated:** Find the faulty trial, pendulum and dissolving studies, Evidence Challenge, Duo, Data Lab, sensor labs, tutor, Explorer announcements, error messages inside those screens. These still speak and show English.
+- The page-title announcement for TalkBack (`paneTitle`) is still English.
+- Hindi speech needs an installed offline Hindi voice. When it is missing, the app shows the Hindi text and tells the student how to install the voice. Hindi speech was not heard in this sprint.
+- Spoken forms for units and numbers in Hindi are not implemented; `MathSpeech` is English only.
+- Adding Kannada or another language: add `values-xx/strings.xml`, an entry in `AppLanguage`, and `curriculum/v1/xx/`. `LocalizationTest` checks any new string file once pointed at it.
+
+## Exam voice
+
+- Done: on-device recogniser only (`createOnDeviceSpeechRecognizer`, API 31+), no cloud, no audio kept, one finite turn, stale and duplicate callbacks dropped, draft shown as "I heard…" until confirmed, permission/engine/language errors explained, typed answer always available, expiry never promotes a draft, no voice submit.
+- Not done: spoken navigation commands in the UI. `VoiceCommands` (English) exists and is tested at the state-machine level but is not wired to a listening loop. Hindi commands not implemented. Exam results do not yet suggest topics for revision.
+
+## Curriculum finding
+
+`seedling-total-vs-rate` had `correctIndex` 1 (Plant Q) although the explanation shows Plant P grows faster per day (4 against 3 cm/day). Fixed to 0 in English and Hindi here, with a regression test. The source branch `sprint/curriculum` still has the wrong key; tell its owner.
+
+## Not done in this sprint
+
+Camera setup guidance (left/right/closer), hand-gesture control, printed-sheet-to-checklist workflow (no sheet code existed in the repository), tutor extensions (Hindi retrieval, independent fixtures, extra local model runtime, hierarchical retrieval comparison), additional Duo uses, central audio coordinator and haptic cue vocabulary beyond the existing touch cues, mathematics workspace, diagram explorer, hands-free assistant, teacher replay, glossary, bold text and line-spacing controls, full-screen audit at 200% font on all screens, screenshot review. Research with sources was not produced. Nothing in this list is claimed anywhere in the app or README.
+
+## Pending physical checks
+
+See `TALKBACK_CHECKLIST.md` and `DUO_TEST_SCRIPT.md`. In short: TalkBack through Home, an exam question, a faulty-trial record and an activity; Hindi voice installed and not installed; dictation with and without permission and language pack; two phones over Bluetooth including interruption; camera tracking; light sensor; rotation and font scale 130–200%.
+
+## Branch history
+
+`c3d141c` baseline → `7c5c120` faulty trial → `56242fd` Duo and graph tools → `23f8cd3`/`5fe0815` curriculum reader and exam core → `8dade50` Exam Corner, activities, GLM merge → `757b0af` Hindi, introduction, starting points, palette → this checkpoint (v0.9.0).
