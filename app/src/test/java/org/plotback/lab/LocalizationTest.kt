@@ -7,11 +7,19 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /** Static checks of the Android string resources: nothing missing, placeholders identical, numbers unchanged. */
 class LocalizationTest {
+    /** Reads every strings*.xml in the folder, so a screen's strings can live in their own file. */
     private fun load(path: String): Map<String, String> {
-        val file = listOf("src/main/res/$path", "app/src/main/res/$path").map(::File).first { it.exists() }
-        val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
-        val nodes = doc.getElementsByTagName("string")
-        return (0 until nodes.length).associate { nodes.item(it).attributes.getNamedItem("name").nodeValue to nodes.item(it).textContent }
+        val dir = listOf("src/main/res/$path", "app/src/main/res/$path").map(::File).first { it.exists() }.parentFile
+        val out = LinkedHashMap<String, String>()
+        dir.listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") }!!.sortedBy { it.name }.forEach { file ->
+            val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).getElementsByTagName("string")
+            for (i in 0 until nodes.length) {
+                val name = nodes.item(i).attributes.getNamedItem("name").nodeValue
+                check(name !in out) { "duplicate string $name" }
+                out[name] = nodes.item(i).textContent
+            }
+        }
+        return out
     }
     private val en by lazy { load("values/strings.xml") }
     private val hi by lazy { load("values-hi/strings.xml") }
