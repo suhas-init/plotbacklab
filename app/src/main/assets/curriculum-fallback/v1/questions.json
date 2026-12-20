@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "period-transfer",
+   "activityId": "pendulum-count",
+   "type": "choice",
+   "prompt": "Eight complete cycles take twelve seconds. What is one period?",
+   "choices": [
+    "Twelve seconds",
+    "One point five seconds",
+    "Eight seconds"
+   ],
+   "correctIndex": 1,
+   "explanation": "Divide twelve seconds by eight complete cycles.",
+   "rubric": [
+    "Distinguish the total from one cycle.",
+    "Include seconds."
+   ]
+  },
+  {
+   "id": "period-total-meaning",
+   "activityId": "pendulum-count",
+   "type": "choice",
+   "prompt": "A notebook says period 20.0 seconds, but the timer showed 20.0 seconds for ten complete cycles. What is the best decision?",
+   "choices": [
+    "Keep the entry",
+    "Correct the entry to two seconds and keep the original reading",
+    "Repeat the timing"
+   ],
+   "correctIndex": 1,
+   "explanation": "The count is known, so the period is the total divided by ten. Correct the entry and keep the original reading.",
+   "rubric": [
+    "Identify total time written as a period.",
+    "Say the count is known."
+   ]
+  },
+  {
+   "id": "lost-count-decision",
+   "activityId": "pendulum-count",
+   "type": "choice",
+   "prompt": "A timer showed twenty seconds but you lost count of the cycles. What should you do?",
+   "choices": [
+    "Assume ten cycles because the number looks right",
+    "Repeat the timing with a confirmed count",
+    "Use the theory value instead"
+   ],
+   "correctIndex": 1,
+   "explanation": "A missing count cannot be rebuilt from a formula. Repeat the timing.",
+   "rubric": [
+    "Refuse to infer a count.",
+    "Choose to repeat."
+   ]
+  },
+  {
+   "id": "slope-meaning",
+   "activityId": "graph-by-ear",
+   "type": "choice",
+   "prompt": "On a graph of period squared against length, the line rises by four seconds squared for each metre. What does four describe?",
+   "choices": [
+    "The slope in seconds squared per metre",
+    "The period in seconds",
+    "The length in metres"
+   ],
+   "correctIndex": 0,
+   "explanation": "The slope is the rise in period squared for each metre of length. Its unit is seconds squared per metre.",
+   "rubric": [
+    "Name the quantity and its unit."
+   ]
+  },
+  {
+   "id": "graph-extreme",
+   "activityId": "graph-by-ear",
+   "type": "choice",
+   "prompt": "Period squared is one at 0.25 metres, two point two five at 0.5625 metres and four at one metre. Which length has the largest period squared?",
+   "choices": [
+    "0.25 metres",
+    "0.5625 metres",
+    "1 metre"
+   ],
+   "correctIndex": 2,
+   "explanation": "Four seconds squared is the largest value and belongs to one metre.",
+   "rubric": [
+    "Pick the length that goes with the largest value."
+   ]
+  },
+  {
+   "id": "uncertainty-hand",
+   "activityId": "hand-timing-manual",
+   "type": "choice",
+   "prompt": "Hand timing can be wrong by about two tenths of a second. Which choice gives a smaller error in one period?",
+   "choices": [
+    "Time one cycle",
+    "Time ten cycles and divide by ten",
+    "Time ten cycles and do not divide"
+   ],
+   "correctIndex": 1,
+   "explanation": "The same timing error is shared across ten cycles, so each period has a smaller error.",
+   "rubric": [
+    "Say that the error is divided across the cycles."
+   ]
+  },
+  {
+   "id": "fair-test-variable",
+   "activityId": "fair-test-partner",
+   "type": "choice",
+   "prompt": "In a fair test of string length, which quantity should stay the same?",
+   "choices": [
+    "The string length",
+    "The bob",
+    "The number you are measuring"
+   ],
+   "correctIndex": 1,
+   "explanation": "Only the length should change. The bob, the angle and the way of timing stay the same.",
+   "rubric": [
+    "Choose a controlled variable."
+   ]
+  },
+  {
+   "id": "explain-total-period",
+   "activityId": "pendulum-count",
+   "type": "spoken",
+   "prompt": "Explain the difference between the total time for ten cycles and one period.",
+   "choices": [],
+   "correctIndex": null,
+   "explanation": "One period is the total time divided by the number of complete cycles. Ten cycles in twenty seconds gives two seconds per cycle.",
+   "rubric": [
+    "States that the total is for many cycles.",
+    "Divides by the count.",
+    "Includes seconds."
+   ]
+  },
+  {
+   "id": "explain-repeat",
+   "activityId": "hand-timing-manual",
+   "type": "spoken",
+   "prompt": "Explain when you would repeat a timing rather than correct the notebook.",
+   "choices": [],
+   "correctIndex": null,
+   "explanation": "Repeat when the count or the reading cannot be trusted. Correct the entry when the original reading and count are reliable.",
+   "rubric": [
+    "Mentions a missing or unreliable count.",
+    "Separates repeating from correcting."
+   ]
+  }
+ ]
+}

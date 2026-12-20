@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "activities": [
+  {
+   "id": "pendulum-count",
+   "title": "What does the stopwatch measure?",
+   "subject": "Physics",
+   "level": "Secondary",
+   "mode": "practice",
+   "objective": "Distinguish total time from one period.",
+   "materials": [
+    "Supplied example readings"
+   ],
+   "safety": "Use the supplied data only.",
+   "prediction": "Would doubling the number of cycles change one period?",
+   "steps": [
+    "Read the count of ten complete cycles.",
+    "Read the example total time of twenty seconds.",
+    "Calculate the time per cycle and give the unit."
+   ],
+   "evidence": "Record total time, count and period separately.",
+   "reflection": "What would you do if the count was missing?",
+   "source": {
+    "label": "PlotBack original practice, built-in fallback bank",
+    "url": "",
+    "section": "Cycle timing"
+   }
+  },
+  {
+   "id": "graph-by-ear",
+   "title": "Read a graph of period squared against length",
+   "subject": "Physics",
+   "level": "Secondary",
+   "mode": "practice",
+   "objective": "Read a straight-line graph and say what its slope means.",
+   "materials": [
+    "Supplied example readings"
+   ],
+   "safety": "Use the supplied data only.",
+   "prediction": "If the length is four times larger, what happens to period squared?",
+   "steps": [
+    "Listen to three points at 0.25, 0.5625 and 1.0 metres.",
+    "Say which point is highest and by how much it differs from the lowest.",
+    "Say what the slope means in seconds squared per metre."
+   ],
+   "evidence": "Record each length, each period squared and the slope with units.",
+   "reflection": "Which extra length would you measure next, and why?",
+   "source": {
+    "label": "PlotBack original practice, built-in fallback bank",
+    "url": "",
+    "section": "Graph reading"
+   }
+  },
+  {
+   "id": "hand-timing-manual",
+   "title": "Time a pendulum safely at two lengths",
+   "subject": "Physics",
+   "level": "Secondary",
+   "mode": "manual",
+   "objective": "Measure the period at two lengths and compare.",
+   "materials": [
+    "String",
+    "Light bob",
+    "Firm anchor",
+    "Phone or stopwatch",
+    "A helper or teacher"
+   ],
+   "safety": "Keep the swing small and the phone outside the swing. Work with a helper or teacher.",
+   "prediction": "Will the longer string give a longer period?",
+   "steps": [
+    "Tie the string to a firm anchor and measure from the pivot to the centre of the bob.",
+    "Time ten complete cycles at the first length.",
+    "Repeat at a second length and divide each total by ten."
+   ],
+   "evidence": "Record each length, total time, cycle count and period.",
+   "reflection": "How did your repeated timings differ, and what does that say about uncertainty?",
+   "source": {
+    "label": "PlotBack original practice, built-in fallback bank",
+    "url": "",
+    "section": "Hand timing"
+   }
+  },
+  {
+   "id": "fair-test-partner",
+   "title": "Plan a fair test with a partner",
+   "subject": "Science",
+   "level": "Middle",
+   "mode": "partner",
+   "objective": "Decide which variable to change and which to keep the same.",
+   "materials": [
+    "Paper",
+    "A partner or teacher"
+   ],
+   "safety": "Discussion only. No apparatus is needed.",
+   "prediction": "Which variable should change in a fair test of string length?",
+   "steps": [
+    "Choose one variable to change.",
+    "List two variables to keep the same.",
+    "Explain what you will measure."
+   ],
+   "evidence": "Write the changed variable, the controlled variables and the measurement.",
+   "reflection": "What would make your test unfair?",
+   "source": {
+    "label": "PlotBack original practice, built-in fallback bank",
+    "url": "",
+    "section": "Fair testing"
+   }
+  }
+ ]
+}
