@@ -1,29 +1,8 @@
-# PlotBack offline science tutor · checkpoint
+# Offline science tutor · Retrieval evaluation
 
-> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+[Retrieval implementation](../../app/src/main/java/org/plotback/lab/tutor/Retriever.kt) · [Evaluation fixtures](../../app/src/test/resources/tutor/) · [Current model boundaries](../release/ADVANCED_FEATURES_STATUS.md)
 
-**Branch** `claude/offline-tutor` (based on `b9532b7`) · **Date** 20 December 2026 · **Owner** Claude Code (Sonnet 5.5)
-**Scope** LabHelp, LocalExplanation, `tutor` package, corpus asset, tests, this file. GLM's branch and `main` were not touched.
-
-## Status
-
-| Area | State | Evidence |
-|---|---|---|
-| M1 retrieval | Done on JVM | 45-passage corpus, deterministic BM25F, three labelled sets, measured below |
-| M2 my-experiment answers | Done on JVM and Robolectric | Kotlin answerer, read-only facts adapter, 15 panel tests, 2 end-to-end tests |
-| M3 grounded generation | Real ML Kit client written, **never run on hardware** | Fake-model tests for success, failure, delay, cancel, validator |
-| M3 Llama-family backend | **Not implemented**, blocker recorded | See "Optional Llama-family backend" |
-| M4 delivery | Gates run, device checks not run | See "Verification" |
-
-Passed: 109 unit and Robolectric tests, 0 failures (63 inherited, 46 added). `lintDebug` reports 0 issues. `./phone.sh --build-only` signs and verifies the APK.
-Untested: any physical phone, TalkBack, AICore or Gemini Nano inference, airplane mode, large text on hardware, battery, latency, memory.
-Next action: install the APK on the target phone, run the 60-second demo below with TalkBack on, then tap **Explain with on-device model** once and record the result honestly.
-
-## Baseline (Build 2, before replacement)
-
-Build 2 had eight literal-token notes. Its retrieval is still in the tree (`retrieve`, `notesFor`) and is what "old" means below. Baseline APK built before any change: 57,877,349 bytes, SHA-256 prefix `5404317192fd5c2b`, 63 tests passing.
-
-Typical failures reproduced by the sets: paraphrases ("my hand covered the sensor and the number went down why") returned nothing, any question with an unknown extra word returned nothing, and nothing could be asked about the other labs.
+These measurements come from the [original tutor implementation](https://github.com/suhas-init/plotbacklab/commit/1149087b8098d2d77244ab47516941e9b0975d4f) on 20 December 2026. The baseline used eight literal-token notes. The comparison uses authored questions and cannot establish classroom performance. Claude Code assisted with the original tutor implementation and evaluation.
 
 ## Corpus (`app/src/main/assets/tutor/plotback_corpus_v1.txt`, version 1)
 
@@ -73,51 +52,3 @@ UI: existing label **Ask about this experiment**, suggested questions (Build 2's
 ## Grounded generation
 
 Inspected `com.google.mlkit:genai-prompt:1.0.0` (`GenerativeModel.checkStatus`, `countTokens`, `getTokenLimit`, `generateContent`, `GenerateContentRequest.Builder` with `SystemInstruction`, `maxOutputTokens`, `Candidate.FinishReason` STOP, MAX_TOKENS, OTHER). `MlKitLocalModel` opens a client per call and always closes it, and sets temperature 0 and a 120-token cap. `GroundedExplainer` checks status, counts tokens against a 700 budget, applies a 25 s timeout, and handles unavailable, downloading, truncated, empty, blocked, error, rejected and cancelled. The prompt carries the sanitised question, one or two passages with IDs, and at most three observation lines; it is capped at 1,800 characters. `OutputValidator` rejects new numbers, number words, units, unknown IDs, absolutes, dropped or added negation, links, brackets, chatter, more than three sentences and weak lexical support. Citations always come from the retrieval record. It is offered only for concept answers, never for calculations. Generation starts only on the explicit button, is cancelled on question, lab, lifecycle ON_STOP and disposal, and the label reads "Generated on device · Gemini Nano via Android AICore". **No real inference has run.** Latency, memory, acceptance rate of the validator on real output and the safety-filter error mapping are unmeasured.
-
-## Optional Llama-family backend: not implemented
-
-Checked 20 Dec 2026 from the project pages only. LiteRT-LM: Apache-2.0, Kotlin API listed as stable, single-file `.litertlm` models, Llama named among supported families, GPU and NPU backends. The page did not give a Maven coordinate or version, so dependency, ABI, size and memory were not verified. llama.cpp: Android build documented through an example app, Termux or NDK CMake, GGUF files, no published AAR in that document, licence not stated there. No specific weights, licence terms (for example Llama community licence), checksums, file-picker import or on-phone run were verified, so no dependency was added and the default APK is unchanged. Smallest next step: pick one `.litertlm` model with a published SHA-256, confirm the Maven artifact on the Kotlin guide, and prototype behind the existing `LocalModel` interface (it is the only seam needed) in a separate commit.
-
-## Integration instructions
-
-1. Merge `claude/offline-tutor`. Files owned here: `LabHelp.kt`, `LocalExplanation.kt`, `tutor/`, `assets/tutor/`, `test/.../tutor/`, `test/resources/tutor/`, this file.
-2. The only shared-file change is one line in `MainActivity.kt`: `LabHelp(page, audio, model.quiet, facts = org.plotback.lab.tutor.tutorFacts(model, page))`. GLM's branch changed `MainActivity.kt` (7 lines) but not that line, `LabHelp.kt` or `LocalExplanation.kt`; I did not test the merge.
-3. **Integration gate.** Help is shown only on `tutorPages` (light, evidence, tilt, pendulum, camera, sound). Evidence Challenge gets a locked snapshot, so data questions are refused there. This repository has no assessment or peer-answer state, so GLM's exam and peer pages must either stay off `tutorPages` or return a `locked = true` snapshot from `tutorFacts` before the Notebook, exam or peer screens are shown help. Concept answers contain no model answers, but confirm that against GLM's content.
-4. Notebook copy check (`NotebookPair`, `ExperimentFacts.notebook`) is implemented and tested but not wired, because `EvidenceBook` belongs to the Evidence flow. Wire it only outside the viva step.
-5. Dissolving passages use lab id `DISSOLVE`. They appear when a dissolving lab page passes that id.
-6. The manifest is unchanged: no internet permission was added. AICore bind permission was already present.
-
-## Verification
-
-```bash
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=$HOME/.cache/plotbacklab/android-sdk
-./gradlew -Dorg.gradle.workers.max=1 -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest --tests 'org.plotback.lab.tutor.*'
-./gradlew -Dorg.gradle.workers.max=1 -Pkotlin.compiler.execution.strategy=in-process :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --continue
-./phone.sh --build-only
-git diff --check
-cat app/build/tutor-eval/*.txt
-```
-
-Results at the delivery commit: 109 tests, 0 failures; lint 0 issues; `git diff --check` clean; APK 57,987,174 bytes (baseline 57,877,349, +109,825); signature verified by `apksigner`; permissions unchanged, none added (CAMERA, AICore bind, internal dynamic receiver; no INTERNET). The debug APK SHA-256 is printed by `phone.sh`. Lint needed network access for its tool jars, so it was run without `--offline`.
-
-## Device-only gaps
-
-Not done: install on the iQOO or any phone, TalkBack reading order and focus after submit, large text and rotation on hardware, speech overlap with TalkBack, AICore availability and Gemini Nano output, thermal and battery, real latency. Compose tests cover quiet mode, touch-exploration silence, fallback, source disclosure, unknown input, stale async results and lab switch under Robolectric only.
-
-## 60-second airplane-mode demo
-
-1. Airplane mode on, Wi-Fi off, TalkBack on. Open **Measure an angle**, save a flat reference (about 0 degrees), predict, lift the board, save again. (10 s)
-2. Open **Ask about this experiment**, choose **How much did it change?** Listen to the change in degrees and the origin. (10 s)
-3. Type "why does the angle wobble when I move the phone". Hear the sourced answer and the source name. (10 s)
-4. Type "what is the capital of France". Hear the refusal. (5 s)
-5. Tap **Explain with on-device model**. Record whether it says Generated on device, or the fallback message. Do not claim inference unless the label appears. (15 s)
-6. Switch to **Measure light** and confirm the earlier answer is gone. (10 s)
-
-## Decisions
-
-- Retrieval is vectorless and deterministic so results are reproducible and auditable on a low-end phone.
-- Abstaining is preferred to a nearby wrong answer. Cost: 36/47 top-1 on the second held-out set.
-- Calculations never reach a model. The model only restates one concept and must pass the validator.
-- Evidence Challenge is treated as an assessment: data answers are off there.
-- Build 2's eight notes, questions and sources are preserved with `B2-` IDs.
-- No dependency changes, no network permission, no downloads.

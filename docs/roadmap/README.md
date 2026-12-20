@@ -44,7 +44,7 @@ The Redmi K20 Pro is a proposed baseline for the same controlled tasks. Publish 
 - **Student-owned portfolios.** Connect teacher-authored lessons to selected investigation records. Preview each shared field, omit private drafts by default and verify offline re-import on a second device.
 - **Broader access.** Evaluate refreshable Braille displays and additional Indian language packs with learners and teachers. Record barriers by task rather than assigning an overall accessibility score.
 
-[Voice coverage](../release/VOICE_COVERAGE.md) · [Engineering handoff](../release/REMAINING_ENGINEERING_TASKS.md) · [Phone checklist](../release/PHYSICAL_DEVICE_CHECKLIST.md)
+[Voice coverage](../release/VOICE_COVERAGE.md) · [Engineering priorities](../release/REMAINING_ENGINEERING_TASKS.md) · [Phone checklist](../release/PHYSICAL_DEVICE_CHECKLIST.md)
 
 ## 4. From an idea to a classroom trial
 

@@ -2,7 +2,7 @@
 
 **20 December 2026 · Android 0.9.0**
 
-The starting revision was `a275ac5bfca004aa6a19cfcca109a2e889903d10` on main. The integrated science, accessibility, curriculum and Virtual STEM work was already present. The delivery branch is `sprint/final-readiness`.
+The starting revision was `a275ac5bfca004aa6a19cfcca109a2e889903d10` on main. The integrated science, accessibility, curriculum and Virtual STEM work was already present.
 
 | Milestone | Decision and evidence |
 |---|---|
@@ -33,4 +33,8 @@ The [YouTube demonstration](https://www.youtube.com/watch?v=f_sqoc3b0zc) is the 
 
 The Android workflow uses the hosted SDK, checks both curricula and keeps on-demand jobs independent of push jobs. The [browser workflow](../../.github/workflows/challenge.yml) tests the standalone page separately. Neither changes the Android application.
 
-The [hosted Android run](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) subsequently completed the full unit test task, lint and debug assembly. The [browser run](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) passed on the published [exercise version](https://github.com/suhas-init/plotbacklab/releases/tag/pendulum-v1.0). Use these runs to inspect the automated checks. The next validation step is an observed phone trial.
+The [hosted Android run](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) subsequently completed the full unit test task, lint and debug assembly. The [browser run](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) passed on the published [exercise version](https://github.com/suhas-init/plotbacklab/releases/latest). Use these runs to inspect the automated checks. The next validation step is an observed phone trial.
+
+## Documentation maintenance
+
+The [source notes](../CREDITS.md) preserve project attribution, experimental references and measurement limits. The [Duo protocol](../review/DUO_TEST_SCRIPT.md), [tutor evaluation](../review/TUTOR.md) and [worksheet sample](../curriculum/rainfall.html) support reproducible review. Superseded planning notes, old slide and caption files, and personal setup instructions have been retired. Android code, build configuration and test inputs are unchanged.

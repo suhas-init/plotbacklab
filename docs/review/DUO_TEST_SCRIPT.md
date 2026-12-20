@@ -1,6 +1,8 @@
-# PlotBack Duo: two-phone test (not yet run on hardware)
+# PlotBack Duo · Two-phone test
 
-> Historical snapshot · 2026-12-20. For the current app, see the [evaluation guide](../release/EVALUATOR_GUIDE.md) and [verified builds](../release/VERIFICATION.md).
+**Hardware validation pending.** Record both phone models, Android versions, APK fingerprint, permissions, expected behaviour and actual observations on the [trial sheet](../release/PHONE_TRIAL.md). Use the same build on both phones. Keep Wi-Fi off and enable Bluetooth in airplane mode. Confirm the peer identity on both screens before sharing. The timings below are test targets.
+
+## Pendulum
 
 You need two Android phones with the same APK, Bluetooth on, about 1 m apart, a pendulum (string, small bob) and a table. Phone A is the **controller** (you hold it). Phone B is the **station** (propped still, camera facing the swing).
 
@@ -16,4 +18,12 @@ You need two Android phones with the same APK, Bluetooth on, about 1 m apart, a 
 10. **Saved evidence.** Save the run. Expect: it appears in Home → Saved work labelled as a two-phone run.
 11. **Privacy.** Confirm A never shows camera frames and the phones need no internet (airplane mode with Bluetooth on still works).
 
-Record for each step: pass/fail, phone models, Android versions. Mark anything not observed as "not tested". Protocol facts: version 1, one JSON line per frame up to 600 bytes, session ids, per-connection sequence numbers; results are valid for 3 or 10 cycles at 0.3–10 s per cycle.
+Repeat after rotation, with an extra dark object in view and with the bob obscured. Compare complete periods against an independent stopwatch and record rejected trials separately.
+
+## Paired light readings
+
+With the camera idle, keep A stationary in reference room light. On B select **Share light readings**. Keep both sensors uncovered. On A capture both baselines. After both screens advance, shade only B. Capture the changed condition on A. Check each percentage against its own baseline. Read the caveat, save on A and reopen from Saved work. A change is compatible with several explanations.
+
+## Recovery and permissions
+
+Check cancellation, disconnection and reconnection during each phase. A rejected reading must stay excluded. For shared checklist navigation, follow the [device checklist](../release/PHYSICAL_DEVICE_CHECKLIST.md).
