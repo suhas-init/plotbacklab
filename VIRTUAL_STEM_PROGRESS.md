@@ -19,3 +19,7 @@ Seventeen original illustrated schematics, stable numbered keys, direction cones
 ## Mathematics milestone
 
 A bounded recursive-descent parser supports decimal arithmetic, powers, square roots, fractions, postfix percent, explicit multiplication, up to eight single-letter variables, pi and a top-level equality check (absolute or relative tolerance 1e-10). No code execution, symbolic solving or unit inference. Preorder traversal, grouped readback, editable workspace, history, substitution and eight guided formulas. Thirteen focused tests passed, including division by zero, invalid grammar, power precedence and a Compose navigation and undo sequence.
+
+## Virtual practicals milestone
+
+Lever moments, transverse waves, reflected rays, buoyancy, Hooke extension and constant acceleration use deterministic models, bounded controls, changing illustrations and a retained comparison. Each starts with a prediction. Observations are simulated and the learner explains the comparison before the reference principle is shown. Seventeen focused tests passed. The existing curriculum and Hindi validators and 37 Python tests passed. Native frames inspected for math, lever and dashboard. The lever drawing needs a shorter support stem to avoid crossing the mass labels.

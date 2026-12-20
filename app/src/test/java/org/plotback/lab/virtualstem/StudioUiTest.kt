@@ -57,6 +57,17 @@ class StudioUiTest {
         click("Undo")
         ui.onNodeWithText("Denominator").assertExists()
     }
+    @Test fun balance() {
+        click("Virtual STEM")
+        click("Virtual practicals")
+        click("Lever and balance")
+        type("Equal moments")
+        click("Lock prediction and explore")
+        ui.onNodeWithText("Balanced").assertExists()
+        click("Increase · Left mass in kg")
+        ui.onNodeWithText("Left side down").performScrollTo()
+        frame("lever")
+    }
     @Test fun switchAndReopen() {
         ui.runOnIdle { ui.activity.model.appearance=Appearance.NIGHT; ui.activity.model.highContrast=false }
         click("Virtual STEM")

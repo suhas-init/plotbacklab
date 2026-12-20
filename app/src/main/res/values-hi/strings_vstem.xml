@@ -4,17 +4,20 @@
     <string name="vstem_a_closed_conducting_path_is_needed_in_a_single_resisti" formatted="false">बंद चालक पथ आवश्यक है। एक प्रतिरोध वाले परिपथ में धारा विभवांतर और प्रतिरोध का अनुपात है।</string>
     <string name="vstem_a_closed_path_for_conventional_current" formatted="false">परंपरागत धारा का बंद पथ।</string>
     <string name="vstem_a_leaf_cell_inside_a_rigid_wall" formatted="false">कठोर भित्ति के भीतर पत्ती की कोशिका।</string>
+    <string name="vstem_a_model_string_carries_waves_at_330_m_s_wavelength_equ" formatted="false">मॉडल में डोरी पर चाल 330 मीटर प्रति सेकंड है। तरंगदैर्घ्य चाल और आवृत्ति का अनुपात है। आयाम विस्थापन बदलता है, तारत्व नहीं। ध्वनि स्तर स्थिर रहता है।</string>
     <string name="vstem_a_pollen_tube_can_grow_through_the_style" formatted="false">इसमें से पराग नली बढ़ सकती है।</string>
     <string name="vstem_a_ray_meets_a_plane_mirror" formatted="false">किरण समतल दर्पण से मिलती है।</string>
     <string name="vstem_a_selective_boundary_surrounds_the_contents" formatted="false">चयनात्मक सीमा कोशिका को घेरती है।</string>
     <string name="vstem_absorbs_most_nutrients" formatted="false">अधिकांश पोषक तत्व अवशोषित करती है।</string>
     <string name="vstem_absorbs_remaining_water_and_salts" formatted="false">शेष जल और लवण अवशोषित करती है।</string>
+    <string name="vstem_acceleration_in_m_s" formatted="false">त्वरण मीटर प्रति सेकंड वर्ग में</string>
     <string name="vstem_add" formatted="false">जोड़ें</string>
     <string name="vstem_add_component" formatted="false">घटक जोड़ें</string>
     <string name="vstem_add_one_battery" formatted="false">एक बैटरी जोड़ें।</string>
     <string name="vstem_aerobic_respiration_produces_atp_here" formatted="false">यहाँ वायवीय श्वसन से एटीपी बनता है।</string>
     <string name="vstem_ammeter" formatted="false">ऐमीटर</string>
     <string name="vstem_amperes" formatted="false">ऐम्पियर</string>
+    <string name="vstem_amplitude_in_millimetres" formatted="false">आयाम मिलीमीटर में</string>
     <string name="vstem_an_animal_cell_has_no_rigid_cell_wall" formatted="false">जंतु कोशिका की कठोर कोशिका भित्ति नहीं होती।</string>
     <string name="vstem_an_ideal_voltmeter_draws_no_current_place_it_in_parall" formatted="false">आदर्श वोल्टमीटर धारा नहीं लेता। इसे समांतर और ऐमीटर को श्रेणीक्रम में जोड़ें।</string>
     <string name="vstem_an_imaginary_perpendicular_at_the_point_of_incidence" formatted="false">आपतन बिंदु पर काल्पनिक लंब।</string>
@@ -24,8 +27,10 @@
     <string name="vstem_area_of_a_circle" formatted="false">वृत्त का क्षेत्रफल</string>
     <string name="vstem_arithmetic_mean" formatted="false">अंकगणितीय माध्य</string>
     <string name="vstem_arrows_show_conventional_current_a_negative_value_mean" formatted="false">तीर परंपरागत धारा दिखाते हैं। ऋणात्मक मान विपरीत दिशा या विभव वृद्धि दर्शाता है। बैटरी शक्ति देती है।</string>
+    <string name="vstem_at_a_plane_mirror_the_incident_and_reflected_angles_ar" formatted="false">समतल दर्पण पर अभिलंब से मापे गए आपतन और परावर्तन कोण बराबर होते हैं।</string>
     <string name="vstem_atomic_model" formatted="false">परमाणु मॉडल</string>
     <string name="vstem_back" formatted="false">वापस</string>
+    <string name="vstem_balanced" formatted="false">संतुलित</string>
     <string name="vstem_base" formatted="false">आधार</string>
     <string name="vstem_base_alt" formatted="false">आधार</string>
     <string name="vstem_battery" formatted="false">बैटरी</string>
@@ -84,20 +89,25 @@
     <string name="vstem_crest" formatted="false">शिखर</string>
     <string name="vstem_cytoplasm" formatted="false">कोशिका द्रव्य</string>
     <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">डीसी सिमुलेशन • वास्तविक उपकरण न जोड़ें</string>
+    <string name="vstem_decrease" formatted="false">घटाएँ</string>
     <string name="vstem_delete_copy" formatted="false">प्रति हटाएँ</string>
     <string name="vstem_delete_copy_alt" formatted="false">प्रति हटाएँ?</string>
     <string name="vstem_denominator" formatted="false">हर</string>
     <string name="vstem_denominator_alt" formatted="false">हर</string>
     <string name="vstem_density" formatted="false">घनत्व</string>
+    <string name="vstem_density_and_buoyancy" formatted="false">घनत्व और उत्प्लावन</string>
+    <string name="vstem_density_mass_volume_a_less_dense_object_rises_and_floa" formatted="false">घनत्व = द्रव्यमान / आयतन। कम घनत्व की वस्तु तैरती है। बराबर घनत्व पर उदासीन उत्प्लावन है। कठोर वस्तु और समरूप द्रव मानें। फँसी हवा और पृष्ठ तनाव की उपेक्षा करें।</string>
     <string name="vstem_digestive_system" formatted="false">पाचन तंत्र</string>
     <string name="vstem_directional_map" formatted="false">दिशा मानचित्र</string>
     <string name="vstem_disconnect" formatted="false">जोड़ हटाएँ</string>
     <string name="vstem_disconnected" formatted="false">असंबद्ध</string>
     <string name="vstem_displacement_is_zero" formatted="false">विस्थापन शून्य है।</string>
     <string name="vstem_distance_cannot_be_negative" formatted="false">दूरी ऋणात्मक नहीं हो सकती।</string>
+    <string name="vstem_distance_final_speed_in_m_s_dots_one_second_apart" formatted="false">दूरी • अंतिम चाल मीटर प्रति सेकंड में • बिंदुओं का अंतर एक सेकंड</string>
     <string name="vstem_divide_total_distance_d_in_metres_by_elapsed_time_t_in" formatted="false">कुल दूरी d मीटर में और समय t सेकंड में लें।</string>
     <string name="vstem_down" formatted="false">नीचे</string>
     <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">हर शाखा पर 6 वोल्ट हैं। दो 0.06 ऐम्पियर धाराओं का योग 0.12 ऐम्पियर है।</string>
+    <string name="vstem_earlier_result" formatted="false">पहले का परिणाम</string>
     <string name="vstem_electron" formatted="false">इलेक्ट्रॉन</string>
     <string name="vstem_end_fraction" formatted="false">भिन्न समाप्त</string>
     <string name="vstem_end_group" formatted="false">समूह समाप्त</string>
@@ -119,17 +129,23 @@
     <string name="vstem_exponent_alt" formatted="false">घातांक</string>
     <string name="vstem_expression_explorer" formatted="false">व्यंजक अन्वेषक</string>
     <string name="vstem_expression_or_equation" formatted="false">व्यंजक या समीकरण</string>
+    <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">मॉडल की प्रत्यास्थ सीमा में विस्तार</string>
     <string name="vstem_find_a_region" formatted="false">भाग खोजें</string>
     <string name="vstem_find_the_broken_link" formatted="false">टूटा जोड़ खोजें</string>
     <string name="vstem_first" formatted="false">पहला</string>
     <string name="vstem_first_shell" formatted="false">पहला कोश</string>
     <string name="vstem_fixed_point_of_suspension" formatted="false">निलंबन का स्थिर बिंदु।</string>
+    <string name="vstem_floats" formatted="false">तैरती है</string>
     <string name="vstem_flow_schematic_viewed_from_the_front_body_right_is_on" formatted="false">सामने से प्रवाह आरेख। शरीर का दायाँ भाग आपकी बाईं ओर है।</string>
+    <string name="vstem_fluid_density_in_kg_per_cubic_metre" formatted="false">द्रव का घनत्व किलोग्राम प्रति घन मीटर में</string>
     <string name="vstem_follow_pollen_transfer_and_tube_growth_in_a_flower" formatted="false">पुष्प में पराग का स्थानांतरण और नली की वृद्धि समझें।</string>
     <string name="vstem_follow_process" formatted="false">प्रक्रिया देखें</string>
+    <string name="vstem_for_this_ideal_spring_extension_force_stiffness_only_t" formatted="false">इस आदर्श स्प्रिंग में विस्तार = बल / स्प्रिंग नियतांक। केवल 0 से 10 न्यूटन तक चुनी गई रैखिक सीमा का मॉडल है।</string>
+    <string name="vstem_force_in_newtons" formatted="false">बल न्यूटन में</string>
     <string name="vstem_forces_act_either_side_of_a_pivot" formatted="false">धुरी के दोनों ओर बल लगते हैं।</string>
     <string name="vstem_forms_two_covalent_bonds" formatted="false">दो सहसंयोजक बंध बनाती है।</string>
     <string name="vstem_free_build" formatted="false">स्वतंत्र निर्माण</string>
+    <string name="vstem_frequency_in_hertz" formatted="false">आवृत्ति हर्ट्ज़ में</string>
     <string name="vstem_fulcrum" formatted="false">आलंब</string>
     <string name="vstem_gas" formatted="false">गैस</string>
     <string name="vstem_gas_particles_have_large_gaps_between_them" formatted="false">गैस के कणों के बीच बड़े अंतराल हैं।</string>
@@ -141,16 +157,21 @@
     <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">प्रमाण आपके अनुमान का समर्थन कैसे करता है या उसे कैसे बदलता है?</string>
     <string name="vstem_human_heart" formatted="false">मानव हृदय</string>
     <string name="vstem_ideal_string_has_constant_length" formatted="false">आदर्श डोरी की लंबाई स्थिर है।</string>
+    <string name="vstem_incidence_in_degrees" formatted="false">आपतन कोण अंश में</string>
+    <string name="vstem_incident_from_above_left" formatted="false">ऊपर बाईं ओर से आपतन</string>
     <string name="vstem_incident_ray" formatted="false">आपतित किरण</string>
     <string name="vstem_includes_fluid_and_structures_outside_the_nucleus_with" formatted="false">झिल्ली के अंदर केंद्रक के बाहर का द्रव और संरचनाएँ।</string>
     <string name="vstem_incomplete_path_connect_both_ends_of_a_load_back_to_th" formatted="false">अधूरा पथ। भार के दोनों सिरे बैटरी से जोड़ें।</string>
+    <string name="vstem_increase" formatted="false">बढ़ाएँ</string>
     <string name="vstem_increase_its_perpendicular_distance_from_the_pivot" formatted="false">धुरी से उसकी लंबवत दूरी बढ़ाएँ।</string>
     <string name="vstem_independent_practice" formatted="false">स्वतंत्र अभ्यास</string>
+    <string name="vstem_initial_speed_in_m_s" formatted="false">आरंभिक चाल मीटर प्रति सेकंड में</string>
     <string name="vstem_inside" formatted="false">इसके अंदर</string>
     <string name="vstem_inspect_or_select_a_part" formatted="false">घटक जाँचें या चुनें</string>
     <string name="vstem_invalid_values_undo_or_restart" formatted="false">अमान्य मान। पूर्ववत करें या फिर शुरू करें।</string>
     <string name="vstem_is_the_molecule_straight_or_bent" formatted="false">अणु सीधा है या कोणीय?</string>
     <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">खुले सिरे जोड़ें। 200 ओम पर 6 वोल्ट से क्या होगा?</string>
+    <string name="vstem_keep_for_comparison" formatted="false">तुलना के लिए रखें</string>
     <string name="vstem_keep_in_history" formatted="false">इतिहास में रखें</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">किलोग्राम प्रति घन मीटर</string>
     <string name="vstem_lamp" formatted="false">बल्ब</string>
@@ -161,10 +182,15 @@
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">अभिलंब से समान कोण पर लौटती है।</string>
     <string name="vstem_left" formatted="false">बाएँ</string>
     <string name="vstem_left_alt" formatted="false">बाएँ</string>
+    <string name="vstem_left_and_right_moments_in_newton_metres" formatted="false">बाएँ और दाएँ बल आघूर्ण न्यूटन मीटर में</string>
+    <string name="vstem_left_arm_in_decimetres" formatted="false">बाईं भुजा डेसीमीटर में</string>
     <string name="vstem_left_atrium" formatted="false">बायाँ आलिंद</string>
     <string name="vstem_left_hydrogen" formatted="false">बायाँ हाइड्रोजन</string>
     <string name="vstem_left_load" formatted="false">बायाँ भार</string>
+    <string name="vstem_left_mass_in_kg" formatted="false">बायाँ द्रव्यमान किलोग्राम में</string>
+    <string name="vstem_left_side_down" formatted="false">बायाँ सिरा नीचे</string>
     <string name="vstem_left_ventricle" formatted="false">बायाँ निलय</string>
+    <string name="vstem_lever_and_balance" formatted="false">उत्तोलक और संतुलन</string>
     <string name="vstem_lever_and_fulcrum" formatted="false">उत्तोलक और आलंब</string>
     <string name="vstem_library" formatted="false">पुस्तकालय</string>
     <string name="vstem_light_energy_helps_make_sugars" formatted="false">प्रकाश ऊर्जा शर्करा बनाने में सहायक है।</string>
@@ -176,6 +202,7 @@
     <string name="vstem_lower" formatted="false">नीचे</string>
     <string name="vstem_lungs" formatted="false">फेफड़े</string>
     <string name="vstem_maintains_a_potential_difference" formatted="false">विभवांतर बनाए रखती है।</string>
+    <string name="vstem_mass_in_grams" formatted="false">द्रव्यमान ग्राम में</string>
     <string name="vstem_mass_moves_along_an_arc" formatted="false">द्रव्यमान चाप पर चलता है।</string>
     <string name="vstem_mathematics_workspace" formatted="false">गणित कार्यक्षेत्र</string>
     <string name="vstem_maximum_negative_displacement" formatted="false">अधिकतम ऋणात्मक विस्थापन।</string>
@@ -192,6 +219,7 @@
     <string name="vstem_mirror" formatted="false">दर्पण</string>
     <string name="vstem_mitochondrion" formatted="false">माइटोकॉन्ड्रिया</string>
     <string name="vstem_mixes_food_with_acid_and_enzymes" formatted="false">भोजन को अम्ल और एंज़ाइम से मिलाता है।</string>
+    <string name="vstem_moment_mass_9_81_horizontal_distance_in_metres_equal_o" formatted="false">बल आघूर्ण = द्रव्यमान × 9.81 × क्षैतिज दूरी मीटर में। बराबर विपरीत आघूर्ण भारहीन क्षैतिज छड़ को संतुलित करते हैं। झुकाव केवल दिशा दिखाता है।</string>
     <string name="vstem_most_are_absorbed_in_the_small_intestine" formatted="false">अधिकांश अवशोषण छोटी आँत में होता है।</string>
     <string name="vstem_most_is_in_the_nucleus_mitochondria_also_have_dna" formatted="false">अधिकांश केंद्रक में है। माइटोकॉन्ड्रिया में भी डीएनए है।</string>
     <string name="vstem_mouth" formatted="false">मुख</string>
@@ -203,18 +231,22 @@
     <string name="vstem_mystery_resistance" formatted="false">अज्ञात प्रतिरोध</string>
     <string name="vstem_negative" formatted="false">ऋणात्मक</string>
     <string name="vstem_negative_zero_volts" formatted="false">ऋणात्मक, शून्य वोल्ट</string>
+    <string name="vstem_neutral_buoyancy" formatted="false">उदासीन उत्प्लावन</string>
     <string name="vstem_neutral_helium_4_a_shell_represents_energy_not_a_fixed" formatted="false">उदासीन हीलियम-4। कोश ऊर्जा दिखाता है, नियत कक्षा नहीं।</string>
     <string name="vstem_next_crest" formatted="false">अगला शिखर</string>
+    <string name="vstem_next_line" formatted="false">अगली रेखा</string>
     <string name="vstem_next_region" formatted="false">अगला भाग</string>
     <string name="vstem_next_term" formatted="false">अगला पद</string>
     <string name="vstem_no_conducting_loop_a_voltmeter_cannot_complete_it" formatted="false">चालक पथ अधूरा है। वोल्टमीटर इसे पूरा नहीं कर सकता।</string>
     <string name="vstem_no_match_clear_the_search_field" formatted="false">कोई मेल नहीं। खोज साफ़ करें।</string>
     <string name="vstem_normal" formatted="false">अभिलंब</string>
+    <string name="vstem_normal_perpendicular_to_mirror" formatted="false">दर्पण पर लंब अभिलंब</string>
     <string name="vstem_north_is_up_follow_the_street_from_school_to_library" formatted="false">उत्तर ऊपर है। विद्यालय से पुस्तकालय की सड़क खोजें।</string>
     <string name="vstem_nucleus" formatted="false">केंद्रक</string>
     <string name="vstem_numbered_key" formatted="false">क्रमांकित सूची</string>
     <string name="vstem_numerator" formatted="false">अंश</string>
     <string name="vstem_numerator_alt" formatted="false">अंश</string>
+    <string name="vstem_object_and_fluid_in_kg_per_cubic_metre" formatted="false">वस्तु और द्रव किलोग्राम प्रति घन मीटर में</string>
     <string name="vstem_observation_and_review" formatted="false">अवलोकन और समीक्षा</string>
     <string name="vstem_oesophagus" formatted="false">ग्रासनली</string>
     <string name="vstem_offline_practice_simulations_only_no_sensor_readings" formatted="false">ऑफ़लाइन अभ्यास • केवल सिमुलेशन। सेंसर का माप नहीं।</string>
@@ -243,12 +275,18 @@
     <string name="vstem_pi" formatted="false">पाई</string>
     <string name="vstem_pivot" formatted="false">धुरी</string>
     <string name="vstem_plant_cell" formatted="false">पादप कोशिका</string>
+    <string name="vstem_play_frequency" formatted="false">आवृत्ति बजाएँ</string>
     <string name="vstem_plus" formatted="false">जोड़</string>
     <string name="vstem_pollen_lands_on_the_stigma" formatted="false">पराग वर्तिकाग्र पर पहुँचता है।</string>
     <string name="vstem_positive" formatted="false">धनात्मक</string>
     <string name="vstem_practice_map" formatted="false">अभ्यास मानचित्र</string>
     <string name="vstem_precipitation" formatted="false">वर्षण</string>
+    <string name="vstem_predict_distance_travelled_as_time_increases" formatted="false">समय बढ़ने पर चली गई दूरी का अनुमान लगाएँ।</string>
     <string name="vstem_predict_the_current" formatted="false">धारा का अनुमान लगाएँ</string>
+    <string name="vstem_predict_the_reflected_angle_inspect_the_rays_relative" formatted="false">परावर्तन कोण का अनुमान लगाएँ। अभिलंब से किरणों की दिशा जाँचें।</string>
+    <string name="vstem_predict_the_tilt_try_matching_the_moments_with_differe" formatted="false">झुकाव का अनुमान लगाएँ। अलग द्रव्यमानों से बल आघूर्ण बराबर करें।</string>
+    <string name="vstem_predict_what_doubling_the_force_does_to_extension" formatted="false">बल दोगुना करने पर विस्तार का अनुमान लगाएँ।</string>
+    <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">आवृत्ति दोगुनी होने पर तरंगदैर्घ्य में बदलाव का अनुमान लगाएँ।</string>
     <string name="vstem_previous_region" formatted="false">पिछला भाग</string>
     <string name="vstem_previous_term" formatted="false">पिछला पद</string>
     <string name="vstem_produces_pollen_grains" formatted="false">परागकण बनाता है।</string>
@@ -256,14 +294,18 @@
     <string name="vstem_pumps_blood_to_the_body" formatted="false">शरीर को रक्त भेजता है।</string>
     <string name="vstem_pumps_blood_to_the_lungs" formatted="false">फेफड़ों में रक्त भेजता है।</string>
     <string name="vstem_pythagorean_theorem" formatted="false">पाइथागोरस प्रमेय</string>
+    <string name="vstem_rays_coincide_with_the_normal_and_travel_in_opposite_d" formatted="false">किरणें अभिलंब पर विपरीत दिशाओं में चलती हैं।</string>
     <string name="vstem_read_circuit" formatted="false">परिपथ सुनें</string>
     <string name="vstem_read_expression" formatted="false">व्यंजक सुनें</string>
+    <string name="vstem_read_result" formatted="false">परिणाम सुनें</string>
     <string name="vstem_receives_blood_from_the_lungs" formatted="false">फेफड़ों से रक्त लेता है।</string>
     <string name="vstem_receives_blood_returning_from_the_body" formatted="false">शरीर से लौटा रक्त लेता है।</string>
     <string name="vstem_receives_pollen" formatted="false">पराग ग्रहण करता है।</string>
     <string name="vstem_record_this_result" formatted="false">यह परिणाम दर्ज करें</string>
     <string name="vstem_redo" formatted="false">फिर करें</string>
     <string name="vstem_reflected_ray" formatted="false">परावर्तित किरण</string>
+    <string name="vstem_reflected_towards_upper_right" formatted="false">ऊपर दाईं ओर परावर्तन</string>
+    <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">अभिलंब से परावर्तन • भुजाओं के बीच कोण अंश में</string>
     <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">आपतन बिंदु पर किरण परावर्तित करता है।</string>
     <string name="vstem_remove" formatted="false">हटाएँ</string>
     <string name="vstem_remove_duplicate_or_invalid_links" formatted="false">दोहराए या अमान्य जोड़ हटाएँ।</string>
@@ -277,9 +319,12 @@
     <string name="vstem_review_explanation" formatted="false">व्याख्या की समीक्षा करें</string>
     <string name="vstem_right" formatted="false">दाएँ</string>
     <string name="vstem_right_alt" formatted="false">दाएँ</string>
+    <string name="vstem_right_arm_in_decimetres" formatted="false">दाईं भुजा डेसीमीटर में</string>
     <string name="vstem_right_atrium" formatted="false">दायाँ आलिंद</string>
     <string name="vstem_right_hydrogen" formatted="false">दायाँ हाइड्रोजन</string>
     <string name="vstem_right_load" formatted="false">दायाँ भार</string>
+    <string name="vstem_right_mass_in_kg" formatted="false">दायाँ द्रव्यमान किलोग्राम में</string>
+    <string name="vstem_right_side_down" formatted="false">दायाँ सिरा नीचे</string>
     <string name="vstem_right_ventricle" formatted="false">दायाँ निलय</string>
     <string name="vstem_river_system" formatted="false">नदी तंत्र</string>
     <string name="vstem_roots" formatted="false">जड़ें</string>
@@ -297,22 +342,29 @@
     <string name="vstem_shares_an_electron_pair_with_oxygen" formatted="false">ऑक्सीजन से एक इलेक्ट्रॉन युग्म साझा करता है।</string>
     <string name="vstem_short_circuit_remove_the_direct_path_across_the_batter" formatted="false">लघु परिपथ। बैटरी के सिरों का सीधा जोड़ हटाएँ। समांतर ऐमीटर जाँचें।</string>
     <string name="vstem_simple_circuit" formatted="false">सरल परिपथ</string>
+    <string name="vstem_simulation_no_sensor_data" formatted="false">सिमुलेशन • सेंसर का डेटा नहीं</string>
+    <string name="vstem_sinks" formatted="false">डूबती है</string>
     <string name="vstem_small_intestine" formatted="false">छोटी आँत</string>
     <string name="vstem_small_swings_only_l_is_pivot_to_bob_centre_in_metres_g" formatted="false">केवल छोटे दोलन। L धुरी से गोलक केंद्र तक मीटर में है। गुरुत्वीय त्वरण g यहाँ लगभग 9.81 मीटर प्रति सेकंड वर्ग है।</string>
     <string name="vstem_snapshot_of_a_transverse_wave" formatted="false">अनुप्रस्थ तरंग का एक क्षण।</string>
     <string name="vstem_solid" formatted="false">ठोस</string>
     <string name="vstem_source" formatted="false">उद्गम</string>
     <string name="vstem_speed" formatted="false">चाल</string>
+    <string name="vstem_spring_extension" formatted="false">स्प्रिंग का विस्तार</string>
     <string name="vstem_square_metres" formatted="false">वर्ग मीटर</string>
     <string name="vstem_square_root_of" formatted="false">वर्गमूल आरंभ</string>
+    <string name="vstem_start_at_low_device_volume_one_short_tone_fixed_level" formatted="false">फ़ोन की आवाज़ कम रखें। स्थिर स्तर पर एक छोटी ध्वनि।</string>
     <string name="vstem_start_at_the_western_end" formatted="false">पश्चिमी सिरे से शुरू करें।</string>
     <string name="vstem_start_group" formatted="false">समूह आरंभ</string>
     <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">एक बंद परिपथ से शुरू करें। एक मान बदलें या एक घटक हटाएँ।</string>
     <string name="vstem_stem" formatted="false">तना</string>
+    <string name="vstem_stiffness_in_newtons_per_metre" formatted="false">स्प्रिंग नियतांक न्यूटन प्रति मीटर में</string>
     <string name="vstem_stigma" formatted="false">वर्तिकाग्र</string>
     <string name="vstem_stomach" formatted="false">आमाशय</string>
+    <string name="vstem_stone" formatted="false">पत्थर</string>
     <string name="vstem_stop_sound" formatted="false">ध्वनि रोकें</string>
     <string name="vstem_stores_cell_sap_and_helps_maintain_pressure" formatted="false">कोशिका रस रखती है और दबाव बनाए रखती है।</string>
+    <string name="vstem_straight_line_motion" formatted="false">सरल रेखीय गति</string>
     <string name="vstem_string" formatted="false">डोरी</string>
     <string name="vstem_studio" formatted="false">स्टूडियो</string>
     <string name="vstem_style" formatted="false">वर्तिका</string>
@@ -332,6 +384,7 @@
     <string name="vstem_the_voltmeter_blocks_current_rewire_it_across_the_resi" formatted="false">वोल्टमीटर धारा रोकता है। इसे प्रतिरोधक के समांतर जोड़ें।</string>
     <string name="vstem_they_meet_at_a_confluence" formatted="false">संगम पर मिलती हैं।</string>
     <string name="vstem_this_stream_feeds_the_main_river" formatted="false">यह मुख्य नदी में मिलती है।</string>
+    <string name="vstem_time_in_seconds" formatted="false">समय सेकंड में</string>
     <string name="vstem_times" formatted="false">गुणा</string>
     <string name="vstem_trace_a_simplified_food_pathway" formatted="false">भोजन का सरल पथ खोजें।</string>
     <string name="vstem_trace_path" formatted="false">पथ खोजें</string>
@@ -362,15 +415,19 @@
     <string name="vstem_use_the_normal_perpendicular_to_the_mirror" formatted="false">दर्पण पर लंब अभिलंब से मापें।</string>
     <string name="vstem_use_three_readings_a_b_and_c_in_the_same_unit" formatted="false">एक ही इकाई के तीन माप a, b और c लें।</string>
     <string name="vstem_value_of" formatted="false">मान</string>
+    <string name="vstem_virtual_practicals" formatted="false">आभासी प्रयोग</string>
     <string name="vstem_virtual_stem" formatted="false">वर्चुअल स्टेम</string>
     <string name="vstem_voltmeter" formatted="false">वोल्टमीटर</string>
     <string name="vstem_volts" formatted="false">वोल्ट</string>
+    <string name="vstem_volume_in_cubic_centimetres" formatted="false">आयतन घन सेंटीमीटर में</string>
     <string name="vstem_water_cycle" formatted="false">जल चक्र</string>
     <string name="vstem_water_falls_as_rain_or_snow" formatted="false">जल वर्षा या हिम के रूप में गिरता है।</string>
     <string name="vstem_water_gathers_in_lakes_and_seas" formatted="false">झीलों और समुद्रों में जल जमा होता है।</string>
     <string name="vstem_water_molecule" formatted="false">जल अणु</string>
     <string name="vstem_water_vapour_condenses_into_droplets" formatted="false">जलवाष्प संघनित होकर बूँदें बनाती है।</string>
     <string name="vstem_watts" formatted="false">वाट</string>
+    <string name="vstem_wave_lab" formatted="false">तरंग प्रयोग</string>
+    <string name="vstem_wavelength_1_5_metre_span_at_330_m_s" formatted="false">तरंगदैर्घ्य • 330 मीटर प्रति सेकंड पर 1.5 मीटर का विस्तार</string>
     <string name="vstem_what_forms_cloud_droplets" formatted="false">बादल की बूँदें कैसे बनती हैं?</string>
     <string name="vstem_what_gas_supplies_carbon_for_sugars" formatted="false">शर्करा के लिए कार्बन किस गैस से मिलता है?</string>
     <string name="vstem_what_if_the_switch_opens" formatted="false">स्विच खुलने पर क्या होगा?</string>
@@ -388,7 +445,10 @@
     <string name="vstem_which_switch_state_will_light_a_60_ohm_lamp" formatted="false">स्विच की किस स्थिति में 60 ओम का बल्ब जलेगा?</string>
     <string name="vstem_why_is_the_atom_neutral" formatted="false">परमाणु उदासीन क्यों है?</string>
     <string name="vstem_widely_separated_particles_move_freely_between_collisi" formatted="false">दूर के कण टक्करों के बीच स्वतंत्र चलते हैं।</string>
+    <string name="vstem_will_the_object_rise_sink_or_remain_suspended_change_i" formatted="false">वस्तु उठेगी, डूबेगी या निलंबित रहेगी? द्रव्यमान या आयतन बदलें।</string>
     <string name="vstem_wire" formatted="false">तार</string>
     <string name="vstem_wire_a_loop_predict_the_current_and_test_your_reasonin" formatted="false">परिपथ जोड़ें, धारा का अनुमान लगाएँ और अपना तर्क जाँचें।</string>
+    <string name="vstem_with_constant_acceleration_distance_here_is_initial_sp" formatted="false">स्थिर त्वरण पर यहाँ दूरी आरंभिक चाल गुणा समय और आधा त्वरण गुणा समय के वर्ग का योग है। दिशा परिवर्तन और वायु प्रतिरोध नहीं हैं।</string>
+    <string name="vstem_wood_block" formatted="false">लकड़ी का गुटका</string>
     <string name="vstem_xylem_carries_water_towards_leaves" formatted="false">जाइलम जल को पत्तियों तक ले जाता है।</string>
 </resources>
