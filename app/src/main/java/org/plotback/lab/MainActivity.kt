@@ -110,7 +110,7 @@ internal fun LabModel.readback(): String = when (page) {
     LabPage.FAULTY -> faulty.readback()
     LabPage.EXAM -> exam.readback()
     LabPage.ACTIVITIES -> activity?.let { id -> exam.bank.activity(id)?.let { "${it.title}. ${it.objective}" } } ?: "Activity sheets. Choose one."
-    LabPage.SHEET -> sheetDoc?.summaryLine ?: sheet.summary()
+    LabPage.SHEET -> graph?.let { g -> g.points.indices.joinToString(". ") { g.describe(it) } } ?: sheetDoc?.summaryLine ?: sheet.summary()
     LabPage.DUO -> duo.statusSummary()
     LabPage.DISSOLVE -> dissolve.summary()
     LabPage.HOME -> listOfNotNull(resumeLabel(), page.description).joinToString(". ")

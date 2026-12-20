@@ -1,5 +1,6 @@
 package org.plotback.lab
 
+import org.plotback.lab.domain.number
 import org.json.JSONArray
 import org.json.JSONObject
 import org.plotback.lab.domain.Decision
@@ -54,7 +55,7 @@ internal class InvestigationDoc private constructor(
     val readings: List<StoredReading>, val prediction: String?,
     val conclusion: StoredConclusion?, val answers: List<StoredAnswer>,
     val peer: List<StoredPeer>, val explanation: String, val rows: List<StudyRow>,
-    val summaryLine: String
+    val summaryLine: String, val graphData: String? = null
 ) {
     companion object {
         const val LIGHT = "Light investigation"
@@ -108,6 +109,17 @@ internal class InvestigationDoc private constructor(
                 System.currentTimeMillis(), peer.practice, doc.readings, doc.prediction, doc.conclusion,
                 doc.answers, doc.peer, doc.explanation, doc.rows,
                 if (peer.practice) "Practice copy · ${peer.attempts.size} review(s)" else "${peer.attempts.size} peer review(s)")
+        }
+
+        fun fromGraph(graph: SheetGraph, summary: String): InvestigationDoc {
+            val now = System.currentTimeMillis()
+            val readings = graph.points.mapIndexed { i, point ->
+                StoredReading(graph.xName + " " + point.x.number(),
+                    point.y, graph.reference[i].y, "Student checked table", 0, 0, false, graph.origin)
+            }
+            return InvestigationDoc(newId(), "${graph.yName} / ${graph.xName}", GRAPH_KIND,
+                graph.xName, graph.yName, now, now, true, readings, null, null, emptyList(),
+                emptyList(), "", emptyList(), summary, graph.encode())
         }
 
         fun fromStudy(
@@ -194,7 +206,7 @@ internal class InvestigationDoc private constructor(
                 prediction = root.optString("prediction", "").ifBlank { null },
                 conclusion = conclusion, answers = answers(), peer = peers(),
                 explanation = root.optString("explanation", ""),
-                rows = rows(), summaryLine = root.optString("summary")
+                rows = rows(), summaryLine = root.optString("summary"), graphData = root.optString("graphData").ifBlank { null }
             ).takeIf { it.id.isNotBlank() && it.readings.isNotEmpty() }
         }.getOrNull()
     }
@@ -213,6 +225,7 @@ internal class InvestigationDoc private constructor(
         root.put("prediction", prediction ?: "")
         root.put("explanation", explanation)
         root.put("summary", summaryLine)
+        graphData?.let { root.put("graphData", it) }
         root.put("readings", JSONArray().apply {
             readings.forEach { item ->
                 put(JSONObject().put("name", item.name)

@@ -84,6 +84,7 @@ class LabModel : ViewModel() {
     internal val book = ActivityBook()
     internal val sheet = SheetSession()
     /** Saved lab-sheet checklist being reviewed, read only. */
+    internal var graph by mutableStateOf<SheetGraph?>(null)
     internal var sheetDoc by mutableStateOf<InvestigationDoc?>(null)
     internal fun sheetSaved(doc: InvestigationDoc) { lastSavedDoc = doc }
 
@@ -135,6 +136,7 @@ class LabModel : ViewModel() {
             tx("Activity · ") + (a?.title ?: tx("sheet")) + " · " + p.stage.title.lowercase() +
                 (if (p.stage == AStage.STEPS && a != null) tx(" %s of %s", p.step.coerceIn(0, a.steps.lastIndex) + 1, a.steps.size) else "")
         } ?: tx("Activity sheets")
+        page == LabPage.SHEET && graph != null -> GRAPH_KIND
         page == LabPage.SHEET -> sheetDoc?.let { tx("Saved lab sheet · ") + it.title } ?: when (sheet.stage) {
             SheetStage.SOURCE -> tx("Lab sheet checklist")
             SheetStage.REVIEW -> tx("Lab sheet · check the text")
@@ -260,6 +262,7 @@ class LabModel : ViewModel() {
             page == LabPage.STUDY -> if (study.back()) navigate(parent)
             page == LabPage.FAULTY -> navigate(parent)
             page == LabPage.ACTIVITIES && activityDoc != null -> activityDoc = null
+            page == LabPage.SHEET && graph != null -> graph = null
             page == LabPage.SHEET && sheetDoc != null -> sheetDoc = null
             page == LabPage.ACTIVITIES && activity != null -> {
                 activity = null
@@ -275,6 +278,7 @@ class LabModel : ViewModel() {
         val lines = camera.lines.toList()
         if (lines.isEmpty()) return
         sheet.load(lines, SheetOrigin.CAMERA)
+        graph = null
         sheetDoc = null
         navigate(LabPage.SHEET)
     }
@@ -418,7 +422,18 @@ class LabModel : ViewModel() {
                 activity = null
                 activityDoc = doc
             }
+            GRAPH_KIND -> {
+                val savedGraph = doc.graphData?.let(SheetGraph::decode)
+                if (savedGraph == null) {
+                    storeNotice = tr("Cannot read saved coordinates.", "सहेजे निर्देशांक नहीं पढ़ सके।")
+                    return
+                }
+                graph = savedGraph
+                sheetDoc = null
+                navigate(LabPage.SHEET, resume = true)
+            }
             SHEET_KIND -> {
+                graph = null
                 navigate(LabPage.SHEET, resume = true)
                 sheetDoc = doc
             }
@@ -508,6 +523,7 @@ class LabModel : ViewModel() {
         dissolve.clear()
         faulty.clear()
         duo.clear()
+        graph = null
         pitch.clear()
         camera.clearSession()
         // Saved investigations live in the local store and survive a session clear.
