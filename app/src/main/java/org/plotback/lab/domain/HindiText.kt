@@ -60,13 +60,13 @@ object HindiText {
         "Safe setup" to "सुरक्षित व्यवस्था",
         "Prediction" to "पूर्वानुमान",
         "Length" to "लंबाई",
-        "Measure" to "मापन",
+        "Measure" to "माप",
         "Count" to "गिनती",
         "Notebook entry" to "नोटबुक प्रविष्टि",
-        "Check the record" to "रिकॉर्ड जाँचें",
-        "New timer reading" to "नया टाइमर पाठ्यांक",
+        "Check the record" to "रिकॉर्ड की जाँच",
+        "New timer reading" to "नया टाइमर माप",
         "Graph" to "ग्राफ़",
-        "Your explanation" to "आपकी समझ",
+        "Your explanation" to "आपका स्पष्टीकरण",
         "Saved" to "सहेजा गया",
         "Review" to "समीक्षा",
         "What the number means" to "संख्या का अर्थ",
@@ -293,5 +293,85 @@ object HindiText {
         "Model answers are shown with each question." to "हर प्रश्न के साथ नमूना उत्तर दिखता है।",
         "Read the model answers with each question and try the assessment again." to
             "हर प्रश्न के साथ नमूना उत्तर पढ़ें और मूल्यांकन फिर दें।",
+        // FaultyTrial.kt — enum labels, aligned with the strings.xml wording
+        "Manual timing" to "हाथ से समय-मापन",
+        "Camera timing, experimental" to "कैमरे से समय-मापन, प्रायोगिक",
+        "Two-phone camera station" to "दो-फ़ोन कैमरा स्टेशन",
+        "Supplied practice data" to "दिया गया अभ्यास डेटा",
+        "Simulation" to "अनुकरण",
+        "Keep the entry" to "प्रविष्टि रखें",
+        "Correct the entry" to "प्रविष्टि सुधारें",
+        "Repeat the timing" to "समय-मापन दोहराएँ",
+        "Nothing is wrong with this record" to "इस रिकॉर्ड में कुछ गलत नहीं है",
+        "A total time was written as one period" to "कुल समय को एक आवर्तकाल के रूप में लिखा गया",
+        "The total was typed or copied wrongly" to "कुल समय गलत टाइप या नकल किया गया",
+        "The number of complete cycles is not known" to "पूरे चक्करों की संख्या ज्ञात नहीं है",
+        "The time for one complete cycle" to "एक पूरे चक्कर का समय",
+        "The total time for all the cycles" to "सभी चक्करों का कुल समय",
+        "A number that does not match the timer" to "ऐसी संख्या जो टाइमर से मेल नहीं खाती",
+        "I cannot tell without the count" to "गिनती के बिना मैं बता नहीं सकता",
+        "Not sure" to "पक्का नहीं",
+        "Fairly sure" to "काफ़ी हद तक पक्का",
+        "Very sure" to "बहुत पक्का",
+        "Period" to "आवर्तकाल",
+        "Total time for the cycles" to "सभी चक्करों का कुल समय",
+        "%s %s seconds" to "%s %s सेकंड",
+        // FaultyTrial.kt — grade() feedback
+        "The %s seconds is the total for %s complete cycles. One period is %s divided by %s, which is %s seconds. Period squared is %s seconds squared. The original timer reading stays; the corrected copy is a new entry." to
+            "%s सेकंड %s पूरे चक्करों का कुल समय है। एक आवर्तकाल %s को %s से भाग देकर आता है, जो %s सेकंड है। आवर्तकाल का वर्ग %s सेकंड वर्ग है। मूल टाइमर माप वैसा ही रहता है; सुधारी प्रति नई प्रविष्टि बनती है।",
+        "Without a reliable count of complete cycles, the period cannot be worked out, even if some value would look sensible. A value from a formula is not a measurement. Repeat the timing." to
+            "पूरे चक्करों की भरोसेमंद गिनती के बिना आवर्तकाल नहीं निकाला जा सकता, भले ही कोई मान ठीक लगे। सूत्र से मिला मान माप नहीं होता। समय दोबारा नापें।",
+        "The timer showed %s seconds but the notebook has %s. Copy the original reading into a corrected entry and keep the first one." to
+            "टाइमर ने %s सेकंड दिखाए पर नोटबुक में %s है। मूल माप को सुधारी प्रविष्टि में नकल करें और पहली प्रविष्टि रखें।",
+        "The entry matches the timer, the label and the count. Keep it. " to
+            "प्रविष्टि टाइमर, नाम और गिनती से मेल खाती है। इसे रखें। ",
+        "One period is %s seconds." to "एक आवर्तकाल %s सेकंड है।",
+        "You gave a period, but with no reliable count there is nothing to divide by." to
+            "आपने आवर्तकाल दिया, पर भरोसेमंद गिनती नहीं होने से भाग देने के लिए कुछ नहीं है।",
+        "Your period was not the total divided by the count. Expected %s seconds." to
+            "आपका आवर्तकाल कुल समय को गिनती से भाग देकर नहीं बना। अपेक्षित %s सेकंड था।",
+        "Your decision was '%s'. The evidence supports '%s'." to
+            "आपका निर्णय '%s' था। प्रमाण '%s' को पुष्ट करते हैं।",
+        "Your reason was '%s'. This record shows: %s." to
+            "आपका कारण '%s' था। यह रिकॉर्ड दिखाता है: %s।",
+        // FaultyTrial.kt — Transfer
+        "A new timer reads 12.0 seconds for eight complete cycles. What is one period, in seconds?" to
+            "एक नया टाइमर आठ पूरे चक्करों के लिए 12.0 सेकंड दिखाता है। एक आवर्तकाल, सेकंड में कितना है?",
+        "Enter a number of seconds." to "सेकंड की संख्या लिखें।",
+        "Correct. 12.0 divided by 8 is 1.5 seconds. Period squared is 2.25 seconds squared." to
+            "सही। 12.0 को 8 से भाग देने पर 1.5 सेकंड। आवर्तकाल का वर्ग 2.25 सेकंड वर्ग।",
+        "That is the total for eight cycles, not one period. Divide by 8." to
+            "वह आठ चक्करों का कुल समय है, एक आवर्तकाल नहीं। 8 से भाग दें।",
+        "That multiplied the total by the count. Divide instead." to
+            "वह कुल समय को गिनती से गुणा करता है। भाग दें।",
+        "Not yet. One period is the total time divided by the number of complete cycles." to
+            "अभी नहीं। एक आवर्तकाल कुल समय को पूरे चक्करों की संख्या से भाग देकर आता है।",
+        // FaultyTrial.kt — fit rejections
+        "There are no confirmed timings with a length yet. I need another observation." to
+            "अभी कोई पक्का समय-माप लंबाई के साथ नहीं है। मुझे एक और अवलोकन चाहिए।",
+        "These timings come from different sources. Do not combine supplied, simulated and live timings. Keep one source." to
+            "ये समय-माप अलग-अलग स्रोतों से हैं। दिए गए, सिमुलेटेड और असली माप न मिलाएँ। एक ही स्रोत रखें।",
+        "All timings are at the same length. A line needs at least two different lengths. I need another observation." to
+            "सभी समय-माप एक ही लंबाई पर हैं। रेखा के लिए कम से कम दो अलग लंबाइयाँ चाहिए। मुझे एक और अवलोकन चाहिए।",
+        "The lengths are too close together to fit a line." to
+            "लंबाइयाँ रेखा बिठाने के लिए एक-दूसरे के बहुत पास हैं।",
+        "T squared does not rise with length in these timings. Check the counts and repeat a timing." to
+            "इन समय-मापों में T वर्ग लंबाई के साथ नहीं बढ़ता। गिनतियाँ जाँचें और एक समय दोबारा नापें।",
+        // FaultyTrial.kt — practice records
+        "Timer note, case A" to "टाइमर नोट, केस A",
+        "Timer note, case B" to "टाइमर नोट, केस B",
+        "Timer note, case C" to "टाइमर नोट, केस C",
+        "Timer note, case D" to "टाइमर नोट, केस D",
+        "At about one metre, a timer recorded 20.0 seconds for ten complete cycles. The notebook says period 20.0 seconds." to
+            "लगभग एक मीटर पर टाइमर ने दस पूरे चक्करों के लिए 20.0 सेकंड दर्ज किए। नोटबुक में आवर्तकाल 20.0 सेकंड लिखा है।",
+        "A timer recorded 20.0 seconds. The student lost count of the swings. The notebook says period 20.0 seconds." to
+            "टाइमर ने 20.0 सेकंड दर्ज किए। छात्र झूलों की गिनती भूल गया। नोटबुक में आवर्तकाल 20.0 सेकंड लिखा है।",
+        "A timer recorded 20.0 seconds for ten complete cycles. The notebook column is total time for the cycles and says 20.0 seconds." to
+            "टाइमर ने दस पूरे चक्करों के लिए 20.0 सेकंड दर्ज किए। नोटबुक का कॉलम चक्करों का कुल समय है और उसमें 20.0 सेकंड लिखा है।",
+        "The timer display showed 20.0 seconds for ten complete cycles. The notebook column is total time and says 200.0 seconds." to
+            "टाइमर के परदे पर दस पूरे चक्करों के लिए 20.0 सेकंड दिखे। नोटबुक का कॉलम कुल समय है और उसमें 200.0 सेकंड लिखा है।",
+        // FaultyTrial.kt — example graph
+        "Idealised example, supplied data. Not your measurement." to
+            "आदर्श उदाहरण, दिया गया डेटा। यह आपकी माप नहीं है।",
     )
 }

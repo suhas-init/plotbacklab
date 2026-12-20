@@ -413,8 +413,8 @@ internal class FaultySession(
         FaultStage.GRAPH, FaultStage.EXPLAIN, FaultStage.DONE)
 
     fun readback(): String = tx("Find the faulty trial. ") + whereAmI() + " " + when (stage) {
-        FaultStage.CASE -> if (caseStep == CaseStep.FEEDBACK) tx("Read the check below.") else currentRecord?.setting.orEmpty()
-        FaultStage.TRANSFER -> Transfer.PROMPT
+        FaultStage.CASE -> if (caseStep == CaseStep.FEEDBACK) tx("Read the check below.") else currentRecord?.let { tx(it.setting) }.orEmpty()
+        FaultStage.TRANSFER -> tx(Transfer.PROMPT)
         else -> ""
     }
 

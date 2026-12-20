@@ -173,7 +173,7 @@ private fun CaseFlow(session: FaultySession, audio: LabAudio) {
     val total = session.queue.size
     Label(if (session.caseIndex < 0) stringResource(R.string.f_own_timing) else stringResource(R.string.f_record_of, session.caseIndex + 1, total))
     SourceLabel(if (record.provenance.live) stringResource(R.string.f_own_timing_prov, provenanceText(record.provenance)) else stringResource(R.string.f_supplied_case))
-    Panel { Body(record.setting, MaterialTheme.colorScheme.onSurface) }
+    Panel { Body(tx(record.setting), MaterialTheme.colorScheme.onSurface) }
     if (session.caseStep != CaseStep.FEEDBACK) {
         Panel {
             Label(stringResource(R.string.f_show_parts))
@@ -247,7 +247,7 @@ private fun Feedback(session: FaultySession, audio: LabAudio, record: TrialRecor
 @Composable
 private fun TransferStep(session: FaultySession) {
     Display(stringResource(R.string.f_new_reading))
-    Body(Transfer.PROMPT)
+    Body(tx(Transfer.PROMPT))
     Entry(stringResource(R.string.f_one_period_sec), session.transferDraft, false, "s")
     Action(stringResource(R.string.f_check_answer), enabled = Strict.decimal(session.transferDraft.text) != null && !session.transferDone) {
         session.submitTransfer()
@@ -262,7 +262,7 @@ private fun GraphStep(model: LabModel, session: FaultySession, audio: LabAudio) 
     val fit = fitPeriodSquared(observations)
     val live = session.liveObservations
     Display(stringResource(R.string.f_graph_title))
-    SourceLabel(if (example) ExampleGraph.LABEL else stringResource(R.string.f_own_timings_prov, provenanceText(observations.first().provenance)))
+    SourceLabel(if (example) tx(ExampleGraph.LABEL) else stringResource(R.string.f_own_timings_prov, provenanceText(observations.first().provenance)))
     if (example && session.mode == FaultMode.LIVE && !session.exampleGraph) {
         Notice(stringResource(R.string.f_one_length, live.filter { it.usable }.map { it.metres }.distinct().size))
     }
@@ -290,7 +290,7 @@ private fun GraphStep(model: LabModel, session: FaultySession, audio: LabAudio) 
                 if (fit.excluded > 0) Body(stringResource(R.string.f_excluded, fit.excluded))
             }
         }
-        is Fit.Rejected -> Notice(fit.reason, true)
+        is Fit.Rejected -> Notice(tx(fit.reason), true)
     }
     Body(stringResource(R.string.f_graph_note))
     if (session.mode == FaultMode.LIVE) Action(stringResource(R.string.f_need_obs), false) { session.needAnotherObservation() }
