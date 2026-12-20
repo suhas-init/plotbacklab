@@ -7,6 +7,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.*
@@ -38,11 +40,12 @@ class PitchSession {
 @Composable
 fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
     val c = androidx.compose.material3.MaterialTheme.colorScheme
-    Display("Pitch lab")
-    Body("Frequency counts vibrations per second. Double it to hear one octave higher. Start at low media volume.")
+    val res = LocalContext.current.resources
+    Display(stringResource(R.string.pl_title))
+    Body(stringResource(R.string.pl_intro))
     Panel {
-        Label("Wave explorer", c.primary)
-        Text("$frequency hertz", Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 32.sp,
+        Label(stringResource(R.string.pl_wave), c.primary)
+        Text(stringResource(R.string.pl_hertz, frequency), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 32.sp,
             lineHeight = 40.sp, fontWeight = FontWeight.Bold, color = c.tertiary)
         Canvas(Modifier.fillMaxWidth().height(90.dp).background(c.tertiaryContainer, controlShape)) {
             val curve = Path()
@@ -54,48 +57,55 @@ fun PitchLab(audio: LabAudio, session: PitchSession) = with(session) {
             }
             drawPath(curve, c.tertiary, style = Stroke(3.dp.toPx()))
         }
-        Body("${frequency / 100.0} cycles in 10 milliseconds")
-        Action("Play $frequency Hz", icon = Glyph.Play) { audio.playTones(listOf(frequency.toDouble())) }
-        Action("Lower frequency", false, frequency != frequencies.first()) {
+        Body(stringResource(R.string.pl_cycles, (frequency / 100.0).toString()))
+        Action(stringResource(R.string.pl_play, frequency), focusKey = "Play $frequency Hz", icon = Glyph.Play) { audio.playTones(listOf(frequency.toDouble())) }
+        Action(stringResource(R.string.pl_lower), false, frequency != frequencies.first(), focusKey = "Lower frequency") {
             if (frequency != frequencies.first()) frequency = frequencies[frequencies.indexOf(frequency) - 1]
         }
-        Action("Higher frequency", false, frequency != frequencies.last()) {
+        Action(stringResource(R.string.pl_higher), false, frequency != frequencies.last(), focusKey = "Higher frequency") {
             if (frequency != frequencies.last()) frequency = frequencies[frequencies.indexOf(frequency) + 1]
         }
     }
     Panel {
-        Label("Listen and compare", c.primary)
-        Body("The first tone is 440 hertz. Is the second higher, lower or the same?")
+        Label(stringResource(R.string.pl_listen), c.primary)
+        Body(stringResource(R.string.pl_first))
         fun playPair() = audio.playTones(listOf(440.0, second.toDouble()))
         if (second != 0) {
-            Action("Replay pair", false) { playPair() }
+            Action(stringResource(R.string.pl_replay), false, focusKey = "Replay pair") { playPair() }
         }
         if (second == 0 || response != null) {
             if (response != null) {
-                val result = "$response Score $correct out of $total."
+                val result = stringResource(R.string.pl_score, response.orEmpty(), correct, total)
                 Text(result, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, fontSize = 18.sp,
                     lineHeight = 26.sp, fontWeight = FontWeight.Medium)
-                Action("Read result", false) { audio.read(result) }
+                Action(stringResource(R.string.pl_read_result), false, focusKey = "Read result") { audio.read(result) }
             }
-            Action(if (second == 0) "Play a pair" else "Next pair") {
+            Action(stringResource(if (second == 0) R.string.pl_play_pair else R.string.pl_next_pair),
+                focusKey = if (second == 0) "Play a pair" else "Next pair") {
                 second = frequencies.random()
                 response = null
                 playPair()
             }
         } else {
-            listOf("Higher", "Lower", "The same").forEach { answer ->
-                Action(answer, false) {
-                    if (response != null) return@Action
-                    val expected = when {
-                        second > 440 -> "Higher"
-                        second < 440 -> "Lower"
-                        else -> "The same"
+            listOf("Higher" to R.string.pl_a_higher, "Lower" to R.string.pl_a_lower, "The same" to R.string.pl_a_same)
+                .forEach { (answer, text) ->
+                    Action(stringResource(text), false, focusKey = answer) {
+                        if (response != null) return@Action
+                        val expected = when {
+                            second > 440 -> "Higher"
+                            second < 440 -> "Lower"
+                            else -> "The same"
+                        }
+                        total++
+                        if (answer == expected) correct++
+                        val expectedText = res.getString(when (expected) {
+                            "Higher" -> R.string.pl_a_higher
+                            "Lower" -> R.string.pl_a_lower
+                            else -> R.string.pl_a_same
+                        })
+                        response = res.getString(R.string.pl_response, res.getString(text).lowercase(), second, expectedText.lowercase())
                     }
-                    total++
-                    if (answer == expected) correct++
-                    response = "You chose ${answer.lowercase()}. The second tone was $second hertz, ${expected.lowercase()}."
                 }
-            }
         }
     }
 }

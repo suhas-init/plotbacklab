@@ -6,12 +6,30 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.plotback.lab.domain.*
 import kotlin.math.abs
+
+@Composable
+private fun pauseText(state: Lesson) = if (state.timed) stringResource(R.string.sm_m_paused_timed)
+    else stringResource(R.string.sm_m_paused, state.run.periods.size, 10 - state.run.periods.size)
+
+@Composable
+private fun attemptText(attempt: Attempt): String {
+    val error = attempt.error
+    val difference = when {
+        abs(error) < .005 -> stringResource(R.string.sm_on_target)
+        error < 0 -> stringResource(R.string.sm_faster, abs(error).fmt())
+        else -> stringResource(R.string.sm_slower, error.fmt())
+    }
+    return stringResource(R.string.sm_att_desc, attempt.run.length, attempt.goal.fmt(),
+        attempt.run.observation().total.fmt(), difference,
+        stringResource(if (attempt.success) R.string.sm_within else R.string.sm_outside))
+}
 
 private const val question = "What happens to the time for one full swing when the string gets longer?"
 
@@ -45,17 +63,18 @@ fun Lesson.summary(): String = "Simulation. " + when (stage) {
 
 @Composable
 fun Intro(model: LabModel) {
-    Display("Pendulum lab")
-    SourceLabel("Simulated motion")
-    Body("Can you make ten swings take a chosen time? Try three lengths, plot your results and test your prediction.")
+    Display(stringResource(R.string.sm_title))
+    SourceLabel(stringResource(R.string.sm_simulated))
+    Body(stringResource(R.string.sm_intro))
     Pendulum { .72f }
-    Label("Your first prediction")
-    Body(question, MaterialTheme.colorScheme.onSurface)
-    for (answer in listOf("It takes longer", "It takes less time", "It stays the same", "I’m unsure")) {
-        Action(answer, primary = false) { model.update(model.lesson.begin(answer)) }
+    Label(stringResource(R.string.sm_first_pred))
+    Body(stringResource(R.string.sm_question), MaterialTheme.colorScheme.onSurface)
+    for ((answer, text) in listOf("It takes longer" to R.string.sm_a_longer, "It takes less time" to R.string.sm_a_less,
+        "It stays the same" to R.string.sm_a_same, "I’m unsure" to R.string.sm_a_unsure)) {
+        Action(stringResource(text), primary = false, focusKey = answer) { model.update(model.lesson.begin(answer)) }
     }
-    Body("This practice lesson uses simulated motion. Your work lasts until you clear it or close the app.")
-    LinkAction("Try the live motion tracker") { model.navigate(LabPage.CAMERA) }
+    Body(stringResource(R.string.sm_practice_note))
+    LinkAction(stringResource(R.string.sm_tracker)) { model.navigate(LabPage.CAMERA) }
 }
 
 @Composable
@@ -63,42 +82,47 @@ fun Measure(model: LabModel) {
     val state = model.lesson
     val run = state.run
     val count = run.periods.size
-    Label(if (state.timed) "Simulation · locked prediction" else "Simulation · practice ${state.practice.size + 1} of 3")
-    Display("${run.length} cm string")
-    if (state.timed) Body("Goal  ·  ${state.goal.fmt()} seconds for ten swings")
+    Label(if (state.timed) stringResource(R.string.sm_locked) else stringResource(R.string.sm_practice_n, state.practice.size + 1))
+    Display(stringResource(R.string.sm_cm_string, run.length))
+    if (state.timed) Body(stringResource(R.string.sm_goal, state.goal.fmt()))
     if (!model.reduceMotion) Pendulum { model.position }
     Panel {
-        Text("$count of 10 swings", fontSize = 28.sp, lineHeight = 36.sp,
+        Text(stringResource(R.string.sm_of_10, count), fontSize = 28.sp, lineHeight = 36.sp,
             color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
         LinearProgressIndicator(progress = { count / 10f }, modifier = Modifier.fillMaxWidth().height(8.dp),
             color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.outline.copy(alpha = .26f))
         val message = when (run.status) {
-            Status.READY -> if (state.timed) "Complete ten swings in a row. Pausing restarts the count."
-                else "One full swing returns to the same position moving in the same direction."
-            Status.RUNNING -> "Timing simulated swings…"
-            Status.PAUSED -> state.pauseMessage()
-            Status.COMPLETE -> if (state.timed) "Ten uninterrupted swings recorded."
-                else "Mean period  ·  ${run.observation().period.fmt()} seconds"
+            Status.READY -> stringResource(if (state.timed) R.string.sm_m_ready_timed else R.string.sm_m_ready)
+            Status.RUNNING -> stringResource(R.string.sm_m_running)
+            Status.PAUSED -> pauseText(state)
+            Status.COMPLETE -> if (state.timed) stringResource(R.string.sm_m_done_timed)
+                else stringResource(R.string.sm_m_mean, run.observation().period.fmt())
         }
         Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             color = if (run.status == Status.PAUSED) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface,
             fontSize = 18.sp, lineHeight = 26.sp)
     }
     val action = when (run.status) {
+        Status.READY -> stringResource(R.string.sm_start)
+        Status.RUNNING -> stringResource(R.string.sm_pause)
+        Status.PAUSED -> if (state.timed) stringResource(R.string.sm_restart) else stringResource(R.string.sm_resume)
+        Status.COMPLETE -> if (state.timed) stringResource(R.string.sm_continue) else stringResource(R.string.sm_plot_point)
+    }
+    val actionKey = when (run.status) {
         Status.READY -> "Start simulation"
         Status.RUNNING -> "Pause simulation"
         Status.PAUSED -> if (state.timed) "Restart ten swings" else "Resume practice"
         Status.COMPLETE -> if (state.timed) "Continue" else "Plot a point"
     }
     // Keep the same semantics node across pause and resume.
-    Action(action) {
+    Action(action, focusKey = actionKey) {
         when (run.status) {
             Status.READY, Status.PAUSED -> model.play()
             Status.RUNNING -> model.pause()
             Status.COMPLETE -> model.update(state.completeRun())
         }
     }
-    if (!state.timed && run.status == Status.RUNNING) Body("Try a pause. Completed swings will stay in your record.")
+    if (!state.timed && run.status == Status.RUNNING) Body(stringResource(R.string.sm_try_pause))
 }
 
 @Composable
@@ -112,41 +136,44 @@ fun Plot(model: LabModel, audio: LabAudio) {
     val y = coordinate(model.yDraft.text)
     val dirty = if (point == null) model.xDraft.text.isNotEmpty() || model.yDraft.text.isNotEmpty()
         else point.x != x || point.y != y
-    Display("Plot your data")
+    Display(stringResource(R.string.sm_plot_data))
     Panel {
-        Label("Simulated observation ${index + 1}")
-        Body("Length ${reading.lengthCm} cm · Period ${reading.period.fmt()} seconds")
-        Body("Period squared ${reading.squared.fmt()} seconds squared, calculated before rounding.")
+        Label(stringResource(R.string.sm_sim_obs, index + 1))
+        Body(stringResource(R.string.sm_len_period, reading.lengthCm, reading.period.fmt()))
+        Body(stringResource(R.string.sm_p2, reading.squared.fmt()))
     }
-    NumericEntry(model.xDraft, "X · Length in centimetres", false, "centimetres")
-    NumericEntry(model.yDraft, "Y · Period squared in seconds squared", false, "seconds squared")
+    NumericEntry(model.xDraft, stringResource(R.string.sm_x_label), false, stringResource(R.string.sm_unit_cm))
+    NumericEntry(model.yDraft, stringResource(R.string.sm_y_label), false, stringResource(R.string.sm_unit_s2))
     if (point == null || dirty) {
-        Action(if (point == null) "Save point" else "Save changes", enabled = x != null && y != null) {
+        Action(stringResource(if (point == null) R.string.sm_save_point else R.string.sm_save_changes),
+            enabled = x != null && y != null, focusKey = if (point == null) "Save point" else "Save changes") {
             if (model.lesson == state) {
                 focus.clearFocus()
                 audio.stop()
                 model.update(state.plot(Point(requireNotNull(x), requireNotNull(y))))
             }
         }
-        if (dirty) LinkAction("Discard changes") { model.loadCoordinates() }
+        if (dirty) LinkAction(stringResource(R.string.dl_discard)) { model.loadCoordinates() }
     } else {
-        Notice("Point saved")
+        Notice(stringResource(R.string.sm_point_saved))
         if (state.practice.size == state.points.size) {
             val next = lengths.getOrNull(state.practice.size)
-            Action(if (next == null) "Take the challenge" else "Next length · $next cm") {
+            Action(if (next == null) stringResource(R.string.sm_take_challenge) else stringResource(R.string.sm_next_length, next),
+                focusKey = if (next == null) "Take the challenge" else "Next length · $next cm") {
                 model.update(state.advance())
             }
         }
     }
     if (state.points.size < state.practice.size) {
         val missing = state.points.size
-        if (index != missing) Action("Enter observation ${missing + 1}", enabled = !dirty) {
+        if (index != missing) Action(stringResource(R.string.sm_enter_obs, missing + 1), enabled = !dirty,
+            focusKey = "Enter observation ${missing + 1}") {
             model.selectObservation(missing)
         }
-        Body("Enter observation ${missing + 1} before adding later points.")
+        Body(stringResource(R.string.sm_enter_before, missing + 1))
     }
     if (state.points.isNotEmpty()) {
-        Action("Undo last save", false, !dirty) {
+        Action(stringResource(R.string.dl_undo), false, !dirty, focusKey = "Undo last save") {
             if (model.lesson == state) {
                 audio.stop()
                 model.update(state.undo())
@@ -154,19 +181,19 @@ fun Plot(model: LabModel, audio: LabAudio) {
             }
         }
         if (!dirty && point != null) {
-            Label("Your graph")
+            Label(stringResource(R.string.sm_your_graph))
             Explorer(state.series(), index, model.simView, model, audio, model::selectObservation,
                 edit = { model.focus.name = "coordinate-X" })
         }
     }
-    Label("Original observations")
+    Label(stringResource(R.string.sm_orig))
     state.practice.forEachIndexed { i, run ->
         val raw = run.observation()
         Panel {
-            Body("Observation ${i + 1} · ${run.length} cm · ${raw.period.fmt()} seconds · ${raw.squared.fmt()} seconds squared")
+            Body(stringResource(R.string.sm_obs_line, i + 1, run.length, raw.period.fmt(), raw.squared.fmt()))
         }
         if (i != index && i < state.points.size) {
-            LinkAction("Edit observation ${i + 1}", !dirty) { audio.stop(); model.selectObservation(i) }
+            LinkAction(stringResource(R.string.sm_edit_obs, i + 1), !dirty) { audio.stop(); model.selectObservation(i) }
         }
     }
 }
@@ -174,36 +201,36 @@ fun Plot(model: LabModel, audio: LabAudio) {
 @Composable
 fun Predict(model: LabModel, audio: LabAudio) {
     val state = model.lesson
-    Display("Target challenge")
-    Body("Choose a target for ten full simulated swings. Aim for a result within ${tolerance.fmt()} seconds.")
+    Display(stringResource(R.string.sm_target))
+    Body(stringResource(R.string.sm_choose_target, tolerance.fmt()))
     Column(Modifier.selectableGroup()) {
         goals.forEach { goal ->
-            Option("${goal.fmt()} seconds", state.goal == goal) {
+            Option(stringResource(R.string.sm_seconds, goal.fmt()), state.goal == goal) {
                 model.update(state.copy(goal = goal, choice = null))
             }
         }
     }
-    Label("Your graph")
+    Label(stringResource(R.string.sm_your_graph))
     Explorer(state.series(), state.selected, model.simView, model, audio, model::selectObservation)
-    Body("Divide the target time by ten, then square that period. Which point comes closest?")
-    Action("Review or edit points", false) { model.back() }
-    Label("Choose your string")
+    Body(stringResource(R.string.sm_divide))
+    Action(stringResource(R.string.sm_review_edit), false, focusKey = "Review or edit points") { model.back() }
+    Label(stringResource(R.string.sm_choose_string))
     lengths.forEach { cm ->
-        Action("$cm cm", primary = false) { model.update(state.copy(stage = Stage.CONFIRM, choice = cm)) }
+        Action(stringResource(R.string.sm_cm, cm), primary = false, focusKey = "$cm cm") { model.update(state.copy(stage = Stage.CONFIRM, choice = cm)) }
     }
 }
 
 @Composable
 fun Confirm(model: LabModel) {
     val state = model.lesson
-    Display("Lock your choice?")
+    Display(stringResource(R.string.sm_lock_q))
     Panel {
-        ReadingValue("${state.choice} cm")
-        Body("Ten swings in ${state.goal.fmt()} seconds, within ${tolerance.fmt()} seconds.")
+        ReadingValue(state.choice?.let { stringResource(R.string.sm_cm, it) } ?: "${state.choice} cm")
+        Body(stringResource(R.string.sm_ten_in, state.goal.fmt(), tolerance.fmt()))
     }
-    Body("You can try again after this run. Your first choice will stay in the review.")
-    Action("Lock prediction") { model.update(state.commit()) }
-    Action("Change my choice", false) { model.back() }
+    Body(stringResource(R.string.sm_try_again_note))
+    Action(stringResource(R.string.sm_lock), focusKey = "Lock prediction") { model.update(state.commit()) }
+    Action(stringResource(R.string.sm_change), false, focusKey = "Change my choice") { model.back() }
 }
 
 private fun Attempt.description(): String {
@@ -221,36 +248,42 @@ private fun Attempt.description(): String {
 fun Review(model: LabModel) {
     val state = model.lesson
     val latest = state.attempts.last()
-    Label("Simulated result")
-    Display(if (latest.success) "Target reached" else "Try another length")
+    Label(stringResource(R.string.sm_sim_result))
+    Display(stringResource(if (latest.success) R.string.sm_reached else R.string.sm_try_length))
     Panel {
-        Display("${latest.run.observation().total.fmt()} s")
-        Body(latest.description())
-        Body("Longer strings swing more slowly. What would you keep or change?")
+        Display(stringResource(R.string.sm_s, latest.run.observation().total.fmt()))
+        Body(attemptText(latest))
+        Body(stringResource(R.string.sm_longer))
     }
-    Action("Try another prediction") { model.update(state.copy(stage = Stage.PREDICT, choice = null)) }
-    Label("Session review", MaterialTheme.colorScheme.primary)
-    Body("First prediction about a longer string: ${state.hypothesis}")
+    Action(stringResource(R.string.sm_try_another), focusKey = "Try another prediction") { model.update(state.copy(stage = Stage.PREDICT, choice = null)) }
+    Label(stringResource(R.string.sm_session_review), MaterialTheme.colorScheme.primary)
+    Body(stringResource(R.string.sm_first_about, when (state.hypothesis) {
+        "It takes longer" -> stringResource(R.string.sm_a_longer)
+        "It takes less time" -> stringResource(R.string.sm_a_less)
+        "It stays the same" -> stringResource(R.string.sm_a_same)
+        "I’m unsure" -> stringResource(R.string.sm_a_unsure)
+        else -> state.hypothesis
+    }))
     state.practice.forEachIndexed { i, run ->
         val observation = run.observation()
         Panel {
-            Label("Observation ${i + 1}")
-            Body("${run.length} cm   ·   ${observation.squared.fmt()} seconds squared")
+            Label(stringResource(R.string.sm_observation_n, i + 1))
+            Body(stringResource(R.string.sm_cm_sq, run.length, observation.squared.fmt()))
             state.history.filter { it.index == i }.forEach { edit ->
-                val label = if (edit.undone) "Undo" else "Saved"
+                val label = stringResource(if (edit.undone) R.string.sm_undo_word else R.string.sm_saved_word)
                 val point = edit.point
-                Body(if (point == null) "Undo · point removed" else "$label · ${point.x} cm, ${point.y} s²")
+                Body(if (point == null) stringResource(R.string.sm_undo_removed) else stringResource(R.string.sm_hist, label, point.x, point.y))
             }
-            run.interruptedAt.forEach { Body("Practice paused after $it swings.", MaterialTheme.colorScheme.tertiary) }
+            run.interruptedAt.forEach { Body(stringResource(R.string.sm_paused_after, it), MaterialTheme.colorScheme.tertiary) }
         }
     }
     state.attempts.forEachIndexed { i, attempt ->
         Panel {
-            Label("Attempt ${i + 1}")
-            Body(attempt.description())
-            attempt.run.interruptedAt.forEach { Body("Restarted after $it swings.", MaterialTheme.colorScheme.tertiary) }
-            Body("Points at lock")
-            attempt.points.forEach { Body("${it.x} cm   ·   ${it.y} s²") }
+            Label(stringResource(R.string.sm_attempt, i + 1))
+            Body(attemptText(attempt))
+            attempt.run.interruptedAt.forEach { Body(stringResource(R.string.sm_restarted, it), MaterialTheme.colorScheme.tertiary) }
+            Body(stringResource(R.string.sm_points_lock))
+            attempt.points.forEach { Body(stringResource(R.string.sm_pt_line, it.x, it.y)) }
         }
     }
 }

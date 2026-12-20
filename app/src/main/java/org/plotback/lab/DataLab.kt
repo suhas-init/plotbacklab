@@ -6,17 +6,31 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.plotback.lab.domain.*
 
+private fun Resources.month(m: String) = when (m) {
+    "June" -> getString(R.string.dl_june)
+    "July" -> getString(R.string.dl_july)
+    "August" -> getString(R.string.dl_august)
+    else -> m
+}
+private fun Resources.answer(index: Int) = if (index == TIE) getString(R.string.dl_tie) else month(months[index])
+private fun Resources.describe(source: RainSource) =
+    getString(if (source.scanned) R.string.dl_src_scanned else R.string.dl_src_example)
+@Composable private fun res(): Resources = LocalContext.current.resources
+
 private fun RainLesson.table() = rows.joinToString(" ") { "${it.month}, ${it.mm} millimetres." }
-private fun RainLesson.saved() = points.getOrNull(selected)?.let {
-    "Saved. Point ${selected + 1} of 3. ${rows[selected].month}, $it millimetres."
+private fun RainLesson.saved(r: Resources) = points.getOrNull(selected)?.let {
+    r.getString(R.string.dl_saved_point, selected + 1, r.month(rows[selected].month), it)
 }
 
 fun RainLesson.instructions(draft: String): String = source.description + ". " + when (stage) {
@@ -31,31 +45,35 @@ fun RainLesson.instructions(draft: String): String = source.description + ". " +
 
 @Composable
 private fun SourceTable(lesson: RainLesson, audio: LabAudio) {
+    val r = res()
     Column(Modifier.fillMaxWidth().labCard().padding(horizontal = 16.dp)) {
         lesson.rows.forEachIndexed { i, row ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            val described = r.getString(R.string.dl_row_desc, r.month(row.month), row.mm)
             FlowRow(Modifier.fillMaxWidth().padding(vertical = 12.dp).clearAndSetSemantics {
-                contentDescription = "${row.month}, ${row.mm} millimetres."
+                contentDescription = described
             }, horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(row.month, Modifier.padding(end = 12.dp), fontSize = 19.sp, lineHeight = 25.sp)
-                Text("${row.mm} mm", color = MaterialTheme.colorScheme.secondary, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
+                Text(r.month(row.month), Modifier.padding(end = 12.dp), fontSize = 19.sp, lineHeight = 25.sp)
+                Text(stringResource(R.string.dl_mm, row.mm), color = MaterialTheme.colorScheme.secondary, fontSize = 19.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
-    LinkAction("Read table") { audio.read(lesson.table()) }
+    LinkAction(stringResource(R.string.dl_read_table)) { audio.read(lesson.table()) }
 }
 
 @Composable
 fun DataLab(model: LabModel, audio: LabAudio) {
+    val r = res()
     if (!model.dataStarted) {
-        Display("Data Lab")
-        Body("Fictional rainfall. Plot three months, listen and check your entries.")
-        Action("Use example table") { model.startData(RainSource.example) }
-        Action("Scan a table", false) { audio.stop(); model.scanTable() }
-        Body("Experimental. Read a teacher’s printed table offline, then check both views.")
+        Display(stringResource(R.string.dl_title))
+        Body(stringResource(R.string.dl_intro))
+        Action(stringResource(R.string.dl_use_example)) { model.startData(RainSource.example) }
+        Action(stringResource(R.string.dl_scan), false) { audio.stop(); model.scanTable() }
+        Body(stringResource(R.string.dl_scan_note))
         return
     }
     val lesson = model.rain
+    val sourceText = r.describe(lesson.source)
     LaunchedEffect(model.pendingRainSpeech, model.pendingRainTones) {
         val phrase = model.pendingRainSpeech
         val playGraph = model.pendingRainTones
@@ -83,17 +101,18 @@ fun DataLab(model: LabModel, audio: LabAudio) {
         update(previous)
         val restored = previous.points.getOrNull(previous.selected)
         model.rainDraft.reset(restored?.toString().orEmpty())
-        model.notice = if (restored == null) "Last point removed. Enter ${previous.rows[previous.selected].month}."
-            else "Restored ${previous.rows[previous.selected].month}, $restored millimetres."
+        val month = r.month(previous.rows[previous.selected].month)
+        model.notice = if (restored == null) r.getString(R.string.dl_n_removed, month)
+            else r.getString(R.string.dl_n_restored, month, restored)
         if (previous.stage == RainStage.GRAPH) model.focus.name = "edit"
         else model.editingGraph = false
     }
     when (lesson.stage) {
         RainStage.TABLE -> {
-            Display("Rainfall table")
-            Body(lesson.source.description)
+            Display(stringResource(R.string.dl_rain_table))
+            Body(sourceText)
             SourceTable(lesson, audio)
-            Action("Start plotting") { model.editRain(lesson.points.size.coerceAtMost(2), false) }
+            Action(stringResource(R.string.dl_start_plot), focusKey = "Start plotting") { model.editRain(lesson.points.size.coerceAtMost(2), false) }
         }
         RainStage.PLOT -> {
             val index = lesson.selected
@@ -102,15 +121,16 @@ fun DataLab(model: LabModel, audio: LabAudio) {
             val number = millimetres(draft.text)
             val saved = lesson.points.getOrNull(index)
             val focus = LocalFocusManager.current
-            Display("Plot ${item.month}")
-            Body(lesson.source.description)
+            val monthName = r.month(item.month)
+            Display(stringResource(R.string.dl_plot_month, monthName))
+            Body(sourceText)
             Panel {
-                Label("Source · ${item.month}, ${item.mm} mm", MaterialTheme.colorScheme.secondary)
+                Label(stringResource(R.string.dl_source_line, monthName, item.mm), MaterialTheme.colorScheme.secondary)
             }
-            NumericEntry(draft, "Your entry in millimetres", true, "millimetres")
+            NumericEntry(draft, stringResource(R.string.dl_entry_label), true, stringResource(R.string.dl_unit_mm))
             val changed = model.dirtyRain
             if (changed || saved == null) {
-                Action("Save ${item.month}", enabled = number != null) {
+                Action(stringResource(R.string.dl_save_month, monthName), enabled = number != null, focusKey = "Save ${item.month}") {
                     if (lesson == model.rain && millimetres(draft.text) == number) {
                         focus.clearFocus()
                         val next = lesson.save(requireNotNull(number))
@@ -120,16 +140,17 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                             model.pendingRainSpeech = "${item.month} is now $number millimetres. Graph updated."
                         }
                         if (next.series().scale != lesson.series().scale) {
-                            model.notice = "Graph and tones now use ${next.series().scale.label()} millimetres."
+                            model.notice = r.getString(R.string.dl_n_scale, next.series().scale.label())
                         }
                     }
                 }
             } else {
-                Notice(requireNotNull(lesson.saved()))
+                Notice(requireNotNull(lesson.saved(r)))
                 if (lesson.points.size < lesson.rows.size) {
-                    Action("Plot ${lesson.rows[lesson.points.size].month}") { model.editRain(lesson.points.size, false) }
+                    val nextMonth = lesson.rows[lesson.points.size].month
+                    Action(stringResource(R.string.dl_plot_month, r.month(nextMonth)), focusKey = "Plot $nextMonth") { model.editRain(lesson.points.size, false) }
                 } else {
-                    Action("Review graph") {
+                    Action(stringResource(R.string.dl_review_graph), focusKey = "Review graph") {
                         val scaleChange = model.notice
                         update(lesson.copy(stage = RainStage.GRAPH))
                         model.notice = scaleChange
@@ -142,72 +163,72 @@ fun DataLab(model: LabModel, audio: LabAudio) {
                 }
             }
             Notice(model.notice)
-            if (changed) LinkAction("Discard changes") {
+            if (changed) LinkAction(stringResource(R.string.dl_discard)) {
                 draft.reset(saved?.toString().orEmpty())
                 if (model.editingGraph) model.back()
             }
-            if (lesson.points.isNotEmpty()) Action("Undo last save", false, !changed, icon = Glyph.Undo, onClick = ::undo)
-            LinkAction("Read table") { audio.read(lesson.table()) }
+            if (lesson.points.isNotEmpty()) Action(stringResource(R.string.dl_undo), false, !changed, focusKey = "Undo last save", icon = Glyph.Undo, onClick = ::undo)
+            LinkAction(stringResource(R.string.dl_read_table)) { audio.read(lesson.table()) }
         }
         RainStage.GRAPH -> {
-            Display("Your rainfall graph")
-            Body(lesson.source.description)
+            Display(stringResource(R.string.dl_your_graph))
+            Body(sourceText)
             Notice(model.notice)
             Explorer(lesson.series(), lesson.selected, model.rainView, model, audio,
                 select = { update(lesson.copy(selected = it)) },
                 edit = { model.editRain(lesson.selected, true) }, previous = lesson.previous) {
-                Action("Undo last save", false, icon = Glyph.Undo, onClick = ::undo)
-                Action("Answer question", false) { update(lesson.copy(stage = RainStage.QUESTION)) }
+                Action(stringResource(R.string.dl_undo), false, focusKey = "Undo last save", icon = Glyph.Undo, onClick = ::undo)
+                Action(stringResource(R.string.dl_answer_q), false, focusKey = "Answer question") { update(lesson.copy(stage = RainStage.QUESTION)) }
             }
         }
         RainStage.QUESTION -> {
-            Display(rainQuestion)
-            Body(lesson.source.description)
+            Display(stringResource(R.string.dl_question))
+            Body(sourceText)
             SourceTable(lesson, audio)
             Column(Modifier.selectableGroup()) {
-                for (i in 0..TIE) Option(answerName(i), lesson.choice == i) { update(lesson.copy(choice = i)) }
+                for (i in 0..TIE) Option(r.answer(i), lesson.choice == i) { update(lesson.copy(choice = i)) }
             }
-            Action("Lock answer", enabled = lesson.choice != null) {
+            Action(stringResource(R.string.dl_lock), enabled = lesson.choice != null, focusKey = "Lock answer") {
                 if (model.rain == lesson) {
                     update(lesson.lock())
                     model.pendingRainSpeech = "Answer locked. Reveal the solution when ready."
                 }
             }
-            Action("Review graph", false) { model.back() }
+            Action(stringResource(R.string.dl_review_graph), false, focusKey = "Review graph") { model.back() }
         }
         RainStage.LOCKED -> {
-            Display("Answer locked")
-            Body(lesson.source.description)
-            Label("You chose ${answerName(requireNotNull(lesson.choice))}.")
-            Action("Reveal solution") { if (lesson == model.rain) update(lesson.reveal()) }
+            Display(stringResource(R.string.dl_answer_locked))
+            Body(sourceText)
+            Label(stringResource(R.string.dl_you_chose, r.answer(requireNotNull(lesson.choice))))
+            Action(stringResource(R.string.dl_reveal), focusKey = "Reveal solution") { if (lesson == model.rain) update(lesson.reveal()) }
         }
         RainStage.RESULT -> {
-            Display("Check your answer")
-            Body(lesson.source.description)
+            Display(stringResource(R.string.dl_check))
+            Body(sourceText)
             Panel {
-                Label("You chose ${answerName(requireNotNull(lesson.choice))}.", MaterialTheme.colorScheme.tertiary)
+                Label(stringResource(R.string.dl_you_chose, r.answer(requireNotNull(lesson.choice))), MaterialTheme.colorScheme.tertiary)
                 Body(lesson.solution())
             }
-            Action("Read solution", false) { audio.read(lesson.instructions("")) }
-            Label("Compare with the source")
+            Action(stringResource(R.string.dl_read_solution), false, focusKey = "Read solution") { audio.read(lesson.instructions("")) }
+            Label(stringResource(R.string.dl_compare))
             Panel {
                 lesson.rows.forEachIndexed { i, item ->
                     if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Body("${item.month}. Table ${item.mm} mm. Your point ${lesson.points[i]} mm.")
+                    Body(stringResource(R.string.dl_row_compare, r.month(item.month), item.mm, lesson.points[i]))
                 }
             }
-            Action("Revisit graph") { update(lesson.copy(stage = RainStage.GRAPH, choice = null)) }
+            Action(stringResource(R.string.dl_revisit), focusKey = "Revisit graph") { update(lesson.copy(stage = RainStage.GRAPH, choice = null)) }
             if (lesson.attempts.size > 1) {
-                Label("Previous attempts")
+                Label(stringResource(R.string.dl_prev))
                 lesson.attempts.dropLast(1).forEach {
-                    Body("You chose ${answerName(it.answer)}. June to August, ${it.entries.joinToString()} mm. ${it.explanation()}")
+                    Body(stringResource(R.string.dl_prev_attempt, r.answer(it.answer), it.entries.joinToString(), it.explanation()))
                 }
             }
         }
     }
-    LinkAction("Scan a table") { audio.stop(); model.scanTable() }
-    LinkAction("Clear lesson") { audio.stop(); clearing = true }
-    if (clearing) ConfirmDialog("Clear rainfall points and answers?", "Clear", { clearing = false }) {
+    LinkAction(stringResource(R.string.dl_scan)) { audio.stop(); model.scanTable() }
+    LinkAction(stringResource(R.string.dl_clear_lesson)) { audio.stop(); clearing = true }
+    if (clearing) ConfirmDialog(stringResource(R.string.dl_clear_ask), stringResource(R.string.dl_clear), { clearing = false }) {
         model.startData(RainSource.example)
         model.dataStarted = false
         model.lastTask = null

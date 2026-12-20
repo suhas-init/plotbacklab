@@ -8,7 +8,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.plotback.lab.domain.*
 
@@ -25,21 +27,20 @@ internal fun GuidedStages(
         StudyStage.QUESTION -> {
             Display(study.name)
             Body(study.question)
-            Body("A guided study: question, apparatus, prediction, measurement, table, " +
-                "graph, inference and a practice assessment.")
-            Action("Begin investigation") { study.begin() }
+            Body(stringResource(R.string.st_guided))
+            Action(stringResource(R.string.st_begin), focusKey = "Begin investigation") { study.begin() }
         }
         StudyStage.SETUP -> {
-            Display("Apparatus and safety")
+            Display(stringResource(R.string.st_setup))
             study.safety.forEachIndexed { index, line ->
                 Panel { Body("${index + 1}. $line") }
             }
-            Action("Continue to prediction") { study.advance() }
+            Action(stringResource(R.string.st_continue_pred), focusKey = "Continue to prediction") { study.advance() }
         }
         StudyStage.PREDICT -> {
-            Display("Your prediction")
+            Display(stringResource(R.string.st_your_pred))
             Body(study.question)
-            Body("Choose your prediction before measuring. You will test it against your own records.")
+            Body(stringResource(R.string.st_choose_pred))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 study.predictionOptions.forEach { option ->
                     Option(option, study.prediction == option) { study.predict(option) }
@@ -51,40 +52,38 @@ internal fun GuidedStages(
             capture()
         }
         StudyStage.TABLE -> {
-            Display("Table of records")
+            Display(stringResource(R.string.st_table))
             if (study.tableLines().all { it == "No runs yet." || it == "No trials yet." }) {
-                Body("No records yet. Go back and take a measurement first.")
+                Body(stringResource(R.string.st_no_records))
             }
             study.tableLines().forEach { line ->
                 Panel { Body(line) }
             }
-            PairActions("Back to measurement", "Continue to graph", {
+            PairActions(stringResource(R.string.st_back_measure), stringResource(R.string.st_continue_graph), {
                 study.back()
             }, {
                 study.advance()
             })
         }
         StudyStage.GRAPH -> {
-            Display("Graph")
+            Display(stringResource(R.string.st_graph))
             val series = study.graphSeries()
             if (series == null) {
-                Body("No records to plot yet.")
-                LinkAction("Back to measurement") { study.back() }
+                Body(stringResource(R.string.st_no_plot))
+                LinkAction(stringResource(R.string.st_back_measure)) { study.back() }
             } else {
-                Body("Play the graph or step through the points. Each point names its record " +
-                    "and plays its value, so unequal ${if (study is PendulumStudy) "lengths" else "trials"} " +
-                    "stay distinguishable by ear.")
+                Body(stringResource(R.string.st_graph_help,
+                    stringResource(if (study is PendulumStudy) R.string.st_lengths_word else R.string.st_trials_word)))
                 Explorer(series, study.selected, study.view, model, audio, select = { study.selected = it }) {
-                    Action("Continue to inference") { study.advance() }
+                    Action(stringResource(R.string.st_continue_infer), focusKey = "Continue to inference") { study.advance() }
                 }
             }
         }
         StudyStage.INFER -> {
-            Display("Inference")
+            Display(stringResource(R.string.st_infer))
             study.inference().forEach { line -> Panel { Body(line) } }
-            Body("Compare repeated records before you trust any single number. This is practice, " +
-                "not a graded assessment.")
-            Action("Continue to assessment") { study.advance() }
+            Body(stringResource(R.string.st_compare_note))
+            Action(stringResource(R.string.st_continue_assess), focusKey = "Continue to assessment") { study.advance() }
         }
         StudyStage.VIVA -> AssessmentStages(model, audio, study)
         StudyStage.REVIEW -> SavedDocStages(model, audio, study)
@@ -105,87 +104,86 @@ internal fun DissolveLab(model: LabModel, audio: LabAudio, study: DissolveStudy,
 @Composable
 private fun PendulumCapture(model: LabModel, audio: LabAudio, study: PendulumStudy) {
     val haptic = LocalHapticFeedback.current
-    Body("Measure from the pivot to the centre of the bob, in metres. Then time " +
-        "${study.cycles} complete swings at that length.")
-    NumericEntry(study.lengthDraft, "Length in metres", false, "m")
+    val res = LocalContext.current.resources
+    Body(stringResource(R.string.st_measure_length, study.cycles))
+    NumericEntry(study.lengthDraft, stringResource(R.string.st_length_label), false, stringResource(R.string.st_unit_m))
     if (study.lengthDraft.text.isNotEmpty() &&
         (coordinate(study.lengthDraft.text)?.let { study.acceptableLength(it) } == false)) {
-        Notice("Use a length between 0.05 and 2.50 metres.", true)
+        Notice(stringResource(R.string.st_len_range), true)
     }
-    Action("Use this length", enabled = coordinate(study.lengthDraft.text)?.let {
+    Action(stringResource(R.string.st_use_length), enabled = coordinate(study.lengthDraft.text)?.let {
         study.acceptableLength(it)
-    } == true) { if (!study.enterLength()) study.notice = "Could not use that length. Try again." }
+    } == true, focusKey = "Use this length") {
+        if (!study.enterLength()) study.notice = res.getString(R.string.st_could_not_use)
+    }
     study.currentLength?.let { metres ->
-        Label("Timing runs at ${metres.number()} metres")
-        Body("Start the timer as the bob leaves the top of a swing. Count ${study.cycles} complete " +
-            "back and forth swings, then stop. T is the total time divided by ${study.cycles}.")
-        PairActions("Count 5 swings", "Count 10 swings",
+        Label(stringResource(R.string.st_timing_runs, metres.number()))
+        Body(stringResource(R.string.st_timer_help, study.cycles))
+        PairActions(stringResource(R.string.st_count5), stringResource(R.string.st_count10),
             { study.updateCycles(5) }, { study.updateCycles(10) })
         if (!study.timing) {
-            Action("Start timing") {
+            Action(stringResource(R.string.st_start_timing), focusKey = "Start timing") {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                if (!model.quiet && !audio.touchExploration) audio.read("Timing started")
+                if (!model.quiet && !audio.touchExploration) audio.read(res.getString(R.string.st_timing_started))
                 study.startTiming()
             }
-            Action("Time a simulated swing · labelled simulation", false) {
+            Action(stringResource(R.string.st_sim_swing), false, focusKey = "Time a simulated swing · labelled simulation") {
                 study.timeSimulated()
             }
         } else {
-            Action("Stop timing after ${study.cycles} complete swings") {
+            Action(stringResource(R.string.st_stop_timing, study.cycles), focusKey = "Stop timing after ${study.cycles} complete swings") {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 val ok = study.stopTiming()
                 if (!model.quiet && !audio.touchExploration) audio.read(study.notice)
                 if (ok && model.touchCues) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             }
         }
-        Body("Simulation uses the same cycle detector with an ideal pendulum. It is clearly " +
-            "labelled and is never presented as a measurement.")
+        Body(stringResource(R.string.st_sim_note))
         study.lastRun?.let { run ->
             Panel {
-                Body("Last run. T ${run.period.measured()} seconds, from ${run.seconds.measured()} seconds " +
-                    "over ${run.cycles} swings. ${run.origin}.")
+                Body(stringResource(R.string.st_last_run, run.period.measured(), run.seconds.measured(), run.cycles, run.origin))
             }
         }
-        LinkAction("Undo last run") { study.undoLast() }
-        Label("Add a second run at this length to show your timing spread, or change the length.")
+        LinkAction(stringResource(R.string.st_undo_run)) { study.undoLast() }
+        Label(stringResource(R.string.st_add_second))
     }
     if (study.lengths.isNotEmpty()) {
         Panel {
-            Label("Lengths so far")
+            Label(stringResource(R.string.st_lengths_so_far))
             study.tableLines().forEach { line -> Body(line) }
         }
-        Action("Continue to table", enabled = study.lengths.any { it.runs.isNotEmpty() }) { study.goTable() }
+        Action(stringResource(R.string.st_continue_table), enabled = study.lengths.any { it.runs.isNotEmpty() }, focusKey = "Continue to table") { study.goTable() }
     }
 }
 
 @Composable
 private fun DissolveCapture(model: LabModel, audio: LabAudio, study: DissolveStudy) {
     val haptic = LocalHapticFeedback.current
-    Body("Use equal portions of sugar in equal volumes of room-temperature water. " +
-        "Change only the stirring between trials.")
-    Label("Condition for this trial")
+    val res = LocalContext.current.resources
+    Body(stringResource(R.string.st_dis_help))
+    Label(stringResource(R.string.st_condition))
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Option("Stirred gently and steadily", study.stirred) { study.stirred = true }
-        Option("Not stirred", !study.stirred) { study.stirred = false }
+        Option(stringResource(R.string.st_stirred), study.stirred) { study.stirred = true }
+        Option(stringResource(R.string.st_not_stirred), !study.stirred) { study.stirred = false }
     }
-    Label("Who confirms the endpoint?")
+    Label(stringResource(R.string.st_who))
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
-            "Partner observed the endpoint",
-            "I observed, partner agreed",
-            "Both of us observed it together"
-        ).forEach { option ->
-            Option(option, study.observer == option) { study.observer = option }
+            "Partner observed the endpoint" to R.string.st_obs_partner,
+            "I observed, partner agreed" to R.string.st_obs_me,
+            "Both of us observed it together" to R.string.st_obs_both
+        ).forEach { (option, text) ->
+            Option(stringResource(text), study.observer == option) { study.observer = option }
         }
     }
     if (!study.timing) {
-        Action("Start trial when the sugar goes in") {
+        Action(stringResource(R.string.st_start_trial), focusKey = "Start trial when the sugar goes in") {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            if (!model.quiet && !audio.touchExploration) audio.read("Trial started")
+            if (!model.quiet && !audio.touchExploration) audio.read(res.getString(R.string.st_trial_started))
             study.startTrial()
         }
     } else {
-        Action("Fully dissolved · stop the trial") {
+        Action(stringResource(R.string.st_dissolved), focusKey = "Fully dissolved · stop the trial") {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             val ok = study.stopTrial()
             if (!model.quiet && !audio.touchExploration) audio.read(study.notice)
@@ -194,24 +192,24 @@ private fun DissolveCapture(model: LabModel, audio: LabAudio, study: DissolveStu
     }
     if (study.trials.isNotEmpty()) {
         Panel {
-            Label("Trials so far")
+            Label(stringResource(R.string.st_trials_so_far))
             study.tableLines().forEach { line -> Body(line) }
         }
-        LinkAction("Undo last trial") { study.undoLast() }
-        Action("Continue to table") { study.goTable() }
+        LinkAction(stringResource(R.string.st_undo_trial)) { study.undoLast() }
+        Action(stringResource(R.string.st_continue_table), focusKey = "Continue to table") { study.goTable() }
     }
 }
 
 @Composable
 private fun AssessmentStages(model: LabModel, audio: LabAudio, study: GuidedStudy) {
     val assessment = study.assessment
+    val res = LocalContext.current.resources
     if (!assessment.submitted) {
-        Display("Practice assessment")
-        Body("Answer every question. You can change your answers until you submit. " +
-            "Model answers and rubric feedback appear only after you submit.")
+        Display(stringResource(R.string.st_practice_assess))
+        Body(stringResource(R.string.st_answer_every))
         assessment.questions.forEachIndexed { index, question ->
             Panel {
-                Label("Question ${index + 1} of ${assessment.questions.size}")
+                Label(stringResource(R.string.st_question_n, index + 1, assessment.questions.size))
                 Body(question.prompt)
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     question.options.forEachIndexed { option, text ->
@@ -221,92 +219,92 @@ private fun AssessmentStages(model: LabModel, audio: LabAudio, study: GuidedStud
             }
         }
         Panel {
-            Label("Your explanation")
+            Label(stringResource(R.string.st_your_expl))
+            val why = stringResource(R.string.st_why)
             OutlinedTextField(assessment.explanation, {
                 assessment.explanation = it.take(600)
                 audio.stop()
-            }, label = { Text("Why did your records lead to this conclusion?") }, maxLines = 4)
+            }, label = { Text(why) }, maxLines = 4)
         }
-        Action("Submit assessment", enabled = assessment.complete) { audio.stop(); assessment.submit() }
+        Action(stringResource(R.string.st_submit), enabled = assessment.complete, focusKey = "Submit assessment") { audio.stop(); assessment.submit() }
     } else {
-        Display("Assessment review")
+        Display(stringResource(R.string.st_review))
         study.rubric().forEach { line ->
             Panel {
-                Label(line.dimension + " · " + if (line.met) "Met" else "Not yet")
+                Label(stringResource(if (line.met) R.string.st_met else R.string.st_not_yet, line.dimension))
                 Body(line.feedback)
             }
         }
-        Label("Model answers")
+        Label(stringResource(R.string.st_model_answers))
         assessment.questions.forEachIndexed { index, question ->
             Panel {
-                Body("Question ${index + 1}. ${question.prompt}")
-                Body("Model answer. ${question.modelAnswer}", MaterialTheme.colorScheme.onSurface)
+                Body(stringResource(R.string.st_question_prompt, index + 1, question.prompt))
+                Body(stringResource(R.string.st_model_answer, question.modelAnswer), MaterialTheme.colorScheme.onSurface)
             }
         }
         if (assessment.explanation.isNotEmpty()) {
             Panel {
-                Label("Your explanation")
+                Label(stringResource(R.string.st_your_expl))
                 Body(assessment.explanation)
             }
         }
-        Action("Save investigation") {
-            if (study.saveModel(model)) study.notice = "Saved. Find it under Saved investigations on Home."
-            else study.notice = "Could not save. Try again."
+        Action(stringResource(R.string.st_save), focusKey = "Save investigation") {
+            if (study.saveModel(model)) study.notice = res.getString(R.string.st_saved_note)
+            else study.notice = res.getString(R.string.st_save_fail)
         }
         study.lastSaved?.let { doc ->
-            var exported by remember { mutableStateOf<String?>(null) }
-            ExportAction(doc) { ok -> exported = if (ok) "Exported." else "Could not export. Try again." }
-            exported?.let { Notice(it, it.startsWith("Could")) }
+            var exported by remember { mutableStateOf<Boolean?>(null) }
+            ExportAction(doc) { ok -> exported = ok }
+            exported?.let { Notice(stringResource(if (it) R.string.st_exported else R.string.st_export_fail), !it) }
         }
-        LinkAction("Try the assessment again") { study.assessment.reset() }
+        LinkAction(stringResource(R.string.st_try_again)) { study.assessment.reset() }
     }
 }
 
 @Composable
 private fun SavedDocStages(model: LabModel, audio: LabAudio, study: GuidedStudy) {
     val doc = study.savedDoc ?: run {
-        Body("No saved investigation is open.")
-        LinkAction("Start a fresh study") { study.clear() }
+        Body(stringResource(R.string.st_no_saved))
+        LinkAction(stringResource(R.string.st_fresh)) { study.clear() }
         return
     }
     Display(doc.title)
-    SourceLabel("Saved investigation · Teacher review")
-    Body("Experiment. ${doc.experiment}. Units. ${doc.units}.")
-    doc.prediction?.let { Panel { Label("Prediction recorded"); Body(it) } }
-    Label("Records")
+    SourceLabel(stringResource(R.string.st_saved_label))
+    Body(stringResource(R.string.st_exp_units, doc.experiment, doc.units))
+    doc.prediction?.let { Panel { Label(stringResource(R.string.st_pred_rec)); Body(it) } }
+    Label(stringResource(R.string.st_records))
     doc.readings.forEach { item ->
         Panel {
             Label(item.name)
-            Body("Value ${item.entry?.measured() ?: "missing"} ${doc.units}. Origin ${item.origin}.")
-            item.warning?.let { Body("Quality at capture. $it", MaterialTheme.colorScheme.error) }
+            Body(stringResource(R.string.st_value, item.entry?.measured() ?: stringResource(R.string.st_missing), doc.units, item.origin))
+            item.warning?.let { Body(stringResource(R.string.st_quality, it), MaterialTheme.colorScheme.error) }
         }
     }
     if (doc.rows.isNotEmpty()) {
-        Label("Study rows")
+        Label(stringResource(R.string.st_study_rows))
         doc.rows.forEach { item -> Panel { Body(item.detail) } }
     }
     if (doc.answers.isNotEmpty()) {
-        Label("Assessment answers")
+        Label(stringResource(R.string.st_assess_answers))
         doc.answers.forEachIndexed { index, answer ->
-            Panel { Body("Attempt ${index + 1}. Inspected record ${answer.index + 1}. ${answer.decision}") }
+            Panel { Body(stringResource(R.string.st_attempt, index + 1, answer.index + 1, answer.decision)) }
         }
     }
     if (doc.peer.isNotEmpty()) {
-        Label("Peer reviews")
+        Label(stringResource(R.string.st_peer_reviews))
         doc.peer.forEach { item ->
             Panel {
-                Body("Learner B inspected reading ${item.index + 1}. ${item.decision}. ${item.reason}. " +
-                    "Would change mind if: ${item.mindChange}. " +
-                    if (item.supported) "Supported by the evidence." else "Not supported by the evidence.")
+                Body(stringResource(R.string.st_peer_line, item.index + 1, item.decision, item.reason, item.mindChange,
+                    stringResource(if (item.supported) R.string.st_supported else R.string.st_not_supported)))
             }
         }
     }
     if (doc.explanation.isNotEmpty()) {
-        Label("Student explanation")
+        Label(stringResource(R.string.st_student_expl))
         Panel { Body(doc.explanation) }
     }
-    var exported by remember { mutableStateOf<String?>(null) }
-    ExportAction(doc) { ok -> exported = if (ok) "Exported." else "Could not export. Try again." }
-    exported?.let { Notice(it, it.startsWith("Could")) }
-    LinkAction("Start a fresh study") { study.clear() }
+    var exported by remember { mutableStateOf<Boolean?>(null) }
+    ExportAction(doc) { ok -> exported = ok }
+    exported?.let { Notice(stringResource(if (it) R.string.st_exported else R.string.st_export_fail), !it) }
+    LinkAction(stringResource(R.string.st_fresh)) { study.clear() }
 }

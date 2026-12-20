@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
@@ -198,32 +199,58 @@ internal fun liveReading(light: Boolean, book: SensorNotebook): Reading {
     return reading
 }
 
+/** Display text for the fixed English status lines the sensor listeners produce. */
+@Composable
+internal fun sensorStatusText(status: String): String = when (status) {
+    "Waiting for a reading…" -> stringResource(R.string.sn_st_waiting)
+    "Ambient light" -> stringResource(R.string.sn_st_ambient)
+    "Light reading unavailable." -> stringResource(R.string.sn_st_light_unavail)
+    "Angle from face up" -> stringResource(R.string.sn_st_angle)
+    "Hold still for a moment." -> stringResource(R.string.sn_st_hold)
+    "This sensor is unavailable. Try another lab." -> stringResource(R.string.sn_st_sensor_unavail)
+    "No recent signal. Hold steady or restart measuring." -> stringResource(R.string.sn_st_nosignal)
+    "Measurement paused." -> stringResource(R.string.sn_st_paused)
+    else -> status
+}
+
+@Composable
+private fun noticeText(notice: String): String = when {
+    notice == "Timer active. Position the phone now." -> stringResource(R.string.sn_n_timer_active)
+    notice == "Could not save. Wait for a stable reading and try again." -> stringResource(R.string.sn_n_could_not)
+    notice == "Timer cancelled. Start again when ready." -> stringResource(R.string.sn_n_timer_cancel)
+    notice == "Last reading removed." -> stringResource(R.string.sn_n_removed)
+    notice == "Readings cleared." -> stringResource(R.string.sn_n_cleared)
+    else -> Regex("Saved reading (\\d+)\\.").matchEntire(notice)?.let {
+        stringResource(R.string.sn_n_saved, it.groupValues[1].toInt())
+    } ?: notice
+}
+
 @Composable
 fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
     val light = page == LabPage.LIGHT
-    val unit = book.kind.spoken
+    val unit = book.kind.say
     val haptic = LocalHapticFeedback.current
     val values = book.values
     val c = MaterialTheme.colorScheme
     if (book.exploring && values.isNotEmpty()) {
-        Display(if (light) "Light readings" else "Angle readings")
-        Body("Which reading changed? Select a point to check it against another.")
+        Display(stringResource(if (light) R.string.sn_light_readings else R.string.sn_angle_readings))
+        Body(stringResource(R.string.sn_which_changed))
         Explorer(book.series, book.selected, book.view, model, audio, select = { book.selected = it }) {
             if (values.size >= 2) Defend(book)
-            if (light) Action("Evidence Challenge", false) { open(LabPage.EVIDENCE) }
-            Action("Return to readings", false) { model.back() }
+            if (light) Action(stringResource(R.string.sn_evidence), false, focusKey = "Evidence Challenge") { open(LabPage.EVIDENCE) }
+            Action(stringResource(R.string.sn_return), false, focusKey = "Return to readings") { model.back() }
         }
         return
     }
     Display(book.experiment)
     Body(book.instruction())
     val reading = if (book.active) liveReading(light, book) else Reading(status = "Measurement paused.")
+    val statusLine = sensorStatusText(reading.status)
     val value = reading.current(light)
-    val current = if (value == null) reading.status else "${value.fmt()} $unit"
+    val current = if (value == null) statusLine else "${value.fmt()} $unit"
     val signalNote = when {
-        reading.stale -> "Stale signal. Change the light to refresh."
-        light && value != null && book.alreadySaved(reading.eventNs) ->
-            "Already saved. Wait for a new sensor event before saving again."
+        reading.stale -> stringResource(R.string.sn_stale)
+        light && value != null && book.alreadySaved(reading.eventNs) -> stringResource(R.string.sn_already)
         else -> null
     }
     val reported = if (signalNote != null) "$current. $signalNote" else current
@@ -251,61 +278,69 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
             drawLine(c.primary, center - arm, center + arm, 6.dp.toPx(), StrokeCap.Round)
             drawCircle(c.tertiary, 5.dp.toPx(), center + arm)
         }
-        if (signalNote != null) Body("Last reported · $signalNote", c.error)
-        else SourceLabel("Live · ${reading.status}")
+        if (signalNote != null) Body(stringResource(R.string.sn_last_reported, signalNote), c.error)
+        else SourceLabel(stringResource(R.string.sn_live, statusLine))
     } else Panel { Body(current, if (reading.unavailable) c.error else c.onSurfaceVariant) }
     when {
-        !book.active -> Action("Start measuring") { book.active = true }
-        reading.unavailable -> Action(if (light) "Measure an angle" else "Measure light") {
+        !book.active -> Action(stringResource(R.string.sn_start), focusKey = "Start measuring") { book.active = true }
+        reading.unavailable -> Action(stringResource(if (light) R.string.sn_measure_angle else R.string.sn_measure_light),
+            focusKey = if (light) "Measure an angle" else "Measure light") {
             open(if (light) LabPage.TILT else LabPage.LIGHT)
         }
         book.needsPrediction -> {
-            Label("How will the next reading compare?")
-            listOf("Higher", "Lower", "About the same").forEach { answer ->
-                Action(answer, false) { if (book.needsPrediction) book.prediction = answer }
-            }
+            Label(stringResource(R.string.sn_how_compare))
+            listOf("Higher" to R.string.sn_higher, "Lower" to R.string.sn_lower, "About the same" to R.string.sn_same)
+                .forEach { (answer, text) ->
+                    Action(stringResource(text), false, focusKey = answer) { if (book.needsPrediction) book.prediction = answer }
+                }
         }
-        values.size == 12 -> Body("12 readings saved. Undo or clear to take another.")
-        timer != null -> Action("Cancel timer") { book.cancelTimer() }
+        values.size == 12 -> Body(stringResource(R.string.sn_twelve))
+        timer != null -> Action(stringResource(R.string.sn_cancel_timer), focusKey = "Cancel timer") { book.cancelTimer() }
         else -> {
-            Action("Save reading", enabled = value != null) {
+            Action(stringResource(R.string.sn_save_reading), enabled = value != null, focusKey = "Save reading") {
                 if (values === book.values) confirm(latest.current(light)?.let { book.save(it, SystemClock.elapsedRealtime(), latest.eventNs) } == true)
             }
-            Action("Save in 3 seconds", false, value != null) { book.startTimer() }
+            Action(stringResource(R.string.sn_save_3s), false, value != null, focusKey = "Save in 3 seconds") { book.startTimer() }
         }
     }
-    Notice(book.notice, book.notice.startsWith("Could not"))
+    Notice(noticeText(book.notice), book.notice.startsWith("Could not"))
     if (light && values.isNotEmpty() && timer == null) {
-        Action("Evidence Challenge", false) { open(LabPage.EVIDENCE) }
+        Action(stringResource(R.string.sn_evidence), false, focusKey = "Evidence Challenge") { open(LabPage.EVIDENCE) }
     }
     if (book.active) {
-        LinkAction("Read current value") { audio.read(reported) }
+        LinkAction(stringResource(R.string.sn_read_value)) { audio.read(reported) }
     }
     if (values.isNotEmpty()) {
         Panel {
-            Label("Saved readings", c.secondary)
+            Label(stringResource(R.string.sn_saved_readings), c.secondary)
             Body(book.summary())
-            if (values.size > 1) book.prediction?.let { Body("Prediction for reading 2 · $it") }
+            if (values.size > 1) book.prediction?.let {
+                Body(stringResource(R.string.sn_prediction, stringResource(when (it) {
+                    "Higher" -> R.string.sn_higher
+                    "Lower" -> R.string.sn_lower
+                    else -> R.string.sn_same
+                })))
+            }
         }
         if (values.size > 1) {
-            Action("Explore readings", primary = !book.active, enabled = timer == null) {
+            Action(stringResource(R.string.sn_explore), primary = !book.active, enabled = timer == null, focusKey = "Explore readings") {
                 book.deactivate()
                 book.exploring = true
             }
-            LinkAction("Hear comparison") { audio.read(book.summary()) }
+            LinkAction(stringResource(R.string.sn_hear)) { audio.read(book.summary()) }
         }
-        Action("Undo last reading", false, timer == null) { audio.stop(); if (book.values === values) book.undo() }
+        Action(stringResource(R.string.sn_undo), false, timer == null, focusKey = "Undo last reading") { audio.stop(); if (book.values === values) book.undo() }
         var confirmClear by remember { mutableStateOf(false) }
-        LinkAction("Clear readings", timer == null) { confirmClear = true }
+        LinkAction(stringResource(R.string.sn_clear), timer == null) { confirmClear = true }
         val clearPrompt = if (light && model.evidence.live != null)
-            "Clear light readings? Your Evidence Challenge snapshot will remain in this session."
-        else "Clear all readings in this lab?"
-        if (confirmClear) ConfirmDialog(clearPrompt, "Clear", { confirmClear = false }) {
+            stringResource(R.string.sn_clear_ev)
+        else stringResource(R.string.sn_clear_all)
+        if (confirmClear) ConfirmDialog(clearPrompt, stringResource(R.string.sn_clear_confirm), { confirmClear = false }) {
             audio.stop()
             book.clear()
             confirmClear = false
         }
     }
-    if (book.active && timer == null && !reading.unavailable) LinkAction("Pause measuring") { book.deactivate() }
-    LinkAction("Practise with a pendulum") { open(LabPage.SIM) }
+    if (book.active && timer == null && !reading.unavailable) LinkAction(stringResource(R.string.sn_pause)) { book.deactivate() }
+    LinkAction(stringResource(R.string.sn_practise)) { open(LabPage.SIM) }
 }

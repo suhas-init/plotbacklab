@@ -7,6 +7,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.plotback.lab.domain.*
 
@@ -205,124 +206,120 @@ internal class PeerBook(
 internal fun PeerLab(model: LabModel, audio: LabAudio) {
     val peer = model.evidence.peer ?: return
     val book = peer.notebook
-    SourceLabel(if (peer.practice) "${peer.title} · Example data · Simulated evidence"
-        else "Light readings · Pass the phone")
+    SourceLabel(if (peer.practice) stringResource(R.string.pe_src_practice, stringResource(R.string.pe_title_practice))
+        else stringResource(R.string.pe_src_live))
     when (peer.step) {
         PeerStep.INTRO -> {
-            Display("Pass the phone")
-            Body("Learner A kept the phone still, took reading 1 in room light, reading 2 in shade " +
-                "and reading 3 back in room light.")
-            Body("Now hand the phone to learner B. Learner B listens to the graph, picks one reading " +
-                "and checks it against the instrument record.")
-            Body("Learner B's answers stay hidden, including from TalkBack, until B submits.")
+            Display(stringResource(R.string.pe_pass))
+            Body(stringResource(R.string.pe_intro_a))
+            Body(stringResource(R.string.pe_intro_b))
+            Body(stringResource(R.string.pe_intro_c))
             if (peer.practice) {
-                Label("Practice copy")
-                Body("This labelled practice copy uses example data. One evidence slot is simulated so " +
-                    "you can try a review without hardware.")
+                Label(stringResource(R.string.pe_practice_copy))
+                Body(stringResource(R.string.pe_practice_note))
             }
             Notice(peer.notice)
-            Action("Start learner B review") {
+            Action(stringResource(R.string.pe_start), focusKey = "Start learner B review") {
                 audio.stop()
                 peer.begin()
             }
         }
         PeerStep.INSPECT -> {
-            Display("Inspect a reading")
+            Display(stringResource(R.string.pe_inspect))
             if (peer.selected < 0) {
-                Body("Hear the notebook first, then choose the reading you want to inspect.")
-                Action("Play notebook graph", false, !model.quiet) {
+                Body(stringResource(R.string.pe_hear_first))
+                Action(stringResource(R.string.pe_play_graph), false, !model.quiet, focusKey = "Play notebook graph") {
                     audio.playTones(book.graph.frequencies)
                 }
-                Label("Which reading will you inspect?")
+                Label(stringResource(R.string.pe_which))
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     book.entries.forEachIndexed { index, _ ->
-                        Option("Reading ${index + 1}", peer.selected == index) { peer.inspect(index) }
+                        Option(stringResource(R.string.ev_reading, index + 1), peer.selected == index) { peer.inspect(index) }
                     }
                 }
             } else {
-                Body("Reading ${peer.selected + 1}. ${book.comparison}")
-                Action("Play this point, then the source", false,
-                    book.current.usable && !model.quiet) {
+                Body(stringResource(R.string.pe_reading_cmp, peer.selected + 1, book.comparison))
+                Action(stringResource(R.string.pe_play_point), false,
+                    book.current.usable && !model.quiet, focusKey = "Play this point, then the source") {
                     val graph = book.graph
                     audio.playTones(listOf(graph.scale.hz(book.entries[peer.selected]),
                         graph.scale.hz(requireNotNull(book.current.lux))))
                 }
-                PairActions("Choose another reading", "Continue to decision",
+                PairActions(stringResource(R.string.pe_choose_another), stringResource(R.string.pe_continue_decision),
                     { peer.chooseAnother() }, { peer.continueToDecision() })
             }
             Notice(peer.notice)
         }
         PeerStep.DECIDE -> {
-            Display("Decide about reading ${peer.selected + 1}")
+            Display(stringResource(R.string.pe_decide, peer.selected + 1))
             Panel {
-                Label("Reading ${peer.selected + 1}")
+                Label(stringResource(R.string.ev_reading, peer.selected + 1))
                 Body(book.comparison)
             }
-            Label("What should learner A do with this entry?")
+            Label(stringResource(R.string.pe_what_a))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Decision.entries.forEach { decision ->
-                    Option(decision.label, peer.choice == decision) { peer.choice = decision }
+                    Option(decisionText(decision), peer.choice == decision) { peer.choice = decision }
                 }
             }
-            Label("What evidence supports your choice?")
+            Label(stringResource(R.string.ev_what_evidence))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Reason.entries.forEach { reason ->
-                    Option(reason.label, peer.reason == reason) { peer.reason = reason }
+                    Option(reasonText(reason), peer.reason == reason) { peer.reason = reason }
                 }
             }
             Notice(peer.notice)
-            Action("Continue", enabled = peer.choice != null && peer.reason != null) {
+            Action(stringResource(R.string.pe_continue), enabled = peer.choice != null && peer.reason != null, focusKey = "Continue") {
                 peer.continueToJustify()
             }
         }
         PeerStep.JUSTIFY -> {
-            Display("What observation would change your mind?")
-            Body("Choose the observation that would make you review this decision again. " +
-                "You can also type your own answer.")
+            Display(stringResource(R.string.pe_mind))
+            Body(stringResource(R.string.pe_mind_help))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(
-                    "A fresh capture under the same conditions that keeps giving the other value.",
-                    "A second person measuring the same spot with another instrument.",
-                    "Nothing here would change my mind."
-                ).forEach { option ->
-                    Option(option, peer.mindChange == option) { peer.mindChange = option }
+                    "A fresh capture under the same conditions that keeps giving the other value." to R.string.pe_m1,
+                    "A second person measuring the same spot with another instrument." to R.string.pe_m2,
+                    "Nothing here would change my mind." to R.string.pe_m3
+                ).forEach { (option, text) ->
+                    Option(stringResource(text), peer.mindChange == option) { peer.mindChange = option }
                 }
             }
+            val optional = stringResource(R.string.pe_optional)
             OutlinedTextField(peer.typedMind.text, {
                 peer.typedMind.text = it.take(240)
                 audio.stop()
-            }, label = { Text("Optional extra answer") }, maxLines = 3)
+            }, label = { Text(optional) }, maxLines = 3)
             Notice(peer.notice)
-            Action("Submit review", enabled = peer.mindChange != null || peer.typedMind.text.isNotBlank()) {
+            Action(stringResource(R.string.pe_submit), focusKey = "Submit review", enabled = peer.mindChange != null || peer.typedMind.text.isNotBlank()) {
                 audio.stop()
                 peer.submit()
             }
         }
         PeerStep.SUBMITTED -> {
             val last = peer.attempts.last()
-            Display(if (last.supported) "Evidence supports the review" else "Check the evidence again")
-            Notice((if (last.supported) "Supported. " else "Review the answer. ") + peer.nextStep(), !last.supported)
-            Label("Evidence trail")
+            Display(stringResource(if (last.supported) R.string.pe_ok else R.string.ev_res_bad))
+            Notice(stringResource(if (last.supported) R.string.pe_supported_next else R.string.pe_review_next, peer.nextStep()), !last.supported)
+            Label(stringResource(R.string.pe_trail))
             peer.trail().forEach { line ->
                 Panel {
                     Label(line.label)
                     Body(line.text)
                 }
             }
-            Action("Try another review") { audio.stop(); peer.retry() }
+            Action(stringResource(R.string.pe_try_another), focusKey = "Try another review") { audio.stop(); peer.retry() }
             if (!peer.practice) {
-                Action(if (peer.notebook.savedId == null) "Save investigation" else "Update saved copy") {
+                Action(stringResource(if (peer.notebook.savedId == null) R.string.ev_save else R.string.ev_update),
+                    focusKey = if (peer.notebook.savedId == null) "Save investigation" else "Update saved copy") {
                     model.savePeerChallenge(peer)
                 }
                 if (peer.notebook.savedId != null) {
-                    Notice("Saved. Find it under Saved investigations on Home.", false)
+                    Notice(stringResource(R.string.st_saved_note), false)
                     model.lastSavedDoc?.let { doc ->
                         if (doc.id == peer.notebook.savedId) {
-                            var exported by remember { mutableStateOf<String?>(null) }
-                            ExportAction(doc) { ok ->
-                                exported = if (ok) "Exported." else "Could not export. Try again."
-                            }
-                            exported?.let { Notice(it, it.startsWith("Could")) }
+                            var exported by remember { mutableStateOf<Boolean?>(null) }
+                            ExportAction(doc) { ok -> exported = ok }
+                            exported?.let { Notice(stringResource(if (it) R.string.st_exported else R.string.st_export_fail), !it) }
                         }
                     }
                 }
@@ -330,7 +327,7 @@ internal fun PeerLab(model: LabModel, audio: LabAudio) {
             }
         }
     }
-    LinkAction("Exit peer challenge") {
+    LinkAction(stringResource(R.string.pe_exit)) {
         audio.stop()
         model.evidence.peer = null
         model.focus.name = "Evidence Challenge"

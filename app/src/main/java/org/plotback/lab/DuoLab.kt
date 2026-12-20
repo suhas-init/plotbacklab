@@ -12,6 +12,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.delay
@@ -33,8 +34,8 @@ internal fun DuoLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
         }
         onDispose { hub.screenOpen = false }
     }
-    Display("Two-phone pendulum")
-    SourceLabel("Same app on both phones · Bluetooth only · no internet")
+    Display(stringResource(R.string.du_title))
+    SourceLabel(stringResource(R.string.du_source))
     when (hub.role) {
         DuoRole.NONE -> RoleChoice(model, hub)
         DuoRole.LEARNER -> LearnerView(model, hub, audio, open)
@@ -45,16 +46,14 @@ internal fun DuoLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit) {
 
 @Composable
 private fun RoleChoice(model: LabModel, hub: DuoHub) {
-    Body("One phone stays still and watches the pendulum with its camera. The other phone is yours: it starts a run, " +
-        "tells you when the camera is ready, and receives the timing. The camera station times every swing on its own clock " +
-        "and sends only numbers. Pictures never leave the station phone.")
+    Body(stringResource(R.string.du_role_intro))
     Panel {
-        Label("Before you start")
-        Body("1. Pair the two phones once in Android Bluetooth settings.")
-        Body("2. On the camera phone choose Camera station. On your phone choose Learner.")
+        Label(stringResource(R.string.du_before))
+        Body(stringResource(R.string.du_step1))
+        Body(stringResource(R.string.du_step2))
     }
-    Action("This phone is the learner's phone") { hub.chooseLearner() }
-    Action("This phone is the camera station", false) { hub.chooseStation(model.camera) }
+    Action(stringResource(R.string.du_learner), focusKey = "This phone is the learner's phone") { hub.chooseLearner() }
+    Action(stringResource(R.string.du_station), false, focusKey = "This phone is the camera station") { hub.chooseStation(model.camera) }
 }
 
 @Composable
@@ -65,14 +64,14 @@ private fun BluetoothGate(hub: DuoHub, content: @Composable (BluetoothDuo) -> Un
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permitted = bt.permitted }
     DisposableEffect(Unit) { onDispose { } }
     when {
-        !bt.supported -> Notice("This phone has no Bluetooth. Two-phone timing is not available. The single-phone path still works.", true)
+        !bt.supported -> Notice(stringResource(R.string.du_no_bt), true)
         !permitted -> {
-            Body("Duo needs permission to talk to your already paired phones. It does not search for devices or use your location.")
-            Action("Allow nearby devices") { if (Build.VERSION.SDK_INT >= 31) ask.launch(Manifest.permission.BLUETOOTH_CONNECT) }
+            Body(stringResource(R.string.du_perm))
+            Action(stringResource(R.string.du_allow_nearby), focusKey = "Allow nearby devices") { if (Build.VERSION.SDK_INT >= 31) ask.launch(Manifest.permission.BLUETOOTH_CONNECT) }
         }
         !bt.enabled -> {
-            Notice("Bluetooth is off.", true)
-            Action("Open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+            Notice(stringResource(R.string.du_bt_off), true)
+            Action(stringResource(R.string.du_open_bt), focusKey = "Open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
         }
         else -> content(bt)
     }
@@ -93,22 +92,22 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
     if (controller.link != Link.UP) {
         BluetoothGate(hub) { bt ->
             if (controller.link == Link.HANDSHAKE) {
-                Notice("Connected. Waiting for the camera station to allow this phone.")
-                LinkAction("Cancel") { hub.disconnect() }
+                Notice(stringResource(R.string.du_connected_wait))
+                LinkAction(stringResource(R.string.du_cancel)) { hub.disconnect() }
             } else {
-                Label("Choose the camera station")
-                Body("Only phones you have already paired are listed.")
+                Label(stringResource(R.string.du_choose_station))
+                Body(stringResource(R.string.du_only_paired))
                 val devices = remember(controller.link) { bt.bonded() }
                 if (devices.isEmpty()) {
-                    Body("No paired phones found. Pair the camera phone in Android Bluetooth settings, then return here.")
-                    Action("Open Bluetooth settings", false) { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+                    Body(stringResource(R.string.du_none_paired))
+                    Action(stringResource(R.string.du_open_bt), false, focusKey = "Open Bluetooth settings") { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
                 }
-                devices.forEach { device -> Action("Use ${bt.peerName(device)}", false) { chosen = device } }
+                devices.forEach { device -> Action(stringResource(R.string.du_use_peer, bt.peerName(device)), false, focusKey = "Use ${bt.peerName(device)}") { chosen = device } }
                 chosen?.let { device ->
-                    ConfirmDialog("Connect to ${bt.peerName(device)}? It must be the camera station with Duo open.",
-                        "Connect", { chosen = null }) {
+                    ConfirmDialog(stringResource(R.string.du_connect_ask, bt.peerName(device)),
+                        stringResource(R.string.du_connect), { chosen = null }) {
                         chosen = null
-                        pairing = "Connecting to ${bt.peerName(device)}."
+                        pairing = context.resources.getString(R.string.du_connecting, bt.peerName(device))
                         bt.connect(device, { link, name -> pairing = ""; hub.attach(link, name) }, { error -> pairing = ""; hub.notice = error })
                     }
                 }
@@ -118,68 +117,68 @@ private fun LearnerView(model: LabModel, hub: DuoHub, audio: LabAudio, open: (La
     } else {
         val fromFaulty = hub.returnToFaulty
         if (!fromFaulty && controller.phase.terminal && controller.phase != RunPhase.DONE) {
-            Body("Length of the string, from pivot to the centre of the bob, in metres.")
-            NumericEntry(hub.lengthDraft, "Length in metres", false, "m")
+            Body(stringResource(R.string.du_length_help))
+            NumericEntry(hub.lengthDraft, stringResource(R.string.st_length_label), false, stringResource(R.string.st_unit_m))
         }
         when (controller.phase) {
             RunPhase.NONE, RunPhase.CANCELLED, RunPhase.INTERRUPTED, RunPhase.FAILED -> {
                 Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Option("10 swings", hub.cycles == 10) { hub.cycles = 10 }
-                    Option("3 swings, practice", hub.cycles == 3) { hub.cycles = 3 }
+                    Option(stringResource(R.string.du_10), hub.cycles == 10) { hub.cycles = 10 }
+                    Option(stringResource(R.string.du_3), hub.cycles == 3) { hub.cycles = 3 }
                 }
                 val length = if (fromFaulty) model.faulty.metres else Strict.decimal(hub.lengthDraft.text)
-                Action("Start a run", enabled = length != null) {
+                Action(stringResource(R.string.du_start_run), enabled = length != null, focusKey = "Start a run") {
                     hub.metres = length
                     audio.stop()
                     controller.startRun(hub.cycles)
                 }
             }
             RunPhase.STARTING, RunPhase.ARMED -> {
-                Body("Waiting for the camera to steady on the bob. Hold the bob still at rest.")
-                Action("Cancel this run", false) { controller.cancelRun() }
+                Body(stringResource(R.string.du_wait_cam))
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
             }
             RunPhase.READY -> {
-                Display("Camera ready")
-                Body("Press Go, then release the bob and let it swing. I will stay quiet while the camera times it.")
-                Action("Go, then release the bob") { audio.stop(); controller.goRun() }
-                Action("Cancel this run", false) { controller.cancelRun() }
+                Display(stringResource(R.string.du_cam_ready))
+                Body(stringResource(R.string.du_press_go))
+                Action(stringResource(R.string.du_go), focusKey = "Go, then release the bob") { audio.stop(); controller.goRun() }
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
             }
             RunPhase.GOING, RunPhase.TIMING -> {
-                Body("Timing on the camera station. Let the bob swing.")
-                Action("Cancel this run", false) { controller.cancelRun() }
+                Body(stringResource(R.string.du_timing))
+                Action(stringResource(R.string.du_cancel_run), false, focusKey = "Cancel this run") { controller.cancelRun() }
             }
-            RunPhase.CANCELLING -> Body("Cancelling.")
+            RunPhase.CANCELLING -> Body(stringResource(R.string.du_cancelling))
             RunPhase.DONE -> {
                 val result = controller.results.last()
-                Display("${result.cycles} swings")
-                ReadingValue("${"%.2f".format(java.util.Locale.US, result.seconds)} s")
-                Body("Timed on the camera station. One period is ${"%.2f".format(java.util.Locale.US, result.seconds / result.cycles)} seconds.")
+                Display(stringResource(R.string.du_swings, result.cycles))
+                ReadingValue(stringResource(R.string.du_s, "%.2f".format(java.util.Locale.US, result.seconds)))
+                Body(stringResource(R.string.du_timed_on, "%.2f".format(java.util.Locale.US, result.seconds / result.cycles)))
                 if (fromFaulty) {
-                    Action("Use this timing in my investigation") {
+                    Action(stringResource(R.string.du_use_timing), focusKey = "Use this timing in my investigation") {
                         val observation = hub.accept(result, model.faulty.metres)
                         if (observation != null && model.faulty.acceptExternal(result.seconds, result.cycles, Provenance.DUO)) {
                             hub.returnToFaulty = false
                             open(LabPage.FAULTY)
-                        } else hub.notice = "Could not use this timing here. Open Find the faulty trial at the measure step."
+                        } else hub.notice = context.resources.getString(R.string.du_could_not_use)
                     }
                 } else {
-                    Action("Keep this timing in the list") { hub.accept(result, hub.metres) }
+                    Action(stringResource(R.string.du_keep_timing), focusKey = "Keep this timing in the list") { hub.accept(result, hub.metres) }
                 }
-                Action("Run again", false) { controller.startRun(hub.cycles) }
+                Action(stringResource(R.string.du_run_again), false, focusKey = "Run again") { controller.startRun(hub.cycles) }
             }
         }
         if (hub.accepted.isNotEmpty()) {
             Panel {
-                Label("Timings kept")
-                hub.accepted.forEach { Body("${it.metres?.number()} metres · ${it.totalSeconds.twoDp()} seconds for ${it.cycles} swings · ${it.provenance.label}") }
+                Label(stringResource(R.string.du_kept))
+                hub.accepted.forEach { Body(stringResource(R.string.du_kept_line, "${it.metres?.number()}", it.totalSeconds.twoDp(), "${it.cycles}", it.provenance.label)) }
             }
         }
-        LinkAction("Disconnect") { hub.disconnect() }
+        LinkAction(stringResource(R.string.du_disconnect)) { hub.disconnect() }
     }
     if (controller.link == Link.DOWN && controller.message.contains("not used")) {
-        Body("A broken connection cancels the run in progress. Reconnect, then start a new run.")
+        Body(stringResource(R.string.du_broken))
     }
-    LinkAction("Change this phone's role") { hub.changeRole() }
+    LinkAction(stringResource(R.string.du_change_role)) { hub.changeRole() }
     DuoTicks(hub)
 }
 
@@ -198,25 +197,25 @@ private fun StationView(model: LabModel, hub: DuoHub, audio: LabAudio) {
     BluetoothGate(hub) { bt ->
         DisposableEffect(listening) { onDispose { if (listening) bt.stop() } }
         if (!listening && !hub.connected) {
-            Body("Keep this phone still on a table, facing the bob at rest, with a plain light background.")
-            Action("Wait for the learner's phone") {
+            Body(stringResource(R.string.du_still))
+            Action(stringResource(R.string.du_wait_learner), focusKey = "Wait for the learner's phone") {
                 listening = true; error = ""
                 bt.listen({ link, name -> hub.attach(link, name) }, { message -> listening = false; error = message })
             }
         } else if (station.awaitingConfirm) {
-            Label("Allow ${hub.peerName}?")
-            Body("Only allow a phone that belongs to the learner you are working with.")
-            Action("Allow this phone") { station.confirmPeer() }
-            Action("Do not allow", false) { station.rejectPeer(); hub.disconnect(); listening = false }
+            Label(stringResource(R.string.du_allow_ask, hub.peerName))
+            Body(stringResource(R.string.du_allow_only))
+            Action(stringResource(R.string.du_allow_phone), focusKey = "Allow this phone") { station.confirmPeer() }
+            Action(stringResource(R.string.du_do_not), false, focusKey = "Do not allow") { station.rejectPeer(); hub.disconnect(); listening = false }
         }
     }
     if (station.confirmed && station.link == Link.UP) {
-        Label("Camera station · ${station.phase.lowercase()}")
-        Body("The learner starts each run from their phone. This phone times the swings and sends numbers only.")
+        Label(stringResource(R.string.du_cam_station, station.phase.lowercase()))
+        Body(stringResource(R.string.du_station_help))
         CameraLab(model, audio)
     }
-    LinkAction("Disconnect and stop waiting") { hub.disconnect(); listening = false }
-    LinkAction("Change this phone's role") { hub.changeRole() }
+    LinkAction(stringResource(R.string.du_disc_stop)) { hub.disconnect(); listening = false }
+    LinkAction(stringResource(R.string.du_change_role)) { hub.changeRole() }
     DuoTicks(hub)
 }
 
