@@ -15,6 +15,25 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class MaterialTest {
     @get:Rule val ui=createAndroidComposeRule<MainActivity>()
+    @Test fun lessonValidationAndColdStore() {
+        val pack=Lesson("Circuit","circuit:6","Predict","Close the switch","Why?")
+        assertEquals(pack,Lesson.read(pack.json().byteInputStream()))
+        for(s in listOf("{}",pack.json()+"{}",pack.json().replace("circuit:6","exam:5"),
+            pack.json().replace("lesson-1","lesson-2"),"x".repeat(16385))) {
+            assertThrows(Exception::class.java) { Lesson.read(s.byteInputStream()) }
+        }
+        val first=Studio(ui.activity,muted) {}
+        first.go("circuit:1")
+        first.write("prediction" to "open","board" to setup(1).encode())
+        first.save()
+        first.write("prediction" to "changed")
+        val second=Studio(ui.activity,muted) {}
+        assertEquals("circuit:1",second.route)
+        assertEquals("changed",second.get("prediction"))
+        second.reopen(second.snapshots().first())
+        assertEquals("open",second.get("prediction"))
+        assertEquals(setup(1),Board.decode(second.get("board")))
+    }
     private val muted=object:LabAudio {
         override val voice=VoiceState.AVAILABLE
         override val error:String?=null

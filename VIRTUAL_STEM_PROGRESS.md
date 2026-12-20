@@ -31,3 +31,7 @@ Use the existing mono LabAudio path. Relative position, boundary, transition and
 ## Classroom export milestone
 
 Android CreateDocument exports a numbered monochrome worksheet with large print or an equivalent UTF-8 key, question and preparation instructions. Flat print needs manual adaptation. No tagged PDF or embossed Braille claim. Robolectric returned a closed document at PdfDocument.startPage, so the native probe exercises the shared page renderer on bitmap canvases. Inspected plant cell EN/HI and map guide output. Nineteen focused tests passed. Actual document provider and PDF writes remain on the device checklist.
+
+## Teacher lesson milestone
+
+Teacher lessons link a teacher-authored title, objective, instructions and reflection to one of 41 activities. New local versions preserve the original. Import parses a bounded flat schema, checks the target and shows a preview. Only the pack is exported. Draft keys include a per-lesson token so student work stays distinct from free practice. Responses remain private working copies. Not an authenticated teacher account or a graded exam. Twenty-one focused tests passed, including the create, preview, start, respond and reopen flow, malformed file rejection and cold draft reload.

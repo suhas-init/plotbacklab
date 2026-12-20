@@ -19,6 +19,32 @@ class StudioUiTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private fun click(label: String) = ui.onNodeWithText(label).apply { if (!isDisplayed()) performScrollTo() }.performClick()
     private fun type(value: String) = ui.onNode(hasSetTextAction()).performScrollTo().performTextReplacement(value)
+    @Test fun teacherJourney() {
+        click("Virtual STEM")
+        click("Teacher lessons")
+        click("Create or resume a lesson")
+        fun input(index:Int, text:String) {
+            ui.onAllNodes(hasSetTextAction())[index].performScrollTo().performTextReplacement(text)
+        }
+        input(0,"Balance puzzle")
+        input(1,"Make equal moments with unequal masses.")
+        input(2,"Adjust the right lever arm and compare.")
+        input(3,"Why did the beam tilt?")
+        click("Preview lesson")
+        frame("teacher")
+        click("Save new lesson")
+        click("Start lesson · Balance puzzle")
+        ui.onNodeWithText("Adjust the right lever arm and compare.").assertExists()
+        input(0,"The longer arm wins.")
+        click("Lock prediction and explore")
+        ui.onNodeWithText("Balanced").assertExists()
+        input(0,"Both moments are equal.")
+        click("Save lesson response")
+        click("Studio")
+        click("Saved work")
+        ui.onNode(hasText("Balance puzzle ·",substring=true) and hasClickAction()).performScrollTo().performClick()
+        ui.onNodeWithText("Saved response · Both moments are equal.").assertExists()
+    }
     private fun frame(name: String) {
         val folder = System.getProperty("demoFrames") ?: return
         ui.runOnIdle {

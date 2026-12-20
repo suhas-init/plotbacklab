@@ -20,11 +20,11 @@ import java.util.Date
 
 /** Stable route IDs double as notebook keys. A named snapshot never aliases the active draft. */
 internal class Studio(val context: Context, val audio: LabAudio, val exit: () -> Unit) {
-    private val prefs = context.getSharedPreferences("virtual_stem_v1", Context.MODE_PRIVATE)
+    internal val prefs = context.getSharedPreferences("virtual_stem_v1", Context.MODE_PRIVATE)
     var route by mutableStateOf(prefs.getString("screen","hub") ?: "hub")
         private set
     val page get() = route.substringBefore(':')
-    val id get() = route.substringAfter(':',"0").toIntOrNull() ?: 0
+    val id get() = route.substringBefore('@').substringAfter(':',"0").toIntOrNull() ?: 0
     var message by mutableStateOf("")
     var confirm by mutableStateOf<Pair<String, () -> Unit>?>(null)
     var data by mutableStateOf(read(route))
@@ -47,6 +47,9 @@ internal class Studio(val context: Context, val audio: LabAudio, val exit: () ->
         data = copy
         prefs.edit().putString("draft/$route",copy.toString()).apply()
     }
+    fun clearEditor() { if(route=="editor") replace(JSONObject()) }
+    fun getDraftName() = read("editor").optString("name")+read("editor").optString("steps")+
+        read("editor").optString("question")+read("editor").optString("goal")
     fun undoable(field: String, initial: String, next: String) {
         val current = get(field,initial)
         if (current == next) return
@@ -76,6 +79,7 @@ internal class Studio(val context: Context, val audio: LabAudio, val exit: () ->
     }
     fun back() = go(when {
         route == "hub" -> "exit"
+        '@' in route || route=="editor" -> "teacher"
         ':' in route -> page
         else -> "hub"
     })
@@ -141,7 +145,11 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                     Display(title)
                     if (message.isNotEmpty()) Notice(message)
                     audio.error?.let { Notice(it,true) }
+                    val assigned=if('@' in route) lesson(route.substringAfter('@')) else null
+                    assigned?.let { LessonHeader(it) }
                     when (route) {
+                        "teacher" -> TeacherShelf()
+                        "editor" -> Editor()
                         "hub" -> Landing()
                         "cues" -> CueLab()
                         "lab" -> labs().forEachIndexed { i,l -> Action(l.title,false) { go("lab:$i") } }
@@ -158,6 +166,7 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
                             "diagram" -> Diagram()
                         }
                     }
+                    assigned?.let { LessonResponse(it) }
                     Spacer(Modifier.height(24.dp))
                 }
             }
@@ -168,11 +177,14 @@ internal fun VirtualStem(audio: LabAudio, touch: Boolean, exit: () -> Unit) {
     }
 }
 
-internal fun Studio.title(r: String) = when (r.substringBefore(':')) {
+internal fun Studio.title(r: String):String = if('@' in r)
+    lesson(r.substringAfter('@'))?.name ?: title(r.substringBefore('@')) else when (r.substringBefore(':')) {
     "circuit" -> if (':' in r) circuits()[r.substringAfter(':').toInt()] else s(R.string.vstem_build_a_circuit)
     "diagram" -> if (':' in r) atlas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_explore_a_diagram)
     "math" -> if (':' in r) formulas()[r.substringAfter(':').toInt()].title else s(R.string.vstem_mathematics_workspace)
     "lab" -> if (':' in r) labs()[r.substringAfter(':').toInt()].title else s(R.string.vstem_virtual_practicals)
+    "teacher" -> s(R.string.vstem_teacher_lessons)
+    "editor" -> s(R.string.vstem_lesson_editor)
     "cues" -> s(R.string.vstem_sound_and_touch)
     "saved" -> s(R.string.vstem_saved_work)
     else -> s(R.string.vstem_virtual_stem)
@@ -190,6 +202,7 @@ private fun Studio.Landing() {
     Action(title("diagram"),false) { go("diagram") }
     Action(title("lab"),false) { go("lab") }
     Action(title("math"),false) { go("math") }
+    Action(title("teacher"),false) { go("teacher") }
     Action(title("saved"),false) { go("saved") }
     Action(title("cues"),false) { go("cues") }
 }

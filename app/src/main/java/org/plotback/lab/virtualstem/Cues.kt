@@ -48,7 +48,7 @@ internal fun Studio.CueLab() {
 
 /** Callable host adapter. No microphone, recognizer, automatic answer or exam command. */
 internal fun Studio.commands():Map<String,()->Unit> = buildMap {
-    for(destination in listOf("hub","circuit","diagram","lab","math","saved","cues"))
+    for(destination in listOf("hub","circuit","diagram","lab","math","saved","cues","teacher"))
         put("virtualstem.open."+destination) { go(destination) }
     put("virtualstem.back") { back() }
     put("virtualstem.stop") { audio.stop() }

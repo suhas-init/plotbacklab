@@ -11,6 +11,7 @@
     <string name="vstem_absorbs_most_nutrients" formatted="false">अधिकांश पोषक तत्व अवशोषित करती है।</string>
     <string name="vstem_absorbs_remaining_water_and_salts" formatted="false">शेष जल और लवण अवशोषित करती है।</string>
     <string name="vstem_acceleration_in_m_s" formatted="false">त्वरण मीटर प्रति सेकंड वर्ग में</string>
+    <string name="vstem_activity" formatted="false">गतिविधि</string>
     <string name="vstem_add" formatted="false">जोड़ें</string>
     <string name="vstem_add_component" formatted="false">घटक जोड़ें</string>
     <string name="vstem_add_one_battery" formatted="false">एक बैटरी जोड़ें।</string>
@@ -42,6 +43,7 @@
     <string name="vstem_build_a_circuit" formatted="false">परिपथ बनाएँ</string>
     <string name="vstem_cancel_connection" formatted="false">जोड़ रद्द करें</string>
     <string name="vstem_cannot_divide_by_zero_change_the_denominator" formatted="false">शून्य से भाग नहीं दे सकते। हर बदलें।</string>
+    <string name="vstem_cannot_open_lesson_choose_a_plotback_lesson_json_up_to" formatted="false">पाठ नहीं खुला। अधिकतम 16 केबी की प्लॉटबैक पाठ जेएसओएन फ़ाइल चुनें।</string>
     <string name="vstem_cannot_read_this_copy_try_another" formatted="false">यह प्रति नहीं पढ़ी जा सकी। दूसरी चुनें।</string>
     <string name="vstem_carbon_dioxide_enters_through_stomata" formatted="false">कार्बन डाइऑक्साइड रंध्रों से प्रवेश करती है।</string>
     <string name="vstem_carries_negative_charge" formatted="false">ऋण आवेश रखता है।</string>
@@ -68,6 +70,7 @@
     <string name="vstem_compare_branch_currents_through_two_parallel_100_ohm_r" formatted="false">समांतर जुड़े दो 100 ओम प्रतिरोधकों की धाराओं की तुलना करें।</string>
     <string name="vstem_compare_spacing_in_three_states_of_matter" formatted="false">पदार्थ की तीन अवस्थाओं में अंतराल की तुलना करें।</string>
     <string name="vstem_compare_the_drops_across_100_and_200_ohms_in_series" formatted="false">श्रेणीक्रम में 100 और 200 ओम के विभवांतर की तुलना करें।</string>
+    <string name="vstem_complete_all_four_fields_to_preview_use_only_the_virtu" formatted="false">पूर्वावलोकन के लिए चारों खाने भरें। केवल आभासी उपकरण लें।</string>
     <string name="vstem_complete_the_loop" formatted="false">परिपथ पूरा करें</string>
     <string name="vstem_completed" formatted="false">पूरा हुआ</string>
     <string name="vstem_condensation" formatted="false">संघनन</string>
@@ -83,12 +86,14 @@
     <string name="vstem_contains_most_of_the_genetic_material" formatted="false">अधिकांश आनुवंशिक पदार्थ इसमें है।</string>
     <string name="vstem_contains_ovules" formatted="false">इसमें बीजांड होते हैं।</string>
     <string name="vstem_contains_two_electrons_in_helium" formatted="false">हीलियम में इसमें दो इलेक्ट्रॉन हैं।</string>
+    <string name="vstem_continue_editing" formatted="false">संपादन जारी रखें</string>
     <string name="vstem_continue_learning" formatted="false">सीखना जारी रखें</string>
     <string name="vstem_controls_movement_into_and_out_of_the_cell" formatted="false">कोशिका में पदार्थों का आना और जाना नियंत्रित करती है।</string>
     <string name="vstem_cooling_can_produce_droplets" formatted="false">ठंडा होने से बूँदें बन सकती हैं।</string>
     <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">प्रतियाँ इस फ़ोन पर रहती हैं। खोलने से पहले उस गतिविधि का वर्तमान काम सहेजा जाता है।</string>
     <string name="vstem_copy_saved_on_this_phone" formatted="false">प्रति इस फ़ोन में सहेजी गई।</string>
     <string name="vstem_could_not_write_choose_another_folder" formatted="false">लिख नहीं सके। दूसरा फ़ोल्डर चुनें।</string>
+    <string name="vstem_create_or_resume_a_lesson" formatted="false">पाठ बनाएँ या जारी रखें</string>
     <string name="vstem_crest" formatted="false">शिखर</string>
     <string name="vstem_cytoplasm" formatted="false">कोशिका द्रव्य</string>
     <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">डीसी सिमुलेशन • वास्तविक उपकरण न जोड़ें</string>
@@ -102,6 +107,7 @@
     <string name="vstem_density_mass_volume_a_less_dense_object_rises_and_floa" formatted="false">घनत्व = द्रव्यमान / आयतन। कम घनत्व की वस्तु तैरती है। बराबर घनत्व पर उदासीन उत्प्लावन है। कठोर वस्तु और समरूप द्रव मानें। फँसी हवा और पृष्ठ तनाव की उपेक्षा करें।</string>
     <string name="vstem_digestive_system" formatted="false">पाचन तंत्र</string>
     <string name="vstem_directional_map" formatted="false">दिशा मानचित्र</string>
+    <string name="vstem_discard_import" formatted="false">आयात छोड़ें</string>
     <string name="vstem_disconnect" formatted="false">जोड़ हटाएँ</string>
     <string name="vstem_disconnected" formatted="false">असंबद्ध</string>
     <string name="vstem_displacement_is_zero" formatted="false">विस्थापन शून्य है।</string>
@@ -113,6 +119,7 @@
     <string name="vstem_down" formatted="false">नीचे</string>
     <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">हर शाखा पर 6 वोल्ट हैं। दो 0.06 ऐम्पियर धाराओं का योग 0.12 ऐम्पियर है।</string>
     <string name="vstem_earlier_result" formatted="false">पहले का परिणाम</string>
+    <string name="vstem_edit_a_copy" formatted="false">प्रति संपादित करें</string>
     <string name="vstem_electron" formatted="false">इलेक्ट्रॉन</string>
     <string name="vstem_end_fraction" formatted="false">भिन्न समाप्त</string>
     <string name="vstem_end_group" formatted="false">समूह समाप्त</string>
@@ -132,10 +139,12 @@
     <string name="vstem_explore_a_diagram" formatted="false">आरेख खोजें</string>
     <string name="vstem_exponent" formatted="false">घातांक</string>
     <string name="vstem_exponent_alt" formatted="false">घातांक</string>
+    <string name="vstem_export_lesson" formatted="false">पाठ निर्यात करें</string>
     <string name="vstem_expression_explorer" formatted="false">व्यंजक अन्वेषक</string>
     <string name="vstem_expression_or_equation" formatted="false">व्यंजक या समीकरण</string>
     <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">मॉडल की प्रत्यास्थ सीमा में विस्तार</string>
     <string name="vstem_far" formatted="false">दूर</string>
+    <string name="vstem_file_picker_unavailable_enter_the_lesson_manually" formatted="false">फ़ाइल चयन उपलब्ध नहीं। पाठ स्वयं लिखें।</string>
     <string name="vstem_find_a_region" formatted="false">भाग खोजें</string>
     <string name="vstem_find_the_broken_link" formatted="false">टूटा जोड़ खोजें</string>
     <string name="vstem_first" formatted="false">पहला</string>
@@ -163,6 +172,7 @@
     <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">प्रमाण आपके अनुमान का समर्थन कैसे करता है या उसे कैसे बदलता है?</string>
     <string name="vstem_human_heart" formatted="false">मानव हृदय</string>
     <string name="vstem_ideal_string_has_constant_length" formatted="false">आदर्श डोरी की लंबाई स्थिर है।</string>
+    <string name="vstem_import_lesson" formatted="false">पाठ आयात करें</string>
     <string name="vstem_incidence_in_degrees" formatted="false">आपतन कोण अंश में</string>
     <string name="vstem_incident_from_above_left" formatted="false">ऊपर बाईं ओर से आपतन</string>
     <string name="vstem_incident_ray" formatted="false">आपतित किरण</string>
@@ -174,11 +184,13 @@
     <string name="vstem_initial_speed_in_m_s" formatted="false">आरंभिक चाल मीटर प्रति सेकंड में</string>
     <string name="vstem_inside" formatted="false">इसके अंदर</string>
     <string name="vstem_inspect_or_select_a_part" formatted="false">घटक जाँचें या चुनें</string>
+    <string name="vstem_instructions_for_the_virtual_activity" formatted="false">आभासी गतिविधि के निर्देश</string>
     <string name="vstem_invalid_values_undo_or_restart" formatted="false">अमान्य मान। पूर्ववत करें या फिर शुरू करें।</string>
     <string name="vstem_is_the_molecule_straight_or_bent" formatted="false">अणु सीधा है या कोणीय?</string>
     <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">खुले सिरे जोड़ें। 200 ओम पर 6 वोल्ट से क्या होगा?</string>
     <string name="vstem_keep_for_comparison" formatted="false">तुलना के लिए रखें</string>
     <string name="vstem_keep_in_history" formatted="false">इतिहास में रखें</string>
+    <string name="vstem_keep_lesson" formatted="false">पाठ रखें</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">किलोग्राम प्रति घन मीटर</string>
     <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">लेबल और संख्याएँ हमेशा उपलब्ध हैं। फ़ोन की आवाज़ कम रखें। स्पर्श अन्वेषण, शांत मोड और ध्वनि बजने के दौरान स्वचालित स्वर बंद रहते हैं।</string>
     <string name="vstem_lamp" formatted="false">बल्ब</string>
@@ -187,6 +199,7 @@
     <string name="vstem_large_intestine" formatted="false">बड़ी आँत</string>
     <string name="vstem_large_print_pdf" formatted="false">बड़े अक्षरों की पीडीएफ</string>
     <string name="vstem_leaf" formatted="false">पत्ती</string>
+    <string name="vstem_learning_objective" formatted="false">सीखने का उद्देश्य</string>
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">अभिलंब से समान कोण पर लौटती है।</string>
     <string name="vstem_left" formatted="false">बाएँ</string>
     <string name="vstem_left_alt" formatted="false">बाएँ</string>
@@ -199,6 +212,9 @@
     <string name="vstem_left_side_down" formatted="false">बायाँ सिरा नीचे</string>
     <string name="vstem_left_to_right" formatted="false">बाएँ से दाएँ</string>
     <string name="vstem_left_ventricle" formatted="false">बायाँ निलय</string>
+    <string name="vstem_lesson_editor" formatted="false">पाठ संपादक</string>
+    <string name="vstem_lesson_saved_on_this_phone" formatted="false">पाठ इस फ़ोन पर सहेजा गया।</string>
+    <string name="vstem_lesson_title" formatted="false">पाठ का शीर्षक</string>
     <string name="vstem_lever_and_balance" formatted="false">उत्तोलक और संतुलन</string>
     <string name="vstem_lever_and_fulcrum" formatted="false">उत्तोलक और आलंब</string>
     <string name="vstem_library" formatted="false">पुस्तकालय</string>
@@ -240,6 +256,7 @@
     <string name="vstem_my_answer_and_evidence" formatted="false">मेरा उत्तर और प्रमाण</string>
     <string name="vstem_my_prediction" formatted="false">मेरा अनुमान</string>
     <string name="vstem_my_prediction_and_why" formatted="false">मेरा अनुमान और कारण</string>
+    <string name="vstem_my_response_for_the_teacher" formatted="false">शिक्षक के लिए मेरा उत्तर</string>
     <string name="vstem_mystery_resistance" formatted="false">अज्ञात प्रतिरोध</string>
     <string name="vstem_near" formatted="false">पास</string>
     <string name="vstem_negative" formatted="false">ऋणात्मक</string>
@@ -301,6 +318,8 @@
     <string name="vstem_predict_the_tilt_try_matching_the_moments_with_differe" formatted="false">झुकाव का अनुमान लगाएँ। अलग द्रव्यमानों से बल आघूर्ण बराबर करें।</string>
     <string name="vstem_predict_what_doubling_the_force_does_to_extension" formatted="false">बल दोगुना करने पर विस्तार का अनुमान लगाएँ।</string>
     <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">आवृत्ति दोगुनी होने पर तरंगदैर्घ्य में बदलाव का अनुमान लगाएँ।</string>
+    <string name="vstem_prepare_a_prompt_linked_to_one_activity_only_the_lesso" formatted="false">एक गतिविधि से जुड़ा पाठ बनाएँ। केवल पाठ और गतिविधि कोड निर्यात होते हैं। निजी जानकारी न लिखें।</string>
+    <string name="vstem_preview_lesson" formatted="false">पाठ का पूर्वावलोकन</string>
     <string name="vstem_previous_region" formatted="false">पिछला भाग</string>
     <string name="vstem_previous_term" formatted="false">पिछला पद</string>
     <string name="vstem_print_is_flat_the_preparation_guide_explains_how_to_ad" formatted="false">छपाई सपाट है। निर्देशों से बनावट जोड़ें। स्क्रीन रीडर के लिए पाठ संस्करण लें।</string>
@@ -322,6 +341,7 @@
     <string name="vstem_reflected_ray" formatted="false">परावर्तित किरण</string>
     <string name="vstem_reflected_towards_upper_right" formatted="false">ऊपर दाईं ओर परावर्तन</string>
     <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">अभिलंब से परावर्तन • भुजाओं के बीच कोण अंश में</string>
+    <string name="vstem_reflection_question" formatted="false">चिंतन का प्रश्न</string>
     <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">आपतन बिंदु पर किरण परावर्तित करता है।</string>
     <string name="vstem_rehearse_the_cues" formatted="false">संकेतों का अभ्यास करें</string>
     <string name="vstem_remove" formatted="false">हटाएँ</string>
@@ -329,11 +349,13 @@
     <string name="vstem_repair_the_meter" formatted="false">मीटर ठीक करें</string>
     <string name="vstem_repeat_description" formatted="false">विवरण दोहराएँ</string>
     <string name="vstem_repeat_process" formatted="false">प्रक्रिया दोहराएँ</string>
+    <string name="vstem_replace_the_editor_draft_saved_lessons_stay_unchanged" formatted="false">संपादक का मसौदा बदलें? सहेजे पाठ नहीं बदलेंगे।</string>
     <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">प्रतिरोध विभवांतर और धारा का अनुपात है। 6 को 0.04 से भाग देने पर 150 ओम मिलते हैं।</string>
     <string name="vstem_resistor" formatted="false">प्रतिरोधक</string>
     <string name="vstem_restart" formatted="false">फिर शुरू करें</string>
     <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">दर्ज करने के लिए चालक पथ और लक्ष्य पूरा करें।</string>
     <string name="vstem_review_explanation" formatted="false">व्याख्या की समीक्षा करें</string>
+    <string name="vstem_review_imported_instructions_before_saving_virtual_act" formatted="false">सहेजने से पहले आयातित निर्देश जाँचें। केवल आभासी गतिविधियाँ।</string>
     <string name="vstem_right" formatted="false">दाएँ</string>
     <string name="vstem_right_alt" formatted="false">दाएँ</string>
     <string name="vstem_right_arm_in_decimetres" formatted="false">दाईं भुजा डेसीमीटर में</string>
@@ -350,6 +372,9 @@
     <string name="vstem_save_a_copy" formatted="false">प्रति सहेजें</string>
     <string name="vstem_save_a_copy_and_restart_this_activity" formatted="false">प्रति सहेजकर इस गतिविधि को फिर शुरू करें?</string>
     <string name="vstem_save_a_copy_inside_an_activity_to_see_it_here" formatted="false">यहाँ देखने के लिए गतिविधि में एक प्रति सहेजें।</string>
+    <string name="vstem_save_lesson_response" formatted="false">पाठ का उत्तर सहेजें</string>
+    <string name="vstem_save_new_lesson" formatted="false">नया पाठ सहेजें</string>
+    <string name="vstem_saved_response" formatted="false">सहेजा उत्तर</string>
     <string name="vstem_saved_work" formatted="false">सहेजा हुआ काम</string>
     <string name="vstem_schematic_not_to_scale" formatted="false">सांकेतिक चित्र, पैमाने पर नहीं</string>
     <string name="vstem_school" formatted="false">विद्यालय</string>
@@ -378,6 +403,7 @@
     <string name="vstem_start_at_low_device_volume_one_short_tone_fixed_level" formatted="false">फ़ोन की आवाज़ कम रखें। स्थिर स्तर पर एक छोटी ध्वनि।</string>
     <string name="vstem_start_at_the_western_end" formatted="false">पश्चिमी सिरे से शुरू करें।</string>
     <string name="vstem_start_group" formatted="false">समूह आरंभ</string>
+    <string name="vstem_start_lesson" formatted="false">पाठ शुरू करें</string>
     <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">एक बंद परिपथ से शुरू करें। एक मान बदलें या एक घटक हटाएँ।</string>
     <string name="vstem_stem" formatted="false">तना</string>
     <string name="vstem_stiffness_in_newtons_per_metre" formatted="false">स्प्रिंग नियतांक न्यूटन प्रति मीटर में</string>
@@ -395,6 +421,7 @@
     <string name="vstem_switch" formatted="false">स्विच</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">स्विच खुला है। इसे बंद करके वापसी का पथ जाँचें।</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">मिट्टी से जल लेती हैं।</string>
+    <string name="vstem_teacher_lessons" formatted="false">शिक्षक के पाठ</string>
     <string name="vstem_teacher_preparation_ordinary_printing_is_flat_add_rais" formatted="false">शिक्षक की तैयारी। सामान्य छपाई सपाट होती है। रूपरेखा पर डोरी और मुख्य भागों पर अलग बनावट लगाएँ। रेखाओं में जगह छोड़ें, गोंद सूखने दें और क्रमांकित सूची पढ़ें। हर पथ साथ जाँचें। यह उभरी ब्रेल नहीं है।</string>
     <string name="vstem_text_alternative" formatted="false">पाठ विकल्प</string>
     <string name="vstem_text_only_app_sounds_off" formatted="false">केवल पाठ • ऐप की आवाज़ बंद</string>

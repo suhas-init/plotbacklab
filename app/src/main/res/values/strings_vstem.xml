@@ -11,6 +11,7 @@
     <string name="vstem_absorbs_most_nutrients" formatted="false">Absorbs most nutrients.</string>
     <string name="vstem_absorbs_remaining_water_and_salts" formatted="false">Absorbs remaining water and salts.</string>
     <string name="vstem_acceleration_in_m_s" formatted="false">Acceleration in m/s²</string>
+    <string name="vstem_activity" formatted="false">Activity</string>
     <string name="vstem_add" formatted="false">Add</string>
     <string name="vstem_add_component" formatted="false">Add component</string>
     <string name="vstem_add_one_battery" formatted="false">Add one battery.</string>
@@ -42,6 +43,7 @@
     <string name="vstem_build_a_circuit" formatted="false">Build a circuit</string>
     <string name="vstem_cancel_connection" formatted="false">Cancel connection</string>
     <string name="vstem_cannot_divide_by_zero_change_the_denominator" formatted="false">Cannot divide by zero. Change the denominator.</string>
+    <string name="vstem_cannot_open_lesson_choose_a_plotback_lesson_json_up_to" formatted="false">Cannot open lesson. Choose a PlotBack lesson JSON up to 16 KB.</string>
     <string name="vstem_cannot_read_this_copy_try_another" formatted="false">Cannot read this copy. Try another.</string>
     <string name="vstem_carbon_dioxide_enters_through_stomata" formatted="false">Carbon dioxide enters through stomata.</string>
     <string name="vstem_carries_negative_charge" formatted="false">Carries negative charge.</string>
@@ -68,6 +70,7 @@
     <string name="vstem_compare_branch_currents_through_two_parallel_100_ohm_r" formatted="false">Compare branch currents through two parallel 100 ohm resistors.</string>
     <string name="vstem_compare_spacing_in_three_states_of_matter" formatted="false">Compare spacing in three states of matter.</string>
     <string name="vstem_compare_the_drops_across_100_and_200_ohms_in_series" formatted="false">Compare the drops across 100 and 200 ohms in series.</string>
+    <string name="vstem_complete_all_four_fields_to_preview_use_only_the_virtu" formatted="false">Complete all four fields to preview. Use only the virtual equipment.</string>
     <string name="vstem_complete_the_loop" formatted="false">Complete the loop</string>
     <string name="vstem_completed" formatted="false">Completed</string>
     <string name="vstem_condensation" formatted="false">Condensation</string>
@@ -83,12 +86,14 @@
     <string name="vstem_contains_most_of_the_genetic_material" formatted="false">Contains most of the genetic material.</string>
     <string name="vstem_contains_ovules" formatted="false">Contains ovules.</string>
     <string name="vstem_contains_two_electrons_in_helium" formatted="false">Contains two electrons in helium.</string>
+    <string name="vstem_continue_editing" formatted="false">Continue editing</string>
     <string name="vstem_continue_learning" formatted="false">Continue learning</string>
     <string name="vstem_controls_movement_into_and_out_of_the_cell" formatted="false">Controls movement into and out of the cell.</string>
     <string name="vstem_cooling_can_produce_droplets" formatted="false">Cooling can produce droplets.</string>
     <string name="vstem_copies_stay_on_this_phone_opening_one_first_saves_your" formatted="false">Copies stay on this phone. Opening one first saves your current draft for that activity.</string>
     <string name="vstem_copy_saved_on_this_phone" formatted="false">Copy saved on this phone.</string>
     <string name="vstem_could_not_write_choose_another_folder" formatted="false">Could not write. Choose another folder.</string>
+    <string name="vstem_create_or_resume_a_lesson" formatted="false">Create or resume a lesson</string>
     <string name="vstem_crest" formatted="false">Crest</string>
     <string name="vstem_cytoplasm" formatted="false">Cytoplasm</string>
     <string name="vstem_dc_simulation_never_wire_real_equipment" formatted="false">DC simulation • Never wire real equipment</string>
@@ -102,6 +107,7 @@
     <string name="vstem_density_mass_volume_a_less_dense_object_rises_and_floa" formatted="false">Density = mass / volume. A less dense object rises and floats. Equal densities give neutral buoyancy. Rigid objects, uniform fluid, no trapped air or surface tension.</string>
     <string name="vstem_digestive_system" formatted="false">Digestive system</string>
     <string name="vstem_directional_map" formatted="false">Directional map</string>
+    <string name="vstem_discard_import" formatted="false">Discard import</string>
     <string name="vstem_disconnect" formatted="false">Disconnect</string>
     <string name="vstem_disconnected" formatted="false">Disconnected</string>
     <string name="vstem_displacement_is_zero" formatted="false">Displacement is zero.</string>
@@ -113,6 +119,7 @@
     <string name="vstem_down" formatted="false">Down</string>
     <string name="vstem_each_branch_gets_6_v_the_two_0_06_a_currents_add_to_0" formatted="false">Each branch gets 6 V. The two 0.06 A currents add to 0.12 A.</string>
     <string name="vstem_earlier_result" formatted="false">Earlier result</string>
+    <string name="vstem_edit_a_copy" formatted="false">Edit a copy</string>
     <string name="vstem_electron" formatted="false">Electron</string>
     <string name="vstem_end_fraction" formatted="false">end fraction</string>
     <string name="vstem_end_group" formatted="false">end group</string>
@@ -132,10 +139,12 @@
     <string name="vstem_explore_a_diagram" formatted="false">Explore a diagram</string>
     <string name="vstem_exponent" formatted="false">exponent</string>
     <string name="vstem_exponent_alt" formatted="false">Exponent</string>
+    <string name="vstem_export_lesson" formatted="false">Export lesson</string>
     <string name="vstem_expression_explorer" formatted="false">Expression explorer</string>
     <string name="vstem_expression_or_equation" formatted="false">Expression or equation</string>
     <string name="vstem_extension_within_the_modelled_elastic_range" formatted="false">Extension within the modelled elastic range</string>
     <string name="vstem_far" formatted="false">far</string>
+    <string name="vstem_file_picker_unavailable_enter_the_lesson_manually" formatted="false">File picker unavailable. Enter the lesson manually.</string>
     <string name="vstem_find_a_region" formatted="false">Find a region</string>
     <string name="vstem_find_the_broken_link" formatted="false">Find the broken link</string>
     <string name="vstem_first" formatted="false">first</string>
@@ -163,6 +172,7 @@
     <string name="vstem_how_does_the_evidence_support_or_change_your_predictio" formatted="false">How does the evidence support or change your prediction?</string>
     <string name="vstem_human_heart" formatted="false">Human heart</string>
     <string name="vstem_ideal_string_has_constant_length" formatted="false">Ideal string has constant length.</string>
+    <string name="vstem_import_lesson" formatted="false">Import lesson</string>
     <string name="vstem_incidence_in_degrees" formatted="false">Incidence in degrees</string>
     <string name="vstem_incident_from_above_left" formatted="false">Incident from above left</string>
     <string name="vstem_incident_ray" formatted="false">Incident ray</string>
@@ -174,11 +184,13 @@
     <string name="vstem_initial_speed_in_m_s" formatted="false">Initial speed in m/s</string>
     <string name="vstem_inside" formatted="false">Inside</string>
     <string name="vstem_inspect_or_select_a_part" formatted="false">Inspect or select a part</string>
+    <string name="vstem_instructions_for_the_virtual_activity" formatted="false">Instructions for the virtual activity</string>
     <string name="vstem_invalid_values_undo_or_restart" formatted="false">Invalid values. Undo or restart.</string>
     <string name="vstem_is_the_molecule_straight_or_bent" formatted="false">Is the molecule straight or bent?</string>
     <string name="vstem_join_the_free_ends_what_will_6_volts_do_across_200_ohm" formatted="false">Join the free ends. What will 6 volts do across 200 ohms?</string>
     <string name="vstem_keep_for_comparison" formatted="false">Keep for comparison</string>
     <string name="vstem_keep_in_history" formatted="false">Keep in history</string>
+    <string name="vstem_keep_lesson" formatted="false">Keep lesson</string>
     <string name="vstem_kilograms_per_cubic_metre" formatted="false">kilograms per cubic metre</string>
     <string name="vstem_labels_and_numbers_always_remain_available_use_device" formatted="false">Labels and numbers always remain available. Use device volume at a low setting. Automatic notes pause for touch exploration, quiet mode and active playback.</string>
     <string name="vstem_lamp" formatted="false">Lamp</string>
@@ -187,6 +199,7 @@
     <string name="vstem_large_intestine" formatted="false">Large intestine</string>
     <string name="vstem_large_print_pdf" formatted="false">Large print PDF</string>
     <string name="vstem_leaf" formatted="false">Leaf</string>
+    <string name="vstem_learning_objective" formatted="false">Learning objective</string>
     <string name="vstem_leaves_at_the_same_angle_to_the_normal" formatted="false">Leaves at the same angle to the normal.</string>
     <string name="vstem_left" formatted="false">Left</string>
     <string name="vstem_left_alt" formatted="false">left</string>
@@ -199,6 +212,9 @@
     <string name="vstem_left_side_down" formatted="false">Left side down</string>
     <string name="vstem_left_to_right" formatted="false">Left to right</string>
     <string name="vstem_left_ventricle" formatted="false">Left ventricle</string>
+    <string name="vstem_lesson_editor" formatted="false">Lesson editor</string>
+    <string name="vstem_lesson_saved_on_this_phone" formatted="false">Lesson saved on this phone.</string>
+    <string name="vstem_lesson_title" formatted="false">Lesson title</string>
     <string name="vstem_lever_and_balance" formatted="false">Lever and balance</string>
     <string name="vstem_lever_and_fulcrum" formatted="false">Lever and fulcrum</string>
     <string name="vstem_library" formatted="false">Library</string>
@@ -240,6 +256,7 @@
     <string name="vstem_my_answer_and_evidence" formatted="false">My answer and evidence</string>
     <string name="vstem_my_prediction" formatted="false">My prediction</string>
     <string name="vstem_my_prediction_and_why" formatted="false">My prediction and why</string>
+    <string name="vstem_my_response_for_the_teacher" formatted="false">My response for the teacher</string>
     <string name="vstem_mystery_resistance" formatted="false">Mystery resistance</string>
     <string name="vstem_near" formatted="false">near</string>
     <string name="vstem_negative" formatted="false">negative</string>
@@ -301,6 +318,8 @@
     <string name="vstem_predict_the_tilt_try_matching_the_moments_with_differe" formatted="false">Predict the tilt. Try matching the moments with different masses.</string>
     <string name="vstem_predict_what_doubling_the_force_does_to_extension" formatted="false">Predict what doubling the force does to extension.</string>
     <string name="vstem_predict_what_happens_to_wavelength_as_frequency_double" formatted="false">Predict what happens to wavelength as frequency doubles.</string>
+    <string name="vstem_prepare_a_prompt_linked_to_one_activity_only_the_lesso" formatted="false">Prepare a prompt linked to one activity. Only the lesson text and activity code are exported. Keep personal information out.</string>
+    <string name="vstem_preview_lesson" formatted="false">Preview lesson</string>
     <string name="vstem_previous_region" formatted="false">Previous region</string>
     <string name="vstem_previous_term" formatted="false">Previous term</string>
     <string name="vstem_print_is_flat_the_preparation_guide_explains_how_to_ad" formatted="false">Print is flat. The preparation guide explains how to add textures. Use the text version with a screen reader.</string>
@@ -322,6 +341,7 @@
     <string name="vstem_reflected_ray" formatted="false">Reflected ray</string>
     <string name="vstem_reflected_towards_upper_right" formatted="false">Reflected towards upper right</string>
     <string name="vstem_reflection_from_normal_angle_between_arms_in_degrees" formatted="false">Reflection from normal • angle between arms in degrees</string>
+    <string name="vstem_reflection_question" formatted="false">Reflection question</string>
     <string name="vstem_reflects_the_ray_at_the_point_of_incidence" formatted="false">Reflects the ray at the point of incidence.</string>
     <string name="vstem_rehearse_the_cues" formatted="false">Rehearse the cues</string>
     <string name="vstem_remove" formatted="false">Remove</string>
@@ -329,11 +349,13 @@
     <string name="vstem_repair_the_meter" formatted="false">Repair the meter</string>
     <string name="vstem_repeat_description" formatted="false">Repeat description</string>
     <string name="vstem_repeat_process" formatted="false">Repeat process</string>
+    <string name="vstem_replace_the_editor_draft_saved_lessons_stay_unchanged" formatted="false">Replace the editor draft? Saved lessons stay unchanged.</string>
     <string name="vstem_resistance_is_voltage_divided_by_current_6_divided_by" formatted="false">Resistance is voltage divided by current. 6 divided by 0.04 gives 150 ohms.</string>
     <string name="vstem_resistor" formatted="false">Resistor</string>
     <string name="vstem_restart" formatted="false">Restart</string>
     <string name="vstem_restore_a_working_path_and_meet_the_objective_to_recor" formatted="false">Restore a working path and meet the objective to record.</string>
     <string name="vstem_review_explanation" formatted="false">Review explanation</string>
+    <string name="vstem_review_imported_instructions_before_saving_virtual_act" formatted="false">Review imported instructions before saving. Virtual activities only.</string>
     <string name="vstem_right" formatted="false">Right</string>
     <string name="vstem_right_alt" formatted="false">right</string>
     <string name="vstem_right_arm_in_decimetres" formatted="false">Right arm in decimetres</string>
@@ -350,6 +372,9 @@
     <string name="vstem_save_a_copy" formatted="false">Save a copy</string>
     <string name="vstem_save_a_copy_and_restart_this_activity" formatted="false">Save a copy and restart this activity?</string>
     <string name="vstem_save_a_copy_inside_an_activity_to_see_it_here" formatted="false">Save a copy inside an activity to see it here.</string>
+    <string name="vstem_save_lesson_response" formatted="false">Save lesson response</string>
+    <string name="vstem_save_new_lesson" formatted="false">Save new lesson</string>
+    <string name="vstem_saved_response" formatted="false">Saved response</string>
     <string name="vstem_saved_work" formatted="false">Saved work</string>
     <string name="vstem_schematic_not_to_scale" formatted="false">Schematic, not to scale</string>
     <string name="vstem_school" formatted="false">School</string>
@@ -378,6 +403,7 @@
     <string name="vstem_start_at_low_device_volume_one_short_tone_fixed_level" formatted="false">Start at low device volume. One short tone, fixed level.</string>
     <string name="vstem_start_at_the_western_end" formatted="false">Start at the western end.</string>
     <string name="vstem_start_group" formatted="false">start group</string>
+    <string name="vstem_start_lesson" formatted="false">Start lesson</string>
     <string name="vstem_start_with_a_working_loop_change_one_value_or_remove_a" formatted="false">Start with a working loop. Change one value or remove a part.</string>
     <string name="vstem_stem" formatted="false">Stem</string>
     <string name="vstem_stiffness_in_newtons_per_metre" formatted="false">Stiffness in newtons per metre</string>
@@ -395,6 +421,7 @@
     <string name="vstem_switch" formatted="false">Switch</string>
     <string name="vstem_switch_open_close_it_and_check_the_return_path" formatted="false">Switch open. Close it and check the return path.</string>
     <string name="vstem_take_up_water_from_the_soil" formatted="false">Take up water from the soil.</string>
+    <string name="vstem_teacher_lessons" formatted="false">Teacher lessons</string>
     <string name="vstem_teacher_preparation_ordinary_printing_is_flat_add_rais" formatted="false">Teacher preparation. Ordinary printing is flat. Add raised string to outlines and distinct textures to key regions. Leave gaps between lines, let glue dry and read the numbered key aloud. Check each route together. This is not embossed Braille.</string>
     <string name="vstem_text_alternative" formatted="false">Text alternative</string>
     <string name="vstem_text_only_app_sounds_off" formatted="false">Text only • app sounds off</string>
