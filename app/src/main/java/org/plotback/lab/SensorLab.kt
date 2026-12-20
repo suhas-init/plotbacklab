@@ -44,7 +44,7 @@ class SensorNotebook(val kind: Quantity) {
     private var lastSave: Long? = null
     val series get() = Series(kind, values)
     val needsPrediction get() = values.size == 1 && prediction == null
-    fun countLabel() = if (values.size == 1) "1 reading" else "${values.size} readings"
+    fun countLabel() = if (values.size == 1) tx("1 reading") else tx("%s readings", values.size)
 
     fun summary(): String {
         if (exploring) return series.let { graph ->
@@ -54,15 +54,15 @@ class SensorNotebook(val kind: Quantity) {
         val last = values.lastOrNull() ?: return if (active) {
             when {
                 missing -> deviceStatus
-                timer != null || notice.startsWith("Could not") -> notice
-                else -> "$deviceStatus. Hold steady to save a first reading."
+                timer != null || notice.startsWith(tx("Could not")) -> notice
+                else -> tx("%s. Hold steady to save a first reading.", deviceStatus)
             }
         }
-            else "Start measuring to take your first reading."
-        return "Reading ${values.size}. ${last.point.y.fmt()} ${kind.spoken}. " +
+            else tx("Start measuring to take your first reading.")
+        return tx("Reading %s. %s %s. ", values.size, last.point.y.fmt(), kind.spoken) +
             (last.capture?.warning?.let { "$it " } ?: "") +
-            if (values.size == 1) prediction?.let { "Prediction for reading 2, $it. Save another reading." }
-                ?: "Saved as your reference. Predict the next reading."
+            if (values.size == 1) prediction?.let { tx("Prediction for reading 2, %s. Save another reading.", it) }
+                ?: tx("Saved as your reference. Predict the next reading.")
             else difference(values.first().point.y, last.point.y, kind.spoken)
     }
 
@@ -77,27 +77,27 @@ class SensorNotebook(val kind: Quantity) {
         selected = ++identity
         val capture = if (kind == Quantity.LIGHT) LightCapture(eventNs, now * 1_000_000,
             alreadySaved(eventNs)) else null
-        values = values + Mark(selected, "Reading $count", Point(count.toDouble(), value), capture = capture)
-        notice = "Saved reading $count." + (capture?.warning?.let { " $it" } ?: "")
+        values = values + Mark(selected, tx("Reading %s", count), Point(count.toDouble(), value), capture = capture)
+        notice = tx("Saved reading %s.", count) + (capture?.warning?.let { " $it" } ?: "")
         return true
     }
 
     fun startTimer() {
         if (!active || timer != null || needsPrediction || values.size >= 12) return
         timer = ++sequence
-        notice = "Timer active. Position the phone now."
+        notice = tx("Timer active. Position the phone now.")
     }
 
     fun finishTimer(token: Long, value: Double?, now: Long, eventNs: Long = now * 1_000_000): Boolean {
         if (!active || token != timer) return false
         timer = null
         if (value != null && save(value, now, eventNs)) return true
-        notice = "Could not save. Wait for a stable reading and try again."
+        notice = tx("Could not save. Wait for a stable reading and try again.")
         return false
     }
 
     fun cancelTimer() {
-        if (timer != null) notice = "Timer cancelled. Start again when ready."
+        if (timer != null) notice = tx("Timer cancelled. Start again when ready.")
         timer = null
     }
 
@@ -114,7 +114,7 @@ class SensorNotebook(val kind: Quantity) {
             prediction = null
             conclusion = Conclusion()
         }
-        notice = "Last reading removed."
+        notice = tx("Last reading removed.")
     }
 
     fun clear() {
@@ -125,11 +125,11 @@ class SensorNotebook(val kind: Quantity) {
         selected = 0
         lastSave = null
         view = Exploration()
-        notice = "Readings cleared."
+        notice = tx("Readings cleared.")
     }
 }
 
-internal data class Reading(val value: Double? = null, val status: String = "Waiting for a reading…",
+internal data class Reading(val value: Double? = null, val status: String = tx("Waiting for a reading…"),
                            val time: Long = 0, val unavailable: Boolean = false, val eventNs: Long = 0,
                            val stale: Boolean = false) {
     fun current(light: Boolean) = value?.takeIf { light || SystemClock.elapsedRealtime() - time <= 750 }
@@ -155,18 +155,18 @@ internal fun liveReading(light: Boolean, book: SensorNotebook): Reading {
                 if (light) {
                     val lux = data.firstOrNull()?.toDouble()
                     reading = if (lux != null && lux.isFinite() && lux >= 0) Reading(
-                        lux, "Ambient light", now, eventNs = event.timestamp,
+                        lux, tx("Ambient light"), now, eventNs = event.timestamp,
                         stale = LightCapture(event.timestamp, now * 1_000_000, false).warning != null
                     )
-                        else Reading(status = "Light reading unavailable.", time = now)
+                        else Reading(status = tx("Light reading unavailable."), time = now)
                 } else {
                     if (now - reading.time > 750) recent.clear()
                     val tilt = if (data.size >= 3) inclination(data[0].toDouble(), data[1].toDouble(), data[2].toDouble()) else null
                     if (tilt == null) recent.clear() else recent.addLast(tilt)
                     if (recent.size > 5) recent.removeFirst()
                     reading = if (recent.size == 5 && recent.max() - recent.min() <= 2.0)
-                        Reading(recent.average(), "Angle from face up", now)
-                    else Reading(status = "Hold still for a moment.", time = now)
+                        Reading(recent.average(), tx("Angle from face up"), now)
+                    else Reading(status = tx("Hold still for a moment."), time = now)
                 }
             }
         }
@@ -174,7 +174,7 @@ internal fun liveReading(light: Boolean, book: SensorNotebook): Reading {
             manager?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_UI) == true
         }.getOrDefault(false)
         reading = if (registered) Reading(time = SystemClock.elapsedRealtime())
-            else Reading(status = "This sensor is unavailable. Try another lab.", unavailable = true)
+            else Reading(status = tx("This sensor is unavailable. Try another lab."), unavailable = true)
         onPauseOrDispose {
             listening = false
             manager?.unregisterListener(listener)
@@ -192,7 +192,7 @@ internal fun liveReading(light: Boolean, book: SensorNotebook): Reading {
             }
             if (!reading.unavailable && ((!light && age > 750 && reading.value != null) ||
                     (reading.value == null && age > 3000))) {
-                reading = Reading(status = "No recent signal. Hold steady or restart measuring.", time = reading.time)
+                reading = Reading(status = tx("No recent signal. Hold steady or restart measuring."), time = reading.time)
             }
         }
     }
@@ -202,24 +202,24 @@ internal fun liveReading(light: Boolean, book: SensorNotebook): Reading {
 /** Display text for the fixed English status lines the sensor listeners produce. */
 @Composable
 internal fun sensorStatusText(status: String): String = when (status) {
-    "Waiting for a reading…" -> stringResource(R.string.sn_st_waiting)
-    "Ambient light" -> stringResource(R.string.sn_st_ambient)
-    "Light reading unavailable." -> stringResource(R.string.sn_st_light_unavail)
-    "Angle from face up" -> stringResource(R.string.sn_st_angle)
-    "Hold still for a moment." -> stringResource(R.string.sn_st_hold)
-    "This sensor is unavailable. Try another lab." -> stringResource(R.string.sn_st_sensor_unavail)
-    "No recent signal. Hold steady or restart measuring." -> stringResource(R.string.sn_st_nosignal)
-    "Measurement paused." -> stringResource(R.string.sn_st_paused)
+    tx("Waiting for a reading…") -> stringResource(R.string.sn_st_waiting)
+    tx("Ambient light") -> stringResource(R.string.sn_st_ambient)
+    tx("Light reading unavailable.") -> stringResource(R.string.sn_st_light_unavail)
+    tx("Angle from face up") -> stringResource(R.string.sn_st_angle)
+    tx("Hold still for a moment.") -> stringResource(R.string.sn_st_hold)
+    tx("This sensor is unavailable. Try another lab.") -> stringResource(R.string.sn_st_sensor_unavail)
+    tx("No recent signal. Hold steady or restart measuring.") -> stringResource(R.string.sn_st_nosignal)
+    tx("Measurement paused.") -> stringResource(R.string.sn_st_paused)
     else -> status
 }
 
 @Composable
 private fun noticeText(notice: String): String = when {
-    notice == "Timer active. Position the phone now." -> stringResource(R.string.sn_n_timer_active)
-    notice == "Could not save. Wait for a stable reading and try again." -> stringResource(R.string.sn_n_could_not)
-    notice == "Timer cancelled. Start again when ready." -> stringResource(R.string.sn_n_timer_cancel)
-    notice == "Last reading removed." -> stringResource(R.string.sn_n_removed)
-    notice == "Readings cleared." -> stringResource(R.string.sn_n_cleared)
+    notice == tx("Timer active. Position the phone now.") -> stringResource(R.string.sn_n_timer_active)
+    notice == tx("Could not save. Wait for a stable reading and try again.") -> stringResource(R.string.sn_n_could_not)
+    notice == tx("Timer cancelled. Start again when ready.") -> stringResource(R.string.sn_n_timer_cancel)
+    notice == tx("Last reading removed.") -> stringResource(R.string.sn_n_removed)
+    notice == tx("Readings cleared.") -> stringResource(R.string.sn_n_cleared)
     else -> Regex("Saved reading (\\d+)\\.").matchEntire(notice)?.let {
         stringResource(R.string.sn_n_saved, it.groupValues[1].toInt())
     } ?: notice
@@ -237,14 +237,14 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
         Body(stringResource(R.string.sn_which_changed))
         Explorer(book.series, book.selected, book.view, model, audio, select = { book.selected = it }) {
             if (values.size >= 2) Defend(book)
-            if (light) Action(stringResource(R.string.sn_evidence), false, focusKey = "Evidence Challenge") { open(LabPage.EVIDENCE) }
-            Action(stringResource(R.string.sn_return), false, focusKey = "Return to readings") { model.back() }
+            if (light) Action(stringResource(R.string.sn_evidence), false, focusKey = tx("Evidence Challenge")) { open(LabPage.EVIDENCE) }
+            Action(stringResource(R.string.sn_return), false, focusKey = tx("Return to readings")) { model.back() }
         }
         return
     }
     Display(book.experimentName)
     Body(book.instruction())
-    val reading = if (book.active) liveReading(light, book) else Reading(status = "Measurement paused.")
+    val reading = if (book.active) liveReading(light, book) else Reading(status = tx("Measurement paused."))
     val statusLine = sensorStatusText(reading.status)
     val value = reading.current(light)
     val current = if (value == null) statusLine else "${value.fmt()} $unit"
@@ -282,9 +282,9 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
         else SourceLabel(stringResource(R.string.sn_live, statusLine))
     } else Panel { Body(current, if (reading.unavailable) c.error else c.onSurfaceVariant) }
     when {
-        !book.active -> Action(stringResource(R.string.sn_start), focusKey = "Start measuring") { book.active = true }
+        !book.active -> Action(stringResource(R.string.sn_start), focusKey = tx("Start measuring")) { book.active = true }
         reading.unavailable -> Action(stringResource(if (light) R.string.sn_measure_angle else R.string.sn_measure_light),
-            focusKey = if (light) "Measure an angle" else "Measure light") {
+            focusKey = if (light) tx("Measure an angle") else tx("Measure light")) {
             open(if (light) LabPage.TILT else LabPage.LIGHT)
         }
         book.needsPrediction -> {
@@ -295,17 +295,17 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
                 }
         }
         values.size == 12 -> Body(stringResource(R.string.sn_twelve))
-        timer != null -> Action(stringResource(R.string.sn_cancel_timer), focusKey = "Cancel timer") { book.cancelTimer() }
+        timer != null -> Action(stringResource(R.string.sn_cancel_timer), focusKey = tx("Cancel timer")) { book.cancelTimer() }
         else -> {
-            Action(stringResource(R.string.sn_save_reading), enabled = value != null, focusKey = "Save reading") {
+            Action(stringResource(R.string.sn_save_reading), enabled = value != null, focusKey = tx("Save reading")) {
                 if (values === book.values) confirm(latest.current(light)?.let { book.save(it, SystemClock.elapsedRealtime(), latest.eventNs) } == true)
             }
-            Action(stringResource(R.string.sn_save_3s), false, value != null, focusKey = "Save in 3 seconds") { book.startTimer() }
+            Action(stringResource(R.string.sn_save_3s), false, value != null, focusKey = tx("Save in 3 seconds")) { book.startTimer() }
         }
     }
-    Notice(noticeText(book.notice), book.notice.startsWith("Could not"))
+    Notice(noticeText(book.notice), book.notice.startsWith(tx("Could not")))
     if (light && values.isNotEmpty() && timer == null) {
-        Action(stringResource(R.string.sn_evidence), false, focusKey = "Evidence Challenge") { open(LabPage.EVIDENCE) }
+        Action(stringResource(R.string.sn_evidence), false, focusKey = tx("Evidence Challenge")) { open(LabPage.EVIDENCE) }
     }
     if (book.active) {
         LinkAction(stringResource(R.string.sn_read_value)) { audio.read(reported) }
@@ -323,13 +323,13 @@ fun SensorLab(page: LabPage, book: SensorNotebook, model: LabModel, audio: LabAu
             }
         }
         if (values.size > 1) {
-            Action(stringResource(R.string.sn_explore), primary = !book.active, enabled = timer == null, focusKey = "Explore readings") {
+            Action(stringResource(R.string.sn_explore), primary = !book.active, enabled = timer == null, focusKey = tx("Explore readings")) {
                 book.deactivate()
                 book.exploring = true
             }
             LinkAction(stringResource(R.string.sn_hear)) { audio.read(book.summary()) }
         }
-        Action(stringResource(R.string.sn_undo), false, timer == null, focusKey = "Undo last reading") { audio.stop(); if (book.values === values) book.undo() }
+        Action(stringResource(R.string.sn_undo), false, timer == null, focusKey = tx("Undo last reading")) { audio.stop(); if (book.values === values) book.undo() }
         var confirmClear by remember { mutableStateOf(false) }
         LinkAction(stringResource(R.string.sn_clear), timer == null) { confirmClear = true }
         val clearPrompt = if (light && model.evidence.live != null)
