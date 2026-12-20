@@ -2,14 +2,18 @@
 
 **PIRATEHUNTERS · Smart Education · 20 December 2026**
 
-Start with [the one-minute investigation](EVALUATOR_GUIDE.md). The learner hears a high reading, inspects the counter and decides whether the evidence supports it. The [screens](frames/) show the exact route.
+**[Team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [English walkthrough](EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](EVALUATOR_GUIDE.md#hindi-walkthrough)
+
+**Practice example** · [Hear the three notes](../media/trial-a.wav?raw=true) · [Watch the captioned preview](../media/pendulum.mp4?raw=true) · [Read the transcript](../media/)
+
+**On Android** · [Check the APK](VERIFICATION.md) · [Compare the screens](frames/) · [Test on a phone](PHYSICAL_DEVICE_CHECKLIST.md)
 
 | Question | Guide |
 |---|---|
 | Which APK should I install? | [Signatures, checksums, Linux installation and automated results](VERIFICATION.md) |
 | What can I reproduce? | [Evidence index with source and test links](TECHNICAL_EVIDENCE.md) · [Feature readiness](FINAL_FEATURE_MATRIX.md) |
 | How does a learner participate? | [Science walkthrough](SCIENCE_DEMO.md) · [English and Hindi voice commands](VOICE_COVERAGE.md) |
-| What must be checked before filming? | [Phone checklist](PHYSICAL_DEVICE_CHECKLIST.md) · [Science validation](SCIENCE_DEVICE_TESTS.md) · [Model and sensor boundaries](ADVANCED_FEATURES_STATUS.md) |
+| Which claims need hardware checks? | [Phone checklist](PHYSICAL_DEVICE_CHECKLIST.md) · [Science validation](SCIENCE_DEVICE_TESTS.md) · [Model and sensor boundaries](ADVANCED_FEATURES_STATUS.md) |
 | How might a school adopt it? | [Shared station, training, costs and outcome measures](IMPACT_AND_ADOPTION.md) |
 | How does the prototype meet Round 2 criteria? | [Evidence and open questions](ROUND2_REVIEW.md) |
 | What comes next? | [Grand Finale roadmap](../roadmap/) · [Engineering priorities](REMAINING_ENGINEERING_TASKS.md) |
