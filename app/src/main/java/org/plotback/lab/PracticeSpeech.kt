@@ -6,6 +6,7 @@ import org.plotback.lab.examcorner.Stage
 internal class SubmissionGate {
     enum class Result { REQUEST, ACCEPT, CANCEL, OTHER }
     private var armed: String? = null
+    val waiting get() = armed != null
     fun reset() { armed = null }
     fun consume(text: String, reviewId: String?): Result {
         val prior = armed

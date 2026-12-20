@@ -30,7 +30,7 @@ internal data class ParsedSheet(
 )
 
 internal object SheetParser {
-    private val marker = Regex("""^\s*(?:step\s*)?\(?(\d{1,2})\s*[.):\-]\s*(\S.*)$""", RegexOption.IGNORE_CASE)
+    private val marker = Regex("""^\s*(?:(?:step|चरण)\s*)?\(?([0-9०-९]{1,2})\s*[.):\-]\s*(\S.*)$""", RegexOption.IGNORE_CASE)
     private val danger = Regex("""\b(caution|warning|danger|hot|boiling|sharp|glass|flame|goggles|acid|alkali|electric\w*|mains|careful|adult|teacher|safety|do not|never)\b""",
         RegexOption.IGNORE_CASE)
     private val terminal = charArrayOf('।', '.', '!', '?', ':', ';')
@@ -201,6 +201,13 @@ internal class SheetSession {
         SheetStage.DONE -> tx("Checklist finished. %s of %s steps marked done.", doneCount, steps.size)
     }
 
+    fun readSteps() = steps.indices.joinToString(". ") { i ->
+        val status = if (isDone(i)) tr("Done", "पूरा") else tr("Open", "बाकी")
+        speak(i) + ". " + status + noteOf(i).takeIf { it.isNotBlank() }?.let {
+            tr(". My observation. ", "। मेरा अवलोकन। ") + it
+        }.orEmpty()
+    }
+
     fun toDoc(): InvestigationDoc {
         val rows = ArrayList<StudyRow>()
         val src = origin.label
@@ -230,6 +237,8 @@ internal class SheetSession {
     fun snapshot(): String {
         if (stage == SheetStage.SOURCE || original.isEmpty()) return ""
         return JSONObject().put("schema", 1).put("stage", stage.name).put("origin", origin.name)
+            .put("trimmed", trimmed)
+            .put("confirmedSteps", JSONArray(steps.map { it.text }))
             .put("original", JSONArray(original)).put("corrected", JSONArray(corrected))
             .put("each", eachLine).put("current", current)
             .put("done", JSONArray(done)).put("notes", JSONArray(notes))
@@ -248,15 +257,22 @@ internal class SheetSession {
             origin = SheetOrigin.entries.first { it.name == o.getString("origin") }
             val saved = SheetStage.valueOf(o.getString("stage"))
             eachLine = o.optBoolean("each")
+            trimmed = o.optBoolean("trimmed")
             parsed = SheetParser.parse(corrected, eachLine)
             done.clear(); notes.clear()
             val d = o.optJSONArray("done"); val n = o.optJSONArray("notes")
-            parsed.steps.indices.forEach { done += d?.optBoolean(it) ?: false; notes += n?.optString(it).orEmpty().take(200) }
+            val prior = o.optJSONArray("confirmedSteps")
+            parsed.steps.indices.forEach { i ->
+                // A changed line awaiting confirmation must not inherit a different step's notes.
+                val same = prior == null || prior.optString(i) == steps[i].text
+                done += same && d?.optBoolean(i) == true
+                notes += if (same) n?.optString(i).orEmpty().take(200) else ""
+            }
             stage = if (saved == SheetStage.REVIEW || parsed.steps.isEmpty()) SheetStage.REVIEW else saved
             current = o.optInt("current").coerceIn(0, (parsed.steps.size - 1).coerceAtLeast(0))
             savedId = o.optString("saved").takeIf { it.isNotBlank() && it != "null" }
             rev++
             true
-        }.getOrElse { original.clear(); corrected.clear(); done.clear(); notes.clear(); stage = SheetStage.SOURCE; store?.delete(SHEET_DRAFT); false }
+        }.getOrElse { original.clear(); corrected.clear(); done.clear(); notes.clear(); stage = SheetStage.SOURCE; false }
     }
 }

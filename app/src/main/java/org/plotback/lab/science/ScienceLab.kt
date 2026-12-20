@@ -46,10 +46,23 @@ private fun title() = bi("Science challenge", "विज्ञान चुन�
 @Composable
 internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
     var open by rememberSaveable { mutableStateOf(false) }
-    fun launch() { audio.stop(); open = true }
+    val host = LocalActions.current
+    fun launch() {
+        host?.cancelTurn?.invoke()
+        audio.stop()
+        open = true
+    }
     Command("science.open", !open, ::launch)
     Action(title(), false, focusKey = "science.open", onClick = ::launch)
     if (!open) return
+    val child = remember(host) { VoiceActions(host?.session ?: VoiceSession()).also { it.recognizer = host?.recognizer } }
+    DisposableEffect(host, child) {
+        host?.dialog = child
+        onDispose {
+            child.cancelTurn?.invoke()
+            if (host?.dialog === child) host.dialog = null
+        }
+    }
     val context = LocalContext.current
     val directory = remember { File(context.filesDir, "science-v1") }
     val store = remember { FileDraftStore(directory) }
@@ -71,32 +84,41 @@ internal fun ScienceEntry(model: LabModel, audio: LabAudio) {
     }
     DisposableEffect(Unit) { onDispose { audio.stop() } }
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
-        Surface(Modifier.fillMaxSize()) {
-            val j = current
-            key(record, j?.stage) {
-                val scroll = rememberScrollState()
-                Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(scroll)
-                    .padding(20.dp).semantics { paneTitle = title() + " " + (j?.stage?.heading() ?: "") },
-                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    LinkAction(if (failed) bi("Retry saving", "फिर सहेजें") else if (j == null) bi("Close challenge","चुनौती बंद करें")
-                        else bi("Back to investigations","जाँच सूची में लौटें")) { back() }
-                    if (failed) LinkAction(bi("Leave without unsaved changes","बिना सहेजे बदलाव छोड़ें")) {
-                        abandon = true
-                    }
-                    if (failed) Notice(bi("Storage unavailable. Changes are not saved.", "संग्रह उपलब्ध नहीं। बदलाव नहीं सहेजे गए।"), true)
-                    when {
-                        record != null && j == null -> Notice(bi("Cannot open this record.", "रिकॉर्ड नहीं खुला।"),true)
-                        j == null -> Shelf(model, directory, store, ::change)
-                        else -> {
-                            Body("${j.stage.ordinal + 1} / ${Step.entries.size} · ${j.sourceLabel}")
-                            Display(j.stage.heading())
-                            if (j.stage != Step.REVIEW) {
-                                Body(j.model.nameText)
-                                Workout(j, model, audio, ::change)
-                            } else if (!failed) Replay(j, audio)
-                            if (audio.playing) Action(bi("Stop playback", "ध्वनि रोकें"), false) { audio.stop() }
-                            if (model.quiet) Notice(bi("Quiet mode is on. Change it in Settings for audio.", "शांत मोड चालू है। ध्वनि के लिए सेटिंग बदलें।"))
-                            audio.error?.let { Notice(it, true) }
+        CompositionLocalProvider(LocalActions provides child) {
+            Surface(Modifier.fillMaxSize()) {
+                val j = current
+                key(record, j?.stage) {
+                    val scroll = rememberScrollState()
+                    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(scroll)
+                        .padding(20.dp).semantics { paneTitle = title() + " " + (j?.stage?.heading() ?: "") },
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        VoicePanel(model, audio, child, title() + " " + (j?.stage?.heading() ?: ""), ::back, {
+                            audio.stop()
+                            if (failed) back() else {
+                                open = false
+                                if (model.page != LabPage.HOME) model.navigate(LabPage.HOME)
+                            }
+                        }, null)
+                        LinkAction(if (failed) bi("Retry saving", "फिर सहेजें") else if (j == null) bi("Close challenge","चुनौती बंद करें")
+                            else bi("Back to investigations","जाँच सूची में लौटें")) { back() }
+                        if (failed) LinkAction(bi("Leave without unsaved changes","बिना सहेजे बदलाव छोड़ें")) {
+                            abandon = true
+                        }
+                        if (failed) Notice(bi("Storage unavailable. Changes are not saved.", "संग्रह उपलब्ध नहीं। बदलाव नहीं सहेजे गए।"), true)
+                        when {
+                            record != null && j == null -> Notice(bi("Cannot open this record.", "रिकॉर्ड नहीं खुला।"),true)
+                            j == null -> Shelf(model, directory, store, ::change)
+                            else -> {
+                                Body("${j.stage.ordinal + 1} / ${Step.entries.size} · ${j.sourceLabel}")
+                                Display(j.stage.heading())
+                                if (j.stage != Step.REVIEW) {
+                                    Body(j.model.nameText)
+                                    Workout(j, model, audio, ::change)
+                                } else if (!failed) Replay(j, audio)
+                                if (audio.playing) Action(bi("Stop playback", "ध्वनि रोकें"), false) { audio.stop() }
+                                if (model.quiet) Notice(bi("Quiet mode is on. Change it in Settings for audio.", "शांत मोड चालू है। ध्वनि के लिए सेटिंग बदलें।"))
+                                audio.error?.let { Notice(it, true) }
+                            }
                         }
                     }
                 }

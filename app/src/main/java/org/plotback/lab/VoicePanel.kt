@@ -33,6 +33,7 @@ internal class VoiceSession {
 }
 
 internal fun VoiceActions.interrupt() {
+    dialog?.cancelTurn?.invoke()
     cancelTurn?.invoke()
     if (session.active) session.stop(tr("Voice paused. Tap to restart.", "आवाज़ रुकी। फिर से शुरू करने के लिए दबाएँ।"))
 }
@@ -42,6 +43,7 @@ private val cautious = Regex("delete|remove|discard|clear|reset|share|export|sen
 @Composable
 internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions, title: String,
                         back: () -> Unit, home: () -> Unit, settings: (() -> Unit)?) {
+    if (registry.dialog != null) return
     val context = LocalContext.current
     val view = LocalView.current
     val engine = registry.recognizer ?: remember { OnDeviceRecognizer(context, model.language.tag + "-IN") }
@@ -69,6 +71,12 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
     val location = if (module) title else route
     val examVisible = !module && !model.settings && model.page == LabPage.EXAM
     val stage = if (examVisible) exam.stage else null
+    DisposableEffect(registry, location) {
+        onDispose {
+            session.submission.reset()
+            session.pending = null
+        }
+    }
     val review = if (examVisible) reviewId(exam) else null
     LaunchedEffect(session.active, session.turn, location, stage, review, audio.playing, busy, model.quiet) {
         if (!session.active) return@LaunchedEffect
@@ -111,7 +119,8 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
             }
         }
         val snapshot = registry.snapshot()
-        session.note = if (session.pending != null) tr("Confirm or cancel", "पुष्टि करें या रद्द करें")
+        session.note = if (session.submission.waiting) tr("Confirm submission or cancel", "जमा करने की पुष्टि करें या रद्द करें")
+            else if (session.pending != null) tr("Confirm or cancel", "पुष्टि करें या रद्द करें")
             else tr("Listening", "सुन रहा है")
         fun miss() {
             cue(Cue.ERROR)
@@ -122,7 +131,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
         }
         try {
             turns.begin { raw ->
-                if (!session.active || model.location != route || audio.playing || !view.hasWindowFocus() ||
+                if (registry.dialog != null || !session.active || model.location != route || audio.playing || !view.hasWindowFocus() ||
                     exam.commandListening || exam.stage == Stage.LISTENING || engine.support() != VoiceSupport.READY) {
                     session.stop(interrupted)
                     return@begin
@@ -138,8 +147,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                     audio.read(text)
                 }
                 val pending = session.pending
-                session.submission.reset()
-            session.pending = null
+                session.pending = null
                 session.note = tr("Processing", "जाँच जारी है")
                 val controls = registry.snapshot()
                 val choices = controls.filter { it.choice }.ifEmpty { controls }
@@ -164,7 +172,10 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         if (q in listOf("confirm", "yes", "हाँ", "पुष्टि करें") && pending in controls) pending.run()
                         else audio.read(tr("Cancelled", "रद्द किया"))
                     }
+                    q in listOf("cancel", "रद्द करें") && examVisible && stage == Stage.CONFIRMING ->
+                        exam.act { it.cancelDraft() }
                     q in listOf("where am i", "मैं कहाँ हूँ", "मैं कहां हूं") -> speak(title)
+                    q in listOf("exit", "बाहर निकलें") && module -> home()
                     q in listOf("back", "go back", "वापस", "वापस जाओ") -> back()
                     q in listOf("home", "go home", "होम", "घर", "मुख्य पृष्ठ") -> if (!module && (model.settings || model.dirtyRain)) back() else home()
                     settings != null && q in listOf("settings", "open accessibility settings", "सुलभता सेटिंग खोलें", "open settings", "सेटिंग खोलें", "सेटिंग्स") -> settings()
@@ -189,7 +200,7 @@ internal fun VoicePanel(model: LabModel, audio: LabAudio, registry: VoiceActions
                         val action = resolveVoice(q, snapshot)
                         if (action == null || action !in controls) { miss(); return@begin }
                         session.lastSpoken = ""
-                        if (cautious.containsMatchIn(words(action.label))) {
+                        if (cautious.containsMatchIn(words(action.label)) && !(examVisible && action.choice)) {
                             session.pending = action
                             audio.read(action.label + tr(". Say confirm or cancel.", "। पुष्टि करें या रद्द करें।"))
                         } else {

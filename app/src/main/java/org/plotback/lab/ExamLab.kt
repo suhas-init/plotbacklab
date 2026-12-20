@@ -218,9 +218,20 @@ private fun ReviewScreen(hub: ExamHub, a: ExamAttempt, audio: LabAudio) {
         val flag = if (a.isFlagged(i)) stringResource(R.string.exam_st_flag) else ""
         val rowText = stringResource(R.string.exam_review_q, i + 1, state, flag)
         if (a.stage == Stage.TIME_UP) Body(rowText)
-        else LinkAction(rowText) { audio.stop(); hub.act { it.goTo(i) } }
+        else {
+            val revisit = { audio.stop(); hub.act { it.goTo(i) }; Unit }
+            RegisterVoice(rowText, choice = true, run = revisit)
+            CompositionLocalProvider(LocalActions provides null) { LinkAction(rowText, onClick = revisit) }
+        }
     }
-    if (LocalActions.current?.session?.active == true) {
+    val voice = LocalActions.current?.session
+    val count = stringResource(R.string.exam_review_count, a.total - a.unansweredCount(), a.total)
+    if (voice?.active == true) {
+        LaunchedEffect(a.attemptId, a.stage) {
+            if (a.stage == Stage.REVIEW && !audio.touchExploration && !audio.quiet) audio.read(count + tr(
+                ". Say an option number to revisit, or submit exam to start submission.",
+                "। फिर देखने के लिए विकल्प संख्या बोलें। जमा करने के लिए परीक्षा जमा करें बोलें।"))
+        }
         Body(tr("Say submit exam, then confirm submission. Say cancel to keep reviewing.",
             "परीक्षा जमा करें बोलें, फिर जमा करने की पुष्टि करें। समीक्षा जारी रखने के लिए रद्द करें बोलें।"))
     }

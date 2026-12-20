@@ -4,12 +4,13 @@ import androidx.compose.runtime.*
 import org.plotback.lab.examcorner.*
 
 internal data class SpokenAction(val label: String, val key: String, val choice: Boolean, val run: () -> Unit)
-internal class VoiceActions {
-    val session = VoiceSession()
+internal class VoiceActions(val session: VoiceSession = VoiceSession()) {
     var recognizer: Recognizer? = null
     var cancelTurn: (() -> Unit)? = null
     val controls = linkedMapOf<Any, SpokenAction>()
-    fun snapshot() = controls.values.toList()
+    // A dialog has its own window and its own controls. Only its registry may dispatch.
+    var dialog by mutableStateOf<VoiceActions?>(null)
+    fun snapshot(): List<SpokenAction> = dialog?.snapshot() ?: controls.values.toList()
 }
 
 internal val LocalActions = staticCompositionLocalOf<VoiceActions?> { null }
@@ -36,6 +37,21 @@ private val numbers = listOf("one first एक पहला पहली पह�
     "sixteen सोलह", "seventeen सत्रह", "eighteen अठारह", "nineteen उन्नीस", "twenty बीस")
 private val numberPattern = Regex("(?:(?:select |choose )?(?:the )?(?:option |विकल्प |number |नंबर )?)([^ ]+)(?: option| विकल्प)?(?: चुनें| चुनो)?")
 private val aliases = listOf(
+    "open science|science challenge|science open|विज्ञान चुनौती खोलें|विज्ञान चुनौती",
+    "open virtual|open virtual stem|virtual stem|वर्चुअल स्टेम खोलें|वर्चुअल स्टेम",
+    "open circuit|build a circuit|परिपथ बनाएँ|परिपथ खोलें",
+    "open diagrams|explore a diagram|आरेख खोजें|आरेख खोलें",
+    "open math|mathematics workspace|गणित कार्यक्षेत्र|गणित खोलें",
+    "open simulations|virtual practicals|आभासी प्रयोग|आभासी प्रयोग खोलें",
+    "open lessons|teacher lessons|शिक्षक के पाठ|पाठ खोलें",
+    "read section|भाग सुनें", "read comparison|तुलना सुनें",
+    "example sheet|try the example sheet|उदाहरण शीट आज़माएँ",
+    "make checklist|i checked the text make my checklist|मैंने पाठ जाँच लिया मेरी चेकलिस्ट बनाएँ|चेकलिस्ट बनाएँ",
+    "mark step done|चरण पूरा चिह्नित करें|चरण पूरा",
+    "read step|read this step aloud|यह चरण पढ़कर सुनाएँ|चरण सुनाएँ",
+    "save checklist|save checklist on this phone|चेकलिस्ट इस फ़ोन पर सहेजें|चेकलिस्ट सहेजें",
+    "finish checklist|चेकलिस्ट समाप्त करें",
+    "save investigation|save report and review|रिपोर्ट सहेजें और समीक्षा करें|जाँच सहेजें",
     "time left|remaining time|how much time is left|कितना समय बचा है|समय बताओ",
     "dictate answer|answer by voice|आवाज़ से उत्तर दें|उत्तर बोलें",
     "skip|skip question|छोड़ें", "timed practice|समयबद्ध अभ्यास",
@@ -51,9 +67,9 @@ private val aliases = listOf(
     "open study|pendulum study|लोलक अध्ययन खोलें", "open camera|motion tracker|कैमरा खोलें",
     "open data|explore a data table|तालिका खोलें", "next point|अगला बिंदु", "previous point|पिछला बिंदु",
     "open pitch|pitch|पिच खोलें|pitch lab", "open examination|open exam|परीक्षा खोलें|practise an exam",
-    "start practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair|start simulation|next pair",
+    "start practice|science practice|begin practice|अभ्यास शुरू करें|अभ्यास शुरू करो|play a pair|start simulation|next pair",
     "review|समीक्षा|समीक्षा करें|review all answers|सभी उत्तरों की समीक्षा करें|read result",
-    "next|next step|अगला चरण|आगे|अगला", "previous|पीछे|पिछला",
+    "next|science next|next region|next section|अगला भाग|next step|अगला चरण|आगे|अगला", "previous|previous region|previous section|पिछला भाग|पीछे|पिछला",
     "highest point|jump to highest|सबसे ऊँचा बिंदु|सबसे ऊँचे पर जाएँ",
     "lowest point|jump to lowest|सबसे नीचा बिंदु|सबसे नीचे पर जाएँ",
     "play graph|read graph|ग्राफ पढ़ें|ग्राफ़ बजाएँ|ग्राफ़ पढ़ें",
@@ -73,7 +89,7 @@ internal fun resolveVoice(raw: String, actions: List<SpokenAction>): SpokenActio
         val index = n.toIntOrNull()?.minus(1) ?: numbers.indexOfFirst { n in it.split(' ') }
         if (index >= 0) return actions.filter { it.choice }.ifEmpty { actions }.getOrNull(index)
     }
-    if (q == "open saved work" || q == "open saved" || q == "सहेजा काम खोलें") return actions.filter { it.key == "saved" }.singleOrNull()
+    if (q == "open saved work" || q == "open saved" || q == "सहेजा काम खोलें") return actions.filter { it.key == "saved" || it.label in listOf("Saved work", "सहेजा हुआ काम") }.singleOrNull()
     if (q == "graph tools") return actions.singleOrNull { it.label.startsWith("Graph tools:") }
     val terms = aliases.firstOrNull { q in it } ?: listOf(q, q.removePrefix("open ").removeSuffix(" खोलें"))
     val exact = actions.filter { words(it.label) == q || words(it.key) == q }

@@ -44,7 +44,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         feedback = Feedback(this)
-        feedback.beforePlayback = { voiceActions.cancelTurn?.invoke() }
+        feedback.beforePlayback = {
+            (voiceActions.dialog ?: voiceActions).cancelTurn?.invoke()
+        }
         feedback.interrupted = { voiceActions.interrupt() }
         val prefs = getSharedPreferences("accessibility", MODE_PRIVATE)
         if (savedInstanceState == null || lastNonConfigurationInstance == null) {

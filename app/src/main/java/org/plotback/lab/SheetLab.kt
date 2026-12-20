@@ -91,6 +91,14 @@ private fun Review(model: LabModel, audio: LabAudio) {
     }
     ChooseTable(model, audio)
     val preview = s.preview()
+    preview.title?.let { Label(tr("Heading · ", "शीर्षक · ") + it) }
+    if (preview.other.isNotEmpty()) {
+        Notice(tr("Outside the checklist. Check these lines before continuing.", "चेकलिस्ट के बाहर। आगे बढ़ने से पहले ये पंक्तियाँ जाँचें।"), true)
+        preview.other.forEach { Body(it) }
+    }
+    if (!model.quiet) LinkAction(tr("Read checked lines", "जाँची पंक्तियाँ पढ़ें")) {
+        audio.read(s.corrected.joinToString(". "))
+    }
     if (preview.steps.isEmpty()) {
         Notice(stringResource(R.string.sh_no_steps), true)
         Action(stringResource(R.string.sh_each_line)) { audio.stop(); s.confirm(each = true) }
@@ -135,12 +143,17 @@ private fun Checklist(model: LabModel, audio: LabAudio) {
     val whereText = stringResource(R.string.sh_where, i + 1, s.steps.size, s.doneCount)
     LinkAction(stringResource(R.string.where_am_i)) { where = whereText }
     if (where.isNotEmpty()) Notice(where)
+    Body(stringResource(R.string.sh_summary, s.doneCount, s.steps.size, s.changedCount))
+    if (!model.quiet) LinkAction(tr("Review steps", "चरणों की समीक्षा")) {
+        saveNote.value()
+        audio.read(s.readSteps())
+    }
     Label(stringResource(R.string.sh_all_steps))
     s.steps.forEachIndexed { k, st ->
         val mark = if (s.isDone(k)) stringResource(R.string.sh_state_done) else stringResource(R.string.sh_state_open)
         LinkAction(stringResource(R.string.sh_step_row, k + 1, st.text.take(40), mark)) { saveNote.value(); s.go(k) }
     }
-    Action(stringResource(R.string.sh_finish, s.doneCount, s.steps.size), s.doneCount == s.steps.size) { saveNote.value(); audio.stop(); s.finish() }
+    Action(stringResource(R.string.sh_finish, s.doneCount, s.steps.size), s.doneCount == s.steps.size, focusKey = "finish checklist") { saveNote.value(); audio.stop(); s.finish() }
     LinkAction(stringResource(R.string.sh_back_check)) { saveNote.value(); audio.stop(); s.backToReview() }
 }
 
