@@ -25,7 +25,10 @@ internal fun FaultyLab(model: LabModel, audio: LabAudio, open: (LabPage) -> Unit
     val session = model.faulty
     var status by remember { mutableStateOf("") }
     when (session.stage) {
-        FaultStage.WELCOME -> Welcome(session)
+        FaultStage.WELCOME -> {
+            Welcome(session)
+            org.plotback.lab.science.ScienceEntry(model, audio)
+        }
         FaultStage.SETUP -> Setup(session)
         FaultStage.PREDICT -> Predict(session)
         FaultStage.LENGTH -> Length(session)
