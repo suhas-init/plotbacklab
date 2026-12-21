@@ -2,7 +2,7 @@
 
 > Historical integration report · 20 December 2026. The build numbers, branch names and rehearsals below apply to that candidate. See [current verification](VERIFICATION.md) and [the current walkthrough](EVALUATOR_GUIDE.md).
 
-The integration run covered software checks. It did not include a physical trial, user study or competition submission. The official [event terms](https://iqoobuilderscup.reskilll.com/terms/) list the shortlisted prototype round for 16–20 December and require original work and attribution. Organizer acceptance and eligibility are outside this build.
+This integration run covered software checks. The team subsequently completed [physical phone testing](PHYSICAL_DEVICE_CHECKLIST.md). Classroom research and competition submission are separate from this run. The official [event terms](https://iqoobuilderscup.reskilll.com/terms/) list the shortlisted prototype round for 16–20 December and require original work and attribution. Organizer acceptance and eligibility are outside this build.
 
 ## Inputs and decisions
 

@@ -8,7 +8,7 @@ The two reference debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb
 
 **Team submission · `PlotBack-Lab-Final.apk`**
 
-The team recorded SHA-256 `ffcac5edd60b6ef7f365ef25d9879cad3c56130c9f70fb41b9f09493c57b2b7c` for its locally built bilingual submission copy. The team's ADB transcript reports a successful installation and launch request. The hosted file and physical workflows still require independent checks. Neither reference checksum below establishes the identity of the final file.
+The team recorded SHA-256 `ffcac5edd60b6ef7f365ef25d9879cad3c56130c9f70fb41b9f09493c57b2b7c` for its locally built bilingual submission copy. The team's ADB transcript reports a successful installation and launch request. The [team’s phone test report](PHYSICAL_DEVICE_CHECKLIST.md) records successful use of the bilingual app on real hardware. Compare any downloaded copy with the fingerprint above. Neither reference checksum below establishes the identity of the final file.
 
 From the repository root on Linux, use Bash, JDK 21, unzip, sha256sum and Android Build Tools 36.0.0. Set `ANDROID_HOME` or put `aapt` and `apksigner` on PATH. Pass the path to your copy.
 
@@ -59,9 +59,13 @@ Open **Downloads → PlotBackLab.apk → Install** or **Update** on the phone. M
 
 ## Installation readiness
 
-In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. That run did not verify installation or launch. To check a target handset, install the chosen build, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
+**Physical Android phones.** The team reports successful installation and use, including English and Hindi command recognition, TalkBack, live readings and Bluetooth Duo. The next handset run is on the iQOO 16 at the finale.
+
+**Earlier emulator attempt.** In the cloud Android 11 emulator, the Android settings, storage and package services were unavailable during successive installation attempts. The emulator ran in software without hardware virtualization. That run did not verify installation or launch. To repeat the checks on iQOO 16, install the chosen build, cold-start in airplane mode and follow the [acceptance checklist](PHYSICAL_DEVICE_CHECKLIST.md). A successful signature check alone cannot establish handset compatibility.
 
 ## GitHub checks
+
+The [Android build, test and lint workflow](https://github.com/suhas-init/plotbacklab/actions/runs/50807648208), [Evidence Lab verification](https://github.com/suhas-init/plotbacklab/actions/runs/50807591208) and [original challenge regression](https://github.com/suhas-init/plotbacklab/actions/runs/50807591117) passed at `96465a4`.
 
 - [Android workflow on e1be787](https://github.com/suhas-init/plotbacklab/actions/runs/50666449829) passed both curriculum validators, the Python curriculum suite, `:app:testDebugUnitTest`, `:app:lintDebug` and `:app:assembleDebug`. This run used the standard build. The Android sources and Gradle inputs match the [exercise release](https://github.com/suhas-init/plotbacklab/releases/latest).
 - [Offline challenge on 26ebdec](https://github.com/suhas-init/plotbacklab/actions/runs/50667100182) passed all 54 combinations of language and decisions in Chrome. The [test](../../tools/demo/check_pendulum.py) compared 72,000 PCM samples with the Kotlin-generated WAV, allowing one quantization step. It also checked keyboard navigation, language switching, restart, text preservation and the fallback without audio.
@@ -79,7 +83,7 @@ These runs are independent of the earlier measurements below. They do not establ
 | Android lint | 0 errors, 56 warnings | 35 plural candidates, 10 unused strings, 9 dependency updates and 2 Kotlin extension suggestions. No diagnostic suppression added. |
 | Curriculum | Both validators passed, 37 Python tests passed | 16 activities and 64 questions per language, including structural and numeric parity. [Educator review](../curriculum/HINDI_REVIEW.md) remains open. |
 | Independent circuit comparison | 1,000 generated networks, 6,959 signed-current comparisons, maximum absolute difference 7.022160630754115 × 10⁻¹⁵ A | Numerical solver comparison against a separate implementation. |
-| Offline commands | Both Vosk grammars loaded. The standard desktop check matched 12/12 synthetic English phrases. A separate check of the packaged models matched 14/14 synthetic English practice phrases. Both decoders returned no text for silence. | The phrase sets overlap. The evidence archive includes the packaged-model script. Hindi speech accuracy, accents, echo and device latency require handset trials. |
+| Offline commands | Both Vosk grammars loaded. The standard desktop check matched 12/12 synthetic English phrases. A separate check of the packaged models matched 14/14 synthetic English practice phrases. Both decoders returned no text for silence. | The phrase sets overlap. The evidence archive includes the packaged-model script. The team also used live English and Hindi commands successfully. No accent-specific accuracy or latency measurements are included. |
 | Screens | 41 native Robolectric renders inspected | [Selected gallery](frames/) includes Hindi, narrow and landscape layouts, large text, dark mode and teacher replay. |
 | Roadmap examples | 6 Python tests passed separately | Standalone exercises outside the APK. |
 

@@ -4,7 +4,7 @@
 
 [Retriever.kt](../../app/src/main/java/org/plotback/lab/tutor/Retriever.kt) ranks local passages without embeddings. [Facts.kt](../../app/src/main/java/org/plotback/lab/tutor/Facts.kt) handles questions about measurements. These paths work independently of a generative model. Vosk handles speech commands.
 
-[Generation.kt](../../app/src/main/java/org/plotback/lab/tutor/Generation.kt) defines LocalModel, MlKitLocalModel and GroundedExplainer. The optional explanation path checks AICore availability. A downloadable model still needs installation. The explainer bounds the prompt, checks output and preserves the sourced answer on failure. Successful inference on the intended phones remains unverified.
+[Generation.kt](../../app/src/main/java/org/plotback/lab/tutor/Generation.kt) defines LocalModel, MlKitLocalModel and GroundedExplainer. The optional explanation path checks AICore availability. A downloadable model still needs installation. The explainer bounds the prompt, checks output and preserves the sourced answer on failure. The team reports a working tutor on its phones. To identify the execution path on iQOO 16, record whether the app shows a generated explanation or the sourced fallback.
 
 ## Proposed independent backend
 

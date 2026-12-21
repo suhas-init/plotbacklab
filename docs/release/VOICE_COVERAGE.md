@@ -1,5 +1,7 @@
 # Foreground voice guide
 
+**Live recognition.** The team tested English and Hindi commands on physical Android phones and reports that both worked. See the [phone test report](PHYSICAL_DEVICE_CHECKLIST.md) for the iQOO 16 repeat check.
+
 Finish onboarding, turn Quiet mode off, install offline speech output and press Hands-free. Grant the Android microphone prompt yourself. Wait for Listening. Say one phrase per turn. Use **Voice help** on Home or **What can I say?** inside a practical to review available actions before activation. Help reads numbered choices and other enabled controls. With several selectable options, numbers refer to those choices first. Exact visible labels require recognition support. Some commands therefore work only by number with a limited grammar.
 
 | Surface | English examples | हिन्दी |
@@ -40,5 +42,5 @@ Only review or time-up accepts the explicit two-turn submission sequence. Neithe
 ## Recognition coverage and recovery
 
 - Standard uses Android on-device recognition on API 31+ when present. English and Bilingual use the bundled finite command recognizer for their packaged languages. Android supplies free dictation and speech output independently. Hindi command and dictation availability differ. The exact Vosk vocabularies are in the [English](../../app/src/vosk/assets/commands.txt) and [Hindi](../../app/src/vosk/assets/commands-hi.txt) files. English numbers through twenty and Hindi through ten cannot directly address every long list. Not every label or platform command in the table is in the finite grammars.
-- Listening stops after two misses, 48 turns in Science or 30 elsewhere, loss of permission or app pause. Restart by touch. Playback suspends capture, so use Stop audio by touch during TTS or a graph. TalkBack can schedule speech outside app control. Test on the intended device. The directory reads control names, not all unstructured content.
+- Listening stops after two misses, 48 turns in Science or 30 elsewhere, loss of permission or app pause. Restart by touch. Playback suspends capture, so use Stop audio by touch during TTS or a graph. TalkBack can schedule speech outside app control. Recheck speech timing on the iQOO 16. The directory reads control names, not all unstructured content.
 - Native permission and file pickers, camera activation, confirmation dialogs, editing tables and descriptive Science fields still need touch, a keyboard or supported Android input. Open saved work needs a unique saved item or the particular control. No exam action can be invoked through the optical switch.

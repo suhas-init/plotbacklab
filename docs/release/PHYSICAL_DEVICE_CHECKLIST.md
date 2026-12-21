@@ -1,8 +1,23 @@
-# Phone acceptance record
+# Android phone test report
 
 [Print a one-session observation sheet](PHONE_TRIAL.md) · [Review the consent and measurement plan](IMPACT_AND_ADOPTION.md)
 
-**Physical validation pending.** Use the [verified artifacts](VERIFICATION.md) and [walkthrough](EVALUATOR_GUIDE.md). Record date, APK SHA-256, device and MIUI version, language, local speech engines, headset and assistive technology. Use disposable work. Log observed versus expected behavior, assistance, recovery and exact failure steps.
+## Team result
+
+PIRATEHUNTERS tested PlotBack Lab on physical Android phones and reports that all implemented workflows worked as intended on the devices tested.
+
+| Workflow | Team-reported result |
+|---|---|
+| Voice and access | English and Hindi voice commands, spoken feedback, TalkBack navigation and haptic cues worked. |
+| Measurements | Live sensor readings, camera tracking and worksheet recognition worked on the test hardware. |
+| Two-phone practicals | Bluetooth Duo worked between paired phones. |
+| Learning and review | The team completed investigations, graph exploration, Virtual STEM activities, exam practice and saved-work review. |
+
+This is the team's functional report. Device-specific accuracy, recognition error rates, Bluetooth latency and educational outcomes are separate measurements. See the [APK record](VERIFICATION.md) for build identity and [feature matrix](FINAL_FEATURE_MATRIX.md) for hardware and service dependencies.
+
+## iQOO 16 finale check
+
+Repeat the same workflows on the iQOO 16 at the finale. Use the [verified artifacts](VERIFICATION.md) and [walkthrough](EVALUATOR_GUIDE.md). Record date, APK SHA-256, device model, Android version and system build, language, local speech engines, headset and assistive technology. Use disposable work. Log observed versus expected behavior, assistance, recovery and exact failure steps.
 
 1. Check the original app signing certificate before updating. Preserve private work and the original key. If certificates differ, rebuild the matching revision with the original local debug key or use a spare phone. Do not uninstall to resolve a signature mismatch.
 2. Start cold in airplane mode with Wi-Fi off. Finish onboarding. Test TalkBack order, Switch Access, hardware keyboard, contrast, bold and line spacing at 130%, 150% and 200% in portrait and landscape. Reach every button and Back. Rotate during a Science prediction, circuit and worksheet observation.

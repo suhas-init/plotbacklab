@@ -16,9 +16,11 @@
 | Read and plan | Printed-text review, editable tables, accessible graphs, worksheet checklist, notes and local save | Review OCR before committing. Current checklist bounds are 60 lines of 200 characters and 25 steps. |
 | Access content | English and Hindi interface, adjustable typography, contrast, quiet mode, cue rehearsal and screen-reader semantics | Some source material, tutor passages and reports retain English. Human language and accessibility review remain open. |
 
-## Implemented paths awaiting physical validation
+## Real-phone results and iQOO 16 checks
 
-| Path | Dependency and acceptance check | Alternative |
+The [team report](PHYSICAL_DEVICE_CHECKLIST.md) confirms these workflows worked on the Android hardware tested. The checks below guide the iQOO 16 run. Optional services depend on the model and software installed.
+
+| Path | Dependencies and iQOO 16 check | Alternative |
 |---|---|---|
 | Voice input | Bilingual includes finite English and Hindi commands. Standard uses Android 12+ on-device recognition. Check permission denial, noise, echo, Hindi, interruptions and stop behavior. | On-screen controls, keyboard and TalkBack. Use text entry for open responses. |
 | Speech output and vibration | Installed offline voices and vibration hardware. Check decimal units, speed, cue timing and focus. | Exact text and selected-state indicators, tones or quiet mode. |

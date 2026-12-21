@@ -1,6 +1,6 @@
 # PlotBack Duo · Two-phone test
 
-**Hardware validation pending.** Record both phone models, Android versions, APK fingerprint, permissions, expected behaviour and actual observations on the [trial sheet](../release/PHONE_TRIAL.md). Use the same build on both phones. Keep Wi-Fi off and enable Bluetooth in airplane mode. Confirm the peer identity on both screens before sharing. The timings below are test targets.
+**Bluetooth Duo worked on the team’s paired phones.** [Phone test report](../release/PHYSICAL_DEVICE_CHECKLIST.md). Repeat this procedure with the iQOO 16 at the finale. Record both phone models, Android versions, APK fingerprint, permissions, expected behaviour and actual observations on the [trial sheet](../release/PHONE_TRIAL.md). Use the same build on both phones. Keep Wi-Fi off and enable Bluetooth in airplane mode. Confirm the peer identity on both screens before sharing. The timings below are test targets.
 
 ## Pendulum
 

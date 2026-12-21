@@ -1,5 +1,7 @@
 # PlotBack Lab · One phone trial
 
+[Team phone results and iQOO 16 procedure](PHYSICAL_DEVICE_CHECKLIST.md)
+
 **Blank observation sheet** · Print or save one copy per device and language. Use a test profile and disposable data. Follow the [pilot consent plan](IMPACT_AND_ADOPTION.md) before involving learners. Keep completed sheets private. Omit names, accounts, device serial numbers, audio and photos.
 
 | Setup | Record before starting |

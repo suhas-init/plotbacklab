@@ -4,7 +4,7 @@
 
 Standard uses compatible Android 12+ on-device recognition. Both delivered APKs include English and Hindi interfaces. The English build uses the existing pinned [Alpha Cephei Android demo model](https://github.com/alphacep/vosk-android-demo/tree/a5e58ec399135f78325bd3e289849fc3fb57ce96). The bilingual build additionally packages [vosk-model-small-hi-0.22](https://alphacephei.com/vosk/models) listed under Apache 2.0. Archive SHA-256 values in tools/offline-english.sh are checked before extraction. The Hindi hash is a pin of the HTTPS download, not an independent publisher signature. The APK carries license text. Run with PLOTBACK_HINDI=1 to include Hindi. No runtime download. Model files unpack privately by version. Only the app's selected language is loaded. Finite commands and Android free dictation remain distinct. Switching languages recreates the Activity and releases the old decoder.
 
-English and Hindi grammar load and vocabulary checks use desktop Vosk 0.3.45. Empty audio yielded empty results with both models. Synthetic speech is a development check only. Accent, rate, device microphone, TTS, app interruptions and false-positive rates remain unmeasured. Bilingual strings and spoken quantities need human and classroom review.
+English and Hindi grammar load and vocabulary checks use desktop Vosk 0.3.45. Empty audio yielded empty results with both models. Synthetic speech is a development check only. The team reports successful [live recognition and speech playback](PHYSICAL_DEVICE_CHECKLIST.md) in both languages. The functional check gives no error rate by accent, speaking speed or noise level. Bilingual strings and spoken quantities need human and classroom review.
 
 ## Hand switch and Duo
 

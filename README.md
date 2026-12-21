@@ -12,6 +12,8 @@ PlotBack is an offline Android science lab where blind and low-vision students c
 
 [One-minute walkthrough](docs/release/EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](docs/release/EVALUATOR_GUIDE.md#hindi-walkthrough) · [Verify the APK](docs/release/VERIFICATION.md) · [Validation report](docs/research/VALIDATION_REPORT.md)
 
+**Tested on real Android phones.** PIRATEHUNTERS reports that all implemented Android workflows worked on the team's devices, including English and Hindi voice recognition, TalkBack, live measurements, camera tracking and Bluetooth Duo. The next device check is on the **iQOO 16** at the finale. [Phone test report](docs/release/PHYSICAL_DEVICE_CHECKLIST.md)
+
 ## One investigation, three ways to explore it
 
 **Predict → Measure → Hear → Question → Construct → Verify → Correct → Defend**
@@ -73,7 +75,7 @@ Touch practice needs no equipment or runtime permissions. [Follow the full walkt
 
 ## Beyond the practice data
 
-Audio graphs, virtual circuits, worksheet review and exam practice work offline. The bilingual APK includes English and Hindi voice commands. Free-form dictation depends on Android support, and some steps require touch. Live measurements and Bluetooth Duo need further validation across devices.
+Audio graphs, virtual circuits, worksheet review and exam practice work offline. The bilingual APK includes English and Hindi voice commands. Free-form dictation depends on Android support, and some steps require touch. Live measurements use the phone’s sensors. Duo connects two paired Android phones.
 
 | Try this | What the phone does | Inspect |
 |---|---|---|
@@ -117,9 +119,9 @@ Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install of
 | Does the investigation survive an interruption? | [Draft recovery and replay tests](app/src/test/java/org/plotback/lab/science/ScienceScreenTest.kt) · [Investigation journal](app/src/main/java/org/plotback/lab/science/Journal.kt) |
 | Can voice commands complete the journey? | [Command dispatch test](app/src/test/java/org/plotback/lab/ScienceCommandJourneyTest.kt) · [Speech test limits](docs/release/VERIFICATION.md) |
 | How do sensors, graphs and storage fit together? | [Architecture and source map](docs/release/TECHNICAL_EVIDENCE.md) · [Feature readiness](docs/release/FINAL_FEATURE_MATRIX.md) |
-| What remains to be tested? | [Phone trial sheet](docs/release/PHONE_TRIAL.md) · [Handset protocol](docs/release/PHYSICAL_DEVICE_CHECKLIST.md) · [Round 2 criteria](docs/release/ROUND2_REVIEW.md) · [Future iQOO 16 work](docs/roadmap/) |
+| How will the team repeat the tests on iQOO 16? | [Phone trial sheet](docs/release/PHONE_TRIAL.md) · [Handset protocol](docs/release/PHYSICAL_DEVICE_CHECKLIST.md) · [Round 2 criteria](docs/release/ROUND2_REVIEW.md) · [Future iQOO 16 work](docs/roadmap/) |
 
-The [0.9.0 verification record](docs/release/VERIFICATION.md) reports **403 Android tests across 63 suites**, one additional command journey and **37 curriculum tests**. Real-device speech, TalkBack, sensor accuracy and classroom outcomes need separate evaluation.
+The [0.9.0 verification record](docs/release/VERIFICATION.md) reports **403 Android tests across 63 suites**, one additional command journey and **37 curriculum tests**. The team’s functional tests cover everyday use. Measuring sensor accuracy and classroom outcomes calls for controlled comparisons.
 
 ## Next-Generation Capabilities — iQOO 16 and Beyond
 

@@ -1,6 +1,6 @@
 # Next-Generation Capabilities — iQOO 16 and Beyond
 
-PlotBack Lab runs on ordinary compatible Android phones. The [current build](../release/FINAL_FEATURE_MATRIX.md) connects prediction, measurements, audio graphs and saved reasoning in one offline investigation. The immediate priority is to confirm that learners can complete the same task across devices, languages and input methods.
+PlotBack Lab runs on ordinary compatible Android phones. The [current build](../release/FINAL_FEATURE_MATRIX.md) connects prediction, measurements, audio graphs and saved reasoning in one offline investigation. The team reports that the [real-phone checks](../release/PHYSICAL_DEVICE_CHECKLIST.md) passed. The next handset evaluation is planned for iQOO 16 at the finale.
 
 ## Proposed iQOO 16 evaluation
 

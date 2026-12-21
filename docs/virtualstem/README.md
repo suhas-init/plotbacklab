@@ -30,7 +30,7 @@ Save a JSON file to the phone, open **Teacher lessons → Import lesson**, inspe
 
 ## Classroom output
 
-The English and Hindi pages below exercise the shared worksheet renderer. A real file-provider write and a print run still require a phone and printer. A flat print needs additional preparation for tactile use.
+The English and Hindi pages below exercise the shared worksheet renderer. For the iQOO 16 run, check the saved file in the chosen document provider. Physical printing also depends on a printer. A flat print needs additional preparation for tactile use.
 
 - Plant cell in English [page 1](frames/vstem-sheet-0-en-0.png) and [page 2](frames/vstem-sheet-0-en-1.png)
 - Plant cell in Hindi [page 1](frames/vstem-sheet-0-hi-0.png) and [page 2](frames/vstem-sheet-0-hi-1.png)

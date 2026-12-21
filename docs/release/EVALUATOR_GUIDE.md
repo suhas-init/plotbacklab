@@ -1,5 +1,7 @@
 # Evaluate PlotBack Lab
 
+**Android test status.** The team reports all implemented workflows working on real phones, including bilingual recognition and Bluetooth Duo. See the [phone test report](PHYSICAL_DEVICE_CHECKLIST.md) for the finale check on iQOO 16.
+
 **[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [Check the final APK](VERIFICATION.md#identify-your-apk)
 
 A blind or low-vision learner predicts a result, hears a series of readings, challenges a suggestion and defends a conclusion. The phone keeps the source, first decision and revision together so a teacher can review the reasoning. Start with supplied data, then try a physical reading. The time windows below are presentation cues. Learners control the pace.
