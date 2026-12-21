@@ -8,7 +8,7 @@ The two reference debug APKs were built from [bb049538d212e7100bfb86142d72efcfcb
 
 **Team submission · `PlotBack-Lab-Final.apk`**
 
-If you received this file directly, compare it with a fingerprint from the team. Neither reference checksum below establishes the identity of the final file.
+The team recorded SHA-256 `ffcac5edd60b6ef7f365ef25d9879cad3c56130c9f70fb41b9f09493c57b2b7c` for its locally built bilingual submission copy. The team's ADB transcript reports a successful installation and launch request. The hosted file and physical workflows still require independent checks. Neither reference checksum below establishes the identity of the final file.
 
 From the repository root on Linux, use Bash, JDK 21, unzip, sha256sum and Android Build Tools 36.0.0. Set `ANDROID_HOME` or put `aapt` and `apksigner` on PATH. Pass the path to your copy.
 

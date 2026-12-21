@@ -1,0 +1,176 @@
+{
+  "numerics": {
+    "cases_per_seed": 2500,
+    "domains": {
+      "amplitude_deg": [
+        0,
+        120
+      ],
+      "gravity_m_s2": [
+        1,
+        25
+      ],
+      "length_m": [
+        0.05,
+        5
+      ]
+    },
+    "failures": 0,
+    "reference_nodes": [
+      64,
+      128
+    ],
+    "relative_tolerance": 1e-12,
+    "seeds": [
+      314159,
+      271828,
+      161803,
+      141421
+    ],
+    "unique_cases": 10000
+  },
+  "observations": {
+    "by_length_m": {
+      "0.236": {
+        "finite_ms": 22.0663047,
+        "ideal_ms": 54.5521646,
+        "n": 9
+      },
+      "0.330": {
+        "finite_ms": 15.9943648,
+        "ideal_ms": 32.7905241,
+        "n": 9
+      },
+      "0.426": {
+        "finite_ms": 9.15309521,
+        "ideal_ms": 35.0186693,
+        "n": 9
+      },
+      "0.518": {
+        "finite_ms": 8.87925916,
+        "ideal_ms": 38.7364225,
+        "n": 9
+      },
+      "0.607": {
+        "finite_ms": 7.28891296,
+        "ideal_ms": 36.4241354,
+        "n": 9
+      }
+    },
+    "cycles_per_recording": 5,
+    "extrapolation": {
+      "intercept_s2": 0.0870477252,
+      "slope_s2_per_m": 4.05848867,
+      "test": {
+        "bias": 0.00318753862,
+        "mae": 0.0116112422,
+        "mape": 0.727045741,
+        "mean_abs_relative": 0.00727045741,
+        "missing_rate": 0.0,
+        "relative_n": 9,
+        "rmse": 0.0207322833,
+        "stdev_errors": 0.0217284506,
+        "total": 9,
+        "valid": 9
+      },
+      "test_length_m": 0.607,
+      "train_count": 36,
+      "training_r2": 0.99439163
+    },
+    "finite_amplitude": {
+      "bias": 0.0126763874,
+      "mae": 0.0126763874,
+      "mape": 1.06039032,
+      "mean_abs_relative": 0.0106039032,
+      "missing_rate": 0.0,
+      "relative_n": 45,
+      "rmse": 0.0139211175,
+      "stdev_errors": 0.00581886082,
+      "total": 45,
+      "valid": 45
+    },
+    "ideal": {
+      "bias": 0.0395043832,
+      "mae": 0.0395043832,
+      "mape": 3.22441166,
+      "mean_abs_relative": 0.0322441166,
+      "missing_rate": 0.0,
+      "relative_n": 45,
+      "rmse": 0.0425637328,
+      "stdev_errors": 0.0160243974,
+      "total": 45,
+      "valid": 45
+    },
+    "recordings": 45,
+    "sha256": "1aa7a856f66132d2387618b93c397f51c598a1dfa131652b021b984373472c64"
+  },
+  "timing": {
+    "abstention_rate": 0.357142857,
+    "cases": {
+      "absent timestamp": {
+        "action": "reject",
+        "reason": "incomplete clock"
+      },
+      "constant clock offset": {
+        "action": "accept",
+        "reason": "usable under supplied assumptions"
+      },
+      "duplicate": {
+        "action": "reject",
+        "reason": "non-increasing clock"
+      },
+      "extra swing": {
+        "action": "abstain",
+        "reason": "conflicting counts"
+      },
+      "frame gap": {
+        "action": "reject",
+        "reason": "possible frame loss"
+      },
+      "half cycles": {
+        "action": "reject",
+        "reason": "check full cycles"
+      },
+      "missed swing": {
+        "action": "abstain",
+        "reason": "conflicting counts"
+      },
+      "missing count": {
+        "action": "abstain",
+        "reason": "missing source"
+      },
+      "regular": {
+        "action": "accept",
+        "reason": "usable under supplied assumptions"
+      },
+      "reversed": {
+        "action": "reject",
+        "reason": "non-increasing clock"
+      },
+      "subsample jitter": {
+        "action": "accept",
+        "reason": "usable under supplied assumptions"
+      },
+      "too few ticks": {
+        "action": "abstain",
+        "reason": "window too short for clock"
+      },
+      "uneven spacing": {
+        "action": "reject",
+        "reason": "inconsistent frame interval"
+      },
+      "unknown cycle convention": {
+        "action": "abstain",
+        "reason": "missing source"
+      }
+    },
+    "counts": {
+      "abstain": 5,
+      "accept": 3,
+      "reject": 6
+    },
+    "rejection_rate": 0.428571429,
+    "total": 14
+  },
+  "unit_tests": 23
+}

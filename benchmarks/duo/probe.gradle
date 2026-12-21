@@ -1,0 +1,10 @@
+// Only the opt-in probe task sees the fixture. No application or production dependencies change.
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('com.android.application') {
+        project.android.sourceSets.test.java.srcDir('../benchmarks/duo/kotlin')
+        project.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+            systemProperty 'duoOutput', project.layout.buildDirectory.file('duo-traces.json').get().asFile.absolutePath
+            outputs.upToDateWhen { false }
+        }
+    }
+}

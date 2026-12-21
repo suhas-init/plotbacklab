@@ -6,6 +6,24 @@ A blind or low-vision learner predicts a result, hears a series of readings, cha
 
 [Hear trial A](../media/trial-a.wav?raw=true) · [Download the offline exercise](../media/pendulum.html?raw=true) · [Instructions](../media/)
 
+## 60 seconds · Hear the problem
+
+Download [Evidence Lab](../media/evidence-lab.html?raw=true) and open the saved HTML file. Select **Start the investigation → Play all**. Enter a prediction, choose **Keep**, then **Reveal the source**. The counter stopped. Select **Repeat**, give a reason and choose **Check my decision**. The revised graph leaves a gap. The original 1.91 s remains available. An average cannot restore a missing count.
+
+## Three minutes · Change one fact
+
+Answer the viva and review the record. Check the confirmation box, save and choose **Same numbers, different source**. The independent count now supports **Keep**. Compare the original and revised traces under **Explore & compare**. Use **Experiments → Current · units** to distinguish 30 mA from 30 A. In **Teacher replay**, preview the sections you want to share before exporting. You can also open a [practice Passport](../classroom/example.json).
+
+For the graph itself, download [PlotProof](../../experiments/plotproof/index.html?raw=true). Try the [misplaced-point challenge](../../experiments/plotproof/README.md), correct 2.4 m to 2.1 m and verify the exported PNG. The companions use separate file formats. [View browser screenshots](../media/lab/).
+
+## Ten minutes · Inspect the engineering
+
+1. Open **What changed?** and compare the model with the measurements. Inspect [45 original recordings and derived timings](../research/science/) and the [error table](../research/science/RESULTS.md). Mean absolute discrepancy changes from 39.50 ms to 12.68 ms with amplitude included.
+2. Compare [decision baselines](../../benchmarks/evidence/) with and without witness data. Try **Access settings & typed commands** and **Duo fault replay**. Drop an acknowledgement and inspect the retained record.
+3. Test **School costs** with your own assumptions. Review [Android checks](VERIFICATION.md), [PlotProof tests](../../experiments/plotproof/VALIDATION.md) and [browser test scope](../research/VALIDATION_REPORT.md). From the repository root with Node 24, Python 3.12, Playwright and system Chrome or Chromium installed, run `python3 -B tools/verify_evidence_lab.py`.
+
+These browser companions are separate from the submitted APK. The following walkthrough covers Android.
+
 ## Prepare the phone
 
 - **Android 8.0 or later.** [Check the APK and signature](VERIFICATION.md). Choose Bilingual for packaged English and Hindi commands, particularly on Android 8–11. Standard uses a compatible Android 12+ on-device recognition service. Both include both interfaces.

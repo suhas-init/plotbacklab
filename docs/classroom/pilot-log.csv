@@ -1,0 +1,1 @@
+session_code,task,condition,order,attempted,completed,independent,help_requests,safety_interventions,invalid_cases,invalid_detected,valid_controls,false_rejections,task_minutes,transfer_attempted,transfer_correct,teacher_review_minutes,access_failures,interrupted,confidence_before_1_to_5,confidence_after_1_to_5

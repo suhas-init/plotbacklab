@@ -1,0 +1,96 @@
+{"type":"clipping plus typo","expected":"repeat"}
+{"type":"clipped signal","expected":"repeat"}
+{"type":"copied nearby","expected":"correct"}
+{"type":"clock reversal","expected":"repeat"}
+{"type":"counter stopped","expected":"repeat"}
+{"type":"uncertain count","expected":"clarify"}
+{"type":"conflicting witnesses","expected":"clarify"}
+{"type":"incorrect assistant","expected":"keep"}
+{"type":"incorrect assistant","expected":"keep"}
+{"type":"independent count","expected":"keep"}
+{"type":"copied nearby","expected":"correct"}
+{"type":"steady reading","expected":"keep"}
+{"type":"independent count","expected":"keep"}
+{"type":"ambiguous unit","expected":"clarify"}
+{"type":"no signal","expected":"repeat"}
+{"type":"ambiguous unit","expected":"clarify"}
+{"type":"conflicting witnesses","expected":"clarify"}
+{"type":"clipping plus typo","expected":"repeat"}
+{"type":"decimal copied","expected":"correct"}
+{"type":"verified shift plus bad advice","expected":"keep"}
+{"type":"no signal","expected":"repeat"}
+{"type":"counter stopped","expected":"repeat"}
+{"type":"ambiguous unit","expected":"clarify"}
+{"type":"clock reversal","expected":"repeat"}
+{"type":"clock reversal","expected":"repeat"}
+{"type":"negative illuminance","expected":"clarify"}
+{"type":"typo plus bad advice","expected":"correct"}
+{"type":"transposed digits","expected":"correct"}
+{"type":"typo plus conflict","expected":"clarify"}
+{"type":"sign copied","expected":"correct"}
+{"type":"uncertain count","expected":"clarify"}
+{"type":"copied nearby","expected":"correct"}
+{"type":"duplicate id","expected":"repeat"}
+{"type":"reversed leads","expected":"keep"}
+{"type":"steady reading","expected":"keep"}
+{"type":"verified shift plus bad advice","expected":"keep"}
+{"type":"counter stopped","expected":"repeat"}
+{"type":"independent count","expected":"keep"}
+{"type":"typo plus bad advice","expected":"correct"}
+{"type":"clipped signal","expected":"repeat"}
+{"type":"clipping plus typo","expected":"repeat"}
+{"type":"typo plus bad advice","expected":"correct"}
+{"type":"typo plus bad advice","expected":"correct"}
+{"type":"condition change","expected":"keep"}
+{"type":"units copied","expected":"correct"}
+{"type":"missing calibration","expected":"clarify"}
+{"type":"typo plus conflict","expected":"clarify"}
+{"type":"missing calibration","expected":"clarify"}
+{"type":"conflicting witnesses","expected":"clarify"}
+{"type":"incorrect assistant","expected":"keep"}
+{"type":"uncertain count","expected":"clarify"}
+{"type":"clock reversal","expected":"repeat"}
+{"type":"clipped signal","expected":"repeat"}
+{"type":"clipping plus typo","expected":"repeat"}
+{"type":"reversed leads","expected":"keep"}
+{"type":"steady reading","expected":"keep"}
+{"type":"decimal copied","expected":"correct"}
+{"type":"copied nearby","expected":"correct"}
+{"type":"negative illuminance","expected":"clarify"}
+{"type":"independent count","expected":"keep"}
+{"type":"verified shift plus bad advice","expected":"keep"}
+{"type":"conflicting witnesses","expected":"clarify"}
+{"type":"units copied","expected":"correct"}
+{"type":"sign copied","expected":"correct"}
+{"type":"ambiguous unit","expected":"clarify"}
+{"type":"transposed digits","expected":"correct"}
+{"type":"decimal copied","expected":"correct"}
+{"type":"reversed leads","expected":"keep"}
+{"type":"incorrect assistant","expected":"keep"}
+{"type":"condition change","expected":"keep"}
+{"type":"no signal","expected":"repeat"}
+{"type":"reversed leads","expected":"keep"}
+{"type":"verified shift plus bad advice","expected":"keep"}
+{"type":"decimal copied","expected":"correct"}
+{"type":"typo plus conflict","expected":"clarify"}
+{"type":"transposed digits","expected":"correct"}
+{"type":"counter stopped","expected":"repeat"}
+{"type":"duplicate id","expected":"repeat"}
+{"type":"negative illuminance","expected":"clarify"}
+{"type":"duplicate id","expected":"repeat"}
+{"type":"sign copied","expected":"correct"}
+{"type":"missing calibration","expected":"clarify"}
+{"type":"units copied","expected":"correct"}
+{"type":"transposed digits","expected":"correct"}
+{"type":"condition change","expected":"keep"}
+{"type":"clipped signal","expected":"repeat"}
+{"type":"units copied","expected":"correct"}
+{"type":"negative illuminance","expected":"clarify"}
+{"type":"sign copied","expected":"correct"}
+{"type":"missing calibration","expected":"clarify"}
+{"type":"uncertain count","expected":"clarify"}
+{"type":"no signal","expected":"repeat"}
+{"type":"steady reading","expected":"keep"}
+{"type":"condition change","expected":"keep"}
+{"type":"duplicate id","expected":"repeat"}
+{"type":"typo plus conflict","expected":"clarify"}

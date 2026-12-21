@@ -12,3 +12,7 @@ Use the [verified build record](VERIFICATION.md) to identify the build under tes
 - **Documentation.** The [credits and sources](../CREDITS.md) link the retained design references and evaluation methods.
 - **Next check.** Follow the [phone acceptance protocol](PHYSICAL_DEVICE_CHECKLIST.md) on the target handset with disposable records. Prioritize TalkBack, Hindi and English speech in airplane mode, permission refusal, a sensor reference and interrupted work. Pair a second phone for Duo. Record the device, OS and APK hash. Human curriculum review and classroom evaluation remain separate.
 - **Future work.** [Engineering priorities](REMAINING_ENGINEERING_TASKS.md) and the [iQOO 16 roadmap](../roadmap/) define the validation needed before extending the present claims.
+
+## Repository companions after submission
+
+[Evidence Lab](../media/evidence-lab.html) and [PlotProof](../../experiments/plotproof/README.md) run independently of the submitted APK. Start with the [guided review](EVALUATOR_GUIDE.md), then run `python3 -B tools/verify_evidence_lab.py`. The [current results and pending checks](../research/VALIDATION_REPORT.md) cover the preserved Android baseline, an Android 16 dependency block, and the new browser and scientific tests. Next, verify offline file storage, switch operation and TalkBack with disposable classroom records.

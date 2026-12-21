@@ -38,3 +38,9 @@ The [hosted Android run](https://github.com/suhas-init/plotbacklab/actions/runs/
 ## Documentation maintenance
 
 The [source notes](../CREDITS.md) preserve project attribution, experimental references and measurement limits. The [Duo protocol](../review/DUO_TEST_SCRIPT.md), [tutor evaluation](../review/TUTOR.md) and [worksheet sample](../curriculum/rainfall.html) support reproducible review. Superseded planning notes, old slide and caption files, and personal setup instructions have been retired. Android code, build configuration and test inputs are unchanged.
+
+## Offline Evidence Lab and validation
+
+Integrated on top of [the PlotProof revision](https://github.com/suhas-init/plotbacklab/tree/88948c5bc2534a9cbc86d5a614fb75447cde981f). Retained its files, Android and the original exercise unchanged. The new [standalone lab](../media/evidence-lab.html) keeps acquisition, source inspection, proposal and teacher review distinct. The same three periods support four different source records. Compare the [external sensor analysis](../research/science/), the [synthetic rubric](../../benchmarks/evidence/) and the [Kotlin protocol replay](../../benchmarks/duo/). None measures student outcomes.
+
+The [verification report](../research/VALIDATION_REPORT.md) separates the browser results and current Android dependency block from the earlier hosted Android run. Next, test the saved file and handoff on two actual devices with TalkBack and independently calibrated observations.

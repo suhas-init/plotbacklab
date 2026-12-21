@@ -1,0 +1,33 @@
+{
+  "format": "plotback-passport",
+  "version": 1,
+  "payload": {
+    "subject": "Pendulum",
+    "source": "Illustrative practice record",
+    "unit": "s",
+    "original": [
+      1.42,
+      1.45,
+      1.91
+    ],
+    "revised": [
+      1.42,
+      1.45,
+      null
+    ],
+    "prediction": "A similar period at the same length.",
+    "initial": "Keep",
+    "assistant": "Replace the last value with the mean.",
+    "evidence": "Elapsed time was recorded but the swing counter stopped.",
+    "decision": "Repeat",
+    "reason": "The period depends on the number of full swings. An average cannot tell us that count.",
+    "viva": "Use a second independent counter and compare both counts.",
+    "uncertainty": "Unknown",
+    "events": [
+      "Prediction entered",
+      "Source inspected",
+      "Final decision recorded"
+    ]
+  },
+  "sha256": "3aca4f380467e6a8b01a74abad21b97b24080e702b892a22c860dad2d04b78f1"
+}

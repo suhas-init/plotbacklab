@@ -1,0 +1,55 @@
+action	English	Hindi	Hinglish
+start	Start investigation	जाँच शुरू करें	janch shuru karo
+start	Please start the investigation!	कृपया शुरू करें।	investigation shuru karo
+play	Hear readings	रीडिंग सुनें	readings sunao
+play	PLAY ALL	सभी मान सुनें	reading sunao
+next	Next observation	अगला अवलोकन	agli reading
+next	next   reading?	अगली रीडिंग	next dikhao
+previous	Previous observation	पिछला अवलोकन	pichli reading
+previous	previous reading!	पिछली रीडिंग	pichla
+repeat	Repeat	दोबारा सुनें	phir sunao
+repeat	Repeat reading	फिर से सुनें	repeat karo
+read	Read value	मान सुनें	value padho
+read	Please read the value	मान पढ़ें	value sunao
+source	Read source	स्रोत सुनें	source padho
+source	Read the source	स्रोत पढ़ें	source sunao
+compare	Compare	तुलना करें	compare karo
+explain	Explain	समझाएँ	samjhao
+keep	Keep	रखें	rakho
+correct	Correct	सुधारें	sudhar karo
+retry	Repeat measurement	फिर मापें	dobara maapo
+retry	Measure again!	माप दोहराएँ	measurement repeat karo
+clarify	Request evidence	प्रमाण माँगें	evidence mango
+clarify	ask for evidence	सबूत माँगें	saboot mango
+where	Where am I?	मैं कहाँ हूँ?	main kahan hoon?
+help	What can I do?	मैं क्या कर सकता हूँ?	kya kar sakta hu?
+back	Go back	वापस जाएँ	wapas jao
+stop	STOP	रोकें	roko
+cancel	Cancel	रद्द करें	cancel karo
+help	Help	मदद	madad
+home	Home	मुख्य पृष्ठ	home kholo
+min	Minimum	न्यूनतम	sabse chhota
+max	Maximum	अधिकतम	sabse bada
+change	Largest change	सबसे बड़ा बदलाव	bada badlav
+gap	Find gap	अंतराल खोजें	gap dikhao
+disputed	Disputed reading	विवादित मान	sawal wali reading
+trend	Trend	रुझान	trend batao
+measure	Measure	मापें	maapo
+twin	What changed?	क्या बदला?	kya badla?
+teacher	Teacher	शिक्षक	teacher kholo
+exam	Practice exam	अभ्यास परीक्षा	exam kholo
+-	Do not submit	जमा मत करें	submit mat karo
+-	Submit	जमा करें	submit karo
+-	Do not keep	मत रखें	rakho mat
+-	no repeat	फिर न मापें	dobara mat maapo
+-	don't start!	जाँच शुरू नहीं करें	janch shuru nahi karo
+-	next or stop	अगला या रोकें	agla ya roko
+-	delete	मिटाएँ	delete karo
+-	keep and repeat	रखें और दोहराएँ	rakho aur repeat karo
+-	The next value is 12	अगला मान बारह है	agli reading 12
+-	Help me correct this	सही करने में मदद करें	correct karne mein help karo
+-	Repeat? Keep?	दोहराएँ? रखें?	repeat karo ya rakho?
+-	keep 1.91	1.91 रखें	1.91 rakho
+-	Stop restarting	दोबारा शुरू न करें	restart roko
+-	Please keep my reading	कृपया मेरी रीडिंग रखें	meri reading rakho
+-	repeat this experiment	यह प्रयोग दोहराएँ	experiment repeat karo

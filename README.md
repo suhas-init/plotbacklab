@@ -1,12 +1,34 @@
+# PlotBack Lab
+
+**Hear the graph. Question the result. Defend your science.**
+
+PlotBack is an offline Android science lab where blind and low-vision students can measure, inspect and defend their own results. **A pendulum gives three readings. The third sounds different. Would you delete it?** The student can challenge the suggested answer and decide what evidence would change their mind.
+
+**[Watch the team film](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · **[Download Evidence Lab](docs/media/evidence-lab.html?raw=true)** · **[Download PlotProof](experiments/plotproof/index.html?raw=true)** · [Original challenge](docs/media/pendulum.html?raw=true)
+
 [![PlotBack Lab — Hear the graph. Question the result. Watch the team demo on YouTube.](docs/media/plotback.svg)](https://www.youtube.com/watch?v=f_sqoc3b0zc)
 
-**Our favourite part of PlotBack Lab is that a student can disagree with the app and explain why.** We built this offline Android science lab so blind and low-vision students can discover mistakes, question evidence and defend their own conclusions.
+**Android 8+ · English / हिन्दी · PIRATEHUNTERS · iQOO Builders Cup India 2026 · Smart Education**
 
-**Android 8+** · **English / हिन्दी** · **v0.9.0** · **PIRATEHUNTERS** · iQOO Builders Cup India 2026 · Smart Education
+[One-minute walkthrough](docs/release/EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](docs/release/EVALUATOR_GUIDE.md#hindi-walkthrough) · [Verify the APK](docs/release/VERIFICATION.md) · [Validation report](docs/research/VALIDATION_REPORT.md)
 
-**[Watch the team demo on YouTube](https://www.youtube.com/watch?v=f_sqoc3b0zc)** · [Try it on Android](docs/release/EVALUATOR_GUIDE.md) · [हिन्दी में आज़माएँ](docs/release/EVALUATOR_GUIDE.md#hindi-walkthrough) · [Verify the APK](docs/release/VERIFICATION.md)
+## One investigation, three ways to explore it
 
-# Would you keep the third reading?
+**Predict → Measure → Hear → Question → Construct → Verify → Correct → Defend**
+
+| Experience | What you can do |
+|---|---|
+| [Submitted Android 0.9.0](https://github.com/suhas-init/plotbacklab/tree/a96d979f44357f3f74fa84719998916ef7416c18) | Hear a measurement, examine its source and replay a student's reasoning. Add live experiments, voice commands and paired phones on compatible hardware. |
+| [Evidence Lab](docs/media/evidence-lab.html) · browser companion | Change the source while keeping the numbers fixed. Try 16 bilingual cases, a stopwatch, curve fitting, a viva and [teacher replay](docs/classroom/). |
+| [PlotProof](experiments/plotproof/README.md) · browser companion | Construct a graph from a table. Inspect the exported image independently, find a misplaced point and check the correction. [See the image tests](experiments/plotproof/VALIDATION.md). |
+
+The browser tools were developed separately after submission. Download either HTML file and open it in a browser with JavaScript enabled. Each works on its own without a server or account. Carry values across tools by hand and keep the original source with them.
+
+[![Evidence Lab home with the pendulum question, a measurement option and teacher replay](docs/media/lab/home.png)](docs/media/evidence-lab.html?raw=true)
+
+[English and Hindi screen gallery](docs/media/lab/) · [Practice Passport](docs/classroom/example.json) · [Classroom calculator and pilot plan](docs/classroom/)
+
+## Would you keep the third reading?
 
 **[Download the offline challenge](docs/media/pendulum.html?raw=true)** · [Hear three readings · 3 s WAV](docs/media/trial-a.wav?raw=true) · [How the sound works](docs/media/)
 
@@ -75,7 +97,15 @@ PLOTBACK_HINDI=1 ./phone.sh --build-only
 
 Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install offline Android voices for speech output. Open **Accessibility → Check this phone**. Both builds include both interfaces. Bilingual bundles English and Hindi command recognition. Standard uses compatible Android on-device recognition.
 
-## Inspect the evidence
+## What the evidence shows
+
+**Does a better physical model change the answer?** Across [45 external pendulum recordings](docs/research/science/), mean absolute period discrepancy fell from **39.50 ms** with the small-angle model to **12.68 ms** using the recorded amplitudes. The remaining gap is a useful classroom question. These recordings came from a laboratory sensor.
+
+**Can the software tell when to withhold a decision?** On [96 synthetic cases](benchmarks/evidence/), the source-aware rules matched **96/96** rubric actions, including 24 requests for clarification. A numerical check with the primary reading matched 60/96. These are controlled software tests. The [school pilot](docs/release/IMPACT_AND_ADOPTION.md) sets out how to measure independent student work.
+
+[Reproduce the checks](docs/research/VALIDATION_REPORT.md) · [Duo transfer faults](benchmarks/duo/) · [Typed commands](benchmarks/access/) · [Model results](docs/research/science/RESULTS.md)
+
+## Inspect the Android evidence
 
 | Verified on GitHub | What passed |
 |---|---|
@@ -90,5 +120,9 @@ Transfer `app/build/outputs/apk/PlotBack-Bilingual.apk` to the phone. Install of
 | What remains to be tested? | [Phone trial sheet](docs/release/PHONE_TRIAL.md) · [Handset protocol](docs/release/PHYSICAL_DEVICE_CHECKLIST.md) · [Round 2 criteria](docs/release/ROUND2_REVIEW.md) · [Future iQOO 16 work](docs/roadmap/) |
 
 The [0.9.0 verification record](docs/release/VERIFICATION.md) reports **403 Android tests across 63 suites**, one additional command journey and **37 curriculum tests**. Real-device speech, TalkBack, sensor accuracy and classroom outcomes need separate evaluation.
+
+## Next-Generation Capabilities — iQOO 16 and Beyond
+
+The [engineering roadmap](docs/roadmap/) covers camera guidance, lower-latency speech, on-device inference, gestures and sensor fusion. Hardware-specific benchmarks and wider language support remain future work. The core investigation runs without an AI accelerator.
 
 Built by **Suhas, Sachin and Ritvik** · [Apache 2.0](LICENSE) · [Vosk models and licences](https://alphacephei.com/vosk/models) · [Release guides](docs/release/) · [Sources and development credits](docs/CREDITS.md)

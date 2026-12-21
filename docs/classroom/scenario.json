@@ -1,0 +1,22 @@
+{
+  "format": "plotback-scenario",
+  "version": 1,
+  "payload": {
+    "title": "Three resistors in turn",
+    "unit": "A",
+    "source": "Simulated transcription exercise",
+    "objective": "Check a reported value against the source.",
+    "instructions": "A fixed 5 V source supplies 50, 25 and 10 Ω resistors, one at a time. Compare the current readings.",
+    "question": "Does the final reading need to be corrected?",
+    "relationship": "For each ideal resistor I = V/R.",
+    "original": [
+      0.1,
+      0.2,
+      0.05
+    ],
+    "expected": "correct",
+    "correction": 0.5,
+    "evidence": "The source record shows 500 mA for the 10 Ω resistor."
+  },
+  "sha256": "9799e7f8c004f52f61cafe0cdcd984fdd1b2653aa6e37cc19c6b98c13b841b4a"
+}

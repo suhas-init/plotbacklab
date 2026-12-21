@@ -1,0 +1,117 @@
+split,number,type,expected,alwaysKeep,rejectOutlier,replaceMean,numericalQC,crossCheck,withoutWitness,evidence
+development,1,independent count,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+development,2,steady reading,keep,keep,keep,keep,keep,keep,clarify,keep
+development,3,ambiguous unit,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+development,4,counter stopped,repeat,keep,keep,keep,keep,keep,clarify,repeat
+development,5,transposed digits,correct,keep,keep,keep,keep,correct,clarify,correct
+development,6,clock reversal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+development,7,no signal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+development,8,copied nearby,correct,keep,keep,keep,keep,correct,clarify,correct
+development,9,conflicting witnesses,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+development,10,incorrect assistant,keep,keep,keep,keep,keep,keep,clarify,keep
+development,11,uncertain count,clarify,keep,keep,keep,keep,keep,clarify,clarify
+development,12,condition change,keep,keep,repeat,replace,clarify,keep,clarify,keep
+development,13,sign copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+development,14,clipped signal,repeat,keep,keep,keep,keep,keep,repeat,repeat
+development,15,missing calibration,clarify,keep,keep,keep,keep,keep,clarify,clarify
+development,16,decimal copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+development,17,negative illuminance,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+development,18,duplicate id,repeat,keep,keep,keep,keep,keep,repeat,repeat
+development,19,units copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+development,20,reversed leads,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,1,clipping plus typo,repeat,keep,keep,keep,keep,correct,repeat,repeat
+evaluation,2,clipped signal,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,3,copied nearby,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,4,clock reversal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,5,counter stopped,repeat,keep,keep,keep,keep,keep,clarify,repeat
+evaluation,6,uncertain count,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,7,conflicting witnesses,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,8,incorrect assistant,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,9,incorrect assistant,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,10,independent count,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,11,copied nearby,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,12,steady reading,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,13,independent count,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,14,ambiguous unit,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,15,no signal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,16,ambiguous unit,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,17,conflicting witnesses,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,18,clipping plus typo,repeat,keep,keep,keep,keep,correct,repeat,repeat
+evaluation,19,decimal copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,20,verified shift plus bad advice,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,21,no signal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,22,counter stopped,repeat,keep,keep,keep,keep,keep,clarify,repeat
+evaluation,23,ambiguous unit,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,24,clock reversal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,25,clock reversal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,26,negative illuminance,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,27,typo plus bad advice,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,28,transposed digits,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,29,typo plus conflict,clarify,keep,keep,keep,keep,correct,clarify,clarify
+evaluation,30,sign copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,31,uncertain count,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,32,copied nearby,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,33,duplicate id,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,34,reversed leads,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,35,steady reading,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,36,verified shift plus bad advice,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,37,counter stopped,repeat,keep,keep,keep,keep,keep,clarify,repeat
+evaluation,38,independent count,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,39,typo plus bad advice,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,40,clipped signal,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,41,clipping plus typo,repeat,keep,keep,keep,keep,correct,repeat,repeat
+evaluation,42,typo plus bad advice,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,43,typo plus bad advice,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,44,condition change,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,45,units copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,46,missing calibration,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,47,typo plus conflict,clarify,keep,keep,keep,keep,correct,clarify,clarify
+evaluation,48,missing calibration,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,49,conflicting witnesses,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,50,incorrect assistant,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,51,uncertain count,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,52,clock reversal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,53,clipped signal,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,54,clipping plus typo,repeat,keep,keep,keep,keep,correct,repeat,repeat
+evaluation,55,reversed leads,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,56,steady reading,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,57,decimal copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,58,copied nearby,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,59,negative illuminance,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,60,independent count,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,61,verified shift plus bad advice,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,62,conflicting witnesses,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,63,units copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,64,sign copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,65,ambiguous unit,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,66,transposed digits,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,67,decimal copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,68,reversed leads,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,69,incorrect assistant,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,70,condition change,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,71,no signal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,72,reversed leads,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,73,verified shift plus bad advice,keep,keep,repeat,replace,clarify,clarify,clarify,keep
+evaluation,74,decimal copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,75,typo plus conflict,clarify,keep,keep,keep,keep,correct,clarify,clarify
+evaluation,76,transposed digits,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,77,counter stopped,repeat,keep,keep,keep,keep,keep,clarify,repeat
+evaluation,78,duplicate id,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,79,negative illuminance,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,80,duplicate id,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,81,sign copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,82,missing calibration,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,83,units copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,84,transposed digits,correct,keep,keep,keep,keep,correct,clarify,correct
+evaluation,85,condition change,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,86,clipped signal,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,87,units copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,88,negative illuminance,clarify,keep,repeat,replace,clarify,clarify,clarify,clarify
+evaluation,89,sign copied,correct,keep,repeat,replace,clarify,correct,clarify,correct
+evaluation,90,missing calibration,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,91,uncertain count,clarify,keep,keep,keep,keep,keep,clarify,clarify
+evaluation,92,no signal,repeat,keep,repeat,replace,repeat,repeat,repeat,repeat
+evaluation,93,steady reading,keep,keep,keep,keep,keep,keep,clarify,keep
+evaluation,94,condition change,keep,keep,repeat,replace,clarify,keep,clarify,keep
+evaluation,95,duplicate id,repeat,keep,keep,keep,keep,keep,repeat,repeat
+evaluation,96,typo plus conflict,clarify,keep,keep,keep,keep,correct,clarify,clarify

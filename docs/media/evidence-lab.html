@@ -1,0 +1,3247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PlotBack · Evidence Lab</title>
+<style>:root{--ink:#112844;--muted:#425971;--accent:#006b61;--line:#bbcbd3;--paper:white;--mist:#edf6f6;--amber:#ffdd92}
+*{box-sizing:border-box;overflow-wrap:anywhere}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:1rem/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:66rem;margin:auto;padding:0 clamp(.75rem,3vw,2rem)}
+header{background:#0e253e;color:white}
+header .wrap{padding-block:.65rem}
+#home{display:flex;gap:.5rem;align-items:center;margin-right:auto;font-size:1.3rem;font-weight:800;border:0;padding-left:0}
+#home svg{color:#62ead2}
+header button{color:white;border-color:#9eb9c9;background:transparent}
+header button:hover{color:white;background:#24536b}
+#access{margin-top:.75rem}
+[hidden]{display:none!important}
+#skip{position:absolute;left:-9999px;background:white;color:#123;z-index:12;padding:1rem}
+#skip:focus{left:.5rem}
+:focus-visible,summary:focus-visible{outline:3px solid #bb5600;outline-offset:3px;box-shadow:0 0 0 6px white}
+main:focus,h1:focus{outline:none;box-shadow:none}
+:target{scroll-margin-top:1rem}
+h1,h2,h3,p{margin:0 0 .75rem}h1,h2,h3{line-height:1.19;text-wrap:balance}
+h1{font-size:clamp(1.65rem,4.2vw,2.7rem);letter-spacing:-.035em}
+h2{font-size:1.32rem;margin-top:1.2rem}h3{font-size:1.08rem}
+:lang(hi){letter-spacing:normal;line-height:1.55}
+button,select,input,textarea,summary{font:inherit;line-height:1.4;max-width:100%;min-width:0;min-height:46px;color:inherit;touch-action:manipulation}
+button,select,input,textarea{background:var(--paper);border:1px solid #708798;border-radius:.68rem;padding:.62rem .9rem}
+input:not([type=checkbox],[type=radio],[type=range]),textarea{display:block;width:100%}
+input[type=checkbox],input[type=radio]{vertical-align:middle;min-height:1.4rem;width:1.4rem;accent-color:#006b61}
+button,summary{cursor:pointer;font-weight:650}
+button:hover,button[aria-pressed=true]{background:var(--mist);border-color:var(--accent)}
+button:disabled{opacity:.68;cursor:default}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover{background:#004e47;color:white}
+button:active{transform:translateY(1px)}
+label{display:block;margin:.48rem 0}
+select{white-space:normal}
+a{color:var(--accent);text-underline-offset:.2em}
+details{border-top:1px solid var(--line);padding:.45rem 0}
+summary{padding:.7rem 0}
+.row,.grid{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.row>*{max-width:100%;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:stretch}
+.grid>*{min-width:0}
+main{margin:1.1rem 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1.15rem;padding:clamp(.8rem,2.2vw,1.45rem);margin:.85rem 0}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+.note,#status:not(:empty){background:#fff1ce;border-inline-start:4px solid #bd6911;border-radius:.3rem;padding:.9rem;color:#462907;margin:.75rem 0}
+.muted,footer{color:var(--muted)}
+.eyebrow{font-weight:750;color:var(--accent);font-size:.88rem;letter-spacing:.055em;margin-bottom:.45rem}
+.hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;background:linear-gradient(122deg,#0c223c 26%,#0b494d);color:white;border-radius:1.5rem;overflow:hidden;align-items:center;padding:clamp(1.25rem,4vw,2.7rem);gap:1.4rem}
+.hero h1{font-size:clamp(2.5rem,5vw,4.35rem);line-height:1.05;max-width:12ch}
+.hero:lang(hi) h1{line-height:1.35;max-width:16ch}
+.hero .eyebrow{color:#72eed9}
+.hero p:not(.eyebrow){max-width:36ch;color:#e2f0fa;font-size:1.12rem}
+.hero button{background:#72eed9;color:#0c223c;padding:.85rem 1.25rem;margin-top:.75rem;font-size:1.09rem;border:0}
+.hero svg{width:100%;max-height:19rem}
+.tile{display:flex;flex-direction:column;text-align:left;gap:.35rem;border:1px solid var(--line);padding:1.2rem;border-radius:1rem}
+.tile span{font-size:.94rem;font-weight:400;color:var(--muted)}
+.tile strong{font-size:1.08rem;color:var(--accent)}
+.meta{margin:1rem 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--line)}
+pre{white-space:pre-wrap}
+footer{border-top:1px solid var(--line);margin:2rem 0;padding:1rem 0}
+@media(max-width:43rem){.hero{grid-template-columns:1fr}.hero svg{max-height:10rem}.wrap{padding-inline:.8rem}#home{font-size:1.05rem}header button{padding:.5rem}#home svg{width:24px}#home,#menu,#lang{min-height:44px}.card{border-radius:.8rem}th,td{padding:.22rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body.night{background:#0b192b;--paper:#152d46;--mist:#204261;--ink:#f3f9ff;--muted:#d1e1ed;--line:#648299;--accent:#86ecdb;color-scheme:dark}
+body.night button.primary{color:#102738}
+body.night button.primary:hover{background:#c6fff6}
+@media print{header,#access,footer,button,#skip{display:none!important}body:has(.pb-report) *{visibility:hidden}body .pb-report,body .pb-report *{visibility:visible}.pb-report{position:absolute;inset:0;white-space:pre-wrap;color:black;background:white}}
+fieldset{min-inline-size:0;border:1px solid var(--line);border-radius:.75rem;margin:1rem 0;padding:.6rem}
+legend{font-weight:700}
+fieldset label{cursor:pointer}
+fieldset .row label{min-height:44px;display:flex;align-items:center;gap:.4rem}
+details.card>summary{padding-block:.3rem}
+#flow>label{margin-block:1rem}
+#flow textarea{margin-top:.4rem}
+#flow>p{max-width:70ch}
+#flow .note{margin:1rem 0}
+#panel :where(p,li),#flow :where(p,li){max-width:74ch}
+@media(max-width:28rem){#home{margin-right:0}#home svg{display:none}header .wrap{justify-content:space-between}button,select{padding-inline:.58rem}}
+</style>
+</head>
+<body>
+<a id="skip" href="#main">Skip to investigation</a>
+<header><div class="row wrap">
+<button id="home"><svg aria-hidden="true" width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M3 13v4m6-10v16m7-20v24m7-16v8m6-6v4"/></svg> PlotBack</button>
+<button id="menu" aria-expanded="false" aria-controls="nav"></button>
+<button id="lang"></button>
+</div><nav id="nav" class="wrap" hidden></nav></header>
+<div class="wrap">
+<div id="access"></div>
+<div role="status" id="status"></div>
+<main id="main" tabindex="-1"></main>
+<footer id="foot"></footer>
+</div>
+<noscript>Enable JavaScript to run this local lab. इस प्रयोग के लिए जावास्क्रिप्ट चालू करें।</noscript>
+<script>
+'use strict';
+const labMeasurements = [[0.236, 1.032136364, 1.009967851], [0.33, 1.172375, 1.158979283], [0.426, 1.331684211, 1.324687244], [0.518, 1.492214286, 1.484833367], [0.607, 1.585625, 1.579024542]];
+;
+// Return a recommendation, never mutate the notebook. Only a documented primary
+// reading can justify a correction. A contradictory witness blocks that step.
+function evidencePolicy(facts) {
+  const {counter, value, unit, source, sourceUnit, timestamps} = facts;
+  if (counter === 'conflicting') return 'clarify';
+  if (counter === 'failed' || facts.overload || facts.connected === false ||
+      (facts.id && facts.priorIds?.includes(facts.id))) return 'repeat';
+  if (timestamps && (timestamps.length < 2 || timestamps.some((x, i) =>
+    !Number.isFinite(x) || (i > 0 && x <= timestamps[i - 1])))) return 'repeat';
+  if (counter === 'missing' || facts.calibrated === null || facts.calibrated === false ||
+      sourceUnit === null || (sourceUnit && sourceUnit !== unit)) return 'clarify';
+  const plausible = x => Number.isFinite(x) && (unit !== 's' || x > 0) &&
+    (unit !== 'lx' || x >= 0);
+  if (source !== undefined) {
+    if (!plausible(source) || !Number.isFinite(value)) return 'clarify';
+    return source === value ? 'keep' : 'correct';
+  }
+  if (counter === 'confirmed' && (value === undefined || plausible(value))) return 'keep';
+  return 'clarify';
+}
+
+;
+// Inline companion entry point. Traces come directly from DuoTraceTest via run.js --record.
+function mountDuo(container, hindi) {
+  const traces = /*traces*/{
+    "interrupted": [
+      [0,"C HELLO",1,0,"HANDSHAKE","NONE","HANDSHAKE","IDLE",false,false,0],
+      [0,"S HELLO_ACK",1,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"S STATE",2,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"C START",2,1,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,1,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,1,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,1,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,1,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,1,"UP","TIMING","UP","TIMING",true,false,0],
+      [0,"DOWN",0,1,"DOWN","INTERRUPTED","DOWN","IDLE",true,false,0],
+      [0,"C HELLO",1,1,"HANDSHAKE","INTERRUPTED","UP","IDLE",true,false,0],
+      [0,"S HELLO_ACK",1,1,"UP","INTERRUPTED","UP","IDLE",true,false,0],
+      [0,"S STATE",2,1,"UP","INTERRUPTED","UP","IDLE",true,false,0],
+      [0,"C START",2,2,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,2,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,2,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,2,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,2,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,2,"UP","TIMING","UP","TIMING",true,false,0],
+      [19100,"S RESULT",7,2,"UP","DONE","UP","IDLE",true,true,2],
+      [19100,"C RESULT_ACK",4,2,"UP","DONE","UP","IDLE",true,false,2]
+    ],
+    "lostAck": [
+      [0,"C HELLO",1,0,"HANDSHAKE","NONE","HANDSHAKE","IDLE",false,false,0],
+      [0,"S HELLO_ACK",1,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"S STATE",2,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"C START",2,1,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,1,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,1,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,1,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,1,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,1,"UP","TIMING","UP","TIMING",true,false,0],
+      [19100,"S RESULT",7,1,"UP","DONE","UP","IDLE",true,true,1],
+      [19100,"DROP RESULT_ACK",4,1,"UP","DONE","UP","IDLE",true,true,1],
+      [21100,"S RESULT",8,1,"UP","DONE","UP","IDLE",true,true,1],
+      [21100,"C RESULT_ACK",5,1,"UP","DONE","UP","IDLE",true,false,1],
+      [21100,"S STATE",9,1,"UP","DONE","UP","IDLE",true,false,1]
+    ],
+    "lostResult": [
+      [0,"C HELLO",1,0,"HANDSHAKE","NONE","HANDSHAKE","IDLE",false,false,0],
+      [0,"S HELLO_ACK",1,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"S STATE",2,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"C START",2,1,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,1,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,1,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,1,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,1,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,1,"UP","TIMING","UP","TIMING",true,false,0],
+      [19100,"DROP RESULT",7,1,"UP","TIMING","UP","IDLE",true,true,0],
+      [21100,"S RESULT",8,1,"UP","DONE","UP","IDLE",true,true,1],
+      [21100,"C RESULT_ACK",4,1,"UP","DONE","UP","IDLE",true,false,1],
+      [21100,"S STATE",9,1,"UP","DONE","UP","IDLE",true,false,1]
+    ],
+    "normal": [
+      [0,"C HELLO",1,0,"HANDSHAKE","NONE","HANDSHAKE","IDLE",false,false,0],
+      [0,"S HELLO_ACK",1,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"S STATE",2,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"C START",2,1,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,1,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,1,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,1,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,1,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,1,"UP","TIMING","UP","TIMING",true,false,0],
+      [19100,"S RESULT",7,1,"UP","DONE","UP","IDLE",true,true,1],
+      [19100,"C RESULT_ACK",4,1,"UP","DONE","UP","IDLE",true,false,1]
+    ],
+    "stale": [
+      [0,"C HELLO",1,0,"HANDSHAKE","NONE","HANDSHAKE","IDLE",false,false,0],
+      [0,"S HELLO_ACK",1,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"S STATE",2,0,"UP","NONE","UP","IDLE",true,false,0],
+      [0,"C START",2,1,"UP","STARTING","UP","ARMED",true,false,0],
+      [0,"S START_ACK",3,1,"UP","ARMED","UP","ARMED",true,false,0],
+      [0,"S STATE",4,1,"UP","READY","UP","READY",true,false,0],
+      [0,"C GO",3,1,"UP","GOING","UP","READY",true,false,0],
+      [0,"S GO_ACK",5,1,"UP","TIMING","UP","READY",true,false,0],
+      [0,"S STATE",6,1,"UP","TIMING","UP","TIMING",true,false,0],
+      [19100,"DROP RESULT",7,1,"UP","TIMING","UP","IDLE",true,true,0],
+      [19100,"DOWN",0,1,"DOWN","INTERRUPTED","DOWN","IDLE",true,true,0],
+      [19100,"C HELLO",1,1,"HANDSHAKE","INTERRUPTED","UP","IDLE",true,true,0],
+      [19100,"S HELLO_ACK",1,1,"UP","INTERRUPTED","UP","IDLE",true,true,0],
+      [19100,"S STATE",2,1,"UP","INTERRUPTED","UP","IDLE",true,true,0],
+      [19100,"S RESULT",3,1,"UP","INTERRUPTED","UP","IDLE",true,true,0],
+      [19100,"C RESULT_ACK",2,1,"UP","INTERRUPTED","UP","IDLE",true,false,0],
+      [19100,"C START",3,2,"UP","STARTING","UP","ARMED",true,false,0],
+      [19100,"S START_ACK",4,2,"UP","ARMED","UP","ARMED",true,false,0],
+      [19100,"S STATE",5,2,"UP","READY","UP","READY",true,false,0],
+      [19100,"C GO",4,2,"UP","GOING","UP","READY",true,false,0],
+      [19100,"S GO_ACK",6,2,"UP","TIMING","UP","READY",true,false,0],
+      [19100,"S STATE",7,2,"UP","TIMING","UP","TIMING",true,false,0],
+      [38200,"S RESULT",8,2,"UP","DONE","UP","IDLE",true,true,2],
+      [38200,"C RESULT_ACK",5,2,"UP","DONE","UP","IDLE",true,false,2]
+    ]
+  }/*end*/;
+  const t = (en, hi) => hindi ? hi : en;
+  const scenarios = {
+    normal: [t('Normal transfer', 'सामान्य संचार'),
+      t('The controller stores one timing. Its acknowledgement clears the station queue.',
+        'नियंत्रक एक समय दर्ज करता है। पावती मिलने पर स्टेशन की कतार साफ़ हो जाती है।')],
+    lostResult: [t('Drop the result', 'परिणाम रोकें'),
+      t('No timing arrives. After two seconds on the test clock the station sends the result again.',
+        'समय नहीं मिला। परीक्षण घड़ी पर दो सेकंड बाद स्टेशन फिर से परिणाम भेजता है।')],
+    lostAck: [t('Drop the acknowledgement', 'पावती रोकें'),
+      t('The station retries. The controller acknowledges the retry without storing a duplicate.',
+        'स्टेशन फिर से भेजता है। नियंत्रक पावती देता है, लेकिन समय दोबारा दर्ज नहीं करता।')],
+    interrupted: [t('Disconnect during timing', 'मापन के दौरान संपर्क तोड़ें'),
+      t('The unfinished run is invalid. Reconnect and measure a new run.',
+        'अधूरा मापन अमान्य है। फिर जुड़ें और नया मापन लें।')],
+    stale: [t('Interrupt a pending result', 'लंबित परिणाम के बीच संपर्क तोड़ें'),
+      t('The old result arrives after reconnection. The controller acknowledges it but saves only the fresh run.',
+        'फिर जुड़ने पर पुराना परिणाम मिलता है। नियंत्रक पावती देता है पर केवल नया मापन दर्ज करता है।')]
+  };
+  const phases = {
+    DOWN:t('disconnected','संपर्क टूटा'), HANDSHAKE:t('connecting','जुड़ रहे हैं'),
+    UP:t('connected','जुड़े हैं'), NONE:t('no run','मापन नहीं'), IDLE:t('idle','निष्क्रिय'),
+    STARTING:t('starting','आरंभ'), GOING:t('requesting timing','समय माँगा'),
+    ARMED:t('camera starting','कैमरा चालू हो रहा है'), READY:t('ready','तैयार'),
+    TIMING:t('timing','समय माप रहे हैं'), DONE:t('received','मिला'),
+    INTERRUPTED:t('interrupted','बाधित')
+  };
+  const events = {
+    HELLO:t('Request connection','संपर्क का अनुरोध'), HELLO_ACK:t('Allow peer','संपर्क स्वीकार'),
+    STATE:t('Report status','स्थिति भेजें'), START:t('Request run','मापन का अनुरोध'),
+    START_ACK:t('Accept run','मापन स्वीकार'), GO:t('Start timing','समय मापें'),
+    GO_ACK:t('Confirm timing','समय की पुष्टि'), RESULT:t('Send result','परिणाम भेजें'),
+    RESULT_ACK:t('Acknowledge result','पावती दें')
+  };
+  container.replaceChildren();
+  function add(parent, tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  add(container, 'h3', t('Interactive protocol simulation','प्रोटोकॉल का इंटरैक्टिव अनुकरण'));
+  add(container, 'p', t('Replay a Kotlin protocol test with two simulated phones. The clock, camera and connection are fixtures. No Bluetooth latency is measured.',
+    'दो आभासी फ़ोन पर Kotlin परीक्षण देखें। घड़ी, कैमरा और संपर्क कृत्रिम हैं। ब्लूटूथ की गति नहीं मापी गई है।'));
+  const label = add(container, 'label', t('Inject a fault ','गड़बड़ी चुनें '));
+  const select = add(label, 'select', '');
+  select.style.maxWidth = '100%';
+  for (const [key, [title]] of Object.entries(scenarios)) add(select, 'option', title).value = key;
+  const explanation = add(container, 'p', '');
+  const live = add(container, 'div', '');
+  live.setAttribute('role','status');
+  live.setAttribute('aria-atomic','true');
+  const message = add(live, 'strong', '');
+  const phones = add(live, 'div', '');
+  phones.className = 'grid';
+  function phone(title) {
+    const card = add(phones, 'div', '');
+    card.className = 'card';
+    add(card, 'strong', title).className = 'eyebrow';
+    return add(card, 'div', '');
+  }
+  const student = phone(t('Student controller','विद्यार्थी नियंत्रक'));
+  const camera = phone(t('Measurement station','मापन स्टेशन'));
+  const record = add(live, 'p', '');
+  record.className = 'note';
+  const controls = add(container, 'div', '');
+  controls.className = 'row';
+  const history = add(container, 'details', '');
+  add(history, 'summary', t('Transfer timeline','संचार का क्रम'));
+  const log = add(history, 'ol', '');
+  const describe = ([ms, event, seq, run]) => {
+    const [side, code] = event.split(' ');
+    const who = {C:t('Controller','नियंत्रक'), S:t('Station','स्टेशन'), DROP:t('Dropped','खो गया')};
+    if (!code) return t('Connection lost','संपर्क टूटा');
+    return [ms/1000 + t(' s',' सेकंड'), who[side], events[code],
+      t('sequence ','क्रम ') + seq, run ? t('run ','मापन ') + run : ''].filter(Boolean).join(' · ');
+  };
+  let index = 0;
+  function button(title, action) {
+    const button = add(controls,'button', title);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') !== 'true') action();
+    });
+  }
+  button(t('First event','पहली घटना'), () => show(0));
+  button(t('Previous event','पिछली घटना'), () => show(index - 1));
+  button(t('Next event','अगली घटना'), () => show(index + 1));
+  button(t('Final record','अंतिम रिकॉर्ड'), () => show(Infinity));
+  function show(step) {
+    const rows = traces[select.value];
+    index = Math.max(0, Math.min(rows.length - 1, step));
+    for (const [i, button] of Array.from(controls.children).entries()) {
+      button.setAttribute('aria-disabled', String(i < 2 ? index === 0 : index === rows.length - 1));
+    }
+    const row = rows[index];
+    const [, , , , link, phase, remote, state, confirmed, pending, saved] = row;
+    explanation.textContent = scenarios[select.value][1];
+    message.textContent = (index+1) + '/' + rows.length + ' · ' + describe(row);
+    student.textContent = [phases[link], phases[phase]].join(' · ');
+    camera.textContent = [phases[remote], phases[state],
+      confirmed ? t('peer confirmed','संपर्क स्वीकृत') : t('awaiting approval','स्वीकृति की प्रतीक्षा'),
+      pending ? t('awaiting receipt','पावती की प्रतीक्षा') : t('no pending transfer','कोई लंबित परिणाम नहीं')].join(' · ');
+    record.textContent = saved ? t('Stored once, run ','एक बार दर्ज, मापन ') + saved +
+      t(' · 10 swings in 19.1 s · 1.91 s per swing',' · 19.1 सेकंड में 10 दोलन · 1.91 सेकंड प्रति दोलन')
+      : t('No stored timing','समय दर्ज नहीं हुआ');
+    log.replaceChildren();
+    for (const event of rows.slice(0, index + 1)) add(log, 'li', describe(event));
+  }
+  select.addEventListener('change', () => {
+    const rows = traces[select.value];
+    show(rows.findIndex(row => row[1] === 'DOWN' || row[1].startsWith('DROP')));
+  });
+  show(0);
+}
+
+;
+// Offline graph explorer. Keep numeric observations separate from presentation and cues.
+(() => {
+  'use strict';
+  const finite = Number.isFinite;
+  const clean = values => Array.from(values, x => finite(x) ? x : null);
+  const mean = a => a.reduce((s,x) => s + x / a.length, 0);
+  function median(a) {
+    const b = [...a].sort((x,y) => x-y);
+    const i = Math.floor(b.length / 2);
+    return b.length % 2 ? b[i] : (b[i-1] + b[i]) / 2;
+  }
+  function bounds(a) {
+    let min = null, max = null, gap = null, change = null, step = -1;
+    a.forEach((x,i) => {
+      if (!finite(x)) { gap ??= i; return; }
+      if (min === null || x < a[min]) min = i;
+      if (max === null || x > a[max]) max = i;
+      if (finite(a[i-1]) && Math.abs(x-a[i-1]) > step) {
+        step = Math.abs(x-a[i-1]);
+        change = i;
+      }
+    });
+    return {min,max,gap,change};
+  }
+  // Trailing window. Never bridge a gap or invent a value at the beginning.
+  function filter(a,method) {
+    return a.map((_,i) => {
+      const w = a.slice(Math.max(0,i-2),i+1);
+      return w.length === 3 && w.every(finite) ? (method === 'median' ? median(w) : mean(w)) : null;
+    });
+  }
+  function quality(a, times, limits) {
+    const data = a.filter(finite);
+    const sd = b => {
+      if (b.length < 2) return null;
+      const avg = mean(b);
+      return Math.sqrt(b.reduce((s,x)=>s+(x-avg)**2,0)/(b.length-1));
+    };
+    const center = median(data);
+    const mad = median(data.map(x => Math.abs(x-center)));
+    const peaks = [], rails = [];
+    let identical = 0;
+    a.forEach((v,i) => {
+      if (!finite(v)) return;
+      if (v === a[i-1]) identical++;
+      if (limits && (v <= limits[0] || v >= limits[1])) rails.push(i+1);
+      if (data.length >= 5 && v > a[i-1] && v > a[i+1] &&
+          finite(a[i-1]) && finite(a[i+1]) && v > center + 3*1.4826*mad) peaks.push(i+1);
+    });
+    const dt = [];
+    let duplicates = 0, backwards = 0;
+    if (times) times.forEach((v,i) => {
+      if (finite(v) && finite(times[i-1])) {
+        const d = v-times[i-1];
+        if (d > 0) dt.push(d);
+        else if (d === 0) duplicates++;
+        else backwards++;
+      }
+    });
+    return {
+      missing:a.length-data.length, identical, peaks, rails, variation:sd(data),
+      baseline:sd(a.slice(0,5).filter(finite)),
+      drift:data.length > 1 ? data.at(-1)-data[0] : null,
+      duplicates, backwards, interval:dt.length ? mean(dt) : null, jitter:sd(dt)
+    };
+  }
+  function scale(a,b) {
+    const both = a.concat(b || []);
+    const r = bounds(both), low = both[r.min], high = both[r.max];
+    // Divide first if an extreme signed range would overflow.
+    const factor = finite(high-low) ? 1 : .5;
+    return x => finite(x) ? (high === low ? .5 : (factor*x-factor*low)/(factor*high-factor*low)) : null;
+  }
+  function crossing(a,b,i) {
+    if (!b || !finite(a[i]) || !finite(b[i])) return false;
+    if (a[i] === b[i]) return true;
+    return finite(a[i-1]) && finite(b[i-1]) && (a[i]-b[i])*(a[i-1]-b[i-1]) < 0;
+  }
+  if (typeof document === 'undefined' && typeof module !== 'undefined' && module.exports) {
+    module.exports = {bounds,filter,quality,scale,crossing,clean};
+    return;
+  }
+
+  let context, active, playing, volume = 30, pace = 1, vibration = false, cueMode = false;
+  function stopGraph() {
+    if (playing) playing();
+    playing = null;
+  }
+  document.addEventListener('keydown',event=>{ if(event.key==='Escape')stopGraph(); });
+  window.stopGraph = stopGraph;
+  window.graphMove = key => active ? active(key) : false;
+  window.graphExplorer = (root, options) => {
+    if (root.isConnected) stopGraph();
+    const {original, revised, unit = '', sources = [], disputed, confirmed, onSelect} = options;
+    const a = clean(original), n = a.length;
+    const b = revised && revised.length === n ? clean(revised) : null;
+    const times = options.times?.length === n ? clean(options.times) : null;
+    let limits = options.limits?.length === 2 && options.limits.every(finite)
+      && options.limits[0] < options.limits[1] ? options.limits : null;
+    const ratio = scale(a,b);
+    let values = a, jump = bounds(a);
+    const initial = options.initialIndex;
+    let index = Number.isInteger(initial) && initial>=0 && initial<n ? initial : 0;
+    const make = (parent,tag,label) => {
+      const child = document.createElement(tag);
+      if (label != null) child.textContent = label;
+      parent.append(child);
+      return child;
+    };
+    root.replaceChildren();
+    if (root.isConnected) active = null;
+    if (n === 0) {
+      make(root,'p',t('No observations yet.','अभी कोई अवलोकन नहीं है।'));
+      return () => {};
+    }
+    const wrap = make(root,'div');
+    wrap.style.cssText = 'min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums';
+    const row = parent => {
+      const el = make(parent,'div');
+      el.style.cssText = 'display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0';
+      return el;
+    };
+    const button = (parent,label,fn) => {
+      const el = make(parent,'button',label);
+      el.type = 'button';
+      el.style.cssText = 'min-height:44px;max-width:100%;padding:.55rem .7rem;white-space:normal';
+      el.onclick = fn;
+      return el;
+    };
+    const details = (parent,title) => {
+      const el = make(parent,'details');
+      make(el,'summary',title);
+      return el;
+    };
+    const select = (parent,title,entries) => {
+      const label = make(parent,'label',title+' ');
+      label.style.cssText = 'min-width:0;max-width:100%';
+      const el = make(label,'select');
+      el.style.maxWidth = '100%';
+      entries.forEach(([id,text]) => { make(el,'option',text).value = id; });
+      return el;
+    };
+    const number = x => finite(x) ? String(Number(x.toPrecision(8))) : '—';
+    const missing = t('Gap','अंतराल');
+    const measure = x => finite(x) ? number(x)+' '+unit : missing;
+    const rawName = t('Original','मूल');
+    const revisedName = t('Revised','संशोधित');
+    const conflict = t('Disputed','विवादित');
+    const verified = t('Confirmed','पुष्ट');
+    const source = i => sources[i] || t('No source recorded','स्रोत दर्ज नहीं');
+    const currentName = () => series.selectedOptions[0].textContent;
+    const axes = t('Observation number across, value up','क्षैतिज अवलोकन क्रम, ऊर्ध्वाधर मान');
+    const short = (i,arr=values) => '#'+(i+1)+' · '+measure(arr[i]);
+    function step(i,arr) {
+      if (!finite(arr[i]) || !finite(arr[i-1])) return '';
+      return arr[i] === arr[i-1] ? t('Level','समान') :
+        arr[i] > arr[i-1] ? t('Rising','बढ़ता') : t('Falling','घटता');
+    }
+    function state(i, arr=values) {
+      if (!finite(arr[i])) return missing;
+      if (arr !== a && arr !== b) return t('Filtered estimate','फ़िल्टर किया गया अनुमान');
+      if (arr===b && arr[i]!==a[i]) return revisedName;
+      if (i === confirmed) return verified;
+      if (i === disputed) return conflict;
+      return t('Recorded','दर्ज');
+    }
+    const seriesLabel = make(wrap,'div');
+    seriesLabel.style.cssText='font-weight:650;margin-bottom:.35rem';
+    const plot = make(wrap,'div');
+    plot.style.cssText = 'width:100%;height:7.6rem;min-height:110px;background:#f0f8f7;border-radius:.8rem;touch-action:pan-y;cursor:crosshair;overflow:hidden';
+    plot.setAttribute('aria-hidden','true');
+    const info = make(wrap,'div');
+    info.style.marginTop = '.45rem';
+    info.setAttribute('role','status');
+    info.setAttribute('aria-atomic','true');
+    const controls = row(wrap);
+    const pairs = [row(controls),row(controls)];
+    for(const group of pairs) {
+      group.style.cssText='display:grid;gap:.45rem;flex:1 1 12.2rem;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch';
+    }
+    const action = (container,label,key) => button(container,label,()=>move(key));
+    action(pairs[0],t('Play all','सभी सुनें'),'play').className = 'primary';
+    action(pairs[0],t('Stop','रोकें'),'stop');
+    const prev = action(pairs[1],t('Previous','पिछला'),'previous');
+    const next = action(pairs[1],t('Next','अगला'),'next');
+    const feedback = make(wrap,'div');
+    feedback.setAttribute('role','status');
+    feedback.setAttribute('aria-atomic','true');
+    const more = details(wrap,t('Explore & compare','खोजें और तुलना करें'));
+    make(more,'p',axes+' ('+unit+'). '+t(
+      'Higher notes mean larger values. Slide horizontally on the plot or use the slider and arrow keys. A cross marks a gap.',
+      'ऊँचे सुर बड़े मान दिखाते हैं। ग्राफ़ पर आड़ी उँगली चलाएँ या स्लाइडर और तीर कुंजियाँ दबाएँ। क्रॉस अंतराल दिखाता है।'));
+    const slider = make(make(more,'label',t('Trace a point','बिंदु खोजें')),'input');
+    slider.type='range'; slider.min=1; slider.max=n; slider.value=1;
+    slider.style.cssText='width:100%;min-height:44px;accent-color:#006b61';
+    slider.oninput = () => choose(+slider.value-1);
+    const seriesItems = [['raw',rawName]];
+    if (b) seriesItems.push(['revised',revisedName]);
+    if (n>=3) seriesItems.push(['mean',t('Moving average','चल औसत')],['median',t('Moving median','चल माध्यिका')]);
+    const series = select(more,t('Trace','शृंखला'),seriesItems);
+    series.hidden = series.parentElement.hidden = seriesItems.length===1;
+    series.onchange = () => switchSeries(series.value);
+    const key = make(more,'p');
+    const nav = row(more);
+    action(nav,t('Play point','बिंदु सुनें'),'point');
+    action(nav,t('Read value & source','मान और स्रोत सुनें'),'read');
+    action(nav,t('Trend','रुझान'),'trend');
+    action(nav,t('Minimum','न्यूनतम'),'min');
+    action(nav,t('Maximum','अधिकतम'),'max');
+    action(nav,t('Biggest step','सबसे बड़ा बदलाव'),'change');
+    action(nav,t('Find gap','अंतराल खोजें'),'gap');
+    if (finite(disputed)) action(nav,t('Disputed point','विवादित बिंदु'),'disputed');
+    const compare = row(more);
+    const entries = a.map((_,i) => [i,'#'+(i+1)]);
+    const from = select(compare,t('From','आरंभ'),entries);
+    const to = select(compare,t('To','अंत'),entries);
+    to.value = n-1;
+    action(compare,t('Play range','चयन सुनें'),'range');
+    action(compare,t('Compare points','बिंदुओं की तुलना'),'compare');
+    if(seriesItems.length>1) action(compare,t('Compare series','शृंखला की तुलना'),'series');
+    if(seriesItems.length>1) action(compare,t('Play before & after','पहले और बाद में सुनें'),'both');
+    const settings = row(more);
+    const vol = make(make(settings,'label',t('Volume','आवाज़')),'input');
+    vol.type='range'; vol.min=0; vol.max=100; vol.value=volume;
+    vol.style.cssText='min-height:44px;accent-color:#006b61';
+    vol.oninput=()=>{stopGraph();volume=+vol.value;};
+    const speed = select(settings,t('Speed','गति'),[.5,1,1.5].map(x=>[x,x+'×']));
+    speed.value=pace;
+    speed.onchange=()=>{stopGraph();pace=+speed.value;};
+    if (navigator.vibrate && typeof accessPrefs !== 'function') {
+      const label=make(settings,'label');
+      const vib=make(label,'input');
+      vib.type='checkbox'; vib.checked=vibration;
+      label.append(t('Touch cues','स्पर्श संकेत'));
+      vib.onchange=()=>{vibration=vib.checked;stopGraph();};
+    }
+    action(settings,t('Repeat sound','फिर सुनें'),'repeat');
+    const guide=make(more,'label');
+    const assist=make(guide,'input');
+    assist.type='checkbox';assist.checked=cueMode;
+    guide.append(t(' Add short sound cues before values',' मान से पहले छोटे संकेत सुनें'));
+    assist.onchange=()=>{stopGraph();cueMode=assist.checked;};
+    make(more,'p',t('Low and high notes span both series, from 260 to 730 Hz. A constant series uses one middle note. The two low taps for gaps are always included.',
+      'दोनों शृंखलाओं का साझा पैमाना 260 से 730 हर्ट्ज़ है। स्थिर मान का सुर बीच में है। अंतराल पर हमेशा दो नीचे सुर हैं।'));
+    const rehearsal = details(more,t('Practise the sounds','ध्वनि अभ्यास'));
+    make(rehearsal,'p',t('Try each cue, then trace from point 1 to the highest note. The short lead-in identifies the event. The longer note represents the value. A gap has no value note.',
+      'हर संकेत सुनें। फिर बिंदु 1 से सबसे ऊँचे सुर तक जाएँ। छोटा संकेत घटना और लंबा सुर मान बताता है। अंतराल में लंबा सुर नहीं है।'));
+    const cues = {
+      normal:[t('Value','मान'),[]],
+      up:[t('Rising','बढ़ता'),[290,400]],
+      down:[t('Falling','घटता'),[400,290]],
+      gap:[missing,[165,165]],
+      selected:[t('Selected','चयनित'),[770]],
+      disputed:[conflict,[530,185]],
+      confirmed:[verified,[370,560,740]],
+      min:[t('Minimum','न्यूनतम'),[205]],
+      max:[t('Maximum','अधिकतम'),[900]],
+      crossing:[t('Meeting or crossing','मिलन या कटाव'),[580,375,580]]
+    };
+    const samples=row(rehearsal);
+    for (const [id,[title]] of Object.entries(cues))
+      button(samples,title,()=>play([{cue:id,label:title}]));
+    const diagnostic = details(more,t('Check signal quality','सिग्नल की गुणवत्ता'));
+    const range = row(diagnostic);
+    const rails = [t('Sensor minimum','सेंसर न्यूनतम'),t('Sensor maximum','सेंसर अधिकतम')].map((name,i)=>{
+      const label=make(range,'label',name+' ('+unit+')');
+      label.style.cssText='min-width:0;flex:1 1 7rem';
+      const input=make(label,'input');
+      input.type='text';input.inputMode='decimal';
+      input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkLimits.click();}};
+      if(limits)input.value=limits[i];
+      return input;
+    });
+    const report = make(diagnostic,'div');
+    const limitStatus=make(diagnostic,'div');
+    limitStatus.setAttribute('role','status');
+    const checkLimits=button(range,t('Check sensor limits','सेंसर सीमा जाँचें'),()=>{
+      const [low,high]=rails.map(input => /^[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:e[+-]?[0-9]+)?$/i.test(input.value.trim()) ? Number(input.value) : NaN);
+      if(rails.every(input=>input.value.trim()==='')) limits=null;
+      else if(finite(low)&&finite(high)&&high>low) limits=[low,high];
+      else {
+        limitStatus.textContent=t('Enter both limits in increasing order. Previous result unchanged.','दोनों सीमाएँ बढ़ते क्रम में भरें। पिछला परिणाम नहीं बदला।');
+        return;
+      }
+      inspect();
+      limitStatus.textContent=limits?t('At or beyond limits','सीमा पर या बाहर')+' · '+(quality(a,times,limits).rails.join(', ')||'0'):
+        t('Limits cleared.','सीमाएँ हटा दी गईं।');
+    });
+    const tableParent = details(more,t('Data table & sources','तालिका और स्रोत'));
+    const table = make(tableParent,'table');
+    table.style.cssText='width:100%;table-layout:fixed;font-variant-numeric:tabular-nums';
+    function updateTable() {
+      table.replaceChildren();
+      const view = values === a && b ? b : values;
+      make(table,'caption',axes+' ('+unit+')');
+      const header=make(make(table,'thead'),'tr');
+      const labels=['#',rawName];
+      if(view!==a) labels.push(view===b?revisedName:currentName());
+      labels.push(t('Source & status','स्रोत व स्थिति'));
+      labels.forEach(title=>{make(header,'th',title).scope='col';});
+      const body=make(table,'tbody');
+      a.forEach((v,i)=>{
+        const tr=make(body,'tr');
+        make(tr,'th',i+1).scope='row';
+        make(tr,'td',finite(v)?number(v):missing);
+        if(view!==a) make(tr,'td',finite(view[i])?number(view[i]):missing);
+        make(tr,'td',source(i)+' · '+state(i,a)+(view===a?'':' → '+state(i,view)));
+      });
+    }
+    function inspect() {
+      report.replaceChildren();
+      const q=quality(a,times,limits);
+      const units=x=>finite(x)?measure(x):t('unknown','अज्ञात');
+      const lines=[
+        t('Gaps','अंतराल')+' '+q.missing+'/'+n+' · '+t('Equal neighbours','समान पड़ोसी')+' '+q.identical,
+        t('Sample SD','नमूना मानक विचलन')+' '+units(q.variation)+' · '+t('First five slots, sample SD','पहले पाँच स्थान, नमूना मानक विचलन')+' '+units(q.baseline),
+        t('Last minus first valid','अंतिम और पहले वैध मान का अंतर')+' '+units(q.drift),
+        t('Possible high peaks','संभावित ऊँचे शिखर')+' '+(a.length-q.missing<5?t('need five values','पाँच मान चाहिए'):q.peaks.join(', ')||'0'),
+        limits?t('At or beyond sensor limits','सेंसर सीमा पर या बाहर')+' '+(q.rails.join(', ')||'0'):t('Clipping unknown without sensor limits.','सेंसर सीमा बिना संतृप्ति अज्ञात है।'),
+        times?t('Mean interval, sample SD in seconds','औसत अंतराल, नमूना मानक विचलन सेकंड में')+' '+number(q.interval)+', '+number(q.jitter)+' · '+t('Repeated / reversed / missing times','दोहराया / उलटा / ग़ायब समय')+' '+q.duplicates+' / '+q.backwards+' / '+times.filter(x=>x===null).length:t('No timestamps to check sampling intervals.','नमूना अंतराल की जाँच के लिए समय उपलब्ध नहीं।')
+      ];
+      const list = make(report,'ul');
+      lines.forEach(text=>make(list,'li',text));
+      make(report,'p',t('Original samples only. Variation estimates noise only under steady conditions. A difference can suggest drift. Repeated values may be genuine. Peaks exceed the median by over three scaled median absolute deviations. Check the source before excluding data.',
+        'केवल मूल नमूने। स्थिर दशा में ही फैलाव से शोर का अनुमान लगाएँ। अंतर में बहाव संभव है। समान मान सही भी हो सकते हैं। शिखर माध्यिका से तीन मापित माध्यिका निरपेक्ष विचलन से अधिक हैं। हटाने से पहले स्रोत जाँचें।'));
+    }
+    inspect();
+
+    // The vertical mapping is frozen across all revisions. Neither the drawing
+    // nor playback interpolates across gaps.
+    const pitch=i=>260+470*i;
+    const x=i=>n===1 ? 50 : 12+76*i/(n-1);
+    const y=v=>72-48*ratio(v);
+    const svgNS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(svgNS,'svg');
+    svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+    plot.append(svg);
+    function draw(tag,attrs,text) {
+      const el=document.createElementNS(svgNS,tag);
+      Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+      if(text!=null) el.textContent=text;
+      svg.append(el);
+      return el;
+    }
+    let marker;
+    function render() {
+      svg.replaceChildren();
+      for (const level of [24,48,72])
+        draw('line',{x1:'4%',x2:'96%',y1:level+'%',y2:level+'%',stroke:'#bbd9d5','stroke-dasharray':'3 4'});
+      marker=draw('line',{y1:'8%',y2:'82%',stroke:'#95cbc5','stroke-width':10,opacity:.6});
+      const show = (arr,ghost) => {
+        const stroke=ghost?'#45566b':'#006b61';
+        const points=[];
+        arr.forEach((v,i)=>{
+          const pos=x(i)+'%', gap=!finite(v), top=(gap?48:y(v))+'%';
+          if (!gap && i>0 && finite(arr[i-1])) {
+            draw('line',{x1:x(i-1)+'%',y1:y(arr[i-1])+'%',x2:pos,y2:top,
+              stroke,'stroke-width':ghost?2:3,'stroke-dasharray':ghost?'5 5':'none'});
+          }
+          if(!ghost) points.push({v,i,pos,gap,top});
+        });
+        points.forEach(({v,i,pos,gap,top})=>{
+          if (n<=5 || i===0 || i===n-1) {
+            draw('text',{x:pos,y:'96%','text-anchor':'middle',fill:'#344c5e','font-size':13},'#'+(i+1));
+            if (!gap && n<=4 && number(v).length<=6)
+              draw('text',{x:pos,y:top,dy:-12,'text-anchor':'middle',fill:'#102d40','font-size':14,'font-weight':700},number(v));
+          }
+          if (gap) {
+            if (n<=50 || !i || finite(arr[i-1]))
+              draw('text',{x:pos,y:top,dy:6,'text-anchor':'middle',fill:'#914400','font-size':23},'×');
+          } else if (n<=60 || i===disputed || i===confirmed) {
+            const disputedPoint=i===disputed && i!==confirmed && (arr===a||arr[i]===a[i]);
+            draw('circle',{cx:pos,cy:top,r:n<=30?6:3,fill:disputedPoint?'#ffbf63':'#fff',
+              stroke:disputedPoint?'#83420d':stroke,'stroke-width':3});
+          }
+        });
+      };
+      if (a!==values) show(a,true);
+      show(values,false);
+      marker.dot=draw('circle',{r:10,fill:'none',stroke:'#122738','stroke-width':2});
+    }
+    function status(i,arr=values) {
+      const marks=[step(i,arr)];
+      if(finite(arr[i])) {
+        marks.push(state(i,arr));
+        if(i===jump.min && i!==jump.max) marks.push(cues.min[0]);
+        if(i===jump.max && i!==jump.min) marks.push(cues.max[0]);
+        if(arr!==a && crossing(a,arr,i)) marks.push(cues.crossing[0]);
+      }
+      return [short(i,arr),...marks,source(i)].filter(Boolean).join(' · ');
+    }
+    function focusPoint(i) {
+      const changed = index!==i;
+      index=i;
+      const cx=x(i)+'%';
+      marker.setAttribute('x1',cx);
+      marker.setAttribute('x2',cx);
+      marker.dot.setAttribute('cx',cx);
+      marker.dot.setAttribute('cy',(finite(values[i])?y(values[i]):48)+'%');
+      slider.value=i+1;
+      const text=status(i);
+      slider.setAttribute('aria-valuetext',text);
+      info.textContent=text;
+      prev.setAttribute('aria-disabled',i===0);
+      next.setAttribute('aria-disabled',i===n-1);
+      if (changed && onSelect) onSelect(i);
+    }
+    function switchSeries(name) {
+      if (root.isConnected) stopGraph();
+      feedback.textContent='';last=null;
+      values=name==='raw'?a:name==='revised'?b:filter(a,name);
+      jump=bounds(values);
+      seriesLabel.hidden=values===a&&!b;
+      seriesLabel.textContent=currentName()+' · '+unit;
+      key.textContent=values===a?t('Playing original values.','मूल मान सुन रहे हैं।'):
+        t('Dashed line shows the original where connected. Solid line and notes follow the selected series on the same scale.',
+          'टूटी रेखा मूल जुड़े मान दिखाती है। ठोस रेखा और सुर चुनी शृंखला के हैं। पैमाना एक है।');
+      if (values!==a && values!==b) key.textContent+=' '+t(
+        'Each estimate uses this and two preceding original points. A gap resets the window. A moving average delays a steady ramp by one sample. A median can remove a genuine peak. Never substitute either for a measurement.',
+        'हर अनुमान वर्तमान और पिछले दो मूल मानों से है। अंतराल पर फिर से शुरू करें। समान बढ़त में औसत एक नमूना पीछे है। माध्यिका असली शिखर छिपा सकती है। अनुमान को माप न मानें।');
+      render();focusPoint(index);updateTable();
+    }
+    function describeTrend() {
+      let up=0,down=0,flat=0;
+      values.forEach((x,i)=>{
+        const before=values[i-1];
+        if(finite(x)&&finite(before)) {
+          if(x===before) flat++;
+          else if(x>before) up++;
+          else down++;
+        }
+      });
+      return t('Adjacent pairs','पास के जोड़े')+' · '+t('rising','बढ़ते')+' '+up+
+        ', '+t('falling','घटते')+' '+down+', '+t('level','समान')+' '+flat+
+        ', '+t('incomplete','अधूरे')+' '+(n-1-up-down-flat)+'.';
+    }
+    function compareText(v,w) {
+      if(!finite(v)||!finite(w)) return t('Cannot compare across a missing value.','मान ग़ायब है, तुलना संभव नहीं।');
+      const diff=w-v;
+      return t('Change','बदलाव')+' '+measure(diff)+(v!==0?' ('+number(100*diff/Math.abs(v))+'%)':
+        t(' · no percentage from zero',' · शून्य से प्रतिशत नहीं निकलता'));
+    }
+    function prefs() { return typeof accessPrefs==='function'?accessPrefs():{}; }
+    function localSpeech(text) {
+      stopGraph();
+      feedback.textContent=text;
+      if(prefs().silent||!volume) return;
+      const lang=t('en','hi');
+      const synth=window.speechSynthesis;
+      const voice=synth?.getVoices().find(v=>v.localService && v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+      if(!voice || !window.SpeechSynthesisUtterance) {
+        feedback.textContent+=' '+t('Local voice unavailable. Text remains available.','स्थानीय वाणी उपलब्ध नहीं। पाठ पढ़ सकते हैं।');
+        return;
+      }
+      const utter=new SpeechSynthesisUtterance(text);
+      utter.voice=voice;utter.lang=voice.lang;
+      utter.volume=volume/100;utter.rate=prefs().speechRate||1;
+      const cancel=()=>synth.cancel();
+      playing=cancel;
+      utter.onend=utter.onerror=()=>{if(playing===cancel) playing=null;};
+      synth.cancel();synth.speak(utter);
+    }
+    function sequence(i,arr,selected) {
+      const marks=[];
+      const v=arr[i];
+      if (!finite(v)) return ['gap'];
+      if (!cueMode) return marks;
+      if (selected) marks.push('selected');
+      if(arr===a||(arr===b && arr[i]===a[i])) {
+        if(i===confirmed) marks.push('confirmed');
+        else if(i===disputed) marks.push('disputed');
+      }
+      if(arr!==a&&crossing(a,arr,i)) marks.push('crossing');
+      const extrema = arr===values ? jump : bounds(arr);
+      if(i===extrema.min && i!==extrema.max) marks.push('min');
+      if(i===extrema.max && i!==extrema.min) marks.push('max');
+      if(finite(arr[i-1]) && arr[i-1]!==v) marks.push(arr[i-1]<v?'up':'down');
+      return marks;
+    }
+
+    // Only schedule one observation at a time. A new gesture invalidates any
+    // pending resume and cancels all currently sounding oscillators.
+    let last=null;
+    async function play(items) {
+      stopGraph();
+      window.speechSynthesis?.cancel();
+      last=items;
+      const oscs=new Set();
+      let timer, vibrated=false;
+      const cancel=()=>{
+        clearTimeout(timer);
+        for (const osc of oscs) osc.stop();
+        if(vibrated) { try { navigator.vibrate(0); } catch { /* permission changed */ } }
+      };
+      playing=cancel;
+      let sound=!prefs().silent && volume>0;
+      if(sound) {
+        try {
+          context ??= new (window.AudioContext||window.webkitAudioContext)();
+          if(context.state==='suspended') await context.resume();
+          sound=context.state==='running';
+        } catch { sound=false; }
+      }
+      if(playing!==cancel) return;
+      const warning=sound?'':t('Sound off or unavailable. ','ध्वनि बंद या अनुपलब्ध है। ');
+      const note=(frequency,start,duration) => {
+        if(!sound) return;
+        const osc=context.createOscillator(),gain=context.createGain();
+        osc.frequency.value=frequency;
+        gain.gain.setValueAtTime(0,start);
+        gain.gain.linearRampToValueAtTime(.095*volume/100,start+.007);
+        gain.gain.linearRampToValueAtTime(0,start+duration);
+        osc.connect(gain).connect(context.destination);
+        oscs.add(osc);
+        osc.onended=()=>{oscs.delete(osc);osc.disconnect();gain.disconnect();};
+        osc.start(start); osc.stop(start+duration);
+      };
+      function tick(k) {
+        if(playing!==cancel) return;
+        if(!wrap.isConnected) { stopGraph();return; }
+        if(k===items.length) {playing=null;return;}
+        const {i,arr=values,selected=false,cue,label}=items[k];
+        const marks=cue?[cue]:sequence(i,arr,selected);
+        if(!cue) {
+          if(arr===values) focusPoint(i);
+          else feedback.textContent=warning+label+' · '+short(i,arr);
+          if(arr===values) feedback.textContent=warning+(label||'');
+        } else feedback.textContent=warning+label;
+        if(playing!==cancel) return;
+        if(navigator.vibrate && (prefs().vibrate??vibration)) {
+          try {
+            vibrated=navigator.vibrate(marks.includes('gap')?[40,50,40]:marks.includes('disputed')?80:20);
+          } catch { /* Vibration may be disallowed. Keep the text and sound active. */ }
+        }
+        let start=sound?context.currentTime:0;
+        let ms=0;
+        marks.forEach(mark=>{
+          for (const hz of cues[mark][1]) {
+            note(hz,start+ms/1000,.065/pace);
+            ms+=88/pace;
+          }
+        });
+        if(!marks.includes('gap')) note(cue?495:pitch(ratio(arr[i])),start+ms/1000,.43/pace);
+        timer=setTimeout(()=>tick(k+1),ms+590/pace);
+      }
+      tick(0);
+    }
+    function choose(i) {
+      if(i<0||i>=n) return;
+      play([{i,selected:true}]);
+    }
+    function move(actionName) {
+      if (!wrap.isConnected) { if(active===move) active=null; return false; }
+      active=move;
+      if(Number.isInteger(actionName)&&actionName>=0&&actionName<n){focusPoint(actionName);return true}
+      const all=values.map((_,i)=>({i,arr:values}));
+      const lo=+from.value,hi=+to.value;
+      const message=text=>{stopGraph();feedback.textContent=text;};
+      switch(actionName) {
+        case 'play':play(all);break;
+        case 'range':play(lo<=hi?all.slice(lo,hi+1):all.slice(hi,lo+1).reverse());break;
+        case 'point':choose(index);break;
+        case 'next':case 'previous':{
+          const i=index+(actionName==='next'?1:-1);
+          if(i<0||i>=n) message(t('End of range','सीमा पर हैं'));
+          else choose(i);
+          break;
+        }
+        case 'stop':window.speechSynthesis?.cancel();message(t('Stopped','रुका'));break;
+        case 'repeat':play(last||all);break;
+        case 'read':case 'source':localSpeech(currentName()+' · '+status(index));break;
+        case 'trend':localSpeech(describeTrend());break;
+        case 'compare':localSpeech(short(lo)+' → '+short(hi)+' · '+compareText(values[lo],values[hi]));break;
+        case 'both':case 'series':{
+          const target=values===a?b:values;
+          if(!target) {message(t('Choose a second series first.','पहले दूसरी शृंखला चुनें।'));break;}
+          const title=target===b?revisedName:currentName();
+          if(actionName==='both') {
+            play([...a.map((_,i)=>({i,arr:a,label:rawName})),...target.map((_,i)=>({i,arr:target,label:title}))]);
+            break;
+          }
+          const both=rawName+' '+measure(a[index])+' → '+title+' '+measure(target[index])+' · '+compareText(a[index],target[index]);
+          play([{i:index,arr:a,label:both},{i:index,arr:target,label:both}]);break;
+        }
+        case 'min':case 'max':case 'gap':case 'change':case 'disputed':{
+          if(actionName==='gap' && jump.gap===null && b && bounds(b).gap!==null) {
+            series.value='revised';switchSeries('revised');
+          }
+          const i=actionName==='disputed'?disputed:jump[actionName];
+          if(!Number.isInteger(i)||i<0||i>=n) {
+            message(actionName==='gap'?t('No gaps here.','कोई अंतराल नहीं।'):t('No matching point.','बिंदु नहीं मिला।'));
+          } else if(actionName==='change') localStep(i);
+          else if(actionName==='gap') play([{i,selected:true,label:currentName()}]);
+          else choose(i);
+          break;
+        }
+        case 'rehearsal':
+          stopGraph();more.open=true;rehearsal.open=true;rehearsal.querySelector('summary').focus();break;
+        default:return false;
+      }
+      return true;
+    }
+    function localStep(i) {
+      play([{i,selected:true,label:short(i-1)+' → '+short(i)+' · '+compareText(values[i-1],values[i])}]);
+    }
+    let pointer = null;
+    function trace(event) {
+      const rect=plot.getBoundingClientRect();
+      const pct=(event.clientX-rect.left)/rect.width;
+      const i=Math.max(0,Math.min(n-1,Math.round((pct-.12)/.76*(n-1))));
+      if(index!==i || event.type==='pointerdown') choose(i);
+    }
+    plot.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0) return;
+      pointer=e.pointerId;plot.setPointerCapture(pointer);trace(e);
+    };
+    plot.onpointermove=e=>{if(e.pointerId===pointer)trace(e);};
+    plot.onlostpointercapture=plot.onpointercancel=()=>{pointer=null;};
+    const activate=()=>{active=move;};
+    wrap.addEventListener('focusin',activate);
+    wrap.addEventListener('pointerdown',activate);
+    if(root.isConnected) activate();
+    series.value=b && options.startRevised?'revised':'raw';
+    switchSeries(series.value);
+    return ()=>{
+      if(active===move) { stopGraph();active=null; }
+      wrap.remove();
+    };
+  };
+})();
+
+;
+// Local classroom handoff. Only named fields cross the sharing boundary.
+(function () {
+  'use strict'
+  const LIMIT = 256 * 1024
+  const size = s => new TextEncoder().encode(s).length
+  const numeric = v => Number.isFinite(v) && Math.abs(v) <= 1e12
+  const string = v => text(v, 4096)
+  const text = (v, limit) => typeof v === 'string' && v.length <= limit && !/[\x00-\x08\x0B\x0C\x0E-\x1F\u202A-\u202E\u2066-\u2069]/u.test(v)
+  const nonempty = v => string(v) && v.trim().length > 0
+  const series = arr => Array.isArray(arr) && arr.length > 0 && arr.length <= 200 &&
+    arr.every(x => numeric(x) || x === null)
+  function check(pass) { if (!pass) throw Error('Invalid data') }
+  function shape(obj, required, optional = []) {
+    check(obj && typeof obj === 'object' && !Array.isArray(obj))
+    check(required.every(k => Object.hasOwn(obj, k)) &&
+      Object.keys(obj).every(k => required.includes(k) || optional.includes(k)))
+  }
+
+  const core = ['subject', 'source', 'unit', 'original', 'revised']
+  const fields = ['prediction', 'initial', 'assistant', 'evidence', 'decision', 'reason',
+    'viva', 'result', 'calibration', 'uncertainty', 'events', 'date']
+  function passport(record, selected) {
+    const data = {}
+    for (const k of [...core, ...selected]) {
+      if (Object.hasOwn(record, k) && record[k] !== undefined) data[k] = record[k]
+    }
+    validateRecord(data)
+    return data
+  }
+  function validateRecord(p) {
+    shape(p, core, fields)
+    check([p.subject, p.unit, p.source].every(nonempty))
+    check(series(p.original) && series(p.revised) && p.original.length === p.revised.length)
+    for (const k of fields) {
+      if (!Object.hasOwn(p, k)) continue
+      if (k === 'events') check(Array.isArray(p.events) && p.events.length <= 200 && p.events.every(string))
+      else if (k === 'evidence') check(text(p.evidence, 49152))
+      else if (k === 'date') check(string(p.date) && new Date(p.date).toISOString() === p.date)
+      else check(string(p[k]))
+    }
+  }
+
+  const scenarioFields = ['title', 'objective', 'unit', 'source', 'instructions', 'question', 'evidence']
+  function validateScenario(p) {
+    shape(p, [...scenarioFields, 'relationship', 'original', 'expected'], ['correction'])
+    check(scenarioFields.every(k => nonempty(p[k])) && string(p.relationship))
+    check(series(p.original) && p.original.length >= 3 && p.original.length <= 20)
+    check(['keep', 'repeat', 'clarify', 'correct'].includes(p.expected))
+    if (p.expected === 'correct') check(numeric(p.correction) && p.correction !== p.original.at(-1))
+    else check(!Object.hasOwn(p, 'correction'))
+    if (p.expected === 'keep') check(p.original.at(-1) !== null)
+  }
+  const RECORD = 'plotback-passport'
+  const SCENARIO = 'plotback-scenario'
+  function validate(type, payload) {
+    if (type === RECORD) validateRecord(payload)
+    else if (type === SCENARIO) validateScenario(payload)
+    else check(false)
+  }
+  // Digest covers the exact compact JSON representation, including field order.
+  async function digest(p) {
+    const bytes = new TextEncoder().encode(JSON.stringify(p))
+    const sum = await globalThis.crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(sum), x => x.toString(16).padStart(2, '0')).join('')
+  }
+  async function encode(format, payload, checksum = !!globalThis.crypto?.subtle) {
+    validate(format, payload)
+    const packet = {format, version: 1, payload}
+    if (checksum) packet.sha256 = await digest(payload)
+    const data = JSON.stringify(packet, null, 2)
+    check(size(data) <= LIMIT)
+    return data
+  }
+  async function decode(format, text) {
+    check(size(text) <= LIMIT)
+    const packet = JSON.parse(text)
+    shape(packet, ['format', 'version', 'payload'], ['sha256'])
+    check(packet.format === format && packet.version === 1)
+    validate(format, packet.payload)
+    if (Object.hasOwn(packet, 'sha256')) {
+      check(typeof packet.sha256 === 'string' && /^[0-9a-f]{64}$/.test(packet.sha256))
+      check(packet.sha256 === await digest(packet.payload))
+    }
+    return packet
+  }
+  function csvText(text) {
+    const s = String(text).replace(/[\r\n\t]/g, ' ').replace(/"/g, '""')
+    return '"' + (/^[\s\u200b]*[+@=\-＝＋－＠]/u.test(s) ? "'" : '') + s + '"'
+  }
+  function csv(p, rows) {
+    validateRecord(p)
+    check(rows.length > 0)
+    return ['observation,source,unit,original,revised,status', ...rows.map(i => {
+      check(Number.isInteger(i) && i >= 0 && i < p.original.length)
+      const a = p.original[i], b = p.revised[i]
+      const status = b === null ? (a === null ? 'missing' : 'excluded') : (a === b ? 'unchanged' : 'revised')
+      return [i + 1, csvText(p.source), csvText(p.unit), a ?? '', b ?? '', status].join(',')
+    })].join('\r\n') + '\r\n'
+  }
+
+  // One cycle contains all listed sessions. The effective station count
+  // includes only stations with a phone, even if there are more bench spaces.
+  function estimate(p) {
+    const {learners, phones, stations, sessions, slots, prep, review, rate, training,
+      accessory, equipped, supplies, upkeep, utilization} = p
+    check([learners, phones, stations, sessions, slots].every(x => Number.isInteger(x) && x >= 1 && x <= 10000))
+    check(Number.isInteger(equipped) && equipped >= 0 && equipped <= stations)
+    check([prep, review, rate, training, accessory, supplies, upkeep, utilization].every(x => numeric(x) && x >= 0 && x <= 1e7))
+    check(utilization <= 100)
+    const active = Math.min(phones, stations)
+    const capacity = active * sessions * slots
+    const expected = capacity * utilization / 100
+    const minutes = prep + review * expected
+    const setup = training + Math.max(0, active - equipped) * accessory
+    const recurring = supplies + upkeep + minutes * rate / 60
+    const total = setup + recurring
+    return {active, capacity, expected, minutes, setup, recurring, total, perLearner: total / learners,
+      perSession: total / sessions, perCompletion: expected ? total / expected : null}
+  }
+
+  // Each model varies the specified independent variable across three settings.
+  const models = {
+    pendulum: length => 2 * Math.PI * Math.sqrt(length / 9.81),
+    light: distance => 100 / (distance * distance),
+    ohm: voltage => voltage / 10,
+    density: mass => mass / 20,
+    lever: distance => 2 * distance / 0.5
+  }
+  function simulate(key, x, fault) {
+    check(Object.hasOwn(models, key) && numeric(x) && x >= 0.01 && x <= 1000 && typeof fault === 'boolean')
+    const settings = [x, x * 1.5, x * 2]
+    const original = settings.map(models[key])
+    const reference = original[2]
+    if (fault) original[2] *= 1.25
+    return {settings, original, reference}
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {passport, encode, decode, csv, estimate, simulate, SCENARIO, RECORD, fields}
+    return
+  }
+  // DOM construction is text-only, including all imported strings.
+  function el(parent, tag, text, cls) {
+    const node = document.createElement(tag)
+    if (cls) node.className = cls
+    if (text !== undefined) node.textContent = text
+    parent.append(node)
+    return node
+  }
+  function button(parent, label, fn, primary = false) {
+    const b = el(parent, 'button', label, primary ? 'primary' : '')
+    b.type = 'button'
+    b.addEventListener('click', fn)
+    return b
+  }
+  function field(parent, name, value = '', type = 'text') {
+    const label = el(parent, 'label', name + ' ')
+    const node = el(label, type === 'textarea' || type === 'select' ? type : 'input')
+    if (node.tagName === 'INPUT') node.type = type
+    if (type !== 'select') node.autocomplete = 'off'
+    if (type === 'checkbox') node.checked = value
+    else if (type === 'select') {
+      for (const [key, title] of value) el(node, 'option', title).value = key
+    } else {
+      node.value = value
+      node.maxLength = 4096
+      if (type === 'number') node.step = 'any'
+    }
+    return node
+  }
+  function expand(parent, title) {
+    const d = el(parent, 'details')
+    el(d, 'summary', title)
+    return d
+  }
+  function status(parent) {
+    const region = el(parent, 'p', '', 'muted')
+    region.setAttribute('role', 'status')
+    return region
+  }
+  function save(name, data, type) {
+    const url = URL.createObjectURL(new Blob([data], {type}))
+    const link = document.createElement('a')
+    link.download = name
+    link.href = url
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+  function upload(container, type, onSuccess) {
+    const file = field(container, (type === RECORD
+      ? t('Open a Passport', 'पासपोर्ट खोलें') : t('Load a scenario', 'प्रयोग खोलें')) + ' · JSON v1 ≤ 256 KiB', '', 'file')
+    file.accept = '.json,application/json'
+    const note = status(container)
+    file.onchange = async () => {
+      const data = file.files[0]
+      if (!data) return
+      file.value = ''
+      file.disabled = true
+      try {
+        check(data.size <= LIMIT)
+        const packet = await decode(type, new TextDecoder('utf-8', {fatal:true}).decode(await data.arrayBuffer()))
+        if (!file.isConnected) return
+        note.textContent = packet.sha256 ? t('Checksum matches. This does not verify authorship.', 'चेकसम मिला। इससे लेखक की पुष्टि नहीं होती।') :
+          t('Imported without a checksum.', 'बिना चेकसम के आयात किया गया।')
+        onSuccess(packet.payload)
+      } catch {
+        note.textContent = t('Cannot open file. Check its type, version, size and checksum. Files with a checksum need Web Crypto.',
+          'फ़ाइल नहीं खुली। प्रकार, संस्करण, आकार और चेकसम जाँचें। चेकसम वाली फ़ाइल के लिए Web Crypto चाहिए।')
+      } finally { file.disabled = false }
+    }
+  }
+  const missing = () => t('Missing', 'उपलब्ध नहीं')
+  const display = x => x === null ? missing() : String(x)
+  function valueLabels() {
+    return {
+      prediction: t('Prediction', 'अनुमान'), initial: t('Initial choice', 'पहला निर्णय'),
+      assistant: t('Rule suggestion', 'नियम का सुझाव'), evidence: t('Source check', 'स्रोत जाँच'),
+      decision: t('Final choice', 'अंतिम निर्णय'), reason: t('Reason', 'कारण'),
+      viva: t('Viva', 'मौखिक उत्तर'), result: t('Result', 'परिणाम'), calibration: t('Calibration', 'अंशांकन'),
+      uncertainty: t('Uncertainty', 'अनिश्चितता'), events: t('History', 'इतिहास'), date: t('Record time', 'रिकॉर्ड समय')
+    }
+  }
+  function report(p) {
+    const labels = valueLabels()
+    const lines = [p.subject + ' · ' + p.source + ' · ' + p.unit, t('Original → Revised', 'मूल → संशोधित')]
+    p.original.forEach((x, i) => {
+      const y = p.revised[i]
+      const suffix = y === null && x !== null ? t(' (excluded)', ' (अलग रखा)') : ''
+      lines.push('#' + (i + 1) + '   ' + display(x) + ' → ' + display(y) + suffix)
+    })
+    for (const key of fields) {
+      const v = p[key]
+      if (v?.length) lines.push(labels[key] + ' · ' + (key === 'events' ? v.join('\n') : v))
+    }
+    return lines.join('\n')
+  }
+  function share(panel, record) {
+    const box = el(panel, 'section', '', 'card')
+    el(box, 'h3', t('Share a copy', 'प्रति साझा करें'))
+    el(box, 'p', t('Select only what the recipient needs. Check every line for names. History may include private answers. Discard downloaded files separately on a shared phone.',
+      'केवल ज़रूरी जानकारी चुनें। हर पंक्ति में नाम जाँचें। इतिहास में निजी उत्तर हो सकते हैं। साझा फ़ोन पर डाउनलोड की गई फ़ाइलें अलग से हटाएँ।'))
+    const format = field(box, t('Format', 'प्रारूप'), [
+      ['json', t('Evidence Passport · JSON', 'प्रमाण पासपोर्ट · JSON')],
+      ['txt', t('Readable report · TXT', 'पठनीय रिपोर्ट · TXT')],
+      ['print', t('Print this report', 'यह रिपोर्ट छापें')],
+      ['csv', t('Selected readings · CSV', 'चुनी गई रीडिंग · CSV')]
+    ], 'select')
+    const extras = el(box, 'div')
+    el(extras, 'p', t('All readings, subject, source and unit are included. Add optional sections below.',
+      'सभी रीडिंग, विषय, स्रोत और इकाई शामिल हैं। नीचे अतिरिक्त खंड चुनें।'))
+    const tags = el(extras, 'div', '', 'grid')
+    const choices = {}
+    for (const [key, name] of Object.entries(valueLabels())) {
+      if (record[key]?.length) choices[key] = field(tags, name, false, 'checkbox')
+    }
+    const csvOptions = el(box, 'fieldset')
+    csvOptions.style.minWidth = '0'
+    el(csvOptions, 'legend', t('Rows for CSV', 'CSV के लिए पंक्तियाँ'))
+    const rows = record.original.map((x, i) => field(csvOptions, '#' + (i + 1) + ' · ' + display(x), true, 'checkbox'))
+    el(box, 'h4', t('Export preview', 'निर्यात से पहले जाँच'))
+    const preview = el(box, 'div', '', 'pb-report note')
+    preview.style.whiteSpace = 'pre-wrap'
+    preview.style.overflowWrap = 'anywhere'
+    const approve = field(box, t('I checked this copy and agree to share it', 'मैंने यह प्रति जाँची और इसे साझा करने की अनुमति दी'), false, 'checkbox')
+    const message = status(box)
+    const send = button(box, t('Export selected content', 'चुनी जानकारी निर्यात करें'), async () => {
+      const kind = format.value
+      if (!approve.checked || !valid || send.disabled) return
+      send.disabled = true
+      const current = revision
+      try {
+        const p = selected()
+        const data = kind === 'json' ? await encode(RECORD, p) : preview.textContent
+        if (!approve.checked || current !== revision || format.value !== kind || !panel.isConnected) return
+        if (kind === 'print') window.print()
+        else save('PlotBack.' + kind, data, ({json:'application/json', txt:'text/plain', csv:'text/csv'})[kind])
+        document.dispatchEvent(new CustomEvent('plotback-export', {detail:{format:kind}}))
+        message.textContent = t('Export requested. Check your browser for the file or print dialog before handing over.',
+          'निर्यात का अनुरोध भेजा। सौंपने से पहले ब्राउज़र में फ़ाइल या प्रिंट संवाद जाँचें।')
+      } catch {
+        message.textContent = t('Export failed. Reduce the selected content and retry.', 'निर्यात नहीं हुआ। कम जानकारी चुनकर फिर कोशिश करें।')
+      } finally {
+        approve.checked = false
+        send.disabled = true
+      }
+    }, true)
+    send.dataset.noAuto = ''
+    const selected = () => passport(record, Object.keys(choices).filter(k => choices[k].checked))
+    let valid = false, revision = 0
+    function refresh() {
+      revision++
+      approve.checked = false
+      send.disabled = true
+      message.textContent = ''
+      extras.hidden = format.value === 'csv'
+      csvOptions.hidden = !extras.hidden
+      try {
+        preview.textContent = extras.hidden ?
+          csv(selected(), rows.flatMap((row, i) => row.checked ? [i] : [])) : report(selected())
+        valid = true
+      } catch {
+        preview.textContent = t('Select at least one reading.', 'कम से कम एक रीडिंग चुनें।')
+        valid = false
+      }
+    }
+    approve.onchange = () => { send.disabled = !valid || !approve.checked }
+    format.onchange = refresh
+    extras.onchange = refresh
+    csvOptions.onchange = refresh
+    refresh()
+  }
+
+  function feedback(panel) {
+    const area = expand(panel, t('Write teacher feedback', 'शिक्षक की प्रतिक्रिया लिखें'))
+    el(area, 'p', t('Assess the science and the measurement separately. Never score speed of access.',
+      'समझ और मापन को अलग-अलग जाँचें। संचालन की गति पर अंक न दें।'))
+    const first = t('Scientific understanding', 'वैज्ञानिक समझ')
+    const second = t('Measurement quality and next check', 'मापन की गुणवत्ता और अगली जाँच')
+    const concept = field(area, first, '', 'textarea')
+    const method = field(area, second, '', 'textarea')
+    el(area, 'p', t('Only these two comments and their headings will leave the page.', 'केवल ये दो टिप्पणियाँ और उनके शीर्षक निर्यात होंगे।'))
+    const ok = field(area, t('I approve this feedback', 'मैं इस प्रतिक्रिया की अनुमति देता हूँ'), false, 'checkbox')
+    const note = status(area)
+    const saveFeedback = button(area, t('Download feedback', 'प्रतिक्रिया डाउनलोड करें'), () => {
+      if (!ok.checked || !concept.value.trim() || !method.value.trim()) return
+      const data = [first, concept.value, '', second, method.value].join('\n')
+      save('Feedback.txt', data, 'text/plain')
+      document.dispatchEvent(new CustomEvent('plotback-export', {detail:{format:'txt'}}))
+      ok.checked = false
+      saveFeedback.disabled = true
+      note.textContent = t('Download requested.', 'डाउनलोड का अनुरोध भेजा।')
+    })
+    saveFeedback.dataset.noAuto = ''
+    saveFeedback.disabled = true
+    concept.oninput = method.oninput = () => {
+      ok.checked = false
+      saveFeedback.disabled = true
+      note.textContent = ''
+    }
+    ok.onchange = () => {
+      saveFeedback.disabled = !ok.checked || !concept.value.trim() || !method.value.trim()
+      note.textContent = ok.checked && saveFeedback.disabled ? t('Complete both comments.', 'दोनों टिप्पणियाँ लिखें।') : ''
+    }
+  }
+
+  function demoRecord() {
+    return {
+      subject: t('Pendulum', 'लोलक'), source: t('Practice', 'अभ्यास'), unit: t('s', 'सेकंड'),
+      original: [1.42, 1.45, 1.91], revised: [1.42, 1.45, null],
+      prediction: t('Similar periods at a fixed length.', 'स्थिर लंबाई पर लगभग समान आवर्तकाल।'),
+      initial: t('Keep', 'रखें'), assistant: t('Replace the third with 1.435 s.', 'तीसरी रीडिंग को 1.435 सेकंड से बदलें।'),
+      evidence: t('The counter stopped.', 'गिनती रुक गई।'),
+      decision: t('Repeat', 'दोहराएँ'),
+      reason: t('Elapsed time alone cannot establish the period.', 'सिर्फ़ बीते समय से आवर्तकाल तय नहीं होता।'),
+      viva: t('Record time and an independent full-swing count.', 'समय और पूरे दोलनों की स्वतंत्र गिनती दर्ज करें।')
+    }
+  }
+  function replay(root, records) {
+    el(root, 'h2', t('Evidence Passport', 'प्रमाण पासपोर्ट'))
+    el(root, 'p', t('Open a local record, or try a teaching example. Imports stay on this screen only.',
+      'स्थानीय रिकॉर्ड खोलें या उदाहरण आज़माएँ। आयात केवल इस पृष्ठ पर रहता है।'))
+    const controls = el(root, 'div', '', 'card')
+    const local = field(controls, t('Saved investigations', 'सहेजी गई जाँच'), [
+      ['sample', t('Teaching example · pendulum', 'शिक्षण उदाहरण · लोलक')],
+      ...records.map((r, i) => [String(i), (i + 1) + ' · ' + r.subject + ' · ' + r.date])
+    ], 'select')
+    if (records.length) local.value = '0'
+    const content = el(root, 'div')
+    let cleanup
+    function displayRecord(record, origin, focus = false) {
+      cleanup?.()
+      cleanup = undefined
+      content.replaceChildren()
+      const heading = el(content, 'h3', origin === 'import' ? t('Imported copy', 'आयातित प्रति') :
+        origin === 'sample' ? t('Illustrative record', 'उदाहरण रिकॉर्ड') : t('Local investigation', 'स्थानीय जाँच'))
+      heading.tabIndex = -1
+      if (focus) heading.focus()
+      let p
+      try { p = passport(record, fields) }
+      catch {
+        el(content, 'p', t('This record has unsupported fields. The original remains unchanged.', 'इस रिकॉर्ड के कुछ खंड असमर्थित हैं। मूल रिकॉर्ड सुरक्षित है।'))
+        return
+      }
+      el(content, 'p', p.subject + ' · ' + p.source + ' · ' + p.unit)
+      const graph = el(content, 'div')
+      cleanup = graphExplorer(graph, {original:p.original, revised:p.revised, unit:p.unit, sources:p.original.map(() => p.source)})
+      const timeline = el(content, 'div', '', 'card')
+      el(timeline, 'h3', t('Review', 'समीक्षा'))
+      const excluded = p.original.flatMap((x, i) => x !== null && p.revised[i] === null ? ['#' + (i + 1)] : [])
+      const labels = valueLabels()
+      const gaps = ['prediction', 'initial', 'evidence', 'decision', 'reason', 'viva'].filter(k => !p[k]?.trim()).map(k => labels[k])
+      const count = p.revised.filter(x => x !== null).length
+      el(timeline, 'p', t('Retained values', 'शेष मान') + ' · ' + count + ' / ' + p.original.length +
+        ' · ' + t('Excluded', 'अलग रखे') + ' · ' + (excluded.join(', ') || '0'))
+      if (gaps.length) el(timeline, 'p', t('Missing or withheld', 'अनुपलब्ध या साझा नहीं किया गया') + ' · ' + gaps.join(', '))
+      const review = el(timeline, 'div', report(p))
+      review.style.whiteSpace = 'pre-wrap'
+      review.style.overflowWrap = 'anywhere'
+      feedback(content)
+      share(content, p)
+      if (origin === 'local') {
+        const section = expand(content, t('Delete saved investigation', 'सहेजी गई जाँच हटाएँ'))
+        const consent = field(section, t('Permanently delete this local record. Copies remain separate.', 'यह स्थानीय रिकॉर्ड स्थायी रूप से हटाएँ। प्रतियाँ अलग रहेंगी।'), false, 'checkbox')
+        const remove = button(section, t('Confirm deletion', 'हटाने की पुष्टि करें'), () => {
+          if (consent.checked) { cleanup?.(); deleteRecord(record.id) }
+        })
+        remove.dataset.noAuto = ''
+        remove.disabled = true
+        consent.onchange = () => { remove.disabled = !consent.checked }
+      }
+    }
+    const open = (focus = false) => local.value === 'sample' ?
+      displayRecord(demoRecord(), 'sample', focus) : displayRecord(records[Number(local.value)], 'local', focus)
+    button(controls, t('Open selected record', 'चुना रिकॉर्ड खोलें'), () => open(true))
+    upload(controls, RECORD, p => displayRecord(p, 'import', true))
+    open()
+    return () => cleanup?.()
+  }
+
+  function templates() {
+    return {
+      pendulum: [t('Pendulum period', 'लोलक का आवर्तकाल'), 's', t('Length in m', 'लंबाई (m)'), 0.5,
+        t('Test the effect of length on the time for one swing cycle.', 'लंबाई बदलकर एक पूरे दोलन का समय जाँचें।'),
+        t('Small angles, g = 9.81 m/s². T = 2π√(L/g).', 'छोटे कोण, g = 9.81 m/s²। T = 2π√(L/g) ।')],
+      light: [t('Illuminance', 'प्रदीप्ति'), 'lx', t('Distance in m', 'दूरी (m)'), 1,
+        t('Investigate how moving a light source changes the reading.', 'प्रकाश स्रोत की दूरी बदलने पर रीडिंग जाँचें।'),
+        t('Point source of 100 cd, normal incidence, no ambient light. E = 100/d².', '100 cd का बिंदु स्रोत, लंबवत प्रकाश, कोई अन्य प्रकाश नहीं। E = 100/d² ।')],
+      ohm: [t('Ohm’s law', 'ओम का नियम'), 'A', t('Voltage in V', 'वोल्टता (V)'), 2,
+        t('Change voltage across a fixed resistor and predict current.', 'स्थिर प्रतिरोध पर वोल्टता बदलें और धारा का अनुमान लगाएँ।'),
+        t('Ideal 10 Ω resistor at constant temperature. I = V/10.', 'स्थिर तापमान पर 10 Ω आदर्श प्रतिरोध। I = V/10 ।')],
+      density: [t('Density', 'घनत्व'), 'g/cm³', t('Mass in g', 'द्रव्यमान (g)'), 20,
+        t('Compare samples of equal volume and different mass.', 'समान आयतन और भिन्न द्रव्यमान वाले नमूनों की तुलना करें।'),
+        t('Volume fixed at 20 cm³. Density = mass/20.', 'आयतन 20 cm³ है। घनत्व = द्रव्यमान/20 ।')],
+      lever: [t('Lever balance', 'उत्तोलक संतुलन'), 'N', t('Load arm in m', 'भार भुजा (m)'), 0.25,
+        t('Find the force needed to balance a 2 N load.', '2 N के भार को संतुलित करने के लिए आवश्यक बल ज्ञात करें।'),
+        t('Massless lever, perpendicular forces, effort arm 0.5 m. F = 2d/0.5.', 'भारहीन उत्तोलक, लंबवत बल, प्रयास भुजा 0.5 m। F = 2d/0.5 ।')]
+    }
+  }
+  function parseSamples(text, count) {
+    check(Number.isInteger(count) && count >= 3 && count <= 20)
+    if (text.trim() === '') return Array(count).fill(null)
+    const samples = text.split(',').map(x => {
+      const s = x.trim()
+      if (s === '?') return null
+      check(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s))
+      const n = Number(s)
+      check(numeric(n))
+      return n
+    })
+    check(samples.length === count)
+    return samples
+  }
+  function builder(root) {
+    el(root, 'h2', t('Build an investigation', 'जाँच बनाएँ'))
+    el(root, 'p', t('Create a model or edit the observations yourself. Learners decide what to do with the last value.',
+      'मॉडल बनाएँ या रीडिंग खुद बदलें। विद्यार्थी अंतिम मान पर निर्णय लेंगे।'))
+    const presets = templates()
+    const controls = el(root, 'section', '', 'card')
+    const key = field(controls, t('Model', 'मॉडल'), Object.entries(presets).map(([k, v]) => [k, v[0]]), 'select')
+    const x = field(controls, '', '', 'number')
+    x.min = '0.01'
+    x.max = '1000'
+    const fault = field(controls, t('Insert a 25% copying error in the last value', 'अंतिम मान लिखते समय 25% त्रुटि डालें'), true, 'checkbox')
+    const info = status(controls)
+    button(controls, t('Replace form with this model', 'फ़ॉर्म में यह मॉडल भरें'), fillModel)
+    const form = el(root, 'section', '', 'card')
+    el(form, 'h3', t('Scenario definition', 'प्रयोग का विवरण'))
+    const inputs = {
+      title: field(form, t('Name', 'नाम')),
+      objective: field(form, t('Objective', 'उद्देश्य'), '', 'textarea'),
+      source: field(form, t('Measurement source', 'मापन स्रोत')),
+      unit: field(form, t('Unit', 'इकाई')),
+      relationship: field(form, t('Expected relationship (optional)', 'अपेक्षित संबंध (वैकल्पिक)'), '', 'textarea'),
+      instructions: field(form, t('Instructions', 'निर्देश'), '', 'textarea'),
+      question: field(form, t('Question', 'प्रश्न'), '', 'textarea')
+    }
+    const count = field(form, t('Number of readings (3–20)', 'रीडिंग की संख्या (3–20)'), 3, 'number')
+    count.min = '3'
+    count.max = '20'
+    count.step = '1'
+    const samples = field(form, t('Values, comma separated. Use ? for a gap or leave blank for all gaps.',
+      'मान अल्पविराम से अलग करें। अनुपलब्ध मान के लिए ? डालें या सभी के लिए खाली छोड़ें।'), '', 'textarea')
+    inputs.evidence = field(form, t('Source evidence', 'स्रोत का प्रमाण'), '', 'textarea')
+    const expected = field(form, t('Expected decision', 'अपेक्षित निर्णय'), [
+      ['keep', t('Keep', 'रखें')], ['correct', t('Correct', 'सुधारें')],
+      ['repeat', t('Repeat', 'दोहराएँ')], ['clarify', t('Clarify', 'स्पष्टीकरण माँगें')]
+    ], 'select')
+    const correction = field(form, t('Verified value for last observation', 'अंतिम अवलोकन का सत्यापित मान'), '', 'number')
+    expected.onchange = () => { correction.parentNode.hidden = expected.value !== 'correct' }
+    function fill(p) {
+      for (const [k, input] of Object.entries(inputs)) input.value = p[k]
+      count.value = p.original.length
+      samples.value = p.original.map(n => n ?? '?').join(', ')
+      expected.value = p.expected
+      correction.value = p.correction ?? ''
+      expected.onchange()
+    }
+    function changeModel() {
+      x.parentNode.firstChild.textContent = presets[key.value][2] + ' (0.01–1000) '
+      x.value = presets[key.value][3]
+      info.textContent = t('Apply the model to replace all fields below.', 'नीचे के सभी खंड बदलने के लिए मॉडल भरें।')
+    }
+    key.onchange = changeModel
+    changeModel()
+    function fillModel() {
+      const [title, unit, label,, objective, relationship] = presets[key.value]
+      try {
+        const {settings, original, reference} = simulate(key.value, x.valueAsNumber, fault.checked)
+        const evidence = t('The simulated source sheet gives ', 'अनुरूपित स्रोत पत्र में ') + reference + ' ' + unit +
+          t(' for the last setting.', ' अंतिम स्थिति का मान है।')
+        fill({title, unit, objective, relationship, source:t('Modelled sample', 'मॉडल का उदाहरण'), original, evidence,
+          instructions: label + ' · ' + settings.join(', ') + '. ' + t('Compare the last entry with the source.',
+            'अंतिम प्रविष्टि की तुलना स्रोत से करें।'),
+          question:t('Does the final entry agree with the source?', 'क्या अंतिम प्रविष्टि स्रोत से मेल खाती है?'),
+          expected:fault.checked ? 'correct' : 'keep', correction:fault.checked ? reference : undefined})
+        info.textContent = title + ' · ' + relationship
+      } catch { info.textContent = t('Use a starting value between 0.01 and 1000.', 'प्रारंभिक मान 0.01 से 1000 तक रखें।') }
+    }
+    fillModel()
+    const note = status(form)
+    function perform(action) {
+      try {
+        const p = Object.fromEntries(Object.entries(inputs).map(([k, input]) => [k, input.value.trim()]))
+        p.expected = expected.value
+        if (p.expected === 'correct') p.correction = correction.valueAsNumber
+        p.original = parseSamples(samples.value, count.valueAsNumber)
+        validateScenario(p)
+        note.textContent = ''
+        return action(p)
+      } catch {
+        note.textContent = t('Check the required text, count and values. Keep needs a final reading. Correct needs a different verified value.',
+          'ज़रूरी पाठ, संख्या और मान जाँचें। रखने के लिए अंतिम मान और सुधार के लिए अलग सत्यापित मान चाहिए।')
+      }
+    }
+    el(form, 'p', t('A shared definition includes all the fields above, including the expected answer. Avoid names.',
+      'साझा विवरण में अपेक्षित उत्तर समेत ऊपर के सभी खंड होंगे। नाम न डालें।'))
+    button(form, t('Try investigation', 'जाँच आज़माएँ'), () => perform(p => launchScenario(p)), true)
+    button(form, t('Save scenario JSON', 'प्रयोग JSON सहेजें'), () => perform(async p => {
+      try { save('Scenario.json', await encode(SCENARIO, p), 'application/json') }
+      catch { note.textContent = t('Cannot save this definition. Check file size.', 'विवरण सहेजा नहीं जा सका। आकार जाँचें।') }
+    }))
+    upload(form, SCENARIO, p => { fill(p); inputs.title.focus() })
+  }
+
+  function cost(root) {
+    el(root, 'h2', t('Shared station planner', 'साझा स्टेशन की योजना'))
+    el(root, 'p', t('Illustrative INR assumptions for one cycle. Edit every input with your school’s figures. Existing phones and apparatus are assumed. No purchase is required for practice.',
+      'एक चक्र के उदाहरण के लिए रुपये में अनुमान। अपने विद्यालय के अनुसार हर मान बदलें। फ़ोन और उपकरण पहले से उपलब्ध माने गए हैं। अभ्यास के लिए ख़रीद ज़रूरी नहीं।'))
+    const box = el(root, 'section', '', 'card')
+    const inputs = {}
+    const scenarios = [
+      ['single', t('One teacher · existing phone', 'एक शिक्षक · उपलब्ध फ़ोन'), [10,1,1,5,2,180,0,300,0,800,0,300,0,100]],
+      ['class', t('Small inclusive class', 'छोटी समावेशी कक्षा'), [18,3,3,4,2,150,5,300,0,800,1,500,0,75]],
+      ['school', t('Shared school laboratory', 'साझा विद्यालय प्रयोगशाला'), [60,8,10,5,2,300,4,300,600,800,4,1000,200,80]]
+    ]
+    const preset = field(box, t('Starting assumptions', 'प्रारंभिक अनुमान'), scenarios, 'select')
+    button(box, t('Load assumptions', 'अनुमान भरें'), load)
+    const grid = el(box, 'div', '', 'grid')
+    const params = [
+      ['learners', 'Enrolled learners', 'नामांकित विद्यार्थी'],
+      ['phones', 'Available phones', 'उपलब्ध फ़ोन'],
+      ['stations', 'Bench stations', 'स्टेशन'],
+      ['sessions', 'Sessions per cycle', 'प्रति चक्र सत्र'],
+      ['slots', 'Investigation slots per station per session', 'प्रति स्टेशन प्रति सत्र जाँच के अवसर'],
+      ['prep', 'Preparation min per cycle', 'प्रति चक्र तैयारी के मिनट'],
+      ['review', 'Review min per completion', 'प्रति पूर्ण जाँच समीक्षा के मिनट'],
+      ['rate', 'Staff time ₹ per hour', 'कर्मचारी समय ₹ प्रति घंटा'],
+      ['training', 'One-time training ₹', 'एक बार का प्रशिक्षण ₹'],
+      ['accessory', 'Accessory kit ₹ per station', 'प्रति स्टेशन सहायक सामग्री ₹'],
+      ['equipped', 'Stations with kits already', 'सामग्री वाले स्टेशन'],
+      ['supplies', 'Consumables ₹ per cycle', 'प्रति चक्र सामग्री ₹'],
+      ['upkeep', 'Maintenance ₹ per cycle', 'प्रति चक्र रखरखाव ₹'],
+      ['utilization', 'Slots completed (%)', 'पूर्ण अवसर (%)']
+    ]
+    for (const [key, en, hi] of params) {
+      const input = inputs[key] = field(grid, t(en, hi), 0, 'number')
+      const count = ['learners','phones','stations','sessions','slots'].includes(key)
+      input.min = count ? '1' : '0'
+      if (count || key === 'equipped') input.step = '1'
+      input.max = key === 'utilization' ? '100' : count ? '10000' : '10000000'
+    }
+    const result = el(root, 'section', '', 'card')
+    result.setAttribute('aria-live', 'polite')
+    const fmt = n => n === null ? t('Undefined', 'अपरिभाषित') : n.toLocaleString('en-IN', {maximumFractionDigits:2})
+    function update() {
+      result.replaceChildren()
+      const p = Object.fromEntries(params.map(([k]) => [k, inputs[k].valueAsNumber]))
+      try {
+        const a = estimate(p)
+        el(result, 'h3', t('First cycle', 'पहला चक्र') + ' · ₹' + fmt(a.total))
+        const rows = [
+          [t('One-time setup', 'एक बार की तैयारी'), a.setup],
+          [t('Recurring per cycle', 'प्रति चक्र खर्च'), a.recurring],
+          [t('Per enrolled learner', 'प्रति नामांकित विद्यार्थी'), a.perLearner],
+          [t('Per session', 'प्रति सत्र'), a.perSession],
+          [t('Per completion', 'प्रति पूर्ण जाँच'), a.perCompletion]
+        ]
+        for (const [label, amount] of rows) el(result, 'p', label + ' · ' + (amount === null ? '' : '₹') + fmt(amount))
+        el(result, 'p', t('Active stations', 'सक्रिय स्टेशन') + ' · ' + a.active + '   ·   ' +
+          t('Teacher minutes', 'शिक्षक के मिनट') + ' · ' + fmt(a.minutes))
+        el(result, 'p', t('Expected completions / capacity', 'अनुमानित पूर्ण जाँच / क्षमता') + ' · ' +
+          fmt(a.expected) + ' / ' + fmt(a.capacity))
+        if (a.expected < p.learners) el(result, 'p', t('Plan more slots to reach every learner.',
+          'सभी विद्यार्थियों तक पहुँचने के लिए अधिक अवसर रखें।'), 'note')
+        el(result, 'h3', t('Cost per completion at other utilisation levels', 'अलग उपयोग दर पर प्रति पूर्ण जाँच खर्च'))
+        for (const utilization of [50, 75, 100]) {
+          const comparison = estimate({...p, utilization})
+          el(result, 'p', utilization + '% · ₹' + fmt(comparison.perCompletion))
+        }
+      } catch {
+        el(result, 'p', t('Check your inputs. Use positive whole counts, nonnegative costs, 0–100% utilisation and no more kits than stations.',
+          'मान जाँचें। धनात्मक पूर्ण गिनती, शून्य या अधिक लागत, 0–100% उपयोग और स्टेशन की संख्या तक ही किट रखें।'))
+      }
+    }
+    function load() {
+      const values = scenarios[preset.selectedIndex][2]
+      params.forEach(([name], i) => { inputs[name].value = values[i] })
+      update()
+    }
+    grid.oninput = update
+    load()
+    const how = expand(root, t('How the planner works', 'गणना विधि'))
+    el(how, 'p', t('Active stations = smaller of phone and station counts. Capacity = active stations × sessions × slots. Expected completions = capacity × utilisation fraction. A learner may use several slots.',
+      'सक्रिय स्टेशन = फ़ोन और स्टेशन में छोटी संख्या। क्षमता = सक्रिय स्टेशन × सत्र × अवसर। अनुमानित पूर्ण जाँच = क्षमता × उपयोग अनुपात। एक विद्यार्थी कई अवसर ले सकता है।'))
+    el(how, 'p', t('Setup = training + missing active kits × kit price. Minutes = preparation + review × expected completions. Recurring cost = supplies + maintenance + minutes × hourly rate / 60. First cycle = setup + recurring. Each unit cost divides this total by the labelled count.',
+      'तैयारी = प्रशिक्षण + आवश्यक नई किट × दाम। मिनट = तैयारी + समीक्षा × अनुमानित पूर्ण जाँच। नियमित खर्च = सामग्री + रखरखाव + मिनट × घंटे की दर / 60। पहला चक्र = तैयारी खर्च + नियमित खर्च। प्रति इकाई खर्च के लिए इस योग को बताई संख्या से भाग दें।'))
+  }
+  globalThis.parsePassportSample = text => decode(RECORD, text)
+  globalThis.teacherPanel = (root, records, mode) => {
+    if (mode === 'cost') return cost(root)
+    if (mode === 'builder') return builder(root)
+    return replay(root, records)
+  }
+})()
+
+;
+// Exact, local command grammar. Never listen to the contents of answer fields.
+(() => {
+  'use strict'
+  const commands = {
+    rehearsal: ['Rehearsal', 'ध्वनि अभ्यास', 'sound abhyas'],
+    start: ['Start investigation', 'जाँच शुरू करें', 'janch shuru karo', 'start', 'start the investigation', 'शुरू करें', 'जांच शुरू करो', 'investigation shuru karo'],
+    play: ['Hear readings', 'रीडिंग सुनें', 'readings sunao', 'play all', 'hear the readings', 'सभी मान सुनें', 'reading sunao'],
+    next: ['Next observation', 'अगला अवलोकन', 'agli reading', 'next', 'next reading', 'अगला', 'अगली रीडिंग', 'agla', 'next dikhao'],
+    previous: ['Previous observation', 'पिछला अवलोकन', 'pichli reading', 'previous', 'previous reading', 'पिछला', 'पिछली रीडिंग', 'pichla'],
+    repeat: ['Repeat', 'दोबारा सुनें', 'phir sunao', 'repeat reading', 'फिर से सुनें', 'दोहराएँ', 'repeat karo'],
+    read: ['Read value', 'मान सुनें', 'value padho', 'read the value', 'read reading', 'मान पढ़ें', 'value sunao'],
+    source: ['Read source', 'स्रोत सुनें', 'source padho', 'source', 'read the source', 'स्रोत पढ़ें', 'source sunao'],
+    compare: ['Compare', 'तुलना करें', 'compare karo', 'compare readings', 'तुलना', 'tulna karo'],
+    explain: ['Explain', 'समझाएँ', 'samjhao', 'explain this', 'व्याख्या करें', 'explain karo'],
+    keep: ['Keep', 'रखें', 'rakho', 'keep reading', 'रीडिंग रखें', 'reading rakho'],
+    correct: ['Correct', 'सुधारें', 'sudhar karo', 'correct reading', 'सुधार करें', 'correct karo'],
+    retry: ['Repeat measurement', 'फिर मापें', 'dobara maapo', 'repeat the measurement', 'measure again', 'माप दोहराएँ', 'दोबारा मापें', 'phir se maapo', 'measurement repeat karo'],
+    clarify: ['Request evidence', 'प्रमाण माँगें', 'evidence mango', 'ask for evidence', 'clarify', 'प्रमाण मांगें', 'सबूत माँगें', 'saboot mango'],
+    where: ['Where am I', 'मैं कहाँ हूँ', 'main kahan hoon', 'location', 'मैं कहां हूं', 'main kahan hu'],
+    help: ['Help', 'मदद', 'madad', 'what can i do', 'मैं क्या कर सकता हूँ', 'मैं क्या कर सकती हूँ', 'kya kar sakta hu', 'help karo'],
+    back: ['Go back', 'वापस जाएँ', 'wapas jao', 'back', 'वापस', 'peeche jao'],
+    stop: ['Stop', 'रोकें', 'roko', 'stop audio', 'रुकें', 'बंद करें', 'stop karo'],
+    cancel: ['Cancel', 'रद्द करें', 'cancel karo', 'cancel selection', 'रद्द', 'radd karo'],
+    home: ['Home', 'मुख्य पृष्ठ', 'home kholo'],
+    max: ['Maximum', 'अधिकतम', 'sabse bada', 'highest'],
+    min: ['Minimum', 'न्यूनतम', 'sabse chhota', 'lowest'],
+    gap: ['Find gap', 'अंतराल खोजें', 'gap dikhao', 'missing'],
+    change: ['Largest change', 'सबसे बड़ा बदलाव', 'bada badlav'],
+    disputed: ['Disputed reading', 'विवादित मान', 'sawal wali reading'],
+    trend: ['Trend', 'रुझान', 'trend batao'],
+    measure: ['Measure', 'मापें', 'maapo'],
+    twin: ['What changed', 'क्या बदला', 'kya badla'],
+    teacher: ['Teacher', 'शिक्षक', 'teacher kholo'],
+    exam: ['Practice exam', 'अभ्यास परीक्षा', 'exam kholo']
+  }
+  const clean = str => str.normalize('NFKC').toLowerCase().replace(/[.?!।,？]+$/u,'').trim().replace(/\s+/gu,' ')
+  const words = new Map()
+  for (const [action, phrases] of Object.entries(commands)) {
+    for (const phrase of phrases) {
+      const key = clean(phrase)
+      if (words.has(key) && words.get(key) !== action) throw Error('Ambiguous command')
+      words.set(key, action)
+    }
+  }
+  function parseCommand(text) {
+    if (typeof text !== 'string' || text.length > 120) return null
+    const phrase = clean(text.trim()).replace(/^(please|कृपया|kripya) /u,'')
+    return words.get(phrase) || null
+  }
+  if (typeof document === 'undefined') {
+    if (typeof module !== 'undefined') module.exports = {parseCommand}
+    return
+  }
+  const defaults = {size:100, theme:'day', reduced:false, speechRate:1, vibrate:false, silent:false, interval:2000}
+  const key = 'plotback.access.v1'
+  let prefs = {...defaults}, remember = false, root, dwell = false, hoverTimer, hovered
+  let timer, scanning = false, selected, pending, lastPress = -Infinity
+  const $ = id => document.getElementById(id)
+  const interactive = 'button,a[href],input,select,textarea,summary'
+  const active = el => el?.isConnected && !el.matches(':disabled') && !el.closest('[inert],[hidden],[aria-hidden=true]') &&
+      el.getClientRects().length && getComputedStyle(el).visibility === 'visible'
+  const labelling = el => (el.getAttribute('aria-label') || el.labels?.[0]?.innerText || el.innerText || el.textContent || el.type || el.tagName).trim()
+  const say = text => { $('accessStatus').textContent = text }
+  const safeStorage = () => {
+    try {
+      if (remember) localStorage.setItem(key, JSON.stringify(prefs))
+      else localStorage.removeItem(key)
+    } catch {
+      remember = false
+      $('aRemember').checked = false
+      say(t('Storage unavailable. Use settings for this visit.', 'संग्रहण उपलब्ध नहीं है। सेटिंग केवल इस बार लागू रहेगी।'))
+    }
+  }
+  const restore = () => {
+    try {
+      const candidate = JSON.parse(localStorage.getItem(key))
+      if (!candidate) return
+      for (const [name, value] of Object.entries(defaults)) {
+        if (typeof value === 'boolean' && typeof candidate[name] === 'boolean') prefs[name] = candidate[name]
+      }
+      for (const [name, options] of Object.entries(choices)) {
+        if (options.includes(candidate[name])) prefs[name] = candidate[name]
+      }
+      remember = true
+    } catch { /* Session preferences work even with storage disabled. */ }
+  }
+  const choices = {size:[100,125,150,200], theme:['day','night','contrast'], speechRate:[0.75,1,1.25,1.5], interval:[1000,2000,3000,5000]}
+  function apply() {
+    const html = document.documentElement
+    html.style.fontSize = prefs.size + '%'
+    html.classList.toggle('aNight', prefs.theme === 'night')
+    document.body.classList.toggle('night', prefs.theme === 'night')
+    html.classList.toggle('aContrast', prefs.theme === 'contrast')
+    html.classList.toggle('aStill', prefs.reduced)
+    if (prefs.silent) hush()
+  }
+  function hush() {
+    if (typeof stopGraph === 'function') stopGraph()
+    if ('speechSynthesis' in window) window.speechSynthesis?.cancel()
+    if (prefs.vibrate && navigator.vibrate) navigator.vibrate(0)
+  }
+  function clearDwell() {
+    clearTimeout(hoverTimer)
+    hovered?.classList.remove('aHover')
+    hovered = null
+  }
+  function resetSelection() {
+    clearTimeout(timer)
+    selected?.classList.remove('aCurrent','aPending')
+    pending = false
+    selected = null
+  }
+  function pause() {
+    resetSelection()
+    scanning = false
+    if ($('aBar')) $('aBar').hidden = true
+  }
+  function stop() {
+    document.dispatchEvent(new Event('plotback-stop'))
+    pause()
+    clearDwell()
+    dwell = false
+    if ($('aDwell')) $('aDwell').checked = false
+    hush()
+    say(t('Stopped. Switch and dwell are off.', 'रोक दिया। स्विच और ठहराव बंद हैं।'))
+  }
+  // Keep focus with the user. A live region describes each highlighted control.
+  function advance() {
+    if (!scanning) return
+    const items = Array.from(document.querySelectorAll(interactive)).filter(el =>
+      !root.contains(el) && el.id !== 'skip' && active(el))
+    items.push($('aPause'))
+    const next = items[(items.indexOf(selected) + 1) % items.length]
+    resetSelection()
+    selected = next
+    selected.classList.add('aCurrent')
+    selected.scrollIntoView({block:'nearest',behavior:'instant'})
+    $('aChoice').textContent = labelling(selected)
+    timer = setTimeout(advance,prefs.interval)
+  }
+  function choose() {
+    if (!scanning || performance.now() - lastPress < 400) return
+    lastPress = performance.now()
+    if (!active(selected)) return advance()
+    clearTimeout(timer)
+    if (!pending) {
+      pending = true
+      selected.classList.add('aPending')
+      $('aChoice').textContent = t('Press again to confirm ', 'पुष्टि के लिए फिर दबाएँ ') + labelling(selected)
+      timer = setTimeout(advance,Math.max(4000,2*prefs.interval))
+      return
+    }
+    const control = selected
+    if (control.matches('textarea, select, input:not([type=radio],[type=checkbox],[type=button])')) {
+      pause()
+      control.focus()
+      say(t('Paused for input. Restart scanning when ready.', 'इनपुट के लिए रुके। तैयार होने पर स्कैन फिर शुरू करें।'))
+      return
+    }
+    pending = false
+    control.click()
+    if (scanning) timer = setTimeout(advance,prefs.interval)
+  }
+  function shortcut(event) {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+    if (event.key === 'Escape') {
+      stop()
+      return
+    }
+    if (!scanning) return
+    if (event.key === 'Tab' || event.target.matches('input, textarea, select, [contenteditable=true]')) return pause()
+    if (event.code === 'Space' || event.key === ' ') {
+      event.preventDefault()
+      if (!event.repeat) choose()
+    }
+  }
+  function hover(event) {
+    if (!dwell || scanning || event.pointerType === 'touch') return
+    const button = event.target.closest('button')
+    // Dwell requests a second, deliberate selection. It never clicks by itself.
+    if (!button || button === hovered || root.contains(button) || !active(button) || button.hasAttribute('data-no-auto')) return
+    clearDwell()
+    hovered = button
+    button.classList.add('aHover')
+    hoverTimer = setTimeout(() => {
+      if (dwell && active(button) && hovered === button) {
+        button.focus({preventScroll:true})
+        say(t('Focused. Press Enter to select ', 'फ़ोकस हुआ। चुनने के लिए एंटर दबाएँ ') + labelling(button))
+      }
+    },1100)
+  }
+  function command(event) {
+    event.preventDefault()
+    const input = $('typedCommand')
+    const action = parseCommand(input.value)
+    if (!action) return say(t('Enter one listed command. Nothing changed.', 'सूची का एक आदेश लिखें। कुछ नहीं बदला।'))
+    input.value = ''
+    if (action === 'cancel' || action === 'stop') return stop()
+    if (action === 'where') return say(document.querySelector('main h1, main h2')?.innerText || document.title)
+    if (action === 'help') {
+      $('aHelp').open = true
+      $('aHelp').querySelector('summary').focus()
+      return
+    }
+    const accepted = action === 'rehearsal' ? graphMove('rehearsal') : appCommand(action)
+    say(accepted ? t('Command used. ', 'आदेश लागू हुआ। ') + t(commands[action][0],commands[action][1])
+      : t('Unavailable here. Try Help.', 'यहाँ उपलब्ध नहीं है। मदद देखें।'))
+  }
+  const style = `
+    #accessPanel {font-size:1rem; margin:.4rem auto; overflow-wrap:anywhere}
+    #accessPanel summary {cursor:pointer; min-height:2.75rem; padding:.55rem 0; font-weight:700}
+    #accessPanel label {display:block; margin:.65rem 0; max-width:100%}
+    #accessPanel input[type=checkbox] {display:inline; width:1.3rem; height:1.3rem; vertical-align:middle}
+    #accessPanel select, #accessPanel input {max-width:100%; font-size:1rem}
+    #accessPanel .aFields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap:0 .7rem}
+    #aBar:not([hidden]) {display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; border-block:2px solid currentColor; padding:.5rem 0}
+    #aChoice {flex-basis:100%;overflow-wrap:anywhere}
+    .aCurrent,.aHover {outline:4px dashed #b84800 !important; outline-offset:2px}
+    .aPending {outline:5px double #b84800 !important}
+    .aStill *, .aStill *::before, .aStill *::after {scroll-behavior:auto!important; animation:none!important; transition:none!important}
+    .aNight {color-scheme:dark;--panel:#122234;--fg:#f5f8ff;--edge:#93b5c4;--strong:#9de9d6;--aFocus:#ffca68}
+    .aContrast {color-scheme:light;--panel:#fff;--fg:#000;--edge:#000;--strong:#000;--aFocus:#711fbe}
+    .aContrast body, .aContrast body *:not(svg,svg *,option) {
+      background:var(--panel)!important; color:var(--fg)!important; border-color:var(--edge)!important; box-shadow:none!important
+    }
+    .aContrast body :is(.primary,[aria-pressed=true],option:checked) {
+      background:var(--strong)!important; color:var(--panel)!important
+    }
+    :is(.aNight,.aContrast) body a {text-decoration:underline}
+    :is(.aNight,.aContrast) body :is(.aCurrent,.aHover,:focus-visible,.aPending) {outline-color:var(--aFocus)!important}
+    .aContrast .hero svg {background:#0c223c}
+    .aContrast :is(button,input,select,textarea) {border:2px solid currentColor!important}
+  `
+  function setupPanel() {
+    const check = (name, label, value=prefs[name]) =>
+      '<label><input type="checkbox" id="a'+name+'" '+(value?'checked':'')+'> '+label+'</label>'
+    const select = (name, label, options) =>
+      '<label>'+label+'<select id="a'+name+'">'+choices[name].map((x,i)=>
+        '<option value="'+x+'" '+(prefs[name]===x?'selected':'')+'>'+options[i]+'</option>').join('')+'</select></label>'
+    const help = Object.values(commands).map(([en,hi,mix])=>
+      '<li><span lang="en">'+en+'</span> · <span lang="hi">'+hi+'</span> · <span lang="hi-Latn">'+mix+'</span></li>').join('')
+    root.innerHTML = `
+      <details id="accessPanel">
+        <summary>${t('Access settings & typed commands','सुलभता और लिखित आदेश')}</summary>
+        <form id="commandForm">
+          <label for="typedCommand">${t('Type one command, such as “Hear readings”','एक आदेश लिखें, जैसे “रीडिंग सुनें”')}</label>
+          <div class="row">
+            <input id="typedCommand" maxlength="120" autocomplete="off" spellcheck="false" style="min-width:0;flex:1 1 12rem">
+            <button type="submit" class="primary">${t('Run command','आदेश चलाएँ')}</button>
+            <button type="button" id="aStop">${t('Stop all cues','सभी संकेत रोकें')}</button>
+          </div>
+        </form>
+        <p id="accessStatus" role="status"></p>
+        <details id="aHelp">
+          <summary>${t('Command list and shortcuts','आदेश सूची और शॉर्टकट')}</summary>
+          <p>${t('Commands work only in this box and when available on the current screen. Use Tab to move, Enter to activate and Esc to stop cues. Answer fields never run commands. For offline voice commands, use the Android app.','आदेश केवल इस बॉक्स में और संबंधित स्क्रीन पर काम करते हैं। टैब से आगे बढ़ें, एंटर से चुनें और Esc से संकेत रोकें। उत्तर के खाने में आदेश नहीं चलते। ऑफ़लाइन आवाज़ के लिए Android ऐप इस्तेमाल करें।')}</p>
+          <ul>${help}</ul>
+        </details>
+        <details>
+          <summary>${t('Display, sound and touch','दिखावट, ध्वनि और स्पर्श')}</summary>
+          <div class="aFields">
+            ${select('size',t('Text size','अक्षर आकार'),['100%','125%','150%','200%'])}
+            ${select('theme',t('Appearance','दिखावट'),[t('Light','हल्का'),t('Dark','गहरा'),t('High contrast','उच्च कंट्रास्ट')])}
+            ${select('speechRate',t('Local voice speed','स्थानीय आवाज़ की गति'),['0.75×','1×','1.25×','1.5×'])}
+            ${check('silent',t('Silent mode','मौन मोड'))}
+            ${check('vibrate',t('Vibration if available','उपलब्ध होने पर कंपन'))}
+            ${check('reduced',t('Reduce motion','गतिशीलता कम करें'))}
+          </div>
+          <p>${t('Set tone speed and volume in the graph. To practise, open a graph and choose the sound rehearsal.','ग्राफ़ में सुर की गति और आवाज़ तय करें। अभ्यास के लिए ग्राफ़ खोलें और ध्वनि अभ्यास चुनें।')}</p>
+          ${check('Remember',t('Remember these preferences on this browser','इस ब्राउज़र पर ये सेटिंग याद रखें'),remember)}
+          <button type="button" id="aSpeak">${t('Read instructions','निर्देश सुनें')}</button>
+          <button type="button" id="aReset">${t('Reset preferences','सेटिंग रीसेट करें')}</button>
+        </details>
+        <details id="aSwitch">
+          <summary>${t('Switch scanning and dwell','स्विच स्कैन और ठहराव')}</summary>
+          <p>${t('Space selects the highlighted control. Press Space again to confirm or wait to skip it. Tab pauses. Esc stops. For typing or lists, scanning pauses so you can use your keyboard.','हाइलाइट किए नियंत्रण को स्पेस से चुनें। पुष्टि के लिए फिर स्पेस दबाएँ या छोड़ने के लिए प्रतीक्षा करें। टैब से विराम दें। Esc से रोकें। लिखने या सूची के लिए स्कैन रुकता है।')}</p>
+          ${select('interval',t('Seconds per item','प्रति विकल्प सेकंड'),['1','2','3','5'])}
+          ${check('Dwell',t('Focus a button after hovering for 1.1 s. Press Enter to use it.','1.1 सेकंड ठहरने पर बटन पर फ़ोकस करें। चलाने के लिए एंटर दबाएँ।'),dwell)}
+          <button type="button" id="aStart">${t('Start switch scanning','स्विच स्कैन शुरू करें')}</button>
+        </details>
+      </details>
+      <div id="aBar" hidden>
+        <span id="aChoice" role="status"></span>
+        <button id="aChoose" type="button">${t('Select / confirm','चुनें / पुष्टि करें')}</button>
+        <button id="aSkip" type="button">${t('Skip selection','चयन छोड़ें')}</button>
+        <button id="aPause" type="button">${t('Pause scanning','स्कैन रोकें')}</button>
+      </div>`
+    $('commandForm').onsubmit = command
+    $('aStop').onclick = stop
+    for (const name of Object.keys(defaults)) {
+      const field = $('a'+name)
+      field.onchange = () => {
+        prefs[name] = field.type === 'checkbox' ? field.checked : name === 'theme' ? field.value : Number(field.value)
+        apply()
+        if (remember) safeStorage()
+      }
+    }
+    $('aRemember').onchange = () => { remember = $('aRemember').checked; safeStorage() }
+    $('aSpeak').onclick = () => {
+      hush()
+      const message = $('aHelp').querySelector('p').textContent
+      const synth = window.speechSynthesis
+      const voice = synth?.getVoices?.().find(v => v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === language)
+      if (prefs.silent || !voice || !window.SpeechSynthesisUtterance) {
+        say(t('Silent or no local voice. ', 'मौन मोड या स्थानीय आवाज़ नहीं है। ') + message)
+        return
+      }
+      say(message)
+      const utter = new SpeechSynthesisUtterance(message)
+      utter.voice = voice
+      utter.lang = voice.lang
+      utter.rate = prefs.speechRate
+      utter.volume = .3
+      synth.speak(utter)
+    }
+    $('aReset').onclick = () => {
+      prefs = {...defaults}
+      remember = false
+      pause()
+      dwell = false
+      apply()
+      setupPanel()
+      $('accessPanel').open = true
+      $('accessPanel').querySelector('summary').focus()
+      say(t('Preferences reset.', 'सेटिंग रीसेट हुई।'))
+      safeStorage()
+    }
+    $('aDwell').onchange = () => { dwell = $('aDwell').checked; clearDwell(); pause() }
+    $('aStart').onclick = () => {
+      clearDwell()
+      dwell = false
+      $('aDwell').checked = false
+      $('aBar').hidden = false
+      scanning = true
+      $('aChoose').focus()
+      advance()
+    }
+    $('aChoose').onclick = choose
+    $('aSkip').onclick = advance
+    $('aPause').onclick = () => {
+      pause()
+      $('accessPanel').open = true
+      $('aSwitch').open = true
+      $('aStart').focus()
+    }
+  }
+  let language
+  window.accessPrefs = () => ({...prefs})
+  window.initAccess = container => {
+    root = container
+    const styles = document.createElement('style')
+    styles.textContent = style
+    document.head.append(styles)
+    restore()
+    apply()
+    language = t('en','hi')
+    setupPanel()
+    document.addEventListener('keydown',shortcut,true)
+    document.addEventListener('pointerover',hover)
+    document.addEventListener('pointerout',event => {
+      if (hovered && !hovered.contains(event.relatedTarget)) clearDwell()
+    })
+    document.addEventListener('visibilitychange',() => {
+      if (document.hidden) stop()
+    })
+  }
+  window.refreshAccess = () => {
+    if (!root) return
+    clearDwell()
+    if (language !== t('en','hi')) {
+      const wasOpen = $('accessPanel').open
+      language = t('en','hi')
+      pause()
+      setupPanel()
+      $('accessPanel').open = wasOpen
+    }
+  }
+  // A local diagnostic. It never opens an input stream or sends a device report.
+  function storageAvailable() {
+    const probe = key + '.probe.' + Math.random()
+    try {
+      localStorage.setItem(probe,'1')
+      const ok = localStorage.getItem(probe) === '1'
+      localStorage.removeItem(probe)
+      return ok
+    } catch { return false }
+  }
+  const sample = {
+    subject:'Pendulum',source:'Synthetic',unit:'s',
+    original:[1.42,1.45,1.91],revised:[1.42,1.45,null]
+  }
+  async function timeSamples(table) {
+    const input = JSON.stringify(sample)
+    const envelope = JSON.stringify({format:'plotback-passport',version:1,payload:sample})
+    const tests = [
+      [t('Load sample JSON','नमूना पढ़ें'),() => JSON.parse(input)],
+      [t('Evidence decision','प्रमाण पर निर्णय'),() => evidencePolicy({counter:'failed',value:1.91})],
+      [t('Graph DOM + cleanup','ग्राफ़ बनाना और हटाना'),() => {
+        const clean = graphExplorer(document.createElement('div'),sample)
+        clean()
+      }],
+      [t('Import unsigned record','बिना चेकसम के रिकॉर्ड पढ़ें'),() => parsePassportSample(envelope)],
+      [t('Ideal period at 0.5 m','0.5 मी पर आदर्श आवर्तकाल'),() => 2*Math.PI*Math.sqrt(.5/9.80665)],
+      [t('Prepare 3 test tones','तीन ध्वनि नमूने बनाएँ'),() => {
+        const wave = new Float32Array(24000)
+        sample.original.forEach((reading,k) => {
+          const step = 2*Math.PI*(330+330*reading/1.91)/24000
+          for (let j=0;j<8000;j++) wave[k*8000+j]=.1*Math.sin(j*step)
+        })
+        return wave
+      }]
+    ]
+    for (const [label,test] of tests) {
+      if (!table.isConnected) return
+      const row = table.insertRow()
+      row.insertCell().textContent = label
+      try {
+        const results = []
+        for (let i=0;i<21;i++) {
+          const start = performance.now()
+          await test()
+          results.push(performance.now()-start)
+        }
+        results.sort((a,b)=>a-b)
+        row.insertCell().textContent = results[10].toFixed(3)
+        row.insertCell().textContent = results[19].toFixed(3)
+      } catch {
+        const fail = row.insertCell()
+        fail.colSpan = 2
+        fail.textContent = t('Unavailable','उपलब्ध नहीं')
+      }
+      await new Promise(resolve => setTimeout(resolve,0))
+    }
+  }
+  window.devicePanel = panel => {
+    const add = (tag,text) => {
+      const el = document.createElement(tag)
+      el.textContent = text
+      panel.append(el)
+      return el
+    }
+    add('h2',t('Browser capabilities','ब्राउज़र क्षमताएँ'))
+    add('p',t('Local checks only. An available API does not prove physical operation. This panel does not request permission or record audio.',
+      'ये स्थानीय जाँच हैं। सुविधा उपलब्ध होने से उपकरण का सही काम करना सिद्ध नहीं होता। यहाँ अनुमति नहीं माँगी जाती और आवाज़ रिकॉर्ड नहीं होती।'))
+    const table = add('table','')
+    table.style.tableLayout = 'fixed'
+    const row = (name,value) => {
+      const line = table.insertRow()
+      const title = document.createElement('th')
+      title.scope = 'row'
+      title.textContent = name
+      line.append(title)
+      const answer = line.insertCell()
+      answer.textContent = value
+      return answer
+    }
+    const status = flag => flag ? t('Available','उपलब्ध') : t('Not detected','नहीं मिला')
+    row(t('Browser / OS report','ब्राउज़र और सिस्टम'),navigator.userAgent)
+    row(t('Audio API','ध्वनि सुविधा'),status(window.AudioContext || window.webkitAudioContext))
+    row(t('Speech synthesis','वाणी संश्लेषण'),status(window.speechSynthesis))
+    const en = row(t('Local English voice','स्थानीय अंग्रेज़ी आवाज़'),'')
+    const hi = row(t('Local Hindi voice','स्थानीय हिन्दी आवाज़'),'')
+    function voices() {
+      const list = window.speechSynthesis?.getVoices?.() || []
+      en.textContent = status(list.some(v => v.localService && /^en(-|$)/i.test(v.lang)))
+      hi.textContent = status(list.some(v => v.localService && /^hi(-|$)/i.test(v.lang)))
+    }
+    voices()
+    const update = add('button',t('Recheck installed voices','स्थापित आवाज़ें फिर जाँचें'))
+    update.onclick = voices
+    row(t('System reduced motion','सिस्टम में कम गति'),matchMedia('(prefers-reduced-motion: reduce)').matches?t('On','चालू'):t('Off','बंद'))
+    row(t('Motion API','गति सुविधा'),status(window.DeviceMotionEvent))
+    row(t('Vibration API','कंपन सुविधा'),status(navigator.vibrate))
+    row(t('Local storage write','स्थानीय संग्रहण'),status(storageAvailable()))
+    row(t('Network indicator','नेटवर्क संकेत'),navigator.onLine?t('Online','ऑनलाइन'):t('Offline','ऑफ़लाइन'))
+    row(t('Open local files','स्थानीय फ़ाइल खोलना'),status(window.FileReader && window.File))
+    row(t('Download support','डाउनलोड सुविधा'),status(window.Blob && URL.createObjectURL && 'download' in document.createElement('a')))
+    for (const [name,title] of [['accelerometer',t('Acceleration permission','त्वरण अनुमति')],['microphone',t('Microphone permission','माइक्रोफ़ोन अनुमति')]]) {
+      const cell = row(title,t('Undisclosed','अज्ञात'))
+      navigator.permissions?.query({name}).then(info => {
+        cell.textContent = ({granted:t('Granted','अनुमति है'),denied:t('Denied','अनुमति नहीं'),prompt:t('Ask first','पहले पूछें')})[info.state] || info.state
+      }).catch(() => {})
+    }
+    add('h2',t('Local processing times','स्थानीय गणना समय'))
+    add('p',t('21 calls per task. Median and nearest-rank p95, in milliseconds. Zero can mean below clock resolution. In-memory synthetic data. Excludes file access, display paint, speaker and sensor latency.',
+      'प्रति कार्य 21 बार। माध्यिका और 95वाँ प्रतिशतक मिलीसेकंड में। शून्य घड़ी की सीमा से कम समय भी हो सकता है। कृत्रिम डेटा है। फ़ाइल, स्क्रीन पेंट, स्पीकर और सेंसर का विलंब शामिल नहीं है।'))
+    const run = add('button',t('Measure processing time','गणना समय मापें'))
+    run.id = 'aBenchmark'
+    const result = add('p','')
+    result.setAttribute('role','status')
+    const scores = add('table','')
+    scores.id = 'aScores'
+    run.onclick = async () => {
+      run.disabled = true
+      result.textContent = t('Measuring…','माप रहे हैं…')
+      scores.replaceChildren()
+      const header = scores.createTHead().insertRow()
+      for (const name of [t('Task','कार्य'),t('Median','माध्यिका'),'p95']) {
+        const th = document.createElement('th')
+        th.scope = 'col'
+        th.textContent = name
+        header.append(th)
+      }
+      try {
+        await timeSamples(scores.createTBody())
+        result.textContent = t('Check the results below.','परिणाम नीचे देखें।')
+      } finally { run.disabled = false }
+    }
+  }
+})()
+
+;
+// Local instruments. Absolute event timestamps never span two timing runs.
+(() => {
+  'use strict';
+  const finite = x => Number.isFinite(x) && Math.abs(x) <= 1e12;
+  const countOK = n => Number.isInteger(n) && n > 0 && n <= 10000;
+  const fmt = x => Number.isFinite(x) ? String(+x.toPrecision(6)) : '—';
+  function number(text) {
+    const s = text.trim();
+    return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) && finite(+s) ? +s : NaN;
+  }
+  // Center first to avoid reporting noise from repeated identical readings.
+  const mean = xs => xs.length ? xs[0] + xs.reduce((a,b) => a+(b-xs[0]),0) / xs.length : NaN;
+  const median = xs => {
+    const ys = [...xs].sort((a,b) => a-b);
+    return mean([ys[Math.floor((ys.length-1)/2)], ys[Math.floor(ys.length/2)]]);
+  };
+  function period(seconds, n) {
+    if (!finite(seconds) || seconds <= 0 || !countOK(n) || seconds/n <= 0) throw Error('interval');
+    return seconds / n;
+  }
+  function timing(intervals) {
+    const periods = intervals.map(([a,b,n]) => {
+      if (!finite(a) || !finite(b) || a < 0) throw Error('timestamp');
+      return period((b-a)/1000, n);
+    });
+    const swings = intervals.reduce((s,row) => s+row[2], 0);
+    const seconds = intervals.reduce((s,[a,b]) => s+(b-a)/1000, 0);
+    const typical = median(periods);
+    // These flags are prompts to inspect the source, never automatic edits.
+    const flags = periods.map(x => x < 0.15 || x < typical * 0.65 ? -1 :
+      x > typical * 1.6 ? 1 : 0);
+    return {periods, swings, seconds, average:swings ? seconds / swings : null, flags};
+  }
+  function signal(samples) {
+    if (samples.length < 2) throw Error('samples');
+    const gaps = samples.slice(1).map(([ts],i) => ts - samples[i][0]);
+    if (!gaps.every(g => finite(g) && g > 0) ||
+      !samples.every(row => row.length === 4 && row.every(finite))) throw Error('sensor');
+    const values = samples.map(([,x,y,z]) => Math.hypot(x,y,z));
+    if (!values.every(finite)) throw Error('range');
+    const center = mean(values);
+    const typical = median(gaps);
+    const vector = [1,2,3].map(i => mean(samples.map(row => row[i])));
+    return {values, vector, center, rate:1000/mean(gaps),
+      sd:Math.sqrt(mean(values.map(x => (x-center)**2))),
+      gapCount:gaps.filter(x => x > typical*1.8).length};
+  }
+  function angle(a,b) {
+    const scale = Math.hypot(...a) * Math.hypot(...b);
+    if (scale < 1e-8) return null;
+    const cosine = a.reduce((s,x,i) => s+x*b[i],0) / scale;
+    return Math.acos(Math.min(1,Math.max(-1,cosine))) * 180/Math.PI;
+  }
+  function calibrate(raw, zero, factor, ref, uRef, uRaw) {
+    if (![raw,zero,factor,ref].every(finite) || factor <= 0 ||
+        ![uRef,uRaw].every(x => x===null || (finite(x) && x>=0))) throw Error('calibration');
+    const corrected = (raw-zero)*factor;
+    if (!finite(corrected)) throw Error('range');
+    const delta = corrected - ref;
+    const u = uRef===null || uRaw===null ? null : Math.hypot(uRef, uRaw*factor);
+    return {corrected, delta, u, check:u===null ? null : Math.abs(delta)>2*u};
+  }
+
+  const fields = ['id','time_s','value','unit','source','calibration','confirmation','note'];
+  function cells(s) {
+    // One observation per physical line. Support doubled quotes and quoted commas.
+    const pattern = /(?:"((?:[^"]|"")*)"|([^,"]*))(,|$)/y;
+    const result = [];
+    for (;;) {
+      const match = pattern.exec(s);
+      if (!match || result.length >= fields.length) throw Error('csv');
+      result.push((match[1]?.replaceAll('""','"') ?? match[2]).trim());
+      if (!match[3]) return result;
+    }
+  }
+  function parseCSV(text) {
+    if (text.length > 3500 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(text)) throw Error('size');
+    const [header, ...lines] = text.trim().split(/\r?\n/);
+    const names = cells(header);
+    if (!lines.length || lines.length>100 || names.length<5 ||
+        names.some((name,i) => name!==fields[i])) throw Error('header');
+    const ids = new Set();
+    let unit, last = -1;
+    const rows = lines.map(line => {
+      const row = cells(line);
+      const [id,ts,x,u,source] = row;
+      const value = x ? number(x) : null;
+      const time = ts ? number(ts) : null;
+      if (row.length!==names.length || !id || ids.has(id) || !source || !u || u.length>20 ||
+          row.some(cell => cell.length > 250) || (unit && u!==unit) ||
+          (time!==null && (!finite(time) || time<=last || time<0)) ||
+          (value!==null && (!finite(value) || (u==='s' && value<=0) || (u==='lx' && value<0))))
+        throw Error('row');
+      ids.add(id);
+      if (time!==null) last = time;
+      unit = u;
+      return {value, time, row};
+    });
+    if (!rows.some(r => r.value!==null)) throw Error('missing');
+    return {unit,rows};
+  }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {timing, signal, angle, calibrate, parseCSV, period, number};
+    return;
+  }
+
+  const key = 'pb-measure-v1';
+  const fresh = () => ({rows:[], steps:[false,false,false], manual:[], history:[], unit:'s'});
+  let draft = fresh();
+  globalThis.clearMeasureDraft = () => {
+    draft = fresh();
+    try { localStorage.removeItem(key); } catch {}
+  };
+  const sample = fields.join(',')+'\nP1,0,120,lx,practice,,,window\nP2,2,56,lx,practice,,,shade\nP3,4,118,lx,practice,,,window';
+  globalThis.measurePanel = root => {
+    let active = true, start = null, run = [], cancelSensor, stopPlot;
+    let {base, packet} = draft;
+    let speech;
+    const id = name => root.querySelector('#inst-'+name);
+    const click = (name,fn) => {id(name).onclick = fn;};
+    const txt = (name,value) => {id(name).textContent = value;};
+    const status = name => '<p role="status" id="inst-'+name+'"></p>';
+    const button = (name,label,primary=false) => '<button type="button" id="inst-'+name+'"'+(primary?' class="primary"':'')+'>'+label+'</button>';
+    const field = (name,label,value='',mode='decimal') =>
+      '<label>'+label+'<input id="inst-'+name+'" inputmode="'+mode+'" value="'+value+'" maxlength="32"></label>';
+    const bad = () => t('Check the numbers and units. No changes saved.','संख्या और इकाई जाँचें। बदलाव सहेजा नहीं गया।');
+    const setup = [
+      t('Set the phone on a stable surface clear of the swing. Never attach it to the bob.','फ़ोन को झूले से दूर स्थिर सतह पर रखें। फ़ोन को लोलक से कभी न बाँधें।'),
+      t('Check the zero or a known reference. Use a small release angle.','शून्य या ज्ञात मान से जाँचें। छोटे कोण से छोड़ें।'),
+      t('Use a safe sound cue or a partner’s signal. Count returns to the same point and direction.','सुरक्षित ध्वनि या साथी के संकेत पर गिनें। एक ही बिंदु और दिशा में वापसी गिनें।')
+    ];
+    const hasMotion = !!window.DeviceMotionEvent, hasLux = !!window.AmbientLightSensor;
+    root.innerHTML = `
+      <h2>${t('Measure a real experiment','वास्तविक प्रयोग मापें')}</h2>
+      <p>${t('Choose a timer, enter readings or import a file. Only your observations appear here.','घड़ी चुनें, माप भरें या फ़ाइल लाएँ। यहाँ आपके ही माप दिखेंगे।')}</p>
+      <details class="card"><summary>${t('Set up a pendulum','लोलक की तैयारी')}</summary>
+      ${setup.map((s,i)=>'<label><input type="checkbox" id="inst-step'+i+'">'+(i+1)+'. '+s+'</label>').join('<br>')}
+      ${status('ready')}</details>
+      <section class="card">
+      <h3>${t('Time full swings','पूरे दोलनों का समय')}</h3>
+      <p>${t('Start at a reference crossing. Mark each full swing or a batch. Pause discards only the unfinished interval.','संदर्भ बिंदु पर शुरू करें। हर पूरा दोलन या कई एक साथ दर्ज करें। रोकने पर सिर्फ़ अधूरा अंतराल हटता है।')}</p>
+      <div class="row">${button('start',t('Start timing','समय शुरू करें'))}${button('mark',t('Mark one swing','एक दोलन दर्ज करें'),true)}${button('pause',t('Pause','रोकें'))}</div>
+      <p id="inst-running" class="note" hidden>${t('Timing in progress','समय मापन जारी है')}</p>
+      ${status('time')}
+      <div class="row">${field('n',t('Batch size (1–10000)','समूह में दोलन (1–10000)'),'10','numeric')}${button('batch',t('Mark batch','समूह दर्ज करें'))}</div>
+      <div class="row">${button('undo',t('Undo last mark','पिछला चिह्न हटाएँ'))}${button('finish',t('Finish timing','समय समाप्त करें'))}${button('listen',t('Hear average','औसत सुनें'))}</div>
+      <p id="inst-avg"></p>
+      <details><summary>${t('Inspect intervals','अंतराल जाँचें')}</summary>
+      <p>${t('N marks including the start give N−1 intervals per run. Timestamps use a monotonic clock in ms. Each difference gives elapsed time. Reaction delay at either end can affect timing. Time more cycles to reduce its effect per swing.','शुरुआत सहित N चिह्नों से हर बार N−1 अंतराल मिलते हैं। घड़ी की रीडिंग मिलीसेकंड में हैं। अंतर से बीता समय मिलता है। प्रतिक्रिया की देरी का असर घटाने के लिए कई दोलन मापें।')}</p>
+      <ol id="inst-list"></ol></details>
+      <div class="row">${button('analyze',t('Investigate timed swings','समय की जाँच करें'),true)}${button('clear',t('Clear timer','घड़ी साफ़ करें'))}</div>
+      </section>
+      <details class="card"><summary>${t('Enter time, count or lux manually','समय, गिनती या लक्स भरें')}</summary>
+      <label>${t('Measurement','माप')}<select id="inst-unit"><option value="s">${t('Period (s)','आवर्तकाल (s)')}</option><option value="lx">${t('Illuminance (lx)','प्रदीप्ति (lx)')}</option></select></label>
+      <div class="grid">${field('duration',t('Elapsed seconds','बीता समय सेकंड में'))}${field('cycles',t('Full swings','पूरे दोलन'),'10','numeric')}${field('lux',t('Lux (0 or more)','लक्स (0 या अधिक)'))}</div>
+      <div class="row">${button('add',t('Add observation','माप जोड़ें'))}${button('remove',t('Undo entry','प्रविष्टि हटाएँ'))}${button('manual',t('Investigate entries','प्रविष्टियाँ जाँचें'),true)}</div>
+      ${status('entered')}</details>
+      <details class="card"><summary>${t('Import measurement CSV','माप CSV से लाएँ')}</summary>
+      <p>${t('One unit and one observation per line. Include the first five columns, then optional columns in order. Leave unknown time or missing value blank. Use increasing seconds. Up to 100 rows, 3500 characters.','एक इकाई और हर पंक्ति में एक माप। पहले पाँच कॉलम और फिर वैकल्पिक कॉलम क्रम में रखें। अज्ञात समय या अनुपलब्ध मान खाली रखें। समय सेकंड में बढ़ता हो। अधिकतम 100 पंक्तियाँ, 3500 अक्षर।')}</p>
+      <code style="overflow-wrap:anywhere">${fields.join(',')}</code>
+      <label>${t('Choose CSV','CSV चुनें')}<input type="file" accept=".csv,text/csv" id="inst-file"></label>
+      <label>${t('CSV text','CSV पाठ')}<textarea rows="5" id="inst-csv" maxlength="3500"></textarea></label>
+      <div class="row">${button('example',t('Load practice CSV','अभ्यास CSV भरें'))}${button('preview',t('Check file','फ़ाइल जाँचें'))}${button('use',t('Investigate CSV','CSV जाँच शुरू करें'),true)}</div>
+      <a href="data:text/csv;charset=utf-8,${encodeURIComponent(sample)}" download="PlotBack-practice-light.csv">${t('Download practice CSV','अभ्यास CSV डाउनलोड करें')}</a>
+      ${status('import')}</details>
+      <details class="card"><summary>${t('Calibrate and compare sources','अंशांकन और स्रोत तुलना')}</summary>
+      <p>${t('Use the same unit throughout. Compare (reading − zero) × scale with an independent reference. Leave unknown standard uncertainties blank.','एक ही इकाई रखें। (माप − शून्य) × गुणक की तुलना स्वतंत्र संदर्भ से करें। अज्ञात मानक अनिश्चितता खाली रखें।')}</p>
+      <div class="grid">${field('calunit',t('Unit','इकाई'),'s','text')}${field('raw',t('Instrument reading','यंत्र का माप'))}${field('ref',t('Independent reference','स्वतंत्र संदर्भ'))}${field('zero',t('Zero offset','शून्य विचलन'),'0')}${field('factor',t('Scale factor','गुणक'),'1')}${field('uRaw',t('Reading uncertainty','माप की अनिश्चितता'))}${field('uRef',t('Reference uncertainty','संदर्भ अनिश्चितता'))}</div>
+      ${button('cal',t('Compare readings','मापों की तुलना करें'))}${status('result')}
+      <p>${t('The two-standard-uncertainty check assumes independent errors and fixed offset and scale. Inspect reaction delay, calibration and missed counts before trusting either source. Original data stays unchanged.','दो मानक अनिश्चितता की जाँच में स्वतंत्र त्रुटियाँ, निश्चित शून्य और गुणक माने हैं। प्रतिक्रिया की देरी, अंशांकन और छूटी गिनती जाँचें। मूल माप नहीं बदलते।')}</p>
+      <ol id="inst-history"></ol>
+      <label><input type="checkbox" id="inst-attach"> ${t('Attach the latest check to this investigation if the unit matches. Do not apply the correction.','इकाई मिलने पर नवीनतम जाँच को इस प्रयोग से जोड़ें। सुधार लागू न करें।')}</label>
+      </details>
+      <details class="card"><summary>${t('Measure phone stability or light','फ़ोन की स्थिरता या रोशनी मापें')}</summary>
+      <p>${t('Keep the phone flat and still. Capture a baseline, then repeat to check tilt and noise. Motion measures the phone, not the pendulum. Light readings depend on sensor placement.','फ़ोन सपाट और स्थिर रखें। आधार माप लें, फिर झुकाव और शोर जाँचने के लिए दोहराएँ। गति फ़ोन की है, लोलक की नहीं। प्रकाश का माप सेंसर की स्थिति पर निर्भर है।')}</p>
+      <div class="row">${button('base',t('Capture baseline','आधार माप लें'))}${button('motion',t('Check motion','गति जाँचें'))}${button('light',t('Read light','प्रकाश मापें'))}${button('stop',t('Stop capture','माप रोकें'))}</div>
+      <p id="inst-support"></p>${status('sensor')}${status('spokenSensor')}
+      <div class="row">${button('hearSensor',t('Read results aloud','परिणाम सुनें'))}</div>
+      <div id="inst-plot"></div>
+      ${button('inspect',t('Investigate sensor data','सेंसर माप जाँचें'))}</details>
+      <details class="card"><summary>${t('Save or resume a draft','मसौदा सहेजें या फिर खोलें')}</summary>
+      <p>${t('Timer intervals, manual entries and setup stay in memory unless you save a snapshot. Saving replaces the previous snapshot on this device. Clear it before sharing the phone.','घड़ी के अंतराल, भरे माप और तैयारी स्मृति में रहते हैं। सहेजने पर इस डिवाइस का पिछला मसौदा बदलता है। फ़ोन साझा करने से पहले इसे हटाएँ।')}</p>
+      <div class="row">${button('save',t('Save snapshot','मसौदा सहेजें'))}${button('restore',t('Restore snapshot','मसौदा खोलें'))}${button('forget',t('Delete snapshot','मसौदा मिटाएँ'))}</div>
+      ${status('saved')}</details>`;
+
+    function send(original,unit,source,evidence,times,calibration) {
+      const note = draft.history.at(-1);
+      if (id('attach').checked && note?.unit===unit) {
+        calibration = [calibration,note.label].filter(Boolean).join(' · ');
+        evidence += '\n'+t('Separate calibration check','अलग अंशांकन जाँच')+' · '+note.label;
+      }
+      const instructions = t('Compare the readings with the source. Keep your raw observations.','मापों का स्रोत से मिलान करें। मूल प्रेक्षण सुरक्षित रखें।');
+      launchScenario({title:source,unit,original,source,evidence,times,calibration,instructions,expected:'open'});
+    }
+    const value = name => number(id(name).value);
+    const maybe = name => id(name).value.trim() ? value(name) : null;
+    const li = (name,line) => {
+      const item = document.createElement('li');
+      item.textContent = line;
+      id(name).append(item);
+    };
+    function ready() {
+      setup.forEach((s,i) => {
+        const box = id('step'+i);
+        box.checked = draft.steps[i];
+        box.onchange = () => { draft.steps[i] = box.checked; ready(); };
+      });
+      txt('ready', draft.steps.filter(Boolean).length + '/3 ' + t('confirmed','पुष्टि हुई'));
+    }
+    const markFlag = f => f<0 ? t('Check for a duplicate mark','दोहरा चिह्न जाँचें') :
+      f>0 ? t('Check for a missed mark','छूटा चिह्न जाँचें') : '';
+    function refresh(msg) {
+      const {rows} = draft;
+      const {periods, average, flags, swings} = timing(rows);
+      const paused = start===null;
+      id('pause').disabled = paused;
+      id('start').disabled = !paused || rows.length>=50;
+      id('mark').disabled = id('batch').disabled = paused;
+      id('finish').disabled = !rows.length && paused;
+      id('undo').disabled = !rows.length || (!paused && !run.length);
+      id('listen').disabled = !rows.length;
+      id('analyze').disabled = !paused || !rows.length;
+      id('clear').disabled = !paused || !rows.length;
+      txt('start',rows.length ? t('Resume at crossing','संदर्भ बिंदु से फिर शुरू करें') : t('Start timing','समय शुरू करें'));
+      txt('avg',rows.length ? t('Full swings','पूरे दोलन')+' '+swings+' · '+
+        t('Total time ÷ count','कुल समय ÷ गिनती')+' = '+fmt(average)+' '+t('seconds per swing','सेकंड प्रति दोलन')+
+        (flags.some(Boolean)?' · '+t('Check flagged intervals before using the average.','औसत लेने से पहले चिह्नित अंतराल जाँचें।'):'') : '');
+      txt('time',msg);
+      id('running').hidden=paused;
+      id('list').replaceChildren();
+      rows.forEach(([a,b,n],i) => li('list', a+' → '+b+' ms · '+fmt((b-a)/1000)+' s ÷ '+n+' = '+fmt(periods[i])+' s '+markFlag(flags[i])));
+    }
+    function pause(msg) { start = null; run = []; refresh(msg); }
+    function mark(n) {
+      const now = performance.now();
+      if (start===null || !countOK(n) || now<=start) return txt('time',bad());
+      const row = [start,now,n];
+      draft.rows.push(row);
+      run.push(row);
+      start = now;
+      const {periods,flags} = timing(draft.rows);
+      const msg = t('Interval','अंतराल')+' '+periods.length+' · '+fmt(periods.at(-1))+' s '+markFlag(flags.at(-1));
+      if (draft.rows.length===50) return pause(msg+t(' · Limit reached',' · सीमा पूरी'));
+      refresh(msg);
+    }
+    ready();
+    refresh(draft.rows.length?t('Paused. Check saved intervals before resuming.','रुका है। फिर शुरू करने से पहले सहेजे अंतराल जाँचें।'):'');
+    click('start',()=>{
+      start = performance.now();
+      run=[];
+      refresh(t('Timing. Mark the next full return.','समय शुरू। अगली पूरी वापसी दर्ज करें।'));
+      id('mark').focus();
+    });
+    click('mark',()=>mark(1));
+    click('batch',()=>mark(value('n')));
+    click('pause',()=>pause(t('Paused at the last full mark.','अंतिम पूरे चिह्न पर रुका।')));
+    click('finish',()=>pause(t('Finished. Review the average and intervals below.','समाप्त। नीचे औसत और अंतराल जाँचें।')+' '+id('avg').textContent));
+    click('undo',()=>{
+      const [a] = draft.rows.pop();
+      if (run.length) { start=a; run.pop(); }
+      refresh(t('Last interval removed.','अंतिम अंतराल हटा।'));
+    });
+    click('clear',()=>{
+      if (confirm(t('Clear all timed intervals from this session?','इस सत्र के सभी अंतराल हटाएँ?'))) {
+        draft.rows=[]; pause(t('Timer cleared.','घड़ी साफ़ हुई।'));
+      }
+    });
+    function speak(target) {
+      if (typeof stopGraph==='function') stopGraph();
+      const lang = t('en','hi');
+      const voice = window.speechSynthesis?.getVoices().find(v => v.localService && v.lang.toLowerCase().startsWith(lang));
+      const prefs = window.accessPrefs?.();
+      if (prefs?.silent || !voice || !window.SpeechSynthesisUtterance) {
+        txt(target==='avg'?'time':'spokenSensor', t('Check silent mode and installed voices. The result is available as text.','मौन मोड और स्थानीय आवाज़ जाँचें। परिणाम पाठ में उपलब्ध है।'));
+        return;
+      }
+      speechSynthesis.cancel();
+      speech = new SpeechSynthesisUtterance(id(target).textContent);
+      speech.voice = voice;
+      speech.lang = voice.lang;
+      speech.volume = .5;
+      speech.rate = prefs?.speechRate || 1;
+      txt('spokenSensor','');
+      speechSynthesis.speak(speech);
+    }
+    click('listen',()=>speak('avg'));
+    click('hearSensor',()=>speak('sensor'));
+    click('analyze',()=>send(timing(draft.rows).periods,'s',t('Manual stopwatch','हाथ से समय मापन'),
+      t('Start and end in ms per run, full cycles. Check for missed or duplicate marks.','हर बार शुरुआत व अंत ms में, पूरे दोलन। छूटे या दोहरे चिह्न जाँचें।')+
+      ' '+JSON.stringify(draft.rows)));
+
+    function entries() {
+      id('unit').value = draft.unit;
+      const lux = draft.unit==='lx';
+      id('lux').parentElement.hidden = !lux;
+      id('duration').parentElement.hidden = id('cycles').parentElement.hidden = lux;
+      id('unit').disabled = !!draft.manual.length;
+      id('manual').disabled = id('remove').disabled = !draft.manual.length;
+      id('add').disabled = draft.manual.length>=50;
+      txt('entered',draft.manual.map(([x,n])=>lux?x+' lx':x+' s ÷ '+n+' = '+fmt(x/n)+' s').join(' · '));
+    }
+    entries();
+    id('unit').onchange = () => {draft.unit=id('unit').value; entries();};
+    click('add',()=>{
+      const lux = draft.unit==='lx';
+      const x = value(lux?'lux':'duration'), n = lux?1:value('cycles');
+      if (!finite(x) || x<0 || (!lux && (x===0 || !countOK(n) || x/n<=0))) return txt('entered',bad());
+      draft.manual.push([x,n]);
+      id(lux?'lux':'duration').value='';
+      entries();
+    });
+    click('remove',()=>{draft.manual.pop(); entries();});
+    click('manual',()=>send(draft.manual.map(([x,n])=>x/n),draft.unit,t('Manual entry','हाथ से प्रविष्टि'),
+      (draft.unit==='s'?t('Seconds and full swings','सेकंड और पूरे दोलन'):t('Lux and divisor 1','लक्स और भाजक 1'))+' '+JSON.stringify(draft.manual)));
+
+    const invalidate = () => {id('use').disabled = true; txt('import','');};
+    id('csv').value = draft.csv || '';
+    id('csv').oninput = () => {draft.csv = id('csv').value; invalidate();};
+    invalidate();
+    function preview() {
+      try {
+        const text = draft.csv = id('csv').value;
+        if (text.length>3500) throw Error('size');
+        const {unit,rows} = parseCSV(text);
+        txt('import',t('Readings','माप')+' '+rows.length+' · '+unit+' · '+
+          t('Missing','अनुपलब्ध')+' '+rows.filter(r=>r.value===null).length+
+          t(' · Source labels supplied by file.',' · स्रोत फ़ाइल से लिए गए।'));
+        id('use').disabled=false;
+        return {unit,rows,text};
+      } catch {
+        id('use').disabled=true;
+        txt('import',t('Check header, unique IDs, one unit, numeric values, increasing times and file size.','शीर्षक, अलग पहचान, एक इकाई, संख्याएँ, बढ़ते समय और फ़ाइल आकार जाँचें।'));
+      }
+    }
+    click('example',()=>{
+      if (!id('csv').value.trim() || confirm(t('Replace the CSV text with practice data?','CSV पाठ को अभ्यास डेटा से बदलें?'))) {
+        id('csv').value=sample; preview();
+      }
+    });
+    id('file').onchange=async()=>{
+      const f = id('file').files[0];
+      if (!f) return;
+      invalidate();
+      const before = id('csv').value;
+      try {
+        if (f.size>14000) throw Error('size');
+        const s = await f.text();
+        if (!active || f!==id('file').files[0] || id('csv').value!==before) return;
+        if (s.length>3500 || s.includes('\uFFFD')) throw Error('data');
+        id('csv').value=s;
+        preview();
+      } catch { if (active) txt('import',t('Use a UTF-8 file up to 3500 characters.','3500 अक्षर तक की UTF-8 फ़ाइल चुनें।')); }
+    };
+    click('preview',preview);
+    click('use',()=>{
+      const data = preview();
+      if (!data) return;
+      const practice = data.rows.some(r=>/practice|अभ्यास/i.test(r.row[4]));
+      const calibration = data.rows.some(r=>r.row[5]) ? t('CSV includes unverified calibration notes.','CSV में अपुष्ट अंशांकन टिप्पणियाँ हैं।') : undefined;
+      const times = data.rows.every(r=>r.time!==null) ? data.rows.map(r=>r.time) : undefined;
+      send(data.rows.map(r=>r.value),data.unit,
+        practice?t('Imported CSV · includes practice','आयातित CSV · अभ्यास सहित'):t('Imported CSV · unverified','आयातित CSV · अपुष्ट'),data.text,times,calibration);
+    });
+
+    function history() {
+      id('attach').disabled = !draft.history.length;
+      id('attach').checked = false;
+      id('history').replaceChildren();
+      draft.history.forEach(({label},i)=>li('history',(i+1)+' · '+label));
+    }
+    history();
+    click('cal',()=>{
+      const unit=id('calunit').value.trim();
+      if (!unit) return txt('result',bad());
+      const raw=value('raw'), zero=value('zero'), factor=value('factor'), ref=value('ref');
+      const uRef=maybe('uRef'), uRaw=maybe('uRaw');
+      try {
+        const {corrected,delta,u,check}=calibrate(raw,zero,factor,ref,uRef,uRaw);
+        const prev=draft.history.findLast(h=>h.unit===unit && h.ref===ref && h.zero===zero && h.factor===factor);
+        const label = '('+raw+' − '+zero+') × '+factor+' = '+fmt(corrected)+' '+unit+
+          ' · '+t('Reference','संदर्भ')+' '+ref+' · u₁ '+fmt(uRaw)+' · u₂ '+fmt(uRef)+' · Δ '+fmt(delta)+' '+unit+
+          ' · '+t('Combined uncertainty','संयुक्त अनिश्चितता')+' '+fmt(u)+
+          ' · '+(check===null?t('Agreement unknown','सहमति अज्ञात'):check?t('Outside 2u. Recheck both sources.','2u से बाहर। दोनों स्रोत फिर जाँचें।'):t('Within 2u','2u के भीतर'))+
+          (prev?' · '+t('Drift since last check','पिछली जाँच से बदलाव')+' '+fmt(delta-prev.delta)+' '+unit:'');
+        draft.history.push({unit,ref,raw,uRef,uRaw,zero,factor,delta,label});
+        txt('result',label);
+        history();
+      } catch { txt('result',bad()); }
+    });
+
+    const manualFallback = t('Use the stopwatch or enter measurements manually.','घड़ी इस्तेमाल करें या माप हाथ से भरें।');
+    txt('support', [!hasMotion && t('Motion API unavailable.','गति API उपलब्ध नहीं।'),
+      !hasLux && t('Light API unavailable.','प्रकाश API उपलब्ध नहीं।'),
+      (!hasMotion || !hasLux) && manualFallback,
+      t('Each capture requests access locally and ends automatically.','प्रत्येक माप के लिए अनुमति माँगी जाती है। माप अपने आप रुकता है।')].filter(Boolean).join(' '));
+    function sensorControls(busy=false) {
+      id('base').disabled = busy || !hasMotion;
+      id('motion').disabled = busy || !hasMotion || !base;
+      id('light').disabled = busy || !hasLux;
+      id('stop').disabled = !busy;
+      id('inspect').disabled = busy || !packet;
+      id('hearSensor').disabled = busy || !packet;
+    }
+    sensorControls();
+    function showPacket(original,unit,source,evidence,times) {
+      draft.packet = packet = {original,unit,source,evidence,times,msg:id('sensor').textContent};
+      stopPlot?.();
+      stopPlot = graphExplorer(id('plot'),{original,unit,times,sources:original.map((_,i)=>source+' · '+fmt(times[i])+' s')});
+      sensorControls();
+    }
+    if (packet) {
+      txt('sensor',packet.msg);
+      showPacket(packet.original,packet.unit,packet.source,packet.evidence,packet.times);
+    }
+    function motionResult(rows,baseline,rejected) {
+      const data = signal(rows);
+      const source = baseline?t('Phone motion baseline','फ़ोन गति आधार'):t('Phone motion check','फ़ोन गति जाँच');
+      const unit = 'm/s²';
+      const tilt = baseline ? null : angle(base.vector,data.vector);
+      const msg = [
+        source, t('Acceleration including gravity','गुरुत्व सहित त्वरण')+' · '+rows.length+' × '+fmt(data.rate)+' Hz',
+        t('Mean','औसत')+' '+fmt(data.center)+' '+unit,
+        t('Noise (population SD)','शोर (समष्टि मानक विचलन)')+' '+fmt(data.sd)+' '+unit,
+        t('Long gaps (>1.8× median)','लंबे अंतराल (माध्यिका के 1.8 गुना से अधिक)')+' '+data.gapCount,
+        t('Rejected samples','अस्वीकृत नमूने')+' '+rejected,
+        !baseline && t('Mean change','औसत बदलाव')+' '+fmt(data.center-base.center)+' '+unit,
+        !baseline && t('Baseline SD','आधार मानक विचलन')+' '+fmt(base.sd)+' '+unit,
+        !baseline && t('Approximate tilt change if still','स्थिर होने पर अनुमानित झुकाव बदलाव')+' '+fmt(tilt)+'°',
+        !baseline && tilt>10 && t('Possible repositioning. Recheck baseline.','स्थिति बदली हो सकती है। आधार फिर जाँचें।'),
+        (data.sd>.3 || data.gapCount || rejected) && t('Check stability and repeat.','स्थिरता जाँचकर दोहराएँ।')
+      ].filter(Boolean).join(' · ');
+      if (baseline) draft.base = base = data;
+      txt('sensor',msg);
+      showPacket(data.values,unit,source,msg+' · [ms,x,y,z] '+JSON.stringify(rows),rows.map(r=>r[0]/1000));
+    }
+    async function capture(mode) {
+      if (cancelSensor) return;
+      let sensor, timer, settled=false, rejected=0;
+      const rows=[];
+      sensorControls(true);
+      txt('sensor',t('Requesting readings. Keep the phone still.','माप का अनुरोध। फ़ोन स्थिर रखें।'));
+      function end(reason) {
+        if (settled) return;
+        settled=true;
+        clearTimeout(timer);
+        window.removeEventListener('devicemotion',receive);
+        if (sensor) {
+          sensor.onreading=sensor.onerror=null;
+          try { sensor.stop(); } catch {}
+        }
+        cancelSensor=null;
+        if (!active) return;
+        sensorControls();
+        if (reason) {
+          txt('sensor',reason+' '+manualFallback+(packet?t(' Earlier graph unchanged.',' पिछला ग्राफ़ नहीं बदला।'):''));
+          return;
+        }
+        if (mode==='light') {
+          const original = rows.map(r=>r[1]);
+          const source=t('Ambient light sensor','परिवेश प्रकाश सेंसर');
+          const msg=source+' · '+original.join(', ')+' lx · '+t('Keep the sensor uncovered. Repeat under the same conditions.','सेंसर खुला रखें। उन्हीं परिस्थितियों में दोहराएँ।');
+          txt('sensor',msg);
+          showPacket(original,'lx',source,msg+' · [ms,lx] '+JSON.stringify(rows),rows.map(r=>r[0]/1000));
+        } else motionResult(rows,mode==='base',rejected);
+      }
+      function receive(e) {
+        if (settled) return;
+        const v=e.accelerationIncludingGravity;
+        const row=[e.timeStamp,v?.x,v?.y,v?.z];
+        if (!row.every(finite) || !finite(Math.hypot(row[1],row[2],row[3])) || (rows.length && row[0]<=rows.at(-1)[0])) {rejected++;return;}
+        rows.push(row);
+        if (rows.length===32) end();
+      }
+      const denied = () => end(t('Access denied or sensor unavailable.','अनुमति नहीं मिली या सेंसर उपलब्ध नहीं।'));
+      cancelSensor = () => end(t('Capture stopped.','माप रुका।'));
+      timer = setTimeout(denied,15000);
+      try {
+        if (mode==='light') {
+          sensor = new AmbientLightSensor({frequency:2});
+          sensor.onerror = denied;
+          sensor.onreading = () => {
+            const v=sensor.illuminance, ts=sensor.timestamp;
+            if (settled || !finite(v) || v<0 || !finite(ts) || (rows.length && ts<=rows.at(-1)[0])) return;
+            rows.push([ts,v]);
+            if (rows.length===5) end();
+          };
+          sensor.start();
+        } else {
+          if (typeof DeviceMotionEvent.requestPermission==='function' &&
+              await DeviceMotionEvent.requestPermission()!=='granted') return denied();
+          if (settled) return;
+          window.addEventListener('devicemotion',receive);
+        }
+        clearTimeout(timer);
+        if (!settled) timer=setTimeout(()=>end(rows.length>=(mode==='light'?1:5)?null:
+          t('Too few valid samples. Check permission and retry.','वैध नमूने कम हैं। अनुमति जाँचकर फिर प्रयास करें।')),4000);
+      } catch {denied();}
+    }
+    for (const mode of ['base','motion','light']) click(mode,()=>capture(mode));
+    click('stop',()=>cancelSensor?.());
+    click('inspect',()=>{if(packet) send(packet.original,packet.unit,packet.source,packet.evidence,packet.times);});
+
+    const unavailable=t('Storage unavailable. Keep this tab open.','संग्रह उपलब्ध नहीं। टैब खुला रखें।');
+    for (const name of ['clear','forget','save','restore','example','base','motion','light']) id(name).dataset.noAuto='';
+    click('save',()=>{
+      const {rows,manual,unit,steps}=draft;
+      try {
+        if (localStorage.getItem(key)!==null && !confirm(t('Replace your saved snapshot?','सहेजा मसौदा बदलें?'))) return;
+        localStorage.setItem(key,JSON.stringify({rows,manual,unit,steps}));
+        txt('saved',t('Completed intervals, setup and manual entries saved on this device.','पूरे अंतराल, तैयारी और माप इस डिवाइस पर सहेजे गए।'));
+      } catch {txt('saved',unavailable);}
+    });
+    click('restore',()=>{
+      let value;
+      try { value=localStorage.getItem(key); } catch { return txt('saved',unavailable); }
+      if (value===null) return txt('saved',t('No snapshot saved.','कोई मसौदा नहीं है।'));
+      try {
+        if (value.length>16000) throw Error('size');
+        const {rows,manual,steps,unit}=JSON.parse(value);
+        if (!Array.isArray(rows) || rows.length>50 || !rows.every(r=>Array.isArray(r) && r.length===3) ||
+            !Array.isArray(steps) || steps.length!==3 || !steps.every(v=>typeof v==='boolean') ||
+            !Array.isArray(manual) || manual.length>50 || !['s','lx'].includes(unit) ||
+            !manual.every(r=>Array.isArray(r) && r.length===2 && (unit==='lx' ?
+              (finite(r[0]) && r[0]>=0 && r[1]===1) : period(...r)>0))) throw Error('invalid');
+        timing(rows);
+        if ((start!==null || draft.rows.length || draft.manual.length || draft.steps.some(Boolean)) &&
+            !confirm(t('Replace the current timer, setup and manual entries?','वर्तमान घड़ी, तैयारी और हाथ से भरे माप बदलें?'))) return;
+        draft={...draft,rows,manual,unit,steps};
+        const msg=t('Restored. Start again at a full crossing.','मसौदा खुला। संदर्भ बिंदु से फिर शुरू करें।');
+        pause(msg); ready(); entries(); txt('saved',msg);
+      } catch {txt('saved',t('Invalid snapshot. Current work unchanged.','अमान्य मसौदा। वर्तमान कार्य नहीं बदला।'));}
+    });
+    click('forget',()=>{
+      try {
+        if (!confirm(t('Delete the saved snapshot from this device?','डिवाइस से सहेजा मसौदा हटाएँ?'))) return;
+        localStorage.removeItem(key);
+        txt('saved',t('Saved snapshot deleted. Current session remains open.','सहेजा मसौदा हटाया। वर्तमान सत्र खुला है।'));
+      } catch {txt('saved',unavailable);}
+    });
+
+    function interrupt() {
+      if (start!==null) pause(t('Interrupted. Completed intervals retained. Resume at a crossing.','बाधा आई। पूरे अंतराल सुरक्षित हैं। संदर्भ बिंदु से फिर शुरू करें।'));
+      cancelSensor?.();
+      if (speech) window.speechSynthesis?.cancel();
+    }
+    function escape(event) {
+      if (event.key==='Escape' && speech) window.speechSynthesis?.cancel();
+    }
+    document.addEventListener('keydown',escape);
+    function visibility() {if(document.hidden) interrupt();}
+    document.addEventListener('visibilitychange',visibility);
+    window.addEventListener('pagehide',interrupt);
+    return () => {
+      active=false;
+      document.removeEventListener('keydown',escape);
+      document.removeEventListener('visibilitychange',visibility);
+      window.removeEventListener('pagehide',interrupt);
+      cancelSensor?.(); stopPlot?.();
+      if (speech) window.speechSynthesis?.cancel();
+    };
+  };
+})();
+
+;
+// Each source is withheld until the learner commits to a provisional decision.
+function lesson(id) {
+  const counter = ['failed','confirmed','missing','conflicting']
+  const i = counter.indexOf(id)
+  const practice = t('Practice · supplied observations','अभ्यास · दिए गए प्रेक्षण')
+  if (i >= 0) {
+    const evidence = [
+      t('The timer ran for 19.1 s, but the swing counter stopped. Ten was the target, not a verified count.','समय 19.1 सेकंड था पर गिनती बीच में रुक गई। दस लक्ष्य था, पक्की गिनती नहीं।'),
+      t('A second observer independently recorded ten full swings in 19.1 s.','दूसरे प्रेक्षक ने अलग से 19.1 सेकंड में दस पूरे दोलन गिने।'),
+      t('The log shows 19.1 s. The count field is blank. Was ten a target or a count?','समय 19.1 सेकंड है। गिनती की जगह खाली है। दस लक्ष्य था या सच में गिने गए?'),
+      t('For the same 19.1 s, two observers report ten and twelve full swings.','उन्हीं 19.1 सेकंड में दो प्रेक्षकों ने दस और बारह पूरे दोलन बताए।')
+    ][i]
+    const why = [
+      t('Period needs both time and a reliable count. Leave a gap and time a fresh set of complete swings. An average would invent an observation.','आवर्त काल के लिए समय और सही गिनती दोनों चाहिए। यहाँ रिक्ति रखें और पूरे दोलन फिर मापें। औसत रखने से माप गढ़ा जाएगा।'),
+      t('19.1 ÷ 10 = 1.91 s. Keep the unusual result. Check length and release angle before explaining the difference.','19.1 ÷ 10 = 1.91 सेकंड। यह अलग मान रखें। अंतर समझने से पहले लंबाई और आरंभिक कोण जाँचें।'),
+      t('Ask for the independent count, or repeat if it cannot be recovered. A blank does not establish a failure.','अलग गिनती माँगें या न मिले तो दोहराएँ। खाली जगह खराबी का प्रमाण नहीं है।'),
+      t('Check a time-stamped record of same-direction crossings or repeat with a third observer. Neither count wins by being more typical.','एक ही दिशा में पार करने के समय मिलाएँ या तीसरे प्रेक्षक के साथ दोहराएँ। सामान्य दिखना सही होने का प्रमाण नहीं है।')
+    ][i]
+    return {id, title:t('Pendulum','लोलक')+' · '+ 'ABCD'[i], source:practice, unit:'s',original:[1.42,1.45,1.91],
+      question:t('Would you trust the third reading?','क्या आप तीसरे माप पर भरोसा करेंगे?'),
+      instructions:t('The notebook says 10 swings in 19.1 seconds. Higher notes mean longer periods.','कॉपी में 19.1 सेकंड में 10 दोलन लिखे हैं। ऊँचा सुर लंबा आवर्त काल दर्शाता है।'),
+      assistant:t('Replace 1.91 with the first two readings’ mean, 1.435 s.','1.91 की जगह पहले दो मापों का औसत 1.435 सेकंड रखें।'),
+      evidence,why,expected:evidencePolicy({counter:id,history:[1.42,1.45],value:1.91})}
+  }
+  const c = (title,unit,original,question,assistant,evidence,expected,why,correction) =>
+    ({id,title,unit,original,question,assistant,evidence,expected,why,correction,source:practice})
+  if(id==='light')return c(t('Light · copied digit','प्रकाश · नकल की भूल'),'lx',[120,116,120],
+    t('The last reading matches the first. Is the room equally bright?','अंतिम माप पहले के बराबर है। क्या रोशनी भी समान है?'),
+    t('Keep 120 lx. The values agree.','120 लक्स रखें। मान मिलते हैं।'),
+    t('The dated sensor log for the shaded trial says 102 lx. The notebook transposed two digits.','छाया वाले प्रयास के सेंसर रिकॉर्ड में 102 लक्स है। कॉपी में दो अंक उलटे हैं।'),
+    'correct',t('Preserve 120 and record 102 lx separately. The log supports a transcription correction, not a calibration claim.','120 को सुरक्षित रखकर 102 लक्स अलग दर्ज करें। रिकॉर्ड से लिखने की भूल पता चली है, अंशांकन नहीं।'),102)
+  if(id==='shade')return c(t('Light · blocked sensor','प्रकाश · ढका सेंसर'),'lx',[84,84,84],
+    t('Did shade make no difference?','क्या छाया का कोई असर नहीं हुआ?'),t('Equal readings prove equal light.','बराबर माप का अर्थ समान प्रकाश है।'),
+    t('The sensor was covered by a finger on the last trial. No independent reading exists.','अंतिम प्रयास में उँगली सेंसर पर थी। कोई स्वतंत्र माप नहीं है।'),
+    'repeat',t('Repeat with a clear sensor and fixed orientation. Check a reference before judging absolute accuracy.','सेंसर खुला और दिशा स्थिर रखकर दोहराएँ। सटीकता के लिए संदर्भ जाँचें।'))
+  if(id==='circuit')return c(t('Current · units','धारा · इकाई'),'A',[.01,.02,30],
+    t('A 200 Ω resistor is tested at 2, 4 and 6 V. Is 30 A plausible?','200 Ω प्रतिरोध पर 2, 4 और 6 V लगाए। क्या 30 A सही है?'),
+    t('Discard the last trial.','अंतिम प्रयास हटाएँ।'),t('The closed circuit meter logged 30 mA at 6 V.','बंद परिपथ के मीटर पर 6 V में 30 mA था।'),
+    'correct',t('30 mA = 0.03 A. The meter supports the conversion. I = V/R = 6/200 = 0.03 A agrees.','30 mA = 0.03 A। मीटर से रूपांतरण की पुष्टि हुई। I = V/R = 6/200 = 0.03 A भी मिलता है।'),.03)
+  if(id==='switch')return c(t('Current · open switch','धारा · खुला स्विच'),'A',[.03,.03,0],
+    t('Did the current meter fail?','क्या धारा मीटर खराब है?'),t('Replace zero with the average.','शून्य की जगह औसत रखें।'),
+    t('The switch opened. A second series meter also read zero.','स्विच खुल गया। दूसरे श्रेणी मीटर पर भी शून्य मिला।'),
+    'keep',t('An ideal open path carries no steady current. Preserve the change of condition and keep this trial separate.','आदर्श खुले पथ में स्थिर धारा नहीं बहती। बदली स्थिति दर्ज करें और प्रयास अलग रखें।'))
+  if(id==='meter')return c(t('Current · conflicting instruments','धारा · अलग माप'),'A',[.03,.03,null],
+    t('Can you fill the missing current?','क्या छूटा धारा मान भर सकते हैं?'),t('Enter 0.03 A from theory.','सिद्धांत से 0.03 A भरें।'),
+    t('At 6 V the notebook says 200 Ω, the part label says 300 Ω and two meters disagree.','6 V पर कॉपी में 200 Ω, पुर्जे पर 300 Ω है और दोनों मीटर अलग माप देते हैं।'),
+    'clarify',t('Verify the isolated resistor and meter ranges. 0.03 and 0.02 A are predictions, not observations.','अलग प्रतिरोध और मीटर की सीमा जाँचें। 0.03 और 0.02 A अनुमान हैं, प्रेक्षण नहीं।'))
+  // [quantity, unit, readings, task, source, correction, relation]
+  const extras = {
+    density:[t('Density','घनत्व'),'g/cm³',[2,2.1,20],t('Does the last sample differ?','क्या अंतिम नमूना अलग है?'),t('40 g fills 20 cm³.','40 g का आयतन 20 cm³ है।'),40/20,'ρ = m/V = 40/20'],
+    lever:[t('Lever','उत्तोलक'),'N',[2,3,40],t('What force balances the lever?','संतुलन के लिए कितना बल चाहिए?'),t('At balance, 8 N at 0.1 m opposes a force at 0.2 m. Both forces are perpendicular.','संतुलन में 0.1 m पर 8 N और दूसरी ओर 0.2 m पर बल है। दोनों बल लंबवत हैं।'),8*.1/.2,'F = 8 × 0.1/0.2'],
+    wave:[t('Wave frequency','तरंग आवृत्ति'),'Hz',[4,5,60],t('How many complete cycles per second?','एक सेकंड में कितने पूरे चक्र?'),t('The log confirms 12 cycles in 2 s.','रिकॉर्ड में 2 सेकंड में 12 चक्र हैं।'),12/2,'f = 12/2'],
+    spring:[t('Spring constant','स्प्रिंग नियतांक'),'N/m',[19,20,2],t('Does the calculated stiffness agree?','क्या गणित से कठोरता सही है?'),t('Ideal massless spring, mass 0.5 kg, period 1 s.','आदर्श द्रव्यमान रहित स्प्रिंग, द्रव्यमान 0.5 kg, आवर्त काल 1 सेकंड।'),4*Math.PI**2*.5,'k = 4π²m/T²'],
+    resonance:[t('Resonance','अनुनाद'),'m/s',[338,341,170],t('How far apart are adjacent resonances?','पास के अनुनादों में कितनी दूरी है?'),t('500 Hz. Successive tube lengths 0.17 and 0.51 m, same end correction.','500 Hz। क्रमिक लंबाइयाँ 0.17 और 0.51 m, समान सिरा संशोधन।'),2*500*(.51-.17),'v = 2f ΔL'],
+    parallel:[t('Parallel resistors','समांतर प्रतिरोध'),'Ω',[50,50,200],t('Series or parallel?','श्रेणी या समांतर?'),t('Two 100 Ω resistors share both nodes.','दोनों 100 Ω प्रतिरोधों के दोनों सिरे समान बिंदुओं से जुड़े हैं।'),1/(1/100+1/100),'R = 1/(1/100 + 1/100)'],
+    cooling:[t('Cooling rate','शीतलन दर'),'°C/min',[4,3,20],t('What was the average temperature drop per minute?','प्रति मिनट औसत तापमान गिरावट?'),t('Water cooled from 60 to 40 °C in 10 min.','10 मिनट में पानी 60 से 40 °C तक ठंडा हुआ।'),(60-40)/10,'(60 − 40)/10']
+  }[id]
+  if(!extras)throw Error('Unknown investigation')
+  const [title,unit,values,q,evidence,n,relation]=extras
+  return c(title,unit,values,q,t('Average the first two values.','पहले दो मानों का औसत लें।'),evidence,'correct',
+    t('Correct the calculation using the original inputs.','मूल आँकड़ों से गणना ठीक करें।')+' '+relation+' ≈ '+Number(n.toPrecision(6))+' '+unit,n)
+}
+const lessonIds=['failed','confirmed','missing','conflicting','light','shade','circuit','switch','meter','density','lever','wave','spring','resonance','parallel','cooling']
+
+;
+// Finite-amplitude period from the complete elliptic integral via AGM.
+function period(length, degrees=0, gravity=9.799) {
+  if (!(length>0 && degrees>=0 && degrees<180 && gravity>0)) throw RangeError()
+  let a=1,b=Math.cos(degrees*Math.PI/360)
+  for(let j=0;j<12;j++) [a,b]=[(a+b)/2, Math.sqrt(a*b)]
+  return 2*Math.PI*Math.sqrt(length/gravity)/a
+}
+function regress(pairs) {
+  if(pairs.length<2 || pairs.some(p=>p.length!==2||!p.every(Number.isFinite)))return null
+  const sum=fn=>pairs.reduce((s,[x,y])=>s+fn(x,y),0)
+  const x0=sum(x=>x)/pairs.length,y0=sum((x,y)=>y)/pairs.length
+  const xx=sum(x=>(x-x0)**2),yy=sum((x,y)=>(y-y0)**2)
+  if(xx<=1e-18)return null
+  const slope=sum((x,y)=>(x-x0)*(y-y0))/xx, intercept=y0-slope*x0
+  const residual=pairs.map(([x,y])=>y-(slope*x+intercept))
+  const sse=residual.reduce((s,e)=>s+e*e,0)
+  const se=pairs.length>2?Math.sqrt(sse/(pairs.length-2)/xx):null
+  return {slope,intercept,residual,se,r2:yy?1-sse/yy:null}
+}
+function modelPanel(root,mode) {
+  let timer,clean
+  const halt=()=>{clearTimeout(timer);window.speechSynthesis?.cancel()}
+  const reset=()=>{halt();clean?.();clean=null}
+  const frame='<div id="math" class="card"></div><div id="trace"></div>'
+  const source=t('Xu et al. · Damped Pendulum Dataset · air, trial 1 · derived mean periods','Xu आदि · Damped Pendulum Dataset · हवा, प्रयास 1 · औसत आवर्त काल')
+  const credit='<p class="muted">'+source+' · Apache 2.0 · cbf8267</p>'
+  const plot=(original,revised,unit,sources)=>{clean=graphExplorer(el('trace'),{original,revised,unit,sources})}
+  if(mode==='fit'){
+    const sets=[
+      ['T² (s²) / L (m)',labMeasurements.map(([l,p])=>[l,p*p]),4*Math.PI**2/9.799,'s²','s²/m'],
+      ['V (V) / I (A)',[[.01,2],[.02,4.01],[.03,6],[.04,8.2]],200,'V','Ω'],
+      ['F (N) / x (m)',[[.1,2],[.2,4],[.3,5.8],[.4,8]],20,'N','N/m'],
+      ['m (g) / V (cm³)',[[1,2],[2,4],[3,6.2],[4,8]],2,'g','g/cm³']
+    ]
+    root.innerHTML=`<label>${t('Vertical / horizontal axis','ऊर्ध्व / क्षैतिज अक्ष')}<select id="relation">${sets.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')}</select></label>
+      <p id="origin"></p><label>${t('Runs · one x,y pair per line, 3–40 runs','प्रति पंक्ति एक x,y जोड़ी, 3–40 प्रयास')}<textarea id="runs" rows="5" maxlength="1400"></textarea></label>
+      <div class="row">${btn('calculate',t('Fit all runs','सभी प्रयास मिलाएँ'),true)}${btn('restoreRuns',t('Restore example','उदाहरण लौटाएँ'))}</div>${frame}`
+    let example
+    function load(){
+      example=sets[+el('relation').value][1].map(p=>p.join(', ')).join('\n')
+      el('runs').value=example;fit()
+    }
+    function fit(){
+      reset()
+      const i=+el('relation').value,[,,theory,yUnit,sUnit]=sets[i],raw=el('runs').value
+      const origin=raw!==example?t('Edited data','संपादित डेटा'):i===0?source:t('Practice data','अभ्यास डेटा')
+      el('origin').textContent=origin+(i===0?' · g = 9.799 m/s²':'')
+      const pairs=raw.trim().split(/\n/).map(line=>line.split(',').map(v=>v.trim()?Number(v):NaN))
+      const f=regress(pairs)
+      if(!f||pairs.length<3||pairs.length>40||pairs.flat().some(x=>x<=0||x>1e6)){
+        el('math').textContent=t('Use 3–40 positive x,y pairs up to 10⁶, with distinct x values.','3–40 धनात्मक x,y जोड़ी दें, अधिकतम 10⁶ और अलग x मान रखें।');return
+      }
+      const slopes=pairs.map((_,j)=>regress(pairs.filter((_,k)=>k!==j))?.slope)
+      const delta=slopes.map(m=>m==null?-1:Math.abs(m-f.slope))
+      const influential=delta.indexOf(Math.max(...delta))
+      el('math').innerHTML=`<h2>y = ${num(f.slope)} x + (${num(f.intercept)})</h2>
+        <p>${t('Slope ± standard error','ढाल ± मानक त्रुटि')} · ${num(f.slope)} ± ${num(f.se)} ${sUnit} · R² = ${num(f.r2)}</p>
+        ${i===0&&f.slope>0?'<p>g = 4π² / '+t('slope','ढाल')+' ≈ '+num(4*Math.PI**2/f.slope)+' m/s²</p>':''}
+        <p>${t('Least squares minimizes squared vertical errors. R² describes fit, not calibration. Slope error assumes independent, equal-variance errors in y and fixed x.','न्यूनतम वर्ग विधि ऊर्ध्व त्रुटियों के वर्गों का योग घटाती है। R² मिलान बताता है, अंशांकन नहीं। ढाल की त्रुटि में x स्थिर और y की स्वतंत्र त्रुटियों का प्रसरण समान माना है।')}</p>
+        <p>${t('Largest slope change on omission','हटाने पर सर्वाधिक ढाल बदलाव')} · #${influential+1}. ${t('All original runs remain.','मूल प्रयास सुरक्षित हैं।')}</p>
+        <label>${t('Preview slope without run','प्रयास हटाकर ढाल देखें')}<select id="omit">${slopes.map((m,j)=>'<option value="'+j+'">#'+(j+1)+'</option>').join('')}</select></label>
+        <p id="impact" role="status"></p>
+        <p>${t('Original = observed. Revised = theory, y =','मूल = प्रेक्षित। संशोधित = सिद्धांत, y =')} ${num(theory)} x</p>
+        <div class="row">${btn('residual',t('Trace residuals','अवशेष देखें'))}${btn('both',t('Observed vs theory','प्रेक्षण और सिद्धांत'))}</div>`
+      const omit=el('omit')
+      omit.value=influential
+      omit.onchange=()=>el('impact').textContent='Δ '+t('slope','ढाल')+' = '+(slopes[omit.value]==null?'—':num(slopes[omit.value]-f.slope)+' '+sUnit)
+      omit.onchange()
+      const sources=pairs.map(([x],j)=>origin+' · x = '+x+' · '+t('observed − fit','प्रेक्षित − अनुमान')+' = '+num(f.residual[j])+' '+yUnit)
+      const draw=res=>{reset();plot(res?f.residual:pairs.map(p=>p[1]),res?undefined:pairs.map(p=>p[0]*theory),yUnit,sources)}
+      el('residual').onclick=()=>draw(true);el('both').onclick=()=>draw(false);draw(false)
+    }
+    el('relation').onchange=el('restoreRuns').onclick=load;el('calculate').onclick=fit
+    el('runs').oninput=()=>{reset();el('math').textContent=t('Refit to see this edit.','बदलाव के बाद फिर गणना करें।');el('origin').textContent=t('Edited data','संपादित डेटा')}
+    load()
+  }else{
+    const variants=[
+      [t('Measured vs ideal','माप और आदर्श'),(_,l,p)=>p,t('Five lengths, one recording per length. Compare the mean of five cycles with the ideal small-angle prediction.','पाँच लंबाइयाँ, प्रत्येक का एक रिकॉर्ड। पाँच चक्रों का औसत आदर्श छोटे कोण से मिलाएँ।')],
+      [t('Finite angle vs measured','वास्तविक कोण और माप'),(_,l,p)=>p,t('The reference now uses observed amplitude. Check damping and pivot friction independently.','अब संदर्भ प्रेक्षित आयाम पर है। अवमंदन और धुरी का घर्षण अलग जाँचें।')],
+      [t('Double length','दोगुनी लंबाई'),(_,l)=>period(2*l),'T ∝ √L. '+t('Check pivot to centre of mass.','धुरी से द्रव्यमान केंद्र तक जाँचें।')],
+      [t('Release at 60°','60° से छोड़ें'),(_,l)=>period(l,60),t('Larger angles lengthen the ideal period. Check release angle.','बड़े कोण पर आदर्श आवर्त काल बढ़ता है। कोण जाँचें।')],
+      [t('Miss one of ten swings','दस में एक कम गिनें'),p=>10*p/9,'10T / 9 · '+t('Recount full cycles.','पूरे चक्र फिर गिनें।')],
+      [t('Count one extra swing','एक अधिक गिनें'),p=>10*p/11,'10T / 11 · '+t('Compare same-direction crossings.','समान दिशा के पारगमन मिलाएँ।')],
+      [t('Timing offset','समय में अंतर'),p=>p+.02,t('Timer ends 0.2 s late over ten swings. Check a second clock.','दस दोलन में 0.2 सेकंड की देरी। दूसरी घड़ी से जाँचें।')],
+      [t('Missing count','गिनती गायब'),(p,l,m,j)=>j===2?null:p,t('An absent count leaves a gap. Request a new trial.','गिनती के बिना रिक्ति है। नया प्रयास माँगें।')],
+      [t('Clock drift','घड़ी का विचलन'),(p,l,m,j)=>p*(1+.01*j),t('Clock gains 1% more each run. Check a reference before and after.','हर प्रयास में घड़ी 1% और आगे। पहले और बाद में संदर्भ देखें।')]
+    ]
+    root.innerHTML=credit+`<label>${t('Change one assumption','एक धारणा बदलें')}<select id="variant">${variants.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')}</select></label>${frame}`
+    function update(){
+      reset()
+      const v=+el('variant').value,[name,fn,note]=variants[v]
+      const a=labMeasurements.map(([l,p,f])=>v===1?f:period(l))
+      const b=labMeasurements.map(([l,p],j)=>fn(a[j],l,p,j))
+      el('math').innerHTML=`<p class="eyebrow">${v<2?t('EXTERNAL DATA · MODEL → MEASURED','बाहरी डेटा · मॉडल → माप'):t('SIMULATION · IDEAL → MODIFIED','अनुकरण · आदर्श → बदलाव')}</p>
+        <p>${note}</p><p id="difference" role="status"></p>
+        <div class="row">${btn('sync',t('Replay paired values','जोड़ी सुनें'),true)}${btn('pause',t('Pause','रोकें'))}
+        <label><input id="slow" type="checkbox"> ${t('Slow','धीमा')}</label>${btn('resetModel',t('Reset','रीसेट'))}</div>`
+      function info(j){
+        const d=b[j]===null?null:b[j]-a[j]
+        return '#'+(j+1)+' · L = '+labMeasurements[j][0]+' m · '+num(a[j])+' → '+num(b[j])+' s · Δ '+num(d)+' s '+(d===null?t('missing','रिक्त'):'('+num(100*d/a[j])+'%)')
+      }
+      const select=j=>el('difference').textContent=info(j)
+      select(0)
+      clean=graphExplorer(el('trace'),{original:a,revised:b,unit:'s',sources:a.map((_,j)=>name+' · '+info(j)),onSelect:select})
+      let j=0
+      const pause=()=>{halt();stopGraph()}
+      function play(){
+        if(j===a.length){j=0;return}
+        graphMove(j)
+        select(j)
+        readLocal(info(j++))
+        timer=setTimeout(play,el('slow').checked?14000:9500)
+      }
+      el('sync').onclick=()=>{pause();if(j===a.length)j=0;play()}
+      el('pause').onclick=()=>{pause();window.speechSynthesis?.cancel()}
+      el('resetModel').onclick=()=>{el('variant').value=0;update()}
+    }
+    el('variant').onchange=update;update()
+  }
+  document.addEventListener('plotback-stop',halt)
+  el('trace').addEventListener('click',halt)
+  return ()=>{reset();document.removeEventListener('plotback-stop',halt)}
+}
+function answer(query){
+  const q=query.toLowerCase().normalize('NFKC')
+  const bank=[
+    [/double|length|lambai|लंबाई|दोगुन/, 'T = 2π√(L/g)',t('Double the length at small angles and the period grows by √2.','छोटे कोण पर लंबाई दोगुनी करने से आवर्त काल √2 गुना होता है।')],
+    [/gravity|गुरुत्व|g value/,'g = 4π²L/T²',t('A timing overestimate makes estimated gravity too small. Check metres and seconds.','अधिक समय से अनुमानित गुरुत्व कम होगा। मीटर और सेकंड जाँचें।')],
+    [/counter|गिनती|ginati|ginti|count|रुकी/,'T = t/N',t('Count full swings. If the count stopped, repeat. Elapsed time alone cannot give a period.','पूरे दोलन गिनें। गिनती रुक जाए तो दोहराएँ। केवल समय पर्याप्त नहीं।')],
+    [/average|missing|औसत|ausat|delete|हटाना|third observation|outlier/,'Evidence Lab · A/B',t('An average describes known values. It cannot verify a missing one. Check the independent count before excluding an unusual point.','औसत ज्ञात मानों का वर्णन है। गायब मान की पुष्टि नहीं। अलग माप हटाने से पहले स्वतंत्र गिनती देखें।')],
+    [/open switch|current|खुला स्विच|धारा/,'I = V/R',t('An open path blocks steady current. With a closed path, 6 V across 200 Ω gives 0.03 A.','खुले पथ में स्थिर धारा नहीं बहती। बंद पथ में 200 Ω पर 6 V से 0.03 A मिलता है।')],
+    [/accuracy|repeatability|सटीक|बार बार/,'Calibration · Δ = x − reference',t('Repeated values may agree while all are offset. Compare against a known reference.','दोहराए मान आपस में मिलकर भी गलत हो सकते हैं। ज्ञात संदर्भ से मिलाएँ।')],
+    [/period|दोलन|आवर्त/,'T = 2π√(L/g)',t('Check length, release angle and cycle count before inferring a cause.','कारण बताने से पहले लंबाई, कोण और गिनती जाँचें।')]
+  ]
+  const matches=bank.filter(([re])=>re.test(q))
+  if(!matches.length||/contradict|conflict|disagree|विरोध|both stopped|stopped.*confirm|confirm.*stopped|weather|price|cost|दाम/.test(q))return t('These notes cannot resolve that. Check the source with your teacher.','इन नोट्स से उत्तर नहीं मिला। शिक्षक के साथ स्रोत जाँचें।')
+  return matches[0][2]+' · '+matches[0][1]
+}
+function tutor(root){
+  root.innerHTML=`<p>${t('Local topic lookup · check each answer against the named law or trial.','स्थानीय विषय खोज · उत्तर का नियम या प्रयास से मिलान करें।')}</p><form><label>${t('Question','सवाल')}<input id="query" maxlength="200" required></label><button class="primary">${t('Find note','नोट खोजें')}</button></form>
+    <div class="row meta">${[t('Why not average?','औसत क्यों नहीं?'),t('Double length?','दोगुनी लंबाई?'),t('Open switch?','खुला स्विच?')].map(s=>'<button>'+s+'</button>').join('')}</div>
+    <p id="answer" role="status"></p>`
+  root.querySelector('form').onsubmit=e=>{e.preventDefault();el('answer').textContent=answer(el('query').value)}
+  const coach=document.createElement('div');root.append(coach);periodCoach(coach)
+  root.querySelectorAll('.row button').forEach(b=>b.onclick=()=>{el('query').value=b.textContent;root.querySelector('form').requestSubmit()})
+}
+
+// A structured, ungraded check. Free text always stays with the teacher.
+function periodCoach(root) {
+  root.innerHTML=`<details class="card"><summary>${t('Check my calculation','मेरी गणना जाँचें')}</summary>
+  <p>${t('An independent observer timed 10 full cycles in 19.1 seconds. Calculate the period in seconds.','एक स्वतंत्र प्रेक्षक ने 19.1 सेकंड में 10 पूरे दोलन मापे। सेकंड में आवर्त काल निकालें।')}</p>
+  <form><label>${t('Formula','सूत्र')}<select id="formula"><option>N / t</option><option>t / N</option></select></label>
+  <label>${t('Full cycles','पूर्ण दोलन')}<input required type="number" id="cycles" min="1"></label>
+  <label>${t('Period','आवर्त काल')}<input required type="number" step="any" id="periodAnswer"></label>
+  <label>${t('Unit','इकाई')}<select id="periodUnit"><option>s</option><option>ms</option><option>Hz</option></select></label>
+  <button>${t('Check one step','एक चरण जाँचें')}</button></form>
+  <ol id="attempts" role="log"></ol></details>`
+  root.querySelector('form').onsubmit=e=>{
+    e.preventDefault()
+    const n=+el('cycles').value,x=+el('periodAnswer').value,u=el('periodUnit').value
+    const hint=el('formula').selectedIndex===0?t('Period is time per cycle. Check the numerator.','आवर्त काल प्रति दोलन समय है। अंश जाँचें।'):
+      n!==10?t('Count returns in the same direction. A half-swing is not a cycle.','एक ही दिशा में वापसी गिनें। आधा झूला पूरा चक्र नहीं।'):
+      u!=='s'?t('The requested unit is seconds.','माँगी गई इकाई सेकंड है।'):
+      x===1.9||x===2?t('Keep both decimals until the final step.','अंतिम चरण तक दोनों दशमलव अंक रखें।'):
+      Math.abs(x-1.91)>1e-9?t('Multiply your result by the count to check the elapsed time.','अपना मान गिनती से गुणा करके कुल समय जाँचें।'):''
+    const result=document.createElement('li')
+    result.textContent=[el('formula').value,'N = '+n,x+' '+u,hint||t('Correct','सही')].join(' · ')
+    if(!hint||el('attempts').childElementCount>0)result.textContent+=' · 19.1 / 10 = 1.91 s'
+    el('attempts').append(result)
+  }
+}
+
+;
+// Views share a single, local notebook. A draft never replaces a completed record.
+const el=id=>document.getElementById(id)
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const num=n=>n==null?'—':Number(n.toPrecision(6))
+let language='en', page='home', dispose, draft=null, records=[], consent=false, storageError=false
+const t=(en,hi)=>language==='hi'?hi:en
+const main=el('main'), cacheKey='pb-lab-1'
+const btn=(id,label,primary=false)=>`<button id="${id}" class="${primary?'primary':''}">${esc(label)}</button>`
+const field=(key,label,required=false)=>`<label>${esc(label)}<textarea rows="2" maxlength="600" data-field="${key}" id="${key}" ${required?'required':''}>${esc(draft[key])}</textarea></label>`
+const notice=s=>{el('status').textContent=s}
+const names=()=>({
+  home:t('Home','मुखपृष्ठ'), start:t('Start the investigation','जाँच शुरू करें'),
+  library:t('Experiments','प्रयोग'),measure:t('Measure a swing','दोलन मापें'),twin:t('What changed?','क्या बदला?'),
+  fit:t('Fit a graph','ग्राफ़ का विश्लेषण'),exam:t('Practical exam','प्रायोगिक परीक्षा'), teacher:t('Teacher replay','शिक्षक समीक्षा'),
+  builder:t('Create a lesson','पाठ बनाएँ'),cost:t('School costs','स्कूल की लागत'),duo:t('Duo fault replay','डुओ त्रुटि जाँच'),
+  device:t('Device checks','उपकरण जाँच'),privacy:t('Privacy & storage','गोपनीयता और संग्रह'),help:t('Ask the lab','प्रयोग से पूछें')
+})
+const choices=()=>({keep:t('Keep','रखें'),correct:t('Correct','सुधारें'),repeat:t('Repeat','दोहराएँ'),clarify:t('Request evidence','प्रमाण माँगें')})
+const route=(key,more='')=>`<button class="tile" data-go="${key}"><strong>${names()[key]} →</strong>${more?'<span>'+more+'</span>':''}</button>`
+function persist(){
+  if(!consent)return
+  try{localStorage.setItem(cacheKey,JSON.stringify({records,draft,language}))}
+  catch{notice(t('Storage unavailable. This tab still has your work. Export before closing.','संग्रह उपलब्ध नहीं। काम इस टैब में है। बंद करने से पहले निर्यात करें।'))}
+}
+function restore(){
+  try{
+    const raw=localStorage.getItem(cacheKey)
+    if(!raw)return
+    const data=JSON.parse(raw),d=data.draft
+    const valid=a=>Array.isArray(a)&&a.length>0&&a.length<=200&&a.every(n=>n===null||Number.isFinite(n))
+    if(d && (!Number.isFinite(d.begin)||!Array.isArray(d.attempts)||
+      d.attempts.some(x=>!Array.isArray(x)||x.length!==2||!Object.hasOwn(choices(),x[0]))||
+      (d.custom&&(!valid(d.custom.original)||typeof d.custom.evidence!=='string'||typeof d.custom.source!=='string'))||
+      (d.stage>0&&!Object.hasOwn(choices(),d.initial))||(d.stage>1&&!Object.hasOwn(choices(),d.decision))))throw Error()
+    if(!Array.isArray(data.records)||data.records.some(r=>!valid(r.original)||!valid(r.revised)||typeof r.subject!=='string'||!Array.isArray(r.events))||
+      (d&&(!(lessonIds.includes(d.id)||d.custom&&valid(d.custom.original))||!Array.isArray(d.events)||![0,1,2,3].includes(d.stage))))throw Error()
+    records=data.records;draft=d;consent=true;language=data.language==='hi'?'hi':'en'
+  }catch{storageError=true}
+}
+function eventLog(tag){
+  if(draft&&draft.events.length<198)draft.events.push(Math.max(0,Date.now()-draft.begin)+' ms · '+draft.stage+' · '+tag)
+}
+function scenario(){return draft.custom||lesson(draft.id)}
+function launchScenario(custom,id='custom',exam=false,minutes=0){
+  if(draft&&!confirm(t('Replace your unfinished investigation?','अधूरी जाँच बदलें?')))return
+  draft={id,custom,exam,minutes,stage:0,begin:Date.now(),events:[],prediction:'',initial:'',decision:'',reason:'',viva:'',attempts:[],picked:null}
+  eventLog('start');eventLog('source selected');go('work')
+}
+function go(to){
+  if(draft?.exam&&!['work','home','privacy','device'].includes(to)){
+    notice(t('Finish or discard the exam before opening other tools.','दूसरे साधन खोलने से पहले परीक्षा पूरी करें या हटाएँ।'));return
+  }
+  if(to==='start'){launchScenario(null,'failed');return}
+  page=to;persist();render()
+}
+function deleteRecord(id){records=records.filter(r=>r.id!==id);persist();render()}
+function menu(open=false){
+  el('nav').hidden=!open
+  el('menu').setAttribute('aria-expanded',String(open))
+  el('menu').textContent=t('Tools','साधन')+(open?' −':' +')
+}
+function render(focus=true){
+  if(typeof dispose==='function')dispose()
+  dispose=null;stopGraph();menu();notice('')
+  document.documentElement.lang=language
+  el('skip').textContent=t('Skip to investigation','जाँच पर जाएँ')
+  el('lang').textContent=t('हिन्दी','English')
+  el('lang').lang=t('hi','en')
+  el('nav').innerHTML='<div class="grid">'+Object.keys(names()).filter(k=>!['home','start'].includes(k)).map(k=>route(k)).join('')+'</div>'
+  el('foot').innerHTML='<div class="row">'+btn('storage',consent?t('Saved locally','स्थानीय संग्रह'):t('Private session','निजी सत्र'))+t('PlotBack · Offline Evidence Lab','प्लॉटबैक · ऑफ़लाइन प्रमाण प्रयोगशाला')+'</div>'
+  el('storage').onclick=()=>go('privacy')
+  main.innerHTML='<h1>'+esc(names()[page])+'</h1><div id="panel"></div>'
+  const root=el('panel')
+  switch(page){
+    case 'home':homeView();break
+    case 'work':investigate();break
+    case 'library':library(root);break
+    case 'exam':examView(root);break
+    case 'measure':dispose=measurePanel(root);break
+    case 'fit':case 'twin':dispose=modelPanel(root,page);break
+    case 'teacher':case 'builder':case 'cost':dispose=teacherPanel(root,records,page==='teacher'?'replay':page);break
+    case 'device':devicePanel(root);break
+    case 'duo':mountDuo(root,language==='hi');break
+    case 'help':tutor(root);break
+    case 'privacy':privacy(root);break
+  }
+  refreshAccess()
+  document.title=main.querySelector('h1').textContent+' · PlotBack'
+  if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
+}
+function homeView(){
+  main.innerHTML=`${storageError?'<p class="note">'+t('Saved work could not be loaded. Check storage settings.','संग्रह नहीं खुला। सेटिंग जाँचें।')+'</p>':''}
+    ${draft?'<div class="row card">'+btn('resume',t('Resume investigation','जाँच जारी रखें'),true)+btn('discard',t('Discard draft','मसौदा हटाएँ'))+'</div>':''}
+    <section class="hero"><div><p class="eyebrow">${t('EVIDENCE LAB   /   01','प्रमाण प्रयोगशाला   /   01')}</p>
+    <h1>${t('Can you hear the mistake?','क्या आपको गलती सुनाई देती है?')}</h1>
+    <p>${t('Three pendulum readings. One jumps out. Would you trust it?','लोलक के तीन माप। एक सबसे अलग है। क्या उस पर भरोसा करेंगे?')}</p>
+    ${btn('begin',names().start,true)}</div>
+    <svg aria-hidden="true" viewBox="0 0 300 245" fill="none">
+    <g stroke="#81c6cb" stroke-dasharray="2 6"><path d="M12 168H288M12 116H288M12 64H288M12 12H288"/></g>
+    <path d="M18 78L142 75L270 24" stroke="#84efdb" stroke-width="3"/>
+    ${[78,75,24].map((y,i)=>`<g transform="translate(${i*124+20} ${y})" stroke="${i===2?'#ffcf79':'#83efdb'}" stroke-linecap="round"><path d="M0 0V${175-y}" stroke-width="4" opacity=".45"/><circle r="8" fill="#103449" stroke-width="4"/></g>`).join('')}
+    <g stroke-linecap="round" stroke-width="3">${Array.from({length:49},(_,i)=>{
+      const h=2+Math.abs(Math.cos(i*1.4))*Math.pow(Math.sin(i*Math.PI/16),2)*(i>32?23:15)
+      return `<path stroke="${i>32?'#ffcf79':'#83efdb'}" d="M${6+6*i} ${211-h}v${2*h}"/>`
+    }).join('')}</g></svg></section>
+    <p class="meta muted">${t('Practice data · English & Hindi · No account or equipment needed','अभ्यास डेटा · हिन्दी और अंग्रेज़ी · खाता या उपकरण आवश्यक नहीं')}</p>
+    <div class="grid">${route('measure',t('Time your own experiment.','अपने प्रयोग का समय लें।'))}
+    ${route('teacher',t('Open an Evidence Passport.','प्रमाण पासपोर्ट खोलें।'))}${route('library',t('Explore light, circuits and more.','प्रकाश, परिपथ और अन्य प्रयोग।'))}</div>
+    <h2>${t('Explore the science','विज्ञान समझें')}</h2><div class="grid">${['twin','fit','exam','help','builder','cost','device','duo','privacy'].map(k=>route(k)).join('')}</div>`
+  el('begin').onclick=()=>go('start')
+  if(draft){
+    el('resume').onclick=()=>go('work')
+    el('discard').dataset.noAuto=''
+    el('discard').onclick=()=>{if(confirm(t('Delete the unfinished work?','अधूरा काम हटाएँ?'))){draft=null;go('home')}}
+  }
+}
+function privacy(root){
+  root.innerHTML=`<p>${t('Anyone sharing this browser profile may see local work. Save only with consent. File storage varies by browser. Keep a Passport for reliable handoff.','इस ब्राउज़र का उपयोग करने वाले अन्य लोग सहेजा काम देख सकते हैं। सहमति से ही सहेजें। फ़ाइल संग्रह अलग हो सकता है। पासपोर्ट भी रखें।')}</p>
+    ${btn('save',consent?t('Remove notebook from disk · keep in tab','संग्रह हटाकर टैब में रखें'):t('Save notebook and resume after reload','कॉपी सहेजें और फिर खोलें'),true)}
+    ${btn('clear',t('Clear notebook and timer drafts','कॉपी और टाइमर के मसौदे मिटाएँ'))}
+    <p class="meta">${t('Timing drafts use a separate opt-in. Clear does not delete downloaded files.','टाइमर के मसौदे अलग से सहेजें। डाउनलोड की गई फ़ाइलें नहीं मिटेंगी।')}</p>`
+  el('clear').dataset.noAuto=''
+  if(storageError)el('save').textContent=t('Remove unreadable saved notebook','अपठनीय कॉपी हटाएँ')
+  el('save').onclick=()=>{
+    if(consent||storageError){
+      if(!confirm(t('Remove saved data from storage?','सहेजा डेटा हटाएँ?')))return
+      try{localStorage.removeItem(cacheKey);storageError=false}catch{notice(t('Cannot access storage.','संग्रह उपलब्ध नहीं।'));return}
+      consent=false
+    }else{
+      try{localStorage.setItem(cacheKey,JSON.stringify({records,draft,language}));consent=true}catch{notice(t('Storage unavailable. Use this tab.','संग्रह उपलब्ध नहीं। इसी टैब में रहें।'));return}
+    }
+    render()
+  }
+  el('clear').onclick=()=>{
+    if(confirm(t('Clear all investigations and measurement drafts?','सभी जाँच और माप मसौदे हटाएँ?'))){
+      draft=null;records=[];consent=false;clearMeasureDraft()
+      try{localStorage.removeItem(cacheKey);storageError=false}catch{storageError=true}
+      go('home')
+    }
+  }
+}
+function library(root){
+  const done=id=>records.filter(r=>r.lesson===id).at(-1)
+  const retry=lessonIds.filter(id=>done(id)?.review)
+  const card=id=>`<button class="tile" data-lesson="${id}"><strong>${lesson(id).title}</strong><span>${lesson(id).question}</span></button>`
+  root.innerHTML=(retry.length?`<h2>${t('Revisit these ideas','फिर से अभ्यास करें')}</h2><div class="grid">${retry.map(card).join('')}</div>`:'')+
+    `<h2>${t('Practice library','अभ्यास संग्रह')}</h2><div class="grid">${lessonIds.map(card).join('')}</div>`
+}
+function examView(root){
+  root.innerHTML=`<div class="card"><h2>${t('Time ten full swings','दस पूरे दोलनों का समय लें')}</h2>
+    <p>${t('Practice assessment with supplied data. Set up a string, a bob and a timer or use the sample log. Start and finish at the same point in the same direction. Use a small angle and keep the swing path clear.','दिए डेटा से अभ्यास परीक्षा। धागा, गोलक और टाइमर या नमूना रिकॉर्ड लें। एक ही दिशा और स्थान पर शुरू और समाप्त करें। कोण छोटा और रास्ता खाली रखें।')}</p>
+    <form><label><input type="checkbox" required> ${t('I checked the setup or sample log.','मैंने व्यवस्था या नमूना रिकॉर्ड जाँचा।')}</label>
+    <label>${t('Time allowance in minutes · 0 for untimed, no automatic submission','समय सीमा मिनट में · 0 बिना सीमा, स्वतः जमा नहीं होगा')}<input type="number" id="minutes" value="0" min="0" max="360" required></label>
+    <button class="primary">${t('Begin without hints','बिना संकेत शुरू करें')}</button></form></div>`
+  root.querySelector('form').onsubmit=e=>{e.preventDefault();launchScenario(null,'failed',true,Number(el('minutes').value))}
+}
+function revisedSeries(c,d){
+  const a=[...c.original],i=a.length-1
+  if(d.decision==='repeat'||d.decision==='clarify')a[i]=null
+  if(d.decision==='correct'&&Number.isFinite(c.correction))a[i]=c.correction
+  return a
+}
+function investigate(){
+  const d=draft,c=scenario(),k=d.stage,a=c.original,last=a.length-1
+  const options=choices(),exam=d.exam
+  const ask=c.question||t('Can you trust the final observation?','क्या अंतिम माप भरोसेमंद है?')
+  const revised=revisedSeries(c,d)
+  const stem=k===0?ask:k===1?t('Check the source','स्रोत जाँचें'):k===2?t('Defend your decision','निर्णय समझाएँ'):t('Review before saving','सहेजने से पहले जाँचें')
+  const corrected=c.expected==='correct', open=c.expected==='open'
+  const supported=open||c.expected===d.decision||d.id==='missing'&&d.decision==='repeat'
+  const question=t('Reading','माप')+' #'+a.length+' ('+num(a[last])+' '+c.unit+') · '+(d.decision==='repeat'?t('What will you change when you repeat this trial?','दोहराते समय क्या बदलेंगे?'):
+    d.decision==='clarify'?t('Which independent check would settle this?','कौन सी स्वतंत्र जाँच निर्णय में मदद करेगी?'):
+    d.decision==='correct'?t('What source justifies a correction rather than a guess?','कौन सा स्रोत सुधार का आधार है?'):
+    t('Which new fact would make you reconsider?','किस नए प्रमाण से आपका विचार बदलेगा?'))
+  const coach=d.decision==='correct'&&!corrected?t('Look for a documented replacement. A prediction alone cannot correct a record.','सुधार के लिए प्रमाणित मान खोजें। केवल अनुमान से सुधार नहीं कर सकते।'):
+    d.decision==='keep'?t('Can you verify both the unit and how the reading was taken?','इकाई और माप लेने का तरीका दोनों जाँचें।'):
+    d.decision==='repeat'?t('Before repeating, look for a second observation that already settles the question.','दोहराने से पहले जाँचें कि क्या दूसरा माप पहले ही प्रश्न हल करता है।'):
+    t('Which part of the original record is already verified?','मूल रिकॉर्ड का कौन सा हिस्सा प्रमाणित है?')
+  const select=key=>`<fieldset><legend>${key==='initial'?t('Your first decision','पहला निर्णय'):t('Your decision after checking','जाँच के बाद निर्णय')}</legend><div class="row">${Object.entries(options).map(([id,label])=>`<label><input type="radio" name="vote" value="${id}" data-field="${key}" ${d[key]===id?'checked':''} required> ${label}</label>`).join('')}</div></fieldset>`
+  const log=`<div class="note"><strong>${t('Source record','स्रोत रिकॉर्ड')}</strong><br>${esc(c.evidence)}</div>`
+  const mean=revised.filter(Number.isFinite)
+  const reason=c.why||t('Compare the final entry with the supplied record. Discuss your justification with a teacher.','अंतिम माप का रिकॉर्ड से मिलान करें। अपना तर्क शिक्षक से साझा करें।')
+  const invalid=!open&&!supported
+  const checks=[
+    t('Source','स्रोत')+' · '+c.source+' · '+c.unit,
+    t('Original readings available','मूल माप उपलब्ध')+' '+a.filter(Number.isFinite).length+'/'+a.length,
+    t('Calibration','अंशांकन')+' · '+(c.calibration||t('No independent calibration attached','स्वतंत्र अंशांकन संलग्न नहीं')),
+    t('Repeatability','पुनरावृत्ति')+' · '+t('Only compare trials with matching conditions.','समान परिस्थितियों के प्रयास ही मिलाएँ।'),
+    t('Uncertainty','अनिश्चितता')+' · '+(c.uncertainty||t('Unknown. Do not assume zero.','अज्ञात। शून्य न मानें।'))
+  ]
+  const outcome=invalid?t('Review the decision with a teacher','शिक्षक के साथ निर्णय जाँचें'):d.decision==='repeat'?t('Repeat measurement','माप दोहराएँ'):
+    d.decision==='clarify'||open||revised.includes(null)?t('Additional evidence required','अधिक प्रमाण चाहिए'):t('Ready for review','समीक्षा के लिए तैयार')
+  let body=''
+  if(k===0){
+    body=`${c.objective?'<p>'+esc(c.objective)+'</p>':''}<p>${esc(c.instructions)}</p>
+      ${field('prediction',t('What do you expect? (optional)','आपका अनुमान (वैकल्पिक)'))}
+      <div id="plot"></div>
+      ${!exam&&c.assistant?'<p class="note"><strong>'+t('Rule-based suggestion','नियम का सुझाव')+'</strong> · '+esc(c.assistant)+'</p>':''}
+      ${select('initial')}${field('firstReason',t('First thought (optional)','पहला विचार (वैकल्पिक)'))}`
+  }else if(k===1){
+    body=`<p>${t('First decision','पहला निर्णय')} · ${esc(options[d.initial])} · ${esc(a.map(num).join(' / '))} ${esc(c.unit)}</p>${log}
+      ${!exam&&d.attempts.length?'<p role="status">'+coach+'</p>':''}
+      ${select('decision')}
+      ${exam?field('calculation',t('Show your period calculation and explain its limits.','आवर्त काल की गणना और उसकी सीमा लिखें।'),true):''}
+      ${field('reason',t('What does the evidence tell you?','प्रमाण क्या बताता है?'),true)}`
+  }else if(k===2){
+    body=`${log}<p>${t('Your choice','आपका निर्णय')} · ${options[d.decision]}</p>
+      ${!exam&&!open?`<div class="card"><h2>${t('Evidence check','प्रमाण जाँच')} · ${options[c.expected]}</h2>${esc(reason)}</div>`:''}
+      <p>${t('Your notebook · original → proposed final value','आपकी कॉपी · मूल → प्रस्तावित अंतिम मान')} <strong>${num(a[last])} → ${num(revised[last])} ${esc(c.unit)}</strong></p>
+      ${d.decision==='correct'&&!corrected?'<p class="note">'+t('No documented replacement. The original stays unchanged.','बदला हुआ माप प्रमाणित नहीं है। मूल माप सुरक्षित है।')+'</p>':''}
+      <div id="plot"></div>
+      ${!exam&&!invalid&&!open&&['failed','confirmed'].includes(d.id)&&mean.length?'<p>'+t('Mean of retained entries','रखे गए मापों का औसत')+' = '+num(mean.reduce((s,x)=>s+x,0)/mean.length)+' s</p>':''}
+      <h2>${t('Practical viva','मौखिक परीक्षा')}</h2>${field('viva',question,true)}
+      ${btn('speak',t('Hear the question','प्रश्न सुनें'))}
+      ${!exam?btn('hint',t('Hint','संकेत'))+'<p id="hintText" role="status"></p>':''}
+      ${field('nextTest',t('How would you test this in a different setup? (optional)','दूसरी व्यवस्था में इसे कैसे जाँचेंगे? (वैकल्पिक)'))}`
+  }else{
+    body=`<div class="card"><h2>${exam?t('Practical record','प्रयोग रिकॉर्ड'):outcome}</h2>
+      <ul>${checks.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+      <p>${esc(a.map(num).join(' / '))} → ${esc(revised.map(num).join(' / '))} ${esc(c.unit)}</p>
+      <strong>${options[d.initial]} → ${options[d.decision]}</strong><p>${esc(d.reason)}</p>
+      <p>${esc(d.calculation)} ${esc(question)} ${esc(d.viva)}</p>
+      <p>${t('Text answers are for human review. Only share your record after checking it.','लिखित उत्तर शिक्षक जाँचेंगे। रिकॉर्ड जाँचने के बाद ही साझा करें।')}</p></div>
+      <label><input id="confirmSave" type="checkbox" required> ${t('I have reviewed this record.','मैंने रिकॉर्ड जाँच लिया है।')}</label>`
+  }
+  main.innerHTML=`<p class="eyebrow">${esc(c.title)}  /  ${k+1} ${t('of','/')} 4</p><h1>${esc(stem)}</h1>
+    <p class="muted">${esc(c.source)} · ${esc(c.unit)} <span id="clock"></span></p>
+    <form id="flow">${body}<div class="row meta">
+    <button class="primary" id="proceed" type="submit" data-no-auto>${[t('Reveal the source','स्रोत देखें'),t('Check my decision','निर्णय जाँचें'),t('Review my work','समीक्षा करें'),t('Save investigation','जाँच सहेजें')][k]}</button>
+    ${k>0&&k!==1?'<button type="button" id="prevStep">'+t('Back','पीछे')+'</button>':''}</div></form>`
+  if(k===1&&d.attempts.length)main.querySelector('h1').textContent=t('Review the source and try again','स्रोत जाँचकर फिर प्रयास करें')
+  const form=el('flow')
+  form.querySelectorAll('button:not(#proceed)').forEach(b=>b.type='button')
+  let timer,cleanup
+  if(d.minutes){
+    const tick=()=>{const left=Math.ceil((d.begin+d.minutes*60000-Date.now())/1000)
+      el('clock').textContent=left>0?' · '+left+t(' s left',' सेकंड शेष'):t(' · Time reached. Review before submitting.',' · समय पूरा। जमा करने से पहले जाँचें।')}
+    tick();timer=setInterval(tick,1000)
+  }
+  if(el('plot')){
+    cleanup=graphExplorer(el('plot'),{original:a,initialIndex:d.picked,startRevised:k===2,times:c.times,revised:k===2?revised:undefined,unit:c.unit,
+      sources:a.map((_,i)=>i===last&&k===2?c.evidence:c.source),disputed:last,confirmed:k===2&&!exam&&c.expected==='keep'?last:undefined,
+      onSelect:i=>{d.picked=i;persist()}})
+    el('plot').querySelectorAll('button').forEach(b=>b.type='button')
+
+  }
+  dispose=()=>{clearInterval(timer);if(typeof cleanup==='function')cleanup();window.speechSynthesis?.cancel()}
+  if(el('speak'))el('speak').onclick=()=>readLocal(question)
+  let hints=0
+  if(el('hint'))el('hint').onclick=()=>{
+    eventLog('hint')
+    el('hintText').textContent=hints++===0?t('Name one assumption you made.','अपनी एक धारणा बताएँ।'):t('Which independent instrument could test that assumption?','कौन सा स्वतंत्र यंत्र उसे जाँच सकता है?');persist()
+  }
+  if(el('prevStep'))el('prevStep').onclick=()=>{d.stage--;go('work')}
+  form.oninput=e=>{
+    const key=e.target.dataset.field
+    if(!key)return
+    d[key]=e.target.value
+    if(key==='initial'||key==='decision')eventLog('choice '+d[key])
+    persist()
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    if(!form.isConnected||e.submitter?.id!=='proceed')return
+    if([...form.querySelectorAll('textarea[required]')].some(x=>!x.value.trim())){
+      notice(t('Write your answer before continuing.','आगे बढ़ने से पहले उत्तर लिखें।'));return
+    }
+    if(k===1&&!exam&&!open&&!d.attempts.length&&d.decision!==c.expected&&!(d.id==='missing'&&d.decision==='repeat')){
+      d.attempts.push([d.decision,d.reason]);eventLog('hint after first attempt');go('work');return
+    }
+    if(k<3){eventLog(['source revealed','decision recorded','viva recorded'][k]);d.stage++;go('work');return}
+    eventLog('completed')
+    const r={id:String(d.begin),date:new Date().toISOString(),lang:language,lesson:d.id,review:invalid||d.attempts.length>0,
+      subject:(exam?t('Exam · ','परीक्षा · '):'')+c.title,source:c.source,unit:c.unit,original:a.slice(),revised,
+      initial:options[d.initial]+' · '+(d.firstReason||''),decision:options[d.decision]+' · '+outcome,assistant:exam?'':c.assistant||'',
+      prediction:d.prediction,evidence:c.evidence,reason:[...d.attempts.map(([x,y])=>options[x]+' · '+y),d.reason,d.calculation].filter(Boolean).join('\n'),
+      viva:[question,d.viva,d.nextTest].filter(Boolean).join('\n'),calibration:checks[2],uncertainty:checks[4],events:d.events}
+    if(!records.some(x=>x.id===r.id))records.unshift(r)
+    draft=null;persist();renderDone(r)
+  }
+}
+function renderDone(r){
+  page='done';dispose?.();dispose=null;stopGraph()
+  main.innerHTML=`<h1 tabindex="-1">${t('Investigation saved','जाँच सहेजी गई')}</h1>
+    <p>${consent?t('Local notebook','स्थानीय कॉपी'):t('In this tab only. Export before closing.','केवल इस टैब में। बंद करने से पहले निर्यात करें।')}</p>
+    <div class="card"><h2>${esc(r.subject)}</h2>${esc(r.decision)}<p>${esc(r.reason)}</p></div>
+    <div class="grid">${route('teacher',t('Review and export your Passport.','पासपोर्ट देखें और निर्यात करें।'))}
+    ${['failed','confirmed','missing','conflicting'].includes(r.lesson)?'<button class="tile" data-lesson="'+(r.lesson==='failed'?'confirmed':'failed')+'">'+t('Same numbers, different source →','वही अंक, अलग स्रोत →')+'</button>':''}
+    <button class="tile" data-lesson="${r.lesson==='light'?'circuit':'light'}">${t('Transfer to another experiment →','दूसरा प्रयोग आज़माएँ →')}</button>${route('library')}</div>`
+  main.querySelector('h1').focus();scrollTo(0,0)
+}
+function readLocal(s){
+  stopGraph()
+  const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith(language))
+  if(!voice||accessPrefs().silent){notice(t('Use the written question. No local voice selected.','लिखा हुआ प्रश्न पढ़ें। स्थानीय आवाज़ उपलब्ध नहीं।'));return}
+  const u=new SpeechSynthesisUtterance(s);u.voice=voice;u.lang=voice.lang;u.rate=accessPrefs().speechRate
+  speechSynthesis.cancel();speechSynthesis.speak(u)
+}
+function appCommand(action){
+  if(action==='stop'){stopGraph();window.speechSynthesis?.cancel();return true}
+  if(action==='back'){if(el('prevStep'))el('prevStep').click();else go('home');return true}
+  if(action==='explain'){if(draft?.exam)return false;go('help');return true}
+  if(['home','start','teacher','twin','measure','exam','help'].includes(action)){
+    if(draft?.exam&&action!=='home')return false
+    if(action==='start'&&draft){go('work');return true}
+    go(action);return true
+  }
+  if(page==='work'&&['keep','correct','retry','clarify'].includes(action)){
+    const input=document.querySelector('input[name=vote][value="'+(action==='retry'?'repeat':action)+'"]')
+    if(input){input.click();input.focus();return true}
+    return false
+  }
+  return graphMove(action)
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-go],button[data-lesson]')
+  if(!b)return
+  if(b.dataset.go)go(b.dataset.go)
+  else launchScenario(null,b.dataset.lesson)
+})
+el('home').onclick=()=>go('home')
+el('menu').onclick=()=>menu(el('nav').hidden)
+el('lang').onclick=()=>{language=t('hi','en');persist();if(page==='done')page='teacher';render()}
+restore();initAccess(el('access'));render(false)
+
+</script></body></html>

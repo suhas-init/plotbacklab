@@ -1,0 +1,28 @@
+{
+  "hashes": {
+    "DuoProtocol.kt": "3d113a835116bd2b97544f6f291272ed0e5b6b17e308897f00f7e933d432ded2",
+    "DuoMachines.kt": "47a4f5a78609660412e156cdca4133fd7da3be0fbe5d3000f69ceb495bb7c074",
+    "DuoTraceTest.kt": "14b40c80bb965d1e9e9c585d7bcafb99d00ac137bb9ab74058e656a0c6520575",
+    "probe.gradle": "ea139d7fb853a8b2f1575e17711fc06e5c4e1e51d3a50c44ec62ef24db077892"
+  },
+  "fingerprint": "88ba0f4f6934ef32596c90aa577fedeb1e1a68f16973b47876cc5a3fd513abb4",
+  "asserted": [
+    "lostStart",
+    "noReply",
+    "duplicateStart",
+    "silence",
+    "restart",
+    "cancel",
+    "lateSequence",
+    "duplicateSequence",
+    "delayed",
+    "version",
+    "badJson",
+    "partial",
+    "wrongSession",
+    "invalidTiming",
+    "wrongCount",
+    "handshakeTimeout",
+    "cameraStopped"
+  ]
+}
