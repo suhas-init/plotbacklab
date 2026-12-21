@@ -1,0 +1,962 @@
+[
+ {
+  "seed": 2048,
+  "hz": 98,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 97.98992824142648,
+  "dominant": 195.9908211488251,
+  "fundamental_error": 0.010071758573516831,
+  "dominant_error": 0.009178851174908687
+ },
+ {
+  "seed": 2049,
+  "hz": 98,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 97.98992841871598,
+  "dominant": 97.98992841871598,
+  "fundamental_error": 0.010071581284023523,
+  "dominant_error": 0.010071581284023523
+ },
+ {
+  "seed": 2050,
+  "hz": 98,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 97.98967776272414,
+  "dominant": 195.99056774215725,
+  "fundamental_error": 0.010322237275858015,
+  "dominant_error": 0.009432257842746594
+ },
+ {
+  "seed": 2051,
+  "hz": 98,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 97.98974930781883,
+  "dominant": 97.98974930781883,
+  "fundamental_error": 0.010250692181173804,
+  "dominant_error": 0.010250692181173804
+ },
+ {
+  "seed": 2052,
+  "hz": 98,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 97.98281023566932,
+  "dominant": 195.98925988152365,
+  "fundamental_error": 0.017189764330680646,
+  "dominant_error": 0.010740118476348925
+ },
+ {
+  "seed": 2053,
+  "hz": 98,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 97.99036500556807,
+  "dominant": 97.99036500556807,
+  "fundamental_error": 0.009634994431934274,
+  "dominant_error": 0.009634994431934274
+ },
+ {
+  "seed": 2054,
+  "hz": 98,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 98.00053082253915,
+  "dominant": 195.98869094759687,
+  "fundamental_error": 0.0005308225391473798,
+  "dominant_error": 0.011309052403134956
+ },
+ {
+  "seed": 2055,
+  "hz": 98,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 97.987875709246,
+  "dominant": 97.987875709246,
+  "fundamental_error": 0.012124290754002232,
+  "dominant_error": 0.012124290754002232
+ },
+ {
+  "seed": 2056,
+  "hz": 146.83,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 146.8332219708435,
+  "dominant": 293.65666416465876,
+  "fundamental_error": 0.0032219708434979566,
+  "dominant_error": 0.0033358353412609176
+ },
+ {
+  "seed": 2057,
+  "hz": 146.83,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 146.83322178992407,
+  "dominant": 146.83322178992407,
+  "fundamental_error": 0.003221789924054974,
+  "dominant_error": 0.003221789924054974
+ },
+ {
+  "seed": 2058,
+  "hz": 146.83,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 146.83462136767804,
+  "dominant": 293.65692645894563,
+  "fundamental_error": 0.0046213676780269,
+  "dominant_error": 0.003073541054391171
+ },
+ {
+  "seed": 2059,
+  "hz": 146.83,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 146.8330131422275,
+  "dominant": 146.8330131422275,
+  "fundamental_error": 0.0030131422274735087,
+  "dominant_error": 0.0030131422274735087
+ },
+ {
+  "seed": 2060,
+  "hz": 146.83,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 146.8292574970264,
+  "dominant": 293.6571767975319,
+  "fundamental_error": 0.0007425029736225497,
+  "dominant_error": 0.002823202468107411
+ },
+ {
+  "seed": 2061,
+  "hz": 146.83,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 146.8344809706974,
+  "dominant": 146.8344809706974,
+  "fundamental_error": 0.0044809706973865104,
+  "dominant_error": 0.0044809706973865104
+ },
+ {
+  "seed": 2062,
+  "hz": 146.83,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 146.8275804223233,
+  "dominant": 293.6554845136182,
+  "fundamental_error": 0.002419577676704421,
+  "dominant_error": 0.0045154863818197555
+ },
+ {
+  "seed": 2063,
+  "hz": 146.83,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 146.83228577438678,
+  "dominant": 146.83228577438678,
+  "fundamental_error": 0.0022857743867632507,
+  "dominant_error": 0.0022857743867632507
+ },
+ {
+  "seed": 2064,
+  "hz": 220,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 220.01016200466486,
+  "dominant": 439.9885680722053,
+  "fundamental_error": 0.010162004664863389,
+  "dominant_error": 0.011431927794717467
+ },
+ {
+  "seed": 2065,
+  "hz": 220,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 220.01016191554746,
+  "dominant": 220.01016191554746,
+  "fundamental_error": 0.010161915547456601,
+  "dominant_error": 0.010161915547456601
+ },
+ {
+  "seed": 2066,
+  "hz": 220,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 220.00886201037136,
+  "dominant": 439.9884926006019,
+  "fundamental_error": 0.008862010371359474,
+  "dominant_error": 0.011507399398112739
+ },
+ {
+  "seed": 2067,
+  "hz": 220,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 220.0105142967546,
+  "dominant": 220.0105142967546,
+  "fundamental_error": 0.010514296754593033,
+  "dominant_error": 0.010514296754593033
+ },
+ {
+  "seed": 2068,
+  "hz": 220,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 220.00774397701622,
+  "dominant": 439.9875011291949,
+  "fundamental_error": 0.0077439770162186505,
+  "dominant_error": 0.012498870805075057
+ },
+ {
+  "seed": 2069,
+  "hz": 220,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 220.013752895262,
+  "dominant": 220.013752895262,
+  "fundamental_error": 0.01375289526200163,
+  "dominant_error": 0.01375289526200163
+ },
+ {
+  "seed": 2070,
+  "hz": 220,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 220.00883251857502,
+  "dominant": 439.98616746427814,
+  "fundamental_error": 0.008832518575019321,
+  "dominant_error": 0.013832535721860495
+ },
+ {
+  "seed": 2071,
+  "hz": 220,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 220.01523538290817,
+  "dominant": 220.01523538290817,
+  "fundamental_error": 0.015235382908173278,
+  "dominant_error": 0.015235382908173278
+ },
+ {
+  "seed": 2072,
+  "hz": 261.63,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 261.6405274485364,
+  "dominant": 523.2673583430272,
+  "fundamental_error": 0.010527448536379325,
+  "dominant_error": 0.007358343027249248
+ },
+ {
+  "seed": 2073,
+  "hz": 261.63,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 261.6405274561177,
+  "dominant": 261.6405274561177,
+  "fundamental_error": 0.010527456117699785,
+  "dominant_error": 0.010527456117699785
+ },
+ {
+  "seed": 2074,
+  "hz": 261.63,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 261.64132857275035,
+  "dominant": 523.267188309621,
+  "fundamental_error": 0.011328572750358035,
+  "dominant_error": 0.007188309621028566
+ },
+ {
+  "seed": 2075,
+  "hz": 261.63,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 261.64032462874854,
+  "dominant": 261.64032462874854,
+  "fundamental_error": 0.010324628748549003,
+  "dominant_error": 0.010324628748549003
+ },
+ {
+  "seed": 2076,
+  "hz": 261.63,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 261.6458103216167,
+  "dominant": 523.265856552758,
+  "fundamental_error": 0.01581032161669782,
+  "dominant_error": 0.005856552758018552
+ },
+ {
+  "seed": 2077,
+  "hz": 261.63,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 261.64056945621223,
+  "dominant": 261.64056945621223,
+  "fundamental_error": 0.010569456212238038,
+  "dominant_error": 0.010569456212238038
+ },
+ {
+  "seed": 2078,
+  "hz": 261.63,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 261.6452762432919,
+  "dominant": 523.2664846952257,
+  "fundamental_error": 0.015276243291907576,
+  "dominant_error": 0.006484695225708492
+ },
+ {
+  "seed": 2079,
+  "hz": 261.63,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 261.6419812552843,
+  "dominant": 261.6419812552843,
+  "fundamental_error": 0.011981255284297276,
+  "dominant_error": 0.011981255284297276
+ },
+ {
+  "seed": 2080,
+  "hz": 329.63,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 329.63325549294257,
+  "dominant": 659.2662824475415,
+  "fundamental_error": 0.0032554929425714363,
+  "dominant_error": 0.006282447541479996
+ },
+ {
+  "seed": 2081,
+  "hz": 329.63,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 329.6332555024417,
+  "dominant": 329.6332555024417,
+  "fundamental_error": 0.0032555024417320055,
+  "dominant_error": 0.0032555024417320055
+ },
+ {
+  "seed": 2082,
+  "hz": 329.63,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 329.6334368123918,
+  "dominant": 659.2665293956725,
+  "fundamental_error": 0.0034368123917829507,
+  "dominant_error": 0.006529395672487226
+ },
+ {
+  "seed": 2083,
+  "hz": 329.63,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 329.6335105829864,
+  "dominant": 329.6335105829864,
+  "fundamental_error": 0.003510582986393729,
+  "dominant_error": 0.003510582986393729
+ },
+ {
+  "seed": 2084,
+  "hz": 329.63,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 329.63446716487385,
+  "dominant": 659.2638619162739,
+  "fundamental_error": 0.0044671648738585645,
+  "dominant_error": 0.0038619162738768864
+ },
+ {
+  "seed": 2085,
+  "hz": 329.63,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 329.6332460999126,
+  "dominant": 329.6332460999126,
+  "fundamental_error": 0.003246099912587397,
+  "dominant_error": 0.003246099912587397
+ },
+ {
+  "seed": 2086,
+  "hz": 329.63,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 329.6515336765041,
+  "dominant": 659.264572049523,
+  "fundamental_error": 0.021533676504077448,
+  "dominant_error": 0.00457204952306256
+ },
+ {
+  "seed": 2087,
+  "hz": 329.63,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 329.6385680299453,
+  "dominant": 329.6385680299453,
+  "fundamental_error": 0.008568029945308808,
+  "dominant_error": 0.008568029945308808
+ },
+ {
+  "seed": 2088,
+  "hz": 440,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 439.9885680610764,
+  "dominant": 880.0008198552748,
+  "fundamental_error": 0.011431938923578855,
+  "dominant_error": 0.0008198552748126531
+ },
+ {
+  "seed": 2089,
+  "hz": 440,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 439.9885680683368,
+  "dominant": 439.9885680683368,
+  "fundamental_error": 0.011431931663196337,
+  "dominant_error": 0.011431931663196337
+ },
+ {
+  "seed": 2090,
+  "hz": 440,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 439.99004495108454,
+  "dominant": 880.0008145350345,
+  "fundamental_error": 0.009955048915458065,
+  "dominant_error": 0.000814535034464825
+ },
+ {
+  "seed": 2091,
+  "hz": 440,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 439.9882407742498,
+  "dominant": 439.9882407742498,
+  "fundamental_error": 0.011759225750211044,
+  "dominant_error": 0.011759225750211044
+ },
+ {
+  "seed": 2092,
+  "hz": 440,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 439.9845470851631,
+  "dominant": 880.0002934993515,
+  "fundamental_error": 0.015452914836885157,
+  "dominant_error": 0.0002934993515282258
+ },
+ {
+  "seed": 2093,
+  "hz": 440,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 439.9892649215614,
+  "dominant": 439.9892649215614,
+  "fundamental_error": 0.010735078438585788,
+  "dominant_error": 0.010735078438585788
+ },
+ {
+  "seed": 2094,
+  "hz": 440,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 439.98719937678817,
+  "dominant": 880.0009817945329,
+  "fundamental_error": 0.012800623211830953,
+  "dominant_error": 0.0009817945328904898
+ },
+ {
+  "seed": 2095,
+  "hz": 440,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 439.99078739662485,
+  "dominant": 439.99078739662485,
+  "fundamental_error": 0.009212603375146955,
+  "dominant_error": 0.009212603375146955
+ },
+ {
+  "seed": 2096,
+  "hz": 523.25,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 523.2582646398266,
+  "dominant": 1046.490588813338,
+  "fundamental_error": 0.008264639826620623,
+  "dominant_error": 0.009411186661964166
+ },
+ {
+  "seed": 2097,
+  "hz": 523.25,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 523.2582646278785,
+  "dominant": 523.2582646278785,
+  "fundamental_error": 0.00826462787847504,
+  "dominant_error": 0.00826462787847504
+ },
+ {
+  "seed": 2098,
+  "hz": 523.25,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 523.2587844615109,
+  "dominant": 1046.490161534678,
+  "fundamental_error": 0.008784461510913388,
+  "dominant_error": 0.009838465321990952
+ },
+ {
+  "seed": 2099,
+  "hz": 523.25,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 523.2580829293277,
+  "dominant": 523.2580829293277,
+  "fundamental_error": 0.00808292932765653,
+  "dominant_error": 0.00808292932765653
+ },
+ {
+  "seed": 2100,
+  "hz": 523.25,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 523.2558695831923,
+  "dominant": 1046.4908847958025,
+  "fundamental_error": 0.005869583192293248,
+  "dominant_error": 0.00911520419754197
+ },
+ {
+  "seed": 2101,
+  "hz": 523.25,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 523.2564088860097,
+  "dominant": 523.2564088860097,
+  "fundamental_error": 0.00640888600969447,
+  "dominant_error": 0.00640888600969447
+ },
+ {
+  "seed": 2102,
+  "hz": 523.25,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 523.2562557830939,
+  "dominant": 1046.4871423003494,
+  "fundamental_error": 0.006255783093934042,
+  "dominant_error": 0.012857699650567156
+ },
+ {
+  "seed": 2103,
+  "hz": 523.25,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 523.2645147411556,
+  "dominant": 523.2645147411556,
+  "fundamental_error": 0.014514741155608135,
+  "dominant_error": 0.014514741155608135
+ },
+ {
+  "seed": 2104,
+  "hz": 659.25,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 659.2555625593028,
+  "dominant": 1318.5098923923672,
+  "fundamental_error": 0.005562559302802583,
+  "dominant_error": 0.00989239236719186
+ },
+ {
+  "seed": 2105,
+  "hz": 659.25,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 659.2555625604602,
+  "dominant": 659.2555625604602,
+  "fundamental_error": 0.005562560460248278,
+  "dominant_error": 0.005562560460248278
+ },
+ {
+  "seed": 2106,
+  "hz": 659.25,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 659.2571892676456,
+  "dominant": 1318.5097872105646,
+  "fundamental_error": 0.007189267645571817,
+  "dominant_error": 0.009787210564581983
+ },
+ {
+  "seed": 2107,
+  "hz": 659.25,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 659.2557677428194,
+  "dominant": 659.2557677428194,
+  "fundamental_error": 0.005767742819443811,
+  "dominant_error": 0.005767742819443811
+ },
+ {
+  "seed": 2108,
+  "hz": 659.25,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 659.2510231780423,
+  "dominant": 1318.5070392217106,
+  "fundamental_error": 0.0010231780422600423,
+  "dominant_error": 0.007039221710556376
+ },
+ {
+  "seed": 2109,
+  "hz": 659.25,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 659.2563634756864,
+  "dominant": 659.2563634756864,
+  "fundamental_error": 0.006363475686384845,
+  "dominant_error": 0.006363475686384845
+ },
+ {
+  "seed": 2110,
+  "hz": 659.25,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 659.2634883990784,
+  "dominant": 1318.5122097960405,
+  "fundamental_error": 0.013488399078369184,
+  "dominant_error": 0.012209796040451693
+ },
+ {
+  "seed": 2111,
+  "hz": 659.25,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 659.2576051075326,
+  "dominant": 659.2576051075326,
+  "fundamental_error": 0.007605107532640432,
+  "dominant_error": 0.007605107532640432
+ },
+ {
+  "seed": 2112,
+  "hz": 880,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 880.0008198537363,
+  "dominant": 1759.9991995916585,
+  "fundamental_error": 0.0008198537362886782,
+  "dominant_error": 0.0008004083415471541
+ },
+ {
+  "seed": 2113,
+  "hz": 880,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 880.0008198548833,
+  "dominant": 880.0008198548833,
+  "fundamental_error": 0.000819854883275184,
+  "dominant_error": 0.000819854883275184
+ },
+ {
+  "seed": 2114,
+  "hz": 880,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 880.0017872802617,
+  "dominant": 1759.9994174930564,
+  "fundamental_error": 0.0017872802617375783,
+  "dominant_error": 0.0005825069436014019
+ },
+ {
+  "seed": 2115,
+  "hz": 880,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 880.000897111768,
+  "dominant": 880.000897111768,
+  "fundamental_error": 0.000897111768040304,
+  "dominant_error": 0.000897111768040304
+ },
+ {
+  "seed": 2116,
+  "hz": 880,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 879.9990553151697,
+  "dominant": 1759.9992879873646,
+  "fundamental_error": 0.0009446848303014121,
+  "dominant_error": 0.0007120126354038803
+ },
+ {
+  "seed": 2117,
+  "hz": 880,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 880.0007669576859,
+  "dominant": 880.0007669576859,
+  "fundamental_error": 0.0007669576858688743,
+  "dominant_error": 0.0007669576858688743
+ },
+ {
+  "seed": 2118,
+  "hz": 880,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 879.9970369625306,
+  "dominant": 1760.0024935041702,
+  "fundamental_error": 0.002963037469385199,
+  "dominant_error": 0.0024935041701610317
+ },
+ {
+  "seed": 2119,
+  "hz": 880,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 880.0013330367753,
+  "dominant": 880.0013330367753,
+  "fundamental_error": 0.001333036775349683,
+  "dominant_error": 0.001333036775349683
+ },
+ {
+  "seed": 2120,
+  "hz": 1046.5,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 1046.4905888149985,
+  "dominant": 2092.989268245565,
+  "fundamental_error": 0.009411185001454214,
+  "dominant_error": 0.010731754434800678
+ },
+ {
+  "seed": 2121,
+  "hz": 1046.5,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 1046.4905888146934,
+  "dominant": 1046.4905888146934,
+  "fundamental_error": 0.009411185306589687,
+  "dominant_error": 0.009411185306589687
+ },
+ {
+  "seed": 2122,
+  "hz": 1046.5,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 1046.4880648534584,
+  "dominant": 2092.98924829607,
+  "fundamental_error": 0.011935146541645736,
+  "dominant_error": 0.010751703930054646
+ },
+ {
+  "seed": 2123,
+  "hz": 1046.5,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 1046.4903845204976,
+  "dominant": 1046.4903845204976,
+  "fundamental_error": 0.009615479502372182,
+  "dominant_error": 0.009615479502372182
+ },
+ {
+  "seed": 2124,
+  "hz": 1046.5,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 1046.494424490176,
+  "dominant": 2092.990501407263,
+  "fundamental_error": 0.005575509823984248,
+  "dominant_error": 0.009498592737145373
+ },
+ {
+  "seed": 2125,
+  "hz": 1046.5,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 1046.4910135963332,
+  "dominant": 1046.4910135963332,
+  "fundamental_error": 0.008986403666767728,
+  "dominant_error": 0.008986403666767728
+ },
+ {
+  "seed": 2126,
+  "hz": 1046.5,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 1046.497563695717,
+  "dominant": 2092.990149691881,
+  "fundamental_error": 0.002436304283037316,
+  "dominant_error": 0.009850308118984685
+ },
+ {
+  "seed": 2127,
+  "hz": 1046.5,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 1046.4915139547156,
+  "dominant": 1046.4915139547156,
+  "fundamental_error": 0.008486045284371357,
+  "dominant_error": 0.008486045284371357
+ },
+ {
+  "seed": 2128,
+  "hz": 1318.51,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 1318.5203352498625,
+  "dominant": 2637.0282247845244,
+  "fundamental_error": 0.01033524986246448,
+  "dominant_error": 0.008224784524372808
+ },
+ {
+  "seed": 2129,
+  "hz": 1318.51,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 1318.5203352490587,
+  "dominant": 1318.5203352490587,
+  "fundamental_error": 0.010335249058698537,
+  "dominant_error": 0.010335249058698537
+ },
+ {
+  "seed": 2130,
+  "hz": 1318.51,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 1318.519618797526,
+  "dominant": 2637.028148701021,
+  "fundamental_error": 0.00961879752594541,
+  "dominant_error": 0.008148701021127636
+ },
+ {
+  "seed": 2131,
+  "hz": 1318.51,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 1318.520172452765,
+  "dominant": 1318.520172452765,
+  "fundamental_error": 0.010172452765118578,
+  "dominant_error": 0.010172452765118578
+ },
+ {
+  "seed": 2132,
+  "hz": 1318.51,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 1318.511847558607,
+  "dominant": 2637.027432764408,
+  "fundamental_error": 0.001847558607096289,
+  "dominant_error": 0.007432764407894865
+ },
+ {
+  "seed": 2133,
+  "hz": 1318.51,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 1318.5182207995804,
+  "dominant": 1318.5182207995804,
+  "fundamental_error": 0.008220799580385574,
+  "dominant_error": 0.008220799580385574
+ },
+ {
+  "seed": 2134,
+  "hz": 1318.51,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 1318.5240529219227,
+  "dominant": 2637.0271226867408,
+  "fundamental_error": 0.014052921922711903,
+  "dominant_error": 0.007122686740785866
+ },
+ {
+  "seed": 2135,
+  "hz": 1318.51,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 1318.5251362678225,
+  "dominant": 1318.5251362678225,
+  "fundamental_error": 0.015136267822526861,
+  "dominant_error": 0.015136267822526861
+ },
+ {
+  "seed": 2136,
+  "hz": 1760,
+  "noise": 0,
+  "overtones": true,
+  "fundamental": 1759.9991995916573,
+  "dominant": 3519.9984024635787,
+  "fundamental_error": 0.0008004083426840225,
+  "dominant_error": 0.0015975364212863497
+ },
+ {
+  "seed": 2137,
+  "hz": 1760,
+  "noise": 0,
+  "overtones": false,
+  "fundamental": 1759.9991995916112,
+  "dominant": 1759.9991995916112,
+  "fundamental_error": 0.0008004083888408786,
+  "dominant_error": 0.0008004083888408786
+ },
+ {
+  "seed": 2138,
+  "hz": 1760,
+  "noise": 0.02,
+  "overtones": true,
+  "fundamental": 1759.9989154552254,
+  "dominant": 3519.9981089195057,
+  "fundamental_error": 0.0010845447745850834,
+  "dominant_error": 0.0018910804942606774
+ },
+ {
+  "seed": 2139,
+  "hz": 1760,
+  "noise": 0.02,
+  "overtones": false,
+  "fundamental": 1759.9993831520735,
+  "dominant": 1759.9993831520735,
+  "fundamental_error": 0.0006168479264943016,
+  "dominant_error": 0.0006168479264943016
+ },
+ {
+  "seed": 2140,
+  "hz": 1760,
+  "noise": 0.08,
+  "overtones": true,
+  "fundamental": 1760.0053661405962,
+  "dominant": 3519.9999797183455,
+  "fundamental_error": 0.005366140596152036,
+  "dominant_error": 2.028165454248665e-05
+ },
+ {
+  "seed": 2141,
+  "hz": 1760,
+  "noise": 0.08,
+  "overtones": false,
+  "fundamental": 1759.9979566706113,
+  "dominant": 1759.9979566706113,
+  "fundamental_error": 0.002043329388698112,
+  "dominant_error": 0.002043329388698112
+ },
+ {
+  "seed": 2142,
+  "hz": 1760,
+  "noise": 0.16,
+  "overtones": true,
+  "fundamental": 1760.0028430539928,
+  "dominant": 3519.99744598897,
+  "fundamental_error": 0.0028430539928194776,
+  "dominant_error": 0.002554011030042602
+ },
+ {
+  "seed": 2143,
+  "hz": 1760,
+  "noise": 0.16,
+  "overtones": false,
+  "fundamental": 1760.002398964184,
+  "dominant": 1760.002398964184,
+  "fundamental_error": 0.002398964184067154,
+  "dominant_error": 0.002398964184067154
+ }
+]

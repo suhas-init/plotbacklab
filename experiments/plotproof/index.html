@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>PlotProof · PlotBack Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{scroll-padding-top:25vh}
+:root{font:100%/1.52 system-ui,sans-serif;--bg:#f3f7f7;--ink:#10283b;--teal:#00665c;--aqua:#83f2d7;--mute:#435d69;--pale:#e0f5ef;--edge:#cededc;--paper:#fff;color:var(--ink);background:var(--bg)}
+body,h1,h2,h3,p,figure{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid #8ea9a8;background:var(--paper);border-radius:.72rem;min-height:2.9rem;padding:.58rem .85rem}
+button,select{cursor:pointer}
+input,select,textarea{width:100%}
+button{font-weight:670;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:.55rem}
+button:disabled{opacity:.53;cursor:default}
+button:enabled:hover{box-shadow:inset 0 0 0 2px currentColor}
+button.primary,button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button.soft{background:var(--pale);color:var(--teal);border:1px solid transparent}
+button.warning{color:#95253d}
+button svg{flex:none}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #225bd4;outline-offset:3px;box-shadow:0 0 0 3px white}
+main:focus,h2[tabindex]:focus,h1:focus{outline:0}
+.skip{position:absolute;left:-9999px;background:white;padding:.7rem;z-index:10}
+.skip:focus{left:.7rem}
+.wrap{max-width:74rem;width:93%;margin-inline:auto}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+header{background:var(--paper);border-bottom:1px solid var(--edge)}
+header .wrap,footer,.spread{justify-content:space-between}
+header .wrap{padding:.85rem 0}
+.logo{font-size:1.38rem;font-weight:790;letter-spacing:-.045em;border:0;padding:0 .2rem}
+#tools{background:var(--ink);color:white;border:1px solid var(--ink)}
+#menu{background:white;border:1px solid var(--edge);border-radius:1rem;margin-top:.9rem;padding:1rem}
+#menu .row+.row{border-top:1px solid var(--edge);margin-top:.8rem;padding-top:.8rem}
+#status:not(:empty){background:#fcf0cf;color:#563500;padding:.65rem 4%;font-weight:630;border-bottom:1px solid #dbc793}
+#status{position:sticky;top:0;z-index:4;max-height:24vh;overflow:auto;overflow-wrap:anywhere}
+main{padding-block:1.65rem 2.2rem}
+h1,h2,h3{line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+h2{font-size:1.38rem}
+h3{font-size:1.08rem}
+:lang(hi){letter-spacing:normal;line-height:1.55}
+.muted,small,footer{color:var(--mute)}
+p{max-width:76ch}
+b,strong{font-weight:720}
+.kicker{font-size:.82rem;letter-spacing:.105em;text-transform:uppercase;font-weight:760;color:var(--teal)}
+.kicker:lang(hi){letter-spacing:.015em}
+.hero{padding:clamp(1.4rem,4.2vw,3.6rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:1.2rem;background:radial-gradient(ellipse at 95% 20%,#164f55,transparent 63%),#0a2032;color:white;border-radius:1.55rem}
+.hero h1{font-size:clamp(2.2rem,4.25vw,3.43rem);letter-spacing:-.052em;line-height:1.12;margin:.95rem 0 1.1rem}
+.hero h1:lang(hi){letter-spacing:0;line-height:1.35}
+.hero .kicker,.hero em{font-style:normal;color:var(--aqua)}
+.hero p{color:#d6e5ec;max-width:44ch;font-size:1.08rem}
+.hero svg{width:100%;max-height:18rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-block:1.2rem}
+.card{padding:1.45rem;border:1px solid var(--edge);border-radius:1.2rem;display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:.75rem;text-align:start}
+.card strong{font-size:1.35rem;letter-spacing:-.025em;grid-column:1/-1}
+.card span{grid-column:1/-1;font-size:1rem;font-weight:440;color:var(--mute);line-height:1.48}
+.card svg:first-child{display:block;padding:.63rem;background:var(--pale);border-radius:.85rem;color:var(--teal)}
+.card:nth-child(2) svg:first-child{background:#e3edff;color:#234f95}
+.card:nth-child(3) svg:first-child{background:#fff0d0;color:#854309}
+.guide{background:#e2f2ef;padding:1.35rem 1.55rem;border-radius:1.15rem}
+footer{padding:1.3rem 0;border-top:1px solid var(--edge);font-size:.93rem}
+.stack{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:start}
+.panel,details{background:var(--paper);border:1px solid var(--edge);padding:clamp(.95rem,2vw,1.5rem);border-radius:1.1rem}
+details{padding:.9rem 1.15rem}
+details>div{margin-top:.8rem}
+summary{cursor:pointer;font-weight:730;min-height:2.8rem;display:list-item;padding:.6rem 0}
+label{font-weight:625;display:grid;gap:.3rem}
+label input,label textarea,label select{font-weight:450}
+.check{display:flex;gap:.65rem;align-items:center;min-height:2.8rem;cursor:pointer}
+.check input{width:1.35rem;height:1.35rem;min-height:0;accent-color:var(--teal)}
+.cols{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.axes{display:grid;gap:.45rem;grid-template-columns:1fr 1fr 1fr}
+.axes label:first-child{grid-column:span 2}
+.axes label{font-size:.95rem}
+.axes input{padding:.55rem}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.pad button{padding:.68rem .3rem}
+.pad #up{grid-column:2}
+.pad #left{grid-column:1}
+.pad #down{grid-column:2}
+.coord{background:var(--ink);color:white;padding:1rem;border-radius:.85rem;line-height:1.35;font-size:1.15rem;font-weight:700}
+.graph{display:block;width:100%;height:auto}
+.paper{background:white;border:1px solid var(--edge);border-radius:.75rem;padding:.35rem}
+.callout{background:var(--pale);border-left:4px solid var(--teal);padding:.85rem 1rem;border-radius:.2rem .7rem .7rem .2rem}
+.problem{background:#fff0dc;border-color:#ad5400;color:#572a02}
+ul,ol{padding-inline-start:1.45rem;margin:.3rem 0}
+li+li{margin-top:.4rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:.45rem .25rem;border-bottom:1px solid var(--edge);text-align:start;vertical-align:middle;font-variant-numeric:tabular-nums}
+th{color:var(--teal)}
+td button{padding:.35rem .5rem}
+th:first-child{width:13%}
+input[type=file]{padding:.5rem;white-space:normal}
+video{display:block;width:100%;max-height:55vh;background:#152a3b}
+[hidden]{display:none!important}
+.wrap *{min-width:0;overflow-wrap:anywhere}
+figcaption{font-size:.95rem;color:var(--mute)}
+svg text{overflow-wrap:normal!important}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;inline-size:1px;block-size:1px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.high{--ink:#000;--teal:#00362c;--edge:#000;--mute:#111;--bg:#fff;--pale:#ebfffc}
+.high :is(input,button,select,textarea){border:2px solid currentColor}
+.high .hero{background:black}
+.high .card{border:2px solid black}
+.high :focus-visible{outline:4px solid #6400aa}
+@media(max-width:53rem){
+ .hero,.grid,.cards{grid-template-columns:1fr}
+ .hero svg{display:none}
+ .cards{gap:.7rem}
+ .card{grid-template-columns:auto 1fr auto;gap:.35rem .8rem;padding:1rem}
+ .card svg:first-child{grid-column:1;grid-row:1/3}
+ .card svg:nth-child(2){grid-column:3;grid-row:1/3}
+ .card strong,.card span{grid-column:2}
+ .card strong{font-size:1.13rem}
+}
+@media(max-width:32rem){
+ header .wrap{gap:.25rem}.logo{font-size:1.07rem}.logo svg{width:1.75rem}
+ nav.row{gap:.35rem}nav button{padding:.4rem .6rem}
+ .hero h1{font-size:1.92rem}.hero p{font-size:1rem}
+ .hero{padding:1.25rem}main{padding:1rem 0}
+ .card svg:nth-child(2){display:none}
+ .card{grid-template-columns:auto 1fr}
+ .axes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .axes label:first-child{grid-column:1/-1}
+}
+@media(max-width:23rem){
+ .axes{grid-template-columns:1fr}
+ .card{display:flex;flex-direction:column;align-items:start}
+ .card svg:first-child{display:none}.pad{grid-template-columns:1fr 1fr}
+ .pad button:is(#left,#up,#down){grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(forced-colors:active){button,.panel,.card,.callout{border:2px solid ButtonText}}
+@media print{
+ header,footer,#menu,#status,.skip,.noprint{display:none!important}
+ :root{background:white;color:black}
+ main.wrap{width:100%;padding:0}
+ .sheet{break-before:page;page-break-before:always}
+ .graph{max-height:60vh}
+ .panel{padding:0;border:0}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header><div class="wrap row">
+<button class="logo" id="home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#006c60"/><path d="M8 28l9-10 7 4 8-12" fill="none" stroke="#fff" stroke-width="2.5"/><g fill="#afffe7"><circle cx="8" cy="28" r="3"/><circle cx="17" cy="18" r="3"/><circle cx="24" cy="22" r="3"/><circle cx="32" cy="10" r="3"/></g></svg>PlotProof</button>
+<nav class="row">
+<button id="language" lang="hi">हिन्दी</button>
+<button id="tools"></button>
+</nav>
+</div></header>
+<div class="wrap"><div id="menu" hidden></div></div>
+<div id="status" role="status" aria-atomic="true"></div>
+<main id="main" tabindex="-1" class="wrap"></main>
+<footer class="wrap row"><b>PlotBack Lab</b><span id="footer"></span></footer>
+<noscript>JavaScript is required. / जावास्क्रिप्ट ज़रूरी है।</noscript>
+<script>
+'use strict';
+// Coordinates use up to three decimal places. Missing values never become zero.
+const W=800, H=600, X=112, Y=108, DX=624, DY=360, NA=80;
+const modes=['line','scatter','bar'];
+const cp=o=>JSON.parse(JSON.stringify(o));
+const round=n=>+n.toFixed(3);
+const escapeXML=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function validateScale(s){
+  for(const a of [s.x,s.y]){
+    if(!a.name.trim() || !a.unit.trim() || a.name.length>22 || a.unit.length>10 ||
+       /[\u0000-\u001f]/.test(a.name+a.unit)) throw Error(t('labels'));
+    if(![a.min,a.max,a.step].every(v=>Number.isFinite(v)&&Math.abs(v)<=524&&round(v)===v)
+       || a.step<=0 || a.min>=a.max || (a.max-a.min)/a.step>12.000001 ||
+       Math.abs((a.max-a.min)/a.step-Math.round((a.max-a.min)/a.step))>1e-7) throw Error(t('ranges'));
+  }
+  if(!modes.includes(s.kind)) throw Error(t('ranges'));
+  if(s.kind==='bar' && (s.y.min>0||s.y.max<0)) throw Error(t('zero'));
+}
+const inside=(a,n)=>Number.isFinite(n)&&round(n)===n&&a.min<=n&&n<=a.max;
+function validatePoints(s,points){
+  if(!Array.isArray(points)||points.length>40) throw Error(t('limit'));
+  for(const p of points) if(!p || !inside(s.x,p.x) || (p.y!==null&&!inside(s.y,p.y))) throw Error(t('bounds'));
+}
+function pixels(s,p){
+  return [X+(p.x-s.x.min)*DX/(s.x.max-s.x.min),p.y===null?NA:Y+(s.y.max-p.y)*DY/(s.y.max-s.y.min)];
+}
+function labelCode(s){
+  let value=0;
+  for(const c of JSON.stringify([s.x.name,s.x.unit,s.y.name,s.y.unit])) value=(value*31+c.charCodeAt(0))&65535;
+  return value;
+}
+// Two optical rows. Signed 20-bit thousandths, version + graph type, label check, sum.
+function headerBits(s){
+  let bits='';
+  const append=(n,w)=>{bits+=(n&((1<<w)-1)).toString(2).padStart(w,'0')};
+  for(const a of [s.x,s.y]) for(const v of [a.min,a.max,a.step]) append(Math.round(v*1000),20);
+  append(164+modes.indexOf(s.kind),8);
+  append(labelCode(s),16);
+  let check=17;
+  for(const c of bits) check=(check*33+Number(c))&65535;
+  append(check,16);
+  return bits;
+}
+function chartSVG(s,points,style='colour'){
+  validateScale(s); validatePoints(s,points);
+  const mono=style==='mono', blank=style==='blank', data=blank?[]:points;
+  const ink='#10283b', mark=mono?'#000':'#bd1642', line=mono?'#111':'#006762';
+  let out='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="white"/>';
+  const rect=(x,y,w,h,c)=>{out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'};
+  const path=(d,c,width=2)=>{out+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>'};
+  function text(x,y,str,size=18,extra=''){
+    out+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="sans-serif" font-size="'+size+'" font-weight="600" fill="'+ink+'" '+extra+'>'+escapeXML(str)+'</text>';
+  }
+  for(const x of [28,772]) for(const y of [28,572]) rect(x-17,y-17,34,34,'black');
+  [...headerBits(s)].forEach((bit,i)=>{if(bit==='1')rect(80+(i%80)*8,10+Math.floor(i/80)*20,8,16,'black')});
+  const count=a=>Math.round((a.max-a.min)/a.step);
+  for(const [axis,a] of Object.entries({x:s.x,y:s.y})){
+    const n=count(a);
+    for(let i=0;i<=n;i++){
+      const v=round(a.min+i*a.step),x=X+DX*i/n,y=Y+DY-DY*i/n;
+      const bold=v===0||i===0||i===n;
+      path(axis==='x'?'M'+x+' '+Y+'v'+DY:'M'+X+' '+y+'h'+DX,bold?ink:mono?'#555':'#829ba6',bold?2.4:1);
+      if(axis==='x') text(x,500,v,(''+v).length>4&&n>8?14:18, n>8&&(''+v).length>4?'transform="rotate(-34 '+x+' 500)"':'');
+      else text(68,y+6,v,(''+v).length>6?15:18);
+    }
+  }
+  text(424,552,s.x.name+' ('+s.x.unit+')',21);
+  text(19,288,s.y.name+' ('+s.y.unit+')',19,'transform="rotate(-90 19 288)"');
+  text(57,86,t('gap'),14);
+  text(400,585,'PlotProof  /  '+t(s.kind)+(mono?'  /  '+t('mono'):''),14);
+  const coords=data.map(p=>pixels(s,p));
+  coords.forEach(([x,y],i)=>{
+    if(y===NA)return;
+    if(s.kind==='line' && i>0 && coords[i-1][1]!==NA) path('M'+coords[i-1].join(' ')+'L'+x+' '+y,line,3);
+    if(s.kind==='bar'){
+      const base=pixels(s,{x:s.x.min,y:0})[1];
+      const width=Math.min(28,...coords.filter((_,j)=>i!==j).map(([xx])=>Math.max(2,Math.abs(xx-x)*.65)));
+      rect(x-width/2,Math.min(y,base),width,Math.abs(y-base),line);
+    }
+  });
+  coords.forEach(([x,y],i)=>{
+    // A collision gets a visibly oversized mark. Even exact duplicates must not vanish.
+    const close=coords.some(([a,b],j)=>i!==j&&Math.hypot(x-a,y-b)<18);
+    if(y===NA){
+      const r=close?14:10;
+      out+='<path fill="'+mark+'" d="M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z"/>';
+    }else out+='<circle cx="'+x+'" cy="'+y+'" r="'+(close?13:8)+'" fill="'+mark+'"/>';
+  });
+  return out+'</svg>';
+}
+function canvas(w=W,h=H){
+  const c=document.createElement('canvas'); c.width=w;c.height=h;return c;
+}
+async function raster(blob,photo=false){
+  if(blob.size>12000000)throw Error(t('fileError'));
+  const img=new Image();img.src=URL.createObjectURL(blob);
+  try{
+    await img.decode();
+    if(img.width*img.height>24000000||!img.width||!img.height)throw Error(t('fileError'));
+    const ratio=photo?Math.min(1,1400/Math.max(img.width,img.height)):1;
+    if(!photo&&(img.width!==W||img.height!==H))throw Error(t('size'));
+    const c=canvas(Math.round(img.width*ratio),Math.round(img.height*ratio));
+    const ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+    return c;
+  }finally{URL.revokeObjectURL(img.src)}
+}
+const svgBlob=(s,p,style)=>new Blob([chartSVG(s,p,style)],{type:'image/svg+xml;charset=utf-8'});
+function png(c){return new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error(t('fileError'))),'image/png'))}
+async function exportPNG(s,p){return png(await raster(svgBlob(s,p)))}
+async function readPNG(file){
+  const head=new DataView(await file.slice(0,24).arrayBuffer());
+  if(head.byteLength<24 || head.getUint32(0)!==0x89504e47 || head.getUint32(4)!==0x0d0a1a0a) throw Error(t('fileError'));
+  if(head.getUint32(16)!==800||head.getUint32(20)!==600)throw Error(t('size'));
+  return raster(file);
+}
+
+// Detector input is pixel data only. No access to editor values, rendering helpers or fixtures.
+const Reader=(()=>{
+  function refuse(reason){throw Error(reason)}
+  function regions(mask,w,h){
+    const stack=new Int32Array(mask.length), list=[];
+    for(let k=0;k<mask.length;k++){
+      if(!mask[k])continue;
+      let n=1,count=0,sx=0,sy=0,x0=w,y0=h,x1=0,y1=0;
+      stack[0]=k;mask[k]=0;
+      function push(j){if(mask[j]){mask[j]=0;stack[n++]=j}}
+      while(n){
+        const i=stack[--n], x=i%w,y=Math.floor(i/w);
+        count++;sx+=x;sy+=y;
+        x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+        if(x)push(i-1);if(x<w-1)push(i+1);
+        push(i-w);push(i+w);
+      }
+      if(count>=4) list.push({x:sx/count+.5,y:sy/count+.5,w:x1-x0+1,h:y1-y0+1,count});
+      if(list.length>6000)refuse('contrast');
+    }
+    return list;
+  }
+  // Projective mapping from the unit square to a photographed quadrilateral.
+  function project([a,b,c,d]){
+    const dx=b.x-c.x,dy=b.y-c.y,ex=d.x-c.x,ey=d.y-c.y;
+    const px=a.x-b.x+c.x-d.x,py=a.y-b.y+c.y-d.y,det=dx*ey-ex*dy;
+    if(Math.abs(det)<1e-6)refuse('framing');
+    const g=(px*ey-ex*py)/det,h=(dx*py-px*dy)/det;
+    return (u,v)=>{
+      const f=1+g*u+h*v;
+      return [(a.x+(b.x*(1+g)-a.x)*u+(d.x*(1+h)-a.x)*v)/f,
+              (a.y+(b.y*(1+g)-a.y)*u+(d.y*(1+h)-a.y)*v)/f];
+    };
+  }
+  function decode(image,photo=false){
+    try{
+      const {width:w,height:h,data}=image;
+      if(!photo&&(w!==800||h!==600))refuse('size');
+      const total=w*h,gray=new Uint8Array(total),mask=new Uint8Array(total);
+      let lo=255,hi=0;
+      for(let i=0,j=0;i<total;i++,j+=4){
+        const v=(data[j]+2*data[j+1]+data[j+2])>>2;
+        gray[i]=v;lo=Math.min(lo,v);hi=Math.max(hi,v);
+      }
+      if(hi-lo<95)refuse('contrast');
+      const cut=lo+(hi-lo)*.32;
+      for(let i=0;i<total;i++)mask[i]=gray[i]<cut;
+      const boxes=regions(mask,w,h).filter(b=>b.count>total*.00035&&b.count<total*.009&&
+        b.count/(b.w*b.h)>.66&&b.w/b.h>.68&&b.w/b.h<1.45);
+      const corners=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{
+        const found=boxes.filter(b=>Math.abs(b.x/w-u)<.30&&Math.abs(b.y/h-v)<.30)
+          .sort((a,b)=>b.count-a.count);
+        if(!found.length)refuse(v?(u?'bottomRight':'bottomLeft'):(u?'topRight':'topLeft'));
+        if(found[1]&&found[1].count>.65*found[0].count)refuse('framing');
+        const b=found[0];
+        if(!photo&&(Math.abs(b.x-(u?772:28))>1||Math.abs(b.y-(v?572:28))>1||
+          Math.abs(b.count-1156)>65))refuse('registration');
+        return b;
+      });
+      const sizes=corners.map(b=>b.count);
+      if(Math.max(...sizes)>Math.min(...sizes)*2.3)refuse('framing');
+      const map=project(corners);
+      function locate(x,y){
+        const [px,py]=photo?map((x-28)/744,(y-28)/544):[x,y];
+        if(px<0||py<0||px>=w||py>=h)refuse('framing');
+        return Math.floor(py)*w+Math.floor(px);
+      }
+      let bits='';
+      for(let i=0;i<160;i++){
+        const x=84+8*(i%80),y=i<80?18:38;
+        let avg=0;
+        for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)avg+=gray[locate(x+j,y+k)]/9;
+        const light=(avg-lo)/(hi-lo);
+        if(light>.30&&light<.70)refuse('contrast');
+        bits+=light<.5?'1':'0';
+      }
+      const take=(index,len)=>parseInt(bits.slice(index,index+len),2);
+      let check=17;
+      for(let i=0;i<144;i++)check=(check*33+Number(bits[i]))%65536;
+      const flag=take(120,8);
+      if(check!==take(144,16)||flag<164||flag>166)refuse('registration');
+      function axis(start){
+        const vals=[0,20,40].map(k=>{const v=take(start+k,20);return (v>=524288?v-1048576:v)/1000});
+        const [min,max,step]=vals, ticks=(max-min)/step;
+        if(min>=max||step<=0||ticks>12.001||Math.abs(ticks-Math.round(ticks))>1e-6)refuse('registration');
+        return {min,max,step};
+      }
+      const scale={x:axis(0),y:axis(60),kind:['line','scatter','bar'][flag-164],labels:take(128,16)};
+      // Sample the actual axes. Reject a header floating over a blank/cropped plot.
+      for(const y of [108,468]){
+        let hits=0;
+        for(let x=112;x<=736;x+=8){
+          if([-1,0,1].some(d=>gray[locate(x,y+d)]<lo+.72*(hi-lo)))hits++;
+        }
+        if(hits<65)refuse('grid');
+      }
+      const field=new Uint8Array(800*600);
+      for(let y=60;y<488;y++)for(let x=90;x<760;x++){
+        const k=4*locate(x+.5,y+.5),r=data[k],g=data[k+1],b=data[k+2];
+        field[y*800+x]=r-g>65&&r-b>42&&g<.66*r;
+      }
+      const marks=[];
+      for(const m of regions(field,800,600)){
+        if(m.count<9)continue;
+        const gap=m.y<94;
+        if(m.count<(photo?108:158)||m.count>(photo?295:235)||
+           m.w/m.h<.70||m.w/m.h>1.42||m.w>24||m.h>24)refuse('ambiguous');
+        if(m.x<110||m.x>738||(!gap&&(m.y<106||m.y>470))||(gap&&Math.abs(m.y-80)>2))refuse('boundsMark');
+        const x=scale.x.min+(m.x-112)*(scale.x.max-scale.x.min)/624;
+        const y=gap?null:scale.y.max-(m.y-108)*(scale.y.max-scale.y.min)/360;
+        marks.push({x,y});
+      }
+      return {scale,marks,tolerance:photo?3:1.5};
+    }catch(e){return {refusal:e.message}}
+  }
+  return {decode};
+})();
+
+// Match only after extraction, irrespective of table order. Avoid reusing one dot.
+function compare(decoded,s,observations,labels=labelCode(s)){
+  if(decoded.refusal)return {state:'refused',reason:decoded.refusal};
+  const {marks,scale,tolerance}=decoded;
+  const differs=['x','y'].some(k=>['min','max','step'].some(prop=>s[k][prop]!==scale[k][prop]));
+  if(differs||scale.kind!==s.kind||scale.labels!==labels)return {state:'disputed',reason:'scaleMismatch'};
+  if(!observations.length)return {state:'refused',reason:'noSource'};
+  const tx=(s.x.max-s.x.min)/624,ty=(s.y.max-s.y.min)/360;
+  const distance=(a,b)=>Math.max(Math.abs(a.x-b.x)/tx,
+    a.y===null||b.y===null?a.y===b.y?0:Infinity:Math.abs(a.y-b.y)/ty);
+  const remaining=new Set(marks), issues=[],verified=[];
+  for(const [i,p] of observations.entries()){
+    if(observations.some((q,j)=>j!==i&&distance(q,p)<=2*tolerance))return {state:'refused',reason:'ambiguous'};
+    const matches=marks.filter(q=>distance(p,q)<=tolerance);
+    if(matches.length>1)return {state:'refused',reason:'ambiguous'};
+    if(matches.length){remaining.delete(matches[0]);verified.push(i)}
+    else issues.push({i,p});
+  }
+  for(const item of issues){
+    let best=Infinity;
+    for(const q of remaining){
+      const d=distance(q,item.p);
+      const sameX=Math.abs(q.x-item.p.x)/tx<=tolerance;
+      const rank=Number.isFinite(d)?d:sameX?1000:Infinity;
+      if(rank<best){item.q=q;best=rank}
+    }
+    if(item.q)remaining.delete(item.q);
+  }
+  return {state:issues.length||remaining.size?'disputed':'verified',verified,issues,extra:[...remaining],
+    tolerance:[tx*tolerance,ty*tolerance]};
+}
+function consensus(history,frame,stamp){
+  if(frame.refusal||!Number.isFinite(stamp)){history.length=0;return false}
+  if(history.some(h=>h.stamp===stamp))return false;
+  const points=frame.marks;
+  const compatible=history.every(h=>JSON.stringify(h.frame.scale)===JSON.stringify(frame.scale)&&
+    h.frame.marks.length===points.length&&compare(frame,frame.scale,h.frame.marks,frame.scale.labels).state==='verified');
+  if(!compatible)history.length=0;
+  history.push({frame,stamp});
+  if(history.length>3)history.shift();
+  return history.length===3;
+}
+
+let audioContext,player;
+function silence(){
+  if(player){player.stop();player.disconnect();player=null}
+}
+async function soundOn(){
+  if(!window.AudioContext)throw Error(t('noAudio'));
+  audioContext??=new AudioContext();
+  await audioContext.resume();
+  if(audioContext.state!=='running')throw Error(t('noAudio'));
+  return audioContext;
+}
+async function playChannels(channels,rate){
+  const ctx=await soundOn();
+  silence();
+  const buffer=ctx.createBuffer(channels.length,channels[0].length,rate);
+  channels.forEach((s,i)=>buffer.copyToChannel(s,i));
+  player=ctx.createBufferSource();player.buffer=buffer;player.connect(ctx.destination);
+  player.start();
+}
+// A slot for each row, including an explicit rest for missing data.
+function sonify(s,points){
+  const rate=24000,slot=9600;
+  const channels=[new Float32Array(slot*points.length),new Float32Array(slot*points.length)];
+  points.forEach(({x,y},idx)=>{
+    if(y===null)return;
+    const right=.15+.7*(x-s.x.min)/(s.x.max-s.x.min);
+    const hz=280+560*(y-s.y.min)/(s.y.max-s.y.min);
+    for(let i=0;i<7680;i++){
+      const v=.30*Math.min(1,i/160,(7680-i)/320)*Math.sin(2*Math.PI*hz*i/rate);
+      channels[0][idx*slot+i]=v*(1-right); channels[1][idx*slot+i]=v*right;
+    }
+  });
+  return {channels,slot,rate};
+}
+function crossings(samples,rate){
+  const hits=[];
+  for(let i=1;i<samples.length;i++){
+    const a=samples[i-1],b=samples[i];
+    if(a<=0&&b>0)hits.push(i-b/(b-a));
+  }
+  return hits.length<3?0:rate*(hits.length-1)/(hits.at(-1)-hits[0]);
+}
+function audit(s,observations,decoded,table,description,audio,record){
+  const errors=[];
+  const result=compare(decoded,s,observations);
+  if(result.state!=='verified')errors.push(['image',result.issues?.[0]?.i??-1]);
+  for(const [key,data] of [['table',table],['description',description],['record',record]]){
+    if(!data||!data.scale||!Array.isArray(data.points)||data.points.length!==observations.length ||
+       ['x','y'].some(k=>['name','unit','min','max','step'].some(v=>data.scale[k]?.[v]!==s[k][v]))||
+       data.scale.kind!==s.kind){errors.push([key,-1]);continue}
+    if(key==='record'&&(data.format!=='PlotProof 1'||!Array.isArray(data.observations)||
+      data.observations.length!==observations.length)){errors.push([key,-1]);continue}
+    observations.forEach((p,i)=>{
+      if((key==='record'&&(data.observations[i]?.x!==p.x||data.observations[i]?.y!==p.y))||
+        data.points[i]?.x!==p.x||data.points[i]?.y!==p.y)errors.push([key,i]);
+    });
+  }
+  if(audio.slot!==9600||audio.rate!==24000||audio.channels.length!==2||
+    audio.channels.some(ch=>ch.length!==9600*observations.length)) errors.push(['audio',-1]);
+  else observations.forEach((p,i)=>{
+    const [l,r]=audio.channels.map(ch=>ch.subarray(i*9600,(i+1)*9600));
+    let left=0,right=0;
+    for(let j=0;j<9600;j++){left+=l[j]*l[j];right+=r[j]*r[j]}
+    const pan=Math.sqrt(right)/(Math.sqrt(left)+Math.sqrt(right));
+    const f=crossings(l,audio.rate);
+    const expectedPan=.15+.7*((p.x-s.x.min)/(s.x.max-s.x.min));
+    const pitch=280+560*((p.y-s.y.min)/(s.y.max-s.y.min));
+    if(p.y===null?left+right!==0:!(Number.isFinite(pan)&&Math.abs(pan-expectedPan)<.001&&
+       Math.abs(f-pitch)<.15&&Math.abs(crossings(r,audio.rate)-pitch)<.15)) errors.push(['audio',i]);
+  });
+  return errors;
+}
+function signal(f,harmonic,beat=0){
+  const a=new Float32Array(48000);
+  for(let i=0;i<a.length;i++){
+    const phase=i*Math.PI/12000;
+    const sample=harmonic ? .07*Math.sin(f*phase)+.22*Math.sin(2*f*phase)+.10*Math.sin(3*f*phase):
+      .18*(Math.sin(f*phase)+(beat?Math.sin(beat*phase):0));
+    a[i]=sample*Math.min(1,i/300,(a.length-i)/300);
+  }
+  return a;
+}
+// Hann window and iterative radix-2 FFT. Interpolate local maxima in log magnitude.
+function spectrum(samples,rate){
+  const n=2**Math.floor(Math.log2(Math.min(65536,samples.length)));
+  if(n<1024||n/rate<.12)throw Error(t('shortSignal'));
+  const re=new Float64Array(n),im=new Float64Array(n);
+  for(let i=0;i<n;i++)re[i]=samples[i]*(.5-.5*Math.cos(2*Math.PI*i/(n-1)));
+  for(let i=1,j=0;i<n;i++){
+    let bit=n>>1;
+    while(j&bit){j^=bit;bit>>=1}
+    j|=bit;
+    if(i<j)[re[i],re[j]]=[re[j],re[i]];
+  }
+  for(let len=2;len<=n;len*=2){
+    for(let j=0;j<len/2;j++){
+      const a=Math.cos(-2*Math.PI*j/len),b=Math.sin(-2*Math.PI*j/len);
+      for(let l=j;l<n;l+=len){
+        const k=l+len/2,r=a*re[k]-b*im[k],v=a*im[k]+b*re[k];
+        re[k]=re[l]-r;im[k]=im[l]-v;re[l]+=r;im[l]+=v;
+      }
+    }
+  }
+  const bins=Array.from({length:n/2},(_,i)=>4*Math.hypot(re[i],im[i])/n);
+  const peaks=[];
+  for(let i=Math.ceil(45*n/rate);i<Math.min(bins.length-1,6000*n/rate);i++){
+    if(bins[i]<.001||bins[i]<=bins[i-1]||bins[i]<bins[i+1])continue;
+    const [l,m,r]=bins.slice(i-1,i+2).map(v=>Math.log(v+1e-15));
+    peaks.push({hz:(i+.5*(l-r)/(l-2*m+r))*rate/n,amp:bins[i]});
+  }
+  peaks.sort((a,b)=>b.amp-a.amp);
+  if(!peaks.length)throw Error(t('quiet'));
+  const main=peaks[0];
+  const top=peaks.filter(v=>v.amp>main.amp*.08).slice(0,12);
+  const harmonic=(freq,root)=>Math.abs(freq/root-Math.round(freq/root))<.018&&freq/root<10.1;
+  const roots=top.filter(p=>p.hz<=main.hz&&p.amp>=main.amp*.18&&harmonic(main.hz,p.hz));
+  const root=roots.sort((a,b)=>a.hz-b.hz)[0].hz;
+  const note=Math.round(69+12*Math.log2(root/440));
+  const label=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][note%12]+(Math.floor(note/12)-1);
+  return {peak:main.hz,root,note:label,cents:Math.round(1200*Math.log2(root/440)-100*(note-69)),
+    peaks:top.map(p=>({...p,harmonic:harmonic(p.hz,root)?Math.round(p.hz/root):0})),
+    bins,binHz:rate/n};
+}
+
+const $=id=>document.getElementById(id);
+const esc=v=>escapeXML(v).replaceAll('"','&quot;').replaceAll("'","&#39;");
+let prefs={hi:false,speak:false,vibrate:false,contrast:false,keys:{},phrases:[]};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('plotproof-v1'))||{})}catch{}
+const bi=(en,hi)=>prefs.hi?hi:en;
+const terms={
+  line:['Line','रेखा'],scatter:['Scatter','बिंदु'],bar:['Bar','स्तंभ'],gap:['Gap','रिक्त'],mono:['Monochrome','एक रंग'],
+  build:['Build a graph','ग्राफ़ बनाएँ'],verify:['Verify a graph','ग्राफ़ जाँचें'],challenge:['Try a challenge','चुनौती लें'],
+  paper:['Paper lab','कागज़ पर प्रयोग'],sound:['Sound lab','ध्वनि प्रयोग'],access:['Keys & phrases','कुंजियाँ और वाक्य'],
+  source:['Observations','अवलोकन'],axes:['Axes & units','अक्ष और इकाइयाँ'],plot:['Your graph','आपका ग्राफ़'],
+  cursor:['Coordinates','निर्देशांक'],remove:['Remove','हटाएँ'],move:['Move here','यहाँ लाएँ'],place:['Place point','बिंदु रखें'],
+  up:['Up','ऊपर'],down:['Down','नीचे'],left:['Left','बाएँ'],right:['Right','दाएँ'],
+  undo:['Undo','पूर्ववत'],redo:['Redo','फिर करें'],hear:['Read coordinates','निर्देशांक पढ़ें'],
+  test:['Check exported PNG','निर्यातित PNG जाँचें'],inspect:['Inspect','देखें'],result:['Verification','जाँच परिणाम'],
+  verified:['Verified','सत्यापित'],disputed:['Disputed','असहमति'],refused:['Cannot verify','जाँच संभव नहीं'],
+  edit:['Edit graph','ग्राफ़ बदलें'],help:['Keyboard help','कीबोर्ड सहायता'],save:['Save','सहेजें'],
+  demo:['Find the displaced point','गलत जगह रखा बिंदु खोजें'],reset:['Clear points','सभी बिंदु हटाएँ'],
+  read:['Read aloud','बोलकर पढ़ें'],stop:['Stop','रोकें'],cancel:['Cancel','रद्द करें'],
+  speech:['Speech','वाचन'],buzz:['Vibration','कंपन'],contrastMode:['High contrast','अधिक कंट्रास्ट'],
+  labels:['Enter both names (1–22 characters) and units (1–10).','दोनों नाम (1–22 अक्षर) और इकाइयाँ (1–10) लिखें।'],
+  ranges:['Use −524 to 524, up to three decimal places. Divide each range into 1–12 equal steps.','−524 से 524 के बीच तीन दशमलव स्थान तक लिखें। हर सीमा को 1–12 बराबर भागों में बाँटें।'],
+  bounds:['Coordinate outside the axes or more than three decimal places.','मान अक्षों की सीमा से बाहर है या तीन से अधिक दशमलव स्थान हैं।'],
+  zero:['A bar graph needs zero on the vertical axis.','स्तंभ ग्राफ़ के ऊर्ध्व अक्ष में शून्य चाहिए।'],
+  limit:['Use at most 40 points.','अधिकतम 40 बिंदु रखें।'],
+  fileError:['Unreadable file. Check format and size (12 MB maximum).','फ़ाइल पढ़ी नहीं जा सकी। प्रारूप और आकार जाँचें (अधिकतम 12 MB)।'],
+  size:['Use an original 800 × 600 PlotProof PNG. Use Paper lab for photos.','मूल 800 × 600 PlotProof PNG चुनें। फ़ोटो के लिए कागज़ प्रयोग चुनें।'],
+  registration:['Registration or scale code unreadable. Use an upright, unmodified template.','पंजीकरण या पैमाने का कोड अस्पष्ट है। मूल शीट सीधी रखें।'],
+  contrast:['Low contrast or blur. Use even light and refocus.','चित्र धुँधला है। समान रोशनी में फिर फ़ोकस करें।'],
+  framing:['Show all four square markers. Centre the sheet and hold the camera parallel.','चारों चौकोर चिह्न दिखाएँ। कागज़ बीच में रखें और कैमरा समानांतर रखें।'],
+  topLeft:['Top left marker missing. Include more of the top left.','ऊपर बायाँ चिह्न नहीं दिखा। ऊपर बायाँ भाग दिखाएँ।'],
+  topRight:['Top right marker missing. Include more of the top right.','ऊपर दायाँ चिह्न नहीं दिखा। ऊपर दायाँ भाग दिखाएँ।'],
+  bottomLeft:['Bottom left marker missing. Include more of the bottom left.','नीचे बायाँ चिह्न नहीं दिखा। नीचे बायाँ भाग दिखाएँ।'],
+  bottomRight:['Bottom right marker missing. Include more of the bottom right.','नीचे दायाँ चिह्न नहीं दिखा। नीचे दायाँ भाग दिखाएँ।'],
+  grid:['Grid edges unclear. Check framing and illumination.','ग्रिड के किनारे स्पष्ट नहीं हैं। फ्रेम और रोशनी जाँचें।'],
+  ambiguous:['Overlapping or unclear marks. Separate the points or change the scale.','बिंदु पास या अस्पष्ट हैं। इन्हें अलग करें या पैमाना बदलें।'],
+  boundsMark:['Mark outside the graph. Check alignment.','बिंदु ग्राफ़ से बाहर है। संरेखण जाँचें।'],
+  scaleMismatch:['Axis range, interval, graph type or label code differs. Check the axes.','अक्ष की सीमा, अंतराल, ग्राफ़ प्रकार या नाम कोड अलग है। अक्ष जाँचें।'],
+  noSource:['Supply an observation table first.','पहले अवलोकन तालिका भरें।'],
+  empty:['No plotted points yet.','अभी कोई बिंदु नहीं है।'],
+  noAudio:['Audio unavailable. Use the numerical results.','ध्वनि उपलब्ध नहीं है। संख्याएँ पढ़ें।'],
+  denied:['Device unavailable or permission denied. Use local file input.','उपकरण उपलब्ध नहीं या अनुमति नहीं। स्थानीय फ़ाइल चुनें।'],
+  shortSignal:['Use a longer sound sample.','लंबा ध्वनि नमूना लें।'],quiet:['No clear peak detected.','स्पष्ट शिखर नहीं मिला।'],
+  physics:['Physics · motion','भौतिकी · गति'],chemistry:['Chemistry · cooling','रसायन · शीतलन'],
+  image:['PNG pixels','PNG पिक्सेल'],table:['Observation table','अवलोकन तालिका'],description:['Text description','पाठ विवरण'],
+  audio:['Stereo audio','स्टीरियो ध्वनि'],record:['Scientific record','वैज्ञानिक रिकॉर्ड'],
+  audit:['Check consistency','संगति जाँचें'],next:['Next','अगला'],previous:['Previous','पिछला'],
+  repeat:['Read discrepancy','अंतर पढ़ें'],question:['Question this point','इस बिंदु पर प्रश्न'],guide:['60-second guide','60 सेकंड की मार्गदर्शिका'],
+  review:['Teacher review','शिक्षक समीक्षा'],missing:['Missing','अनुपलब्ध'],extra:['Extra','अतिरिक्त']
+};
+const t=k=>terms[k]?bi(...terms[k]):k;
+const examples={
+ physics:{s:{kind:'line',x:{name:'Time',unit:'s',min:0,max:6,step:1},y:{name:'Position',unit:'m',min:-2,max:4,step:1}},
+   p:[{x:1,y:-1},{x:2,y:0},{x:3,y:2.1},{x:4,y:2.5},{x:5,y:3.5}]},
+ chemistry:{s:{kind:'scatter',x:{name:'Time',unit:'min',min:0,max:10,step:1},y:{name:'Temperature',unit:'°C',min:10,max:90,step:10}},
+   p:[{x:0,y:85},{x:2,y:66},{x:4,y:53},{x:6,y:null},{x:8,y:36},{x:10,y:31}]}
+};
+let page='home',s=cp(examples.physics.s),source=cp(examples.physics.p),points=[],cursor={x:0,y:0};
+let selected=-1,past=[],future=[],attempts=[],task=false,guide=false,lastMessage='',revision=0;
+let lastImage=null,lastResult=null,origin='',note='',activeStream=null,deviceSession=0;
+function savePrefs(){
+  try{localStorage.setItem('plotproof-v1',JSON.stringify(prefs))}catch{say(bi('Preferences last for this session only.','सेटिंग इसी सत्र तक रहेगी।'))}
+}
+function speak(text,force=false){
+  if(!(prefs.speak||force))return;
+  if(!window.speechSynthesis){return}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=bi('en-IN','hi-IN');
+  {
+    const voices=speechSynthesis.getVoices().filter(v=>v.localService&&v.lang.startsWith(bi('en','hi')));
+    if(!voices.length)return;
+    u.voice=voices[0];
+  }
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function say(message,force=false){
+  $('status').textContent=message;
+  if(message)speak(message,force);
+}
+function buzz(){if(prefs.vibrate)navigator.vibrate?.(32)}
+function numeric(raw){
+  if(!String(raw).trim()||!Number.isFinite(Number(raw)))throw Error(t('bounds'));
+  return Number(raw);
+}
+function pair(p,scale=s){
+  return p.x+' '+scale.x.unit+', '+(p.y===null?t('missing'):p.y+' '+scale.y.unit);
+}
+const axisName=a=>a.name+' ('+a.unit+')';
+function btn(id,label=t(id),cls='',attr=''){
+  return '<button id="'+id+'" class="'+cls+'" '+attr+'>'+esc(label)+'</button>';
+}
+const field=(id,label,value,type='text',attr='')=>'<label>'+esc(label)+'<input id="'+id+'" type="'+type+'" value="'+esc(value)+'" '+attr+'></label>';
+const num=(id,label,value)=>field(id,label,value,'number','step="any"');
+function options(id,label,values,current){
+  return '<label>'+esc(label)+'<select id="'+id+'">'+values.map(v=>'<option value="'+v+'" '+(current===v?'selected':'')+'>'+esc(t(v))+'</option>').join('')+'</select></label>';
+}
+const row=(...items)=>'<div class="row">'+items.join('')+'</div>';
+const panel=body=>'<section class="panel stack">'+body+'</section>';
+const more=(heading,body,id='')=>'<details '+(id?'id="'+id+'"':'')+'><summary>'+esc(heading)+'</summary><div class="stack">'+body+'</div></details>';
+const heading=name=>'<h1 tabindex="-1">'+esc(name)+'</h1>';
+const msg=str=>'<p class="muted">'+esc(str)+'</p>';
+function icon(d,size=22){
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+}
+function homePage(){
+  const card=(id,d,caption)=>'<button id="'+id+'" class="card">'+icon(d,48)+icon('M4 12h16m-6-6 6 6-6 6')+'<strong>'+t(id)+'</strong><span>'+caption+'</span></button>';
+  return `<div class="hero"><div><div class="kicker">${bi('PlotBack Lab  /  Offline science','PlotBack Lab  /  ऑफ़लाइन विज्ञान')}</div>
+    <h1>${bi('Plot a graph without looking.','बिना देखे ग्राफ़ बनाएँ।')} <em>${bi('Verify it without guessing.','बिना अनुमान के जाँचें।')}</em></h1>
+    <p>${bi('Enter measurements, listen to your graph and check the dots in the exported image.','माप लिखें, ग्राफ़ सुनें और निर्यातित चित्र के बिंदु जाँचें।')}</p></div>
+    <svg viewBox="0 0 420 260" aria-hidden="true">
+      <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#89dad4" opacity=".45"/></pattern></defs>
+      <rect x="24" y="20" width="374" height="220" rx="12" fill="url(#dots)"/>
+      <path d="M38 30v185h354" stroke="#83b4ba" fill="none" stroke-width="2"/>
+      <path d="M49 193L119 161 193 96 268 123 364 45" stroke="#81f1d6" fill="none" stroke-width="4"/>
+      <g fill="#0b2635" stroke="#81f1d6" stroke-width="4"><circle cx="49" cy="193" r="7"/><circle cx="119" cy="161" r="7"/><circle cx="193" cy="96" r="7"/><circle cx="268" cy="123" r="7"/><circle cx="364" cy="45" r="7"/></g>
+      <path d="M268 123V68H38M268 123v92" stroke="#ffc378" stroke-dasharray="5 6" stroke-width="2" fill="none"/>
+      <circle cx="268" cy="68" r="28" fill="#ffc378" fill-opacity=".13" stroke="#ffc378"/><circle cx="268" cy="68" r="10" fill="#ffbe72"/>
+    </svg></div>
+    <div class="cards">${card('build','M4 3v17h17M8 14l4-5 4 2 4-6',bi('Type a value or move one grid step at a time.','मान लिखें या एक बार में एक कदम चलें।'))}
+    ${card('verify','M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M7 10l2 2 4-4',bi('Read a PlotProof PNG and compare it with your table.','PlotProof PNG को अपनी तालिका से मिलाएँ।'))}
+    ${card('challenge','M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12L21 3m-4 0h4v4',bi('Rebuild a graph from observations, alone or with a partner.','अकेले या साथी के साथ माप से ग्राफ़ बनाएँ।'))}</div>
+    <section class="guide stack"><div class="row spread"><div><b>${t('guide')}</b><p>${bi('Five observations. One moved dot. Can the image prove it?','पाँच माप। एक बिंदु खिसका। क्या चित्र इसे दिखा सकता है?')}</p></div>${btn('demo',t('demo'),'primary')}</div>
+    ${msg(bi('Starting the guide replaces the current practice graph.','मार्गदर्शिका शुरू करने पर मौजूदा अभ्यास ग्राफ़ बदल जाएगा।'))}</section>`;
+}
+function menu(){
+  $('menu').innerHTML=row(...['build','verify','challenge','paper','sound','access'].map(k=>btn('menu-'+k,t(k))))+
+    row(...['speech','buzz','contrastMode'].map((k,i)=>'<label class="check"><input id="'+k+'" type="checkbox" '+(prefs[['speak','vibrate','contrast'][i]]?'checked':'')+'>'+t(k)+'</label>'),btn('stop'))+
+    msg(bi('Speech needs an installed local voice. Touch feedback depends on the device.','वाचन के लिए स्थानीय आवाज़ चाहिए। कंपन उपकरण पर निर्भर है।'));
+}
+function toggleMenu(open){
+  $('menu').hidden=!open;$('tools').setAttribute('aria-expanded',String(open));
+}
+function disconnect(){
+  deviceSession++;
+  activeStream?.getTracks().forEach(track=>track.stop());activeStream=null;
+  if($('video')){$('video').srcObject=null;$('video').hidden=true}
+}
+function stopAll(){silence();window.speechSynthesis?.cancel();disconnect()}
+function go(next){
+  stopAll();revision++;toggleMenu(false);say('');
+  page=next;render();$('main').focus();window.scrollTo(0,0);
+}
+function render(){
+  document.documentElement.lang=bi('en','hi');
+  $('home').setAttribute('aria-label',bi('PlotProof home','PlotProof मुख्य पृष्ठ'));
+  $('language').textContent=bi('हिन्दी','English');$('language').lang=bi('hi','en');
+  $('tools').innerHTML=icon('M3 6h18M3 12h18M3 18h18')+bi('Tools','साधन');
+  $('tools').setAttribute('aria-controls','menu');
+  $('skip').textContent=bi('Skip to content','सामग्री पर जाएँ');
+  $('footer').textContent=bi('Offline · No sign-in · Work lasts until reload','ऑफ़लाइन · खाता नहीं चाहिए · पुनः लोड करने तक कार्य सुरक्षित');
+  document.body.classList.toggle('high',prefs.contrast);
+  menu();
+  const body={home:homePage,build:editor,verify:verification,challenge:challengePage,paper:paperPage,sound:soundPage,access:accessPage}[page]();
+  $('main').innerHTML='<div class="stack">'+body+'</div>';
+  if($('imageView')&&lastImage)$('imageView').append(lastImage);
+  if(lastResult&&$('report'))showReport(false);
+  if($('spectrum'))drawSpectrum();
+}
+
+function invalidate(){
+  revision++;lastImage=null;lastResult=null;lastMessage='';origin='';disconnect();
+}
+function snapshot(){return cp({s,source,points,cursor,selected})}
+function restore(st){({s,source,points,cursor,selected}=cp(st));invalidate()}
+function change(fn){
+  const before=snapshot();
+  fn();
+  past.push(before);if(past.length>80)past.shift();future=[];invalidate();
+}
+function graphFigure(data,style='colour'){
+  return `<div class="paper" aria-hidden="true">${chartSVG(s,data,style).replace('<svg ','<svg class="graph" ')}</div>`;
+}
+function describe(data){
+  return data.map((p,i)=>(i+1)+'. '+pair(p)).join(' · ')||t('empty');
+}
+function table(data,selectable=false,id='obs'){
+  return `<table id="${id}"><caption class="sr">${selectable?t('plot'):t('source')}</caption><thead>
+  <tr><th>#</th><th>${esc(axisName(s.x))}</th><th>${esc(axisName(s.y))}</th>${selectable?'<th>'+t('inspect')+'</th>':''}</tr></thead>
+  <tbody>${data.map((p,i)=>`<tr><td>${i+1}</td><td>${p.x}</td><td>${p.y===null?t('missing'):p.y}</td>${selectable?
+    '<td>'+btn('point-'+i,t('inspect'),'','aria-label="'+esc(t('inspect')+' '+(i+1)+', '+pair(p))+'" aria-pressed="'+(selected===i)+'"')+'</td>':''}</tr>`).join('')}</tbody></table>`;
+}
+function scaleControls(){
+  const fields=k=>`<h3>${k.toUpperCase()}</h3><div class="axes">${field(k+'Name',bi('Quantity','राशि'),s[k].name,'text','maxlength="22"')}
+    ${field(k+'Unit',bi('Unit','इकाई'),s[k].unit,'text','maxlength="10"')}
+    ${num(k+'Min',bi('Minimum','न्यूनतम'),s[k].min)}${num(k+'Max',bi('Maximum','अधिकतम'),s[k].max)}
+    ${num(k+'Step',bi('Interval','अंतराल'),s[k].step)}</div>`;
+  return more(t('axes')+' · '+s.x.unit+' / '+s.y.unit,msg(t('ranges'))+fields('x')+fields('y')+
+    options('kind',bi('Graph type','ग्राफ़ प्रकार'),modes,s.kind)+
+    msg(bi('Apply before plotting. Changing axes clears the observation table. All existing dots must fit.','पहले लागू करें। अक्ष बदलने पर अवलोकन तालिका हटेगी। बिंदु सीमा में होने चाहिए।'))+
+    btn('apply',bi('Apply axes','अक्ष लागू करें'),'primary'),'scaleBox');
+}
+function applyAxes(){
+  const read=k=>({name:$(k+'Name').value.trim(),unit:$(k+'Unit').value.trim(),min:numeric($(k+'Min').value),max:numeric($(k+'Max').value),step:numeric($(k+'Step').value)});
+  const next={kind:$('kind').value,x:read('x'),y:read('y')};
+  validateScale(next);validatePoints(next,points);
+  const different=['x','y'].some(k=>JSON.stringify(s[k])!==JSON.stringify(next[k]));
+  change(()=>{s=next;if(different)source=[];cursor={x:s.x.min,y:s.y.min};selected=-1});
+  refresh('cx',bi('Axes applied. ','अक्ष लागू हुए। ')+pair(cursor));
+}
+function sourceInput(prepare=false){
+  const text=source.map(p=>p.x+', '+(p.y??'?')).join('\n');
+  const body=msg(bi('One x, y pair per line. Use ? for missing y. Enter the observations independently of your plot.','हर पंक्ति में x, y लिखें। अनुपलब्ध y के लिए ? लिखें। ग्राफ़ से अलग मूल माप लिखें।'))+
+    `<label>${t('source')} · ${esc(s.x.unit)}, ${esc(s.y.unit)}<textarea rows="6" id="observations">${esc(text)}</textarea></label>`+
+    btn(prepare?'pass':'sourceApply',prepare?bi('Hand over a blank graph','खाली ग्राफ़ साथी को दें'):bi('Use these observations','ये माप लगाएँ'),'primary');
+  return prepare?body:more(bi('Edit reference table','मूल तालिका बदलें'),body,'reference');
+}
+function parseSource(){
+  const data=$('observations').value.trim().split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{
+    const cells=line.split(',').map(v=>v.trim());
+    if(cells.length!==2)throw Error(bi('Use x, y on row ','x, y लिखें। पंक्ति ')+(i+1));
+    return {x:numeric(cells[0]),y:cells[1]==='?'?null:numeric(cells[1])};
+  });
+  if(!data.length)throw Error(t('noSource'));
+  validatePoints(s,data);return data;
+}
+function chooseExample(key,asTask=false){
+  const ex=cp(examples[key]);
+  s=ex.s;source=ex.p;
+  if(prefs.hi){s.x.name='समय';s.y.name=key==='physics'?'स्थिति':'तापमान'}
+  points=asTask?[]:cp(source);task=asTask;guide=false;past=[];future=[];selected=-1;
+  cursor={x:s.x.min,y:s.y.min};invalidate();
+}
+function refresh(id,message){
+  render();
+  if($(id))$(id).focus({preventScroll:true});
+  say(message);
+}
+function moveCursor(direction){
+  const k=['up','down'].includes(direction)?'y':'x';
+  const sign=['right','up'].includes(direction)?1:-1;
+  const v=round(cursor[k]+s[k].step*sign);
+  if(!inside(s[k],v)){say(bi('Boundary. ','सीमा। ')+pair(cursor));return}
+  cursor[k]=v;$(k==='x'?'cx':'cy').value=v;
+  $('position').textContent=pair(cursor);say(pair(cursor));buzz();
+}
+function plotAction(k){
+  const p={x:numeric($('cx').value),y:k==='gap'?null:numeric($('cy').value)};
+  validatePoints(s,[p]);
+  if(k!=='move'&&points.length>=40)throw Error(t('limit'));
+  if(k==='move'&&selected<0)throw Error(t('inspect'));
+  change(()=>{
+    if(k==='move')points[selected]=p;
+    else{points.push(p);selected=points.length-1}
+    cursor={x:p.x,y:p.y??cursor.y};
+  });
+  const clash=points.some((a,i)=>i!==selected&&Math.hypot(...pixels(s,p).map((v,j)=>v-pixels(s,a)[j]))<18);
+  refresh(k,(clash?t('ambiguous')+' ':'')+bi('Point ','बिंदु ')+(selected+1)+' · '+pair(p));buzz();
+}
+function editor(){
+  const disabled=selected<0?'disabled':'';
+  const ctrl=panel(`<div class="row spread"><h2>${t('cursor')}</h2><b>${t(s.kind)}</b></div>
+    <div class="coord" id="position">${esc(pair(cursor))}</div>
+    <div class="cols">${num('cx','X · '+s.x.unit,cursor.x)}${num('cy','Y · '+s.y.unit,cursor.y)}</div>
+    <div class="pad" id="pad" role="group" aria-label="${t('cursor')}">${['up','left','place','right','down'].map(k=>btn(k,t(k),k==='place'?'primary':'soft')).join('')}</div>
+    ${row(btn('hear'),btn('gap',bi('Mark missing Y','Y अनुपलब्ध रखें')),btn('tone',bi('Hear point','सुर सुनें')))}
+    ${msg(selected<0?bi('Select a plotted point to move or remove it.','बिंदु बदलने या हटाने के लिए उसे चुनें।'):bi('Selected point ','चुना बिंदु ')+(selected+1)+' · '+pair(points[selected]))}
+    ${row(btn('move',t('move'),'',disabled),btn('remove',t('remove'),'warning',disabled),btn('undo',t('undo'),'',past.length?'':'disabled'),btn('redo',t('redo'),'',future.length?'':'disabled'))}`);
+  return heading(task?t('challenge'):t('build'))+
+    row(btn('test',t('test'),'primary'),btn('listen',bi('Play graph','ग्राफ़ सुनें')),btn('toVerify',t('verify')),btn('nav-paper',t('paper')))+
+    `<div class="grid"><div class="stack">
+    ${task?panel('<h2>'+t('source')+'</h2>'+table(source)+btn('readSource',t('read'))):
+      more(bi('Load a worked example','उदाहरण खोलें'),msg(bi('Replaces graph and reference.','ग्राफ़ और मूल तालिका बदलेंगे।'))+row(btn('physics'),btn('chemistry')))}
+    ${task?'':scaleControls()}${ctrl}
+    ${more(t('help'),msg(bi('Focus a direction or Place point. Use arrow keys to step, Enter to place, Delete to remove the selected point. Or enter both values and use Place point. Points connect in entry order. A missing Y breaks a line. X controls stereo balance and Y controls pitch.','दिशा या बिंदु रखें पर जाएँ। तीर कुंजियों से चलें, Enter से रखें, Delete से चयन हटाएँ। मान भी लिख सकते हैं। रेखा दर्ज क्रम में जुड़ती है। अनुपलब्ध Y पर रुकती है। X ध्वनि की दिशा और Y सुर बदलता है।')),'helpBox')}
+    ${more(t('access'),quickBoard())}</div>
+    <div class="stack">${panel('<h2>'+t('plot')+' · '+points.length+'</h2>'+graphFigure(points)+
+    '<div id="textGraph">'+msg(describe(points))+'</div>'+row(btn('png','PNG'),btn('svg','SVG'),btn('json',bi('Save record','रिकॉर्ड सहेजें')),btn('reset',t('reset'),'warning'))+
+    (points.length?table(points,true,'plotted'):''))}
+    ${task?'':sourceInput()}${task?row(btn('review'),btn('finish',bi('Exit challenge','अभ्यास समाप्त करें'))):''}
+    </div></div>`;
+}
+function challengePage(){
+  return heading(t('challenge'))+msg(bi('Use the table or spoken readings. Only your own dots appear. Decisions are saved for this tab, with no time score.','तालिका या बोले मान इस्तेमाल करें। केवल आपके बिंदु दिखेंगे। प्रयास इस टैब में रहेंगे। समय के अंक नहीं हैं।'))+
+    `<div class="grid">${panel('<h2>'+bi('Reconstruct a graph','ग्राफ़ फिर बनाएँ')+'</h2>'+row(btn('taskPhysics',t('physics'),'primary'),btn('taskChem',t('chemistry')))+
+    msg(bi('Starting a task replaces the current graph.','नया अभ्यास वर्तमान ग्राफ़ बदलेगा।'))+btn('demo',t('demo'),'soft'))}
+    ${panel('<h2>'+bi('Two people · one device','दो लोग · एक उपकरण')+'</h2>'+msg(bi('Prepare the observations and pass the device. The next person gets a table and empty axes.','माप तैयार कर उपकरण दें। साथी को तालिका और खाली अक्ष मिलेंगे।'))+scaleControls()+sourceInput(true))}</div>`+
+    panel('<h2>'+t('review')+' · '+attempts.length+'</h2>'+reviewText());
+}
+function reviewText(){
+  return attempts.length?attempts.map((a,i)=>more(bi('Attempt ','प्रयास ')+(i+1)+' · '+t(a.result.state),
+    msg(reportText(a.result,a.s,a.source))+msg(t('plot')+' · '+a.points.map(p=>pair(p,a.s)).join(' / '))+
+    msg(t('source')+' · '+a.source.map(p=>pair(p,a.s)).join(' / '))+msg(a.note))).join(''):msg(bi('No attempts yet.','अभी कोई प्रयास नहीं है।'));
+}
+function saveFile(blob,name){
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),45000);
+}
+function record(){
+  return new Blob([JSON.stringify({format:'PlotProof 1',scale:s,points,observations:source,note},null,2)],{type:'application/json'});
+}
+
+function reportText(r,scale=s,rows=source,brief=false){
+  if(r.reason)return t(r.state)+'. '+t(r.reason);
+  const estimate=q=>{
+    const fmt=(n,k)=>Number(n.toFixed(Math.max(0,Math.min(5,Math.ceil(-Math.log10(r.tolerance[k]))))));
+    return pair({x:fmt(q.x,0),y:q.y===null?null:fmt(q.y,1)},scale);
+  };
+  const txt=[bi(r.verified.length+' of '+rows.length+' observations verified.',rows.length+' में से '+r.verified.length+' अवलोकन सत्यापित।')];
+  for(const {i,p,q} of r.issues){
+    let str=bi('Point ','बिंदु ')+(i+1)+' · ';
+    if(!q)str+=t('missing')+'. ';
+    else str+=bi('Plotted ','ग्राफ़ पर ')+estimate(q)+'. ';
+    str+=bi('Observed ','मूल माप ')+pair(p,scale)+'. ';
+    if(q){
+      const hint=k=>bi('Move '+t(k).toLowerCase(),t(k)+' ले जाएँ');
+      if(Math.abs(q.x-p.x)>r.tolerance[0])str+=hint(q.x<p.x?'right':'left');
+      else if(q.y!==null&&p.y!==null)str+=hint(q.y<p.y?'up':'down');
+      else str+=bi('Check the missing mark.','रिक्त चिह्न जाँचें।');
+    }
+    txt.push(str.trim().replace(/([^।.])$/,'$1.'));
+  }
+  for(const q of r.extra)txt.push(t('extra')+' · '+estimate(q));
+  if(brief)return txt.slice(0,2).join(' ');
+  txt.push(bi('Tolerance per axis','प्रति अक्ष सहनशीलता')+' ±'+Number(r.tolerance[0].toPrecision(3))+' '+scale.x.unit+
+    ', ±'+Number(r.tolerance[1].toPrecision(3))+' '+scale.y.unit);
+  return txt.join(' ');
+}
+function showReport(focus=true){
+  const r=lastResult;
+  if($('auditResult'))$('auditResult').textContent='';
+  lastMessage=reportText(r);
+  $('report').innerHTML=`<div class="callout stack ${r.state==='verified'?'':'problem'}"><h2 tabindex="-1" id="outcome">${t(r.state)} · ${esc(origin)}</h2><p>${esc(lastMessage)}</p>
+    ${row(btn('repeat'),btn('edit',t('edit'),'primary'),btn('review'))}</div>`;
+  if(focus){
+    $('outcome').focus();
+    say(t(r.state)+'. '+reportText(r,s,source,true));
+  }
+}
+function accept(decoded,method,c){
+  lastImage=c;origin=method;
+  lastResult=compare(decoded,s,source);
+  attempts.push(cp({s,source,points:decoded.marks?.map(p=>({x:round(p.x),y:p.y===null?null:round(p.y)}))||[],result:lastResult,note}));
+  if(page==='build')go('verify');
+  if($('imageView'))$('imageView').replaceChildren(...(c?[c]:[]));
+  if(c){c.className='graph';c.setAttribute('aria-label',method)}
+  if($('report'))showReport();
+}
+async function check(file){
+  const token=++revision;
+  lastResult=null;lastMessage='';lastImage=null;
+  $('report')?.replaceChildren();$('imageView')?.replaceChildren();
+  if($('auditResult'))$('auditResult').textContent='';
+  say(bi('Reading pixels…','पिक्सेल पढ़ रहे हैं…'));
+  const pngFile=file||await exportPNG(s,points);
+  const c=await readPNG(pngFile);
+  if(token!==revision)return;
+  const raw=Reader.decode(c.getContext('2d').getImageData(0,0,W,H));
+  accept(raw,file?bi('Imported PNG','चुना PNG'):bi('Exported PNG','निर्यातित PNG'),c);
+}
+const fileInput=(id,label,accept)=>`<label>${label}<input type="file" id="${id}" accept="${accept}"></label>`;
+function verification(){
+  return heading(t('verify'))+
+    msg(bi('Checks dot centres and the optical scale code in colour PlotProof PNGs only. Use the same axis labels and units. Lines, bar fills and printed lettering are outside the check.','केवल रंगीन PlotProof PNG के बिंदुओं और पैमाने के कोड की जाँच। अक्ष के नाम और इकाइयाँ मिलाएँ। रेखा, स्तंभ का भराव और छपे शब्द नहीं जाँचे जाते।'))+
+    (guide?panel('<h2>'+t('guide')+'</h2>'+msg(bi('0–20 s · Inspect point 3 below. 20–40 s · Choose Edit graph, inspect point 3, type 2.1 for Y and choose Move here. 40–60 s · Check exported PNG again. Open Teacher review to compare attempts.','0–20 सेकंड · बिंदु 3 जाँचें। 20–40 · ग्राफ़ बदलें, बिंदु 3 चुनें, Y में 2.1 लिखें और यहाँ लाएँ चुनें। 40–60 · PNG फिर जाँचें। शिक्षक समीक्षा में प्रयास मिलाएँ।'))):'')+
+    '<div id="report"></div><div class="grid"><div class="stack">'+
+    panel('<h2>'+t('source')+'</h2>'+table(source)+row(btn('readSource',t('read')),btn('editGraph',t('edit')))+
+      (task?msg(bi('Task observations locked. Start a new challenge to replace them.','अभ्यास के माप तय हैं। बदलने के लिए नया अभ्यास लें।')):sourceInput()+scaleControls()))+
+    panel('<h2>'+t('audit')+'</h2>'+msg(bi('Compare the latest PNG with the observation table, current graph description, generated audio and record. With no PNG, this exports one first. Optional JSON replaces the record for this audit only.','अंतिम PNG, तालिका, वर्तमान पाठ, बनी ध्वनि और रिकॉर्ड जाँचें। PNG न हो तो नया बनेगा। वैकल्पिक JSON केवल इस जाँच में रिकॉर्ड बदलेगा।'))+
+    '<p id="auditText">'+esc(describe(points))+'</p>'+fileInput('recordFile',bi('Optional record','वैकल्पिक रिकॉर्ड'),'.json')+
+    btn('audit',t('audit'),'soft')+'<p id="auditResult" role="status"></p>')+
+    '</div>'+panel('<h2>'+t('image')+'</h2>'+btn('test',t('test'),'primary')+
+    fileInput('upload',bi('Import a local PNG','स्थानीय PNG चुनें'),'image/png')+
+    '<div id="imageView"></div>'+row(btn('png',bi('Save current PNG','वर्तमान PNG सहेजें')),btn('nav-paper',t('paper')))+
+    btn('demo',t('demo'))+msg(bi('The demonstration replaces the current graph.','प्रदर्शन वर्तमान ग्राफ़ बदलता है।')))+'</div>';
+}
+async function auditCurrent(){
+  const token=++revision;
+  $('auditResult').textContent='';
+  const f=$('recordFile').files[0];
+  if(f&&f.size>100000)throw Error(t('fileError'));
+  const exported=JSON.parse(await (f||record()).text());
+  const c=lastImage||await readPNG(await exportPNG(s,points));
+  if(token!==revision)return;
+  const decoded=Reader.decode(c.getContext('2d').getImageData(0,0,W,H));
+  const headers=[...$('obs').querySelectorAll('th')].slice(1).map(th=>th.textContent);
+  const tab={scale:cp(s),points:[...$('obs').tBodies[0].rows].map(row=>({
+    x:Number(row.cells[1].textContent),y:row.cells[2].textContent===t('missing')?null:Number(row.cells[2].textContent)}))};
+  if(headers[0]!==axisName(s.x)||headers[1]!==axisName(s.y))tab.scale=null;
+  // Validate the visible transcript row-by-row, without parsing user-supplied unit separators.
+  const text=$('auditText').textContent;
+  let start=0;
+  const description={scale:cp(s),points:source.map((p,i)=>{
+    const y=p.y===null?t('missing'):p.y+' '+s.y.unit;
+    const expected=(i?' · ':'')+(i+1)+'. '+p.x+' '+s.x.unit+', '+y;
+    const agrees=text.startsWith(expected,start);
+    start+=expected.length;
+    return agrees?p:null;
+  })};
+  if(text.length!==start&&!description.points.includes(null))description.scale=null;
+  const errors=audit(s,source,decoded,tab,description,sonify(s,points),exported);
+  const message=errors.length?errors.map(([key,i])=>t(key)+(i<0?' · '+bi('structure or scale','प्रारूप या पैमाना'):' · #'+(i+1))).join(' / '):
+    bi('All five representations agree. The image check covers positions only.','पाँचों माध्यम सहमत हैं। चित्र में केवल बिंदुओं का स्थान जाँचा गया।');
+  $('auditResult').textContent=message;speak(message);
+}
+function paperPage(){
+  return '<div class="noprint stack">'+heading(t('paper'))+msg(bi('Experimental · Use the blank sheet and solid crimson dots about the width of half a corner square. Photograph the entire page upright. This checks a controlled template only.','प्रायोगिक · खाली शीट पर कोने के वर्ग की आधी चौड़ाई जितने गहरे लाल बिंदु बनाएँ। पूरा पृष्ठ सीधा रखें। केवल यह प्रारूप जाँचा जाता है।'))+
+    row(btn('print',bi('Print sheets','शीट छापें'),'primary'),btn('worksheet',bi('Blank SVG','खाली SVG')),btn('mono',bi('Tactile preparation SVG','स्पर्श हेतु SVG')),btn('nav-build',t('edit')))+
+    panel('<h2>'+bi('Local photo or camera','स्थानीय फ़ोटो या कैमरा')+'</h2>'+
+      fileInput('photo',bi('Inspect one photo','एक फ़ोटो जाँचें'),'image/png,image/jpeg')+
+      row(btn('camera',bi('Start camera','कैमरा खोलें')),btn('stopCamera',bi('Stop camera','कैमरा बंद करें')))+
+      '<video id="video" muted autoplay playsinline hidden></video><p id="guidance" role="status"></p>'+
+      msg(bi('Live capture requires three distinct agreeing frames. No frames are saved. Camera access may require HTTPS or localhost.','लाइव जाँच में तीन अलग सहमत फ्रेम चाहिए। चित्र सहेजे नहीं जाते। कैमरा HTTPS या localhost माँग सकता है।')))+
+      '<div id="report"></div></div>'+
+    panel('<h2>'+bi('Student worksheet','विद्यार्थी कार्यपत्र')+'</h2>'+graphFigure([],'blank')+
+      '<label class="check noprint"><input type="checkbox" id="raised">'+bi('Include raised-line instructions','उभरी रेखा के निर्देश जोड़ें')+'</label>'+
+      '<p id="raisedGuide" hidden>'+bi('Flat print has no raised lines. With supervision, trace axes with cord and mark measurements with raised stickers. Use a separate texture for missing values. Test spacing by touch. No embosser has been tested.','सादा प्रिंट स्पर्शनीय नहीं है। देखरेख में अक्षों पर डोरी और माप पर उभरे स्टिकर लगाएँ। अनुपलब्ध मान के लिए अलग बनावट लें। दूरी छूकर जाँचें। एम्बॉसर परीक्षण बाकी है।')+'</p>')+
+    msg(bi('Flat print is not tactile. Embosser compatibility untested.','सादा प्रिंट स्पर्शनीय नहीं है। एम्बॉसर की जाँच बाकी है।'))+
+    (task?msg(bi('Complete or exit the challenge before printing the teacher key.','शिक्षक शीट के लिए अभ्यास से बाहर आएँ।')):
+      '<section class="sheet stack"><h2>'+bi('Teacher reference · observations','शिक्षक संदर्भ · माप')+'</h2>'+graphFigure(source,'mono')+table(source)+'</section>');
+}
+async function camera(){
+  invalidate();$('report').replaceChildren();$('guidance').textContent='';
+  const key=deviceSession;
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  if(key!==deviceSession){stream.getTracks().forEach(tr=>tr.stop());return}
+  activeStream=stream;
+  const video=$('video');video.srcObject=stream;video.hidden=false;await video.play();
+  const history=[];
+  function frame(_,meta){
+    if(key!==deviceSession)return;
+    if(!stream.getVideoTracks()[0].readyState||stream.getVideoTracks()[0].readyState==='ended'){disconnect();say(t('denied'));return}
+    const ratio=Math.min(1,1200/Math.max(video.videoWidth,video.videoHeight));
+    const c=canvas(video.videoWidth*ratio,video.videoHeight*ratio);
+    const ctx=c.getContext('2d');ctx.drawImage(video,0,0,c.width,c.height);
+    const raw=Reader.decode(ctx.getImageData(0,0,c.width,c.height),true);
+    if(consensus(history,raw,meta.mediaTime)){
+      disconnect();$('guidance').textContent=bi('Three matching frames.','तीन मिलते फ्रेम।');
+      accept(raw,bi('Camera · experimental','कैमरा · प्रायोगिक'),null);return;
+    }
+    const hint=raw.refusal?t(raw.refusal):bi('Hold steady ','स्थिर रखें ')+history.length+'/3';
+    if($('guidance').textContent!==hint)$('guidance').textContent=hint;
+    setTimeout(()=>{if(key===deviceSession)video.requestVideoFrameCallback(frame)},350);
+  }
+  if(!video.requestVideoFrameCallback)throw Error(t('denied'));
+  video.requestVideoFrameCallback(frame);
+}
+
+let sounds=[null,null],peakIndex=0,slot=0;
+function soundPage(){
+  return heading(t('sound'))+msg(bi('Experimental · estimates from the first usable window, 45–6000 Hz. Try 440 Hz with strong harmonics. Generated signals last two seconds.','प्रायोगिक · पहले नमूने से 45–6000 Hz अनुमान। 440 Hz के साथ प्रबल हार्मोनिक आज़माएँ। बने संकेत दो सेकंड के हैं।'))+
+    '<div class="grid">'+panel('<h2>'+bi('Capture two signals','दो संकेत लें')+'</h2>'+
+      options('slot',bi('Measure into','स्थान चुनें'),['A','B'],slot?'B':'A')+
+      '<div class="cols">'+num('freq',bi('Tone (Hz)','सुर (Hz)'),440)+num('freqB',bi('Second tone (Hz)','दूसरा सुर (Hz)'),444)+'</div>'+
+      row(btn('measure',bi('Analyse tone','सुर जाँचें'),'primary'),btn('harmonic',bi('Strong harmonics','प्रबल हार्मोनिक')),btn('playTone',bi('Play tone','सुर बजाएँ')))+
+      row(btn('beat',bi('Play beats','बीट सुनें')),btn('mute',t('stop')))+
+      '<p id="beatResult" role="status"></p>'+fileInput('wav',bi('Local WAV','स्थानीय WAV'),'.wav,audio/wav')+
+      row(btn('mic',bi('Sample microphone','माइक्रोफ़ोन से मापें')),btn('endMic',t('stop')))+
+      msg(bi('Use a steady tone in a quiet space. Only estimated peaks and spectrum are kept in this tab. No audio is saved.','शांत जगह में स्थिर सुर लें। केवल अनुमानित शिखर और स्पेक्ट्रम इस टैब में रहते हैं। ध्वनि सहेजी नहीं जाती।')))+
+    panel('<h2>'+bi('Frequency spectrum','आवृत्ति स्पेक्ट्रम')+'</h2><div id="spectrum" class="stack"></div>'+
+    row(btn('previous'),btn('next'))+'<p id="peak" role="status"></p><div id="compareSound"></div>')+'</div>';
+}
+const hz=f=>Number(f.toFixed(2))+' Hz';
+function drawSpectrum(){
+  const item=sounds[slot];
+  $('previous').disabled=!item||peakIndex===0;
+  $('next').disabled=!item||peakIndex>=item.peaks.length-1;
+  $('spectrum').textContent=bi('Analyse a tone or choose a WAV file.','सुर जाँचें या WAV चुनें।');
+  $('peak').textContent='';
+  if(item){
+    const key=item.origin===0?bi('Generated tone','बना सुर'):item.origin===1?bi('Generated harmonics','बने हार्मोनिक'):item.origin===2?bi('Local WAV','स्थानीय WAV'):bi('Microphone','माइक्रोफ़ोन');
+    $('spectrum').innerHTML='<p class="coord">'+(slot?'B':'A')+' · '+key+'</p><p>'+
+      bi('Dominant ','सबसे प्रबल ')+hz(item.peak)+' · '+bi('Fundamental estimate ','मूल आवृत्ति ')+hz(item.root)+
+      ' · '+item.note+' ('+item.cents+bi(' cents',' सेंट')+')</p>';
+    const c=canvas(600,210);c.className='graph';c.setAttribute('aria-hidden','true');
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#0b2337';ctx.fillRect(0,0,600,210);ctx.fillStyle='#83f2d7';
+    const maxFreq=Math.min(6000,item.bins.length*item.binHz),step=maxFreq/(600*item.binHz);
+    for(let x=0;x<600;x++){
+      const val=Math.max(...item.bins.slice(Math.floor(step*x),Math.ceil(step*(x+1))));
+      const height=160*val/item.peaks[0].amp;
+      ctx.fillRect(x,175-height,2,height);
+    }
+    ctx.font='16px sans-serif';ctx.fillText('0 Hz',6,201);ctx.fillText(hz(maxFreq),510,201);$('spectrum').append(c);
+    const p=item.peaks[peakIndex];
+    $('peak').textContent=bi('Peak ','शिखर ')+(peakIndex+1)+' / '+item.peaks.length+' · '+hz(p.hz)+' · '+
+      (p.harmonic?bi('Harmonic ','हार्मोनिक ')+p.harmonic:bi('Unrelated peak','अलग शिखर'))+' · '+Math.round(100*p.amp/item.peaks[0].amp)+'%';
+  }
+  $('compareSound').textContent=sounds.every(Boolean)?'A '+hz(sounds[0].root)+' · B '+hz(sounds[1].root)+' · |Δ| '+hz(Math.abs(sounds[1].root-sounds[0].root)):
+    bi('Measure both A and B to compare.','तुलना के लिए A और B दोनों मापें।');
+}
+function getFreq(id){
+  const v=numeric($(id).value);
+  if(v<50||v>1800)throw Error(bi('Use 50–1800 Hz.','50–1800 Hz चुनें।'));
+  return v;
+}
+function analyse(data,rate,origin){
+  sounds[slot]={...spectrum(data,rate),origin};
+  peakIndex=0;drawSpectrum();say($('peak').textContent);
+}
+async function wav(file){
+  const key=++revision;
+  if(file.size>12000000)throw Error(t('fileError'));
+  const bytes=await file.arrayBuffer();
+  const header=new TextDecoder().decode(bytes.slice(0,12));
+  if(!header.startsWith('RIFF')||!header.endsWith('WAVE'))throw Error(t('fileError'));
+  const ctx=await soundOn();
+  const data=await ctx.decodeAudioData(bytes);
+  if(revision===key)analyse(data.getChannelData(0),data.sampleRate,2);
+}
+async function microphone(){
+  disconnect();silence();window.speechSynthesis?.cancel();
+  const key=deviceSession;
+  const ctx=await soundOn();
+  if(key!==deviceSession)return;
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{autoGainControl:false,echoCancellation:false,noiseSuppression:false}});
+  if(key!==deviceSession){stream.getTracks().forEach(tr=>tr.stop());return}
+  activeStream=stream;
+  const input=ctx.createMediaStreamSource(stream),meter=ctx.createAnalyser();
+  meter.fftSize=32768;input.connect(meter);
+  $('status').textContent=bi('Measuring one window…','एक नमूना लिया जा रहा है…');
+  try{
+    await new Promise(resolve=>setTimeout(resolve,1000*meter.fftSize/ctx.sampleRate+220));
+    if(key!==deviceSession)return;
+    const data=new Float32Array(meter.fftSize);meter.getFloatTimeDomainData(data);
+    disconnect();analyse(data,ctx.sampleRate,3);
+  }finally{input.disconnect();meter.disconnect();stream.getTracks().forEach(tr=>tr.stop())}
+}
+const shortcuts=['place','up','hear','test','question','repeat','undo','help'];
+function expressions(){
+  return [['±',bi('plus or minus','धन या ऋण')],['Δ',bi('change in','परिवर्तन')],['²',bi('squared','वर्ग')],['√',bi('square root','वर्गमूल')],['×',bi('times','गुणा')],['÷',bi('divided by','भाग')],['≈',bi('approximately','लगभग')],['m/s',bi('metres per second','मीटर प्रति सेकंड')],['Hz',bi('hertz','हर्ट्ज़')],['°C',bi('degrees Celsius','डिग्री सेल्सियस')],['Ω',bi('ohms','ओम')]];
+}
+function phrase(i){
+  return prefs.phrases[i]||[
+    bi('I question this point.','मुझे इस बिंदु पर संदेह है।'),
+    bi('Repeat the measurement.','माप दोहराएँ।'),
+    bi('The evidence is incomplete.','प्रमाण अधूरा है।')][i];
+}
+function quickBoard(){
+  return `<label>${bi('Scientific note','वैज्ञानिक टिप्पणी')}<textarea rows="3" maxlength="700" id="note">${esc(note)}</textarea></label>`+
+    row(...expressions().map(([symbol,label],i)=>btn('symbol-'+i,symbol,'','aria-label="'+symbol+' · '+label+'"')))+
+    row(...[0,1,2].map(i=>btn('phrase-'+i,phrase(i),'soft')))+row(btn('readNote',t('read')),btn('clearNote',bi('Clear note','टिप्पणी हटाएँ')));
+}
+function accessPage(){
+  return heading(t('access'))+'<div class="grid">'+panel('<h2>'+bi('Editor shortcuts','संपादक की कुंजियाँ')+'</h2>'+
+    msg(bi('Assign one letter or digit per action. Shortcuts work only in the editor, outside typing fields. Leave blank to disable.','हर काम के लिए एक अक्षर या अंक चुनें। कुंजियाँ संपादक के लिखने वाले खानों के बाहर चलेंगी। खाली छोड़कर बंद करें।'))+
+    '<div class="cols">'+shortcuts.map(k=>field('key-'+k,t(k),prefs.keys[k]||'','text','maxlength="1"')).join('')+'</div>'+
+    [0,1,2].map(i=>field('custom-'+i,bi('Phrase ','वाक्य ')+(i+1),prefs.phrases[i]||'','text','maxlength="100" placeholder="'+esc(phrase(i))+'"')).join('')+
+    msg(bi('Custom phrases and settings are saved on this device when possible. Avoid personal details.','सेटिंग और वाक्य संभव होने पर इसी उपकरण पर सहेजे जाते हैं। निजी जानकारी न दें।'))+
+    row(btn('save',t('save'),'primary'),btn('clearPrefs',bi('Reset settings','सेटिंग रीसेट करें'))))+
+    panel('<h2>'+bi('Expression & phrase board','सूत्र और वाक्य')+'</h2>'+quickBoard())+'</div>';
+}
+function setKeys(){
+  const keys={};
+  for(const k of shortcuts){
+    const v=$('key-'+k).value.trim().toLowerCase();
+    if(!v)continue;
+    if(!/^[\p{L}\d]$/u.test(v)||Object.values(keys).includes(v))throw Error(bi('Use a different letter or digit for each shortcut.','हर काम के लिए अलग अक्षर या अंक चुनें।'));
+    keys[k]=v;
+  }
+  prefs.keys=keys;prefs.phrases=[0,1,2].map(i=>$('custom-'+i).value.trim());
+  say(bi('Settings updated.','सेटिंग बदली गई।'));savePrefs();render();
+}
+
+function insertNote(str,spoken=str){
+  const input=$('note');
+  if(note.length+str.length>700)return;
+  input.setRangeText(str,input.selectionStart,input.selectionEnd,'end');
+  note=input.value;say(spoken,true);
+}
+async function action(id){
+  if(id.startsWith('menu-'))id='nav-'+id.slice(5);
+  if(id==='home'){go('home');return}
+  if(id==='tools'){toggleMenu($('menu').hidden);return}
+  if(id==='language'){
+    prefs.hi=!prefs.hi;savePrefs();go(page);$('language').focus();return;
+  }
+  if(id==='stop'||id==='endMic'||id==='mute'||id==='stopCamera'){
+    stopAll();say('');if($('guidance'))$('guidance').textContent=t('stop');return;
+  }
+  if(id.startsWith('nav-')||['build','verify','challenge'].includes(id)){
+    go(id.replace('nav-',''));return;
+  }
+  if(id==='demo'){
+    chooseExample('physics',true);points=cp(source);points[2].y=2.4;guide=true;note='';
+    go('verify');await check();return;
+  }
+  if(['physics','chemistry','taskPhysics','taskChem'].includes(id)){
+    chooseExample(['physics','taskPhysics'].includes(id)?'physics':'chemistry',id.startsWith('task'));
+    note='';go('build');return;
+  }
+  if(id==='finish'){task=false;guide=false;go('build');return}
+  if(id==='review'){go('challenge');$('main').querySelector('section:last-child').scrollIntoView();return}
+  if(id==='sourceApply'||id==='pass'){
+    const rows=parseSource();
+    if(id==='pass'){
+      source=rows;past=[];future=[];points=[];selected=-1;task=true;note='';guide=false;
+      cursor={x:s.x.min,y:s.y.min};invalidate();go('build');
+    }else{
+      change(()=>{source=rows});render();say(bi('Updated observations.','माप बदले गए।'));
+    }
+    return;
+  }
+  if(id==='apply'){applyAxes();return}
+  if(id.startsWith('point-')){
+    selected=Number(id.slice(6));const p=points[selected];
+    cursor={x:p.x,y:p.y??cursor.y};
+    render();$('cx').focus();say(pair(p));return;
+  }
+  if(['up','down','left','right'].includes(id)){moveCursor(id);return}
+  if(['place','gap','move'].includes(id)){plotAction(id);return}
+  if(id==='remove'||id==='reset'){
+    if(id==='remove'&&selected<0)return;
+    change(()=>{if(id==='remove')points.splice(selected,1);else points=[];selected=-1});
+    refresh('place',bi('Points remaining ','शेष बिंदु ')+points.length);return;
+  }
+  if(id==='undo'||id==='redo'){
+    const [from,to]=id==='undo'?[past,future]:[future,past];
+    if(!from.length)return;
+    to.push(snapshot());restore(from.pop());
+    refresh(from.length?id:'place',t(id)+' · '+describe(points));return;
+  }
+  if(id==='hear'){say(pair(cursor),true);return}
+  if(id==='listen'||id==='tone'){
+    const data=id==='tone'?[cursor]:points;
+    if(!data.length)throw Error(t('empty'));
+    const a=sonify(s,data);
+    say(describe(data));await playChannels(a.channels,a.rate);return;
+  }
+  if(id==='question'){
+    $('note').closest('details').open=true;
+    const p=points[selected]||cursor;
+    insertNote(phrase(0)+' '+pair(p)+' ');return;
+  }
+  if(id==='help'){$('helpBox').open=true;$('helpBox').querySelector('summary').focus();return}
+  if(id==='readSource'){say(describe(source),true);return}
+  if(id==='edit'||id==='editGraph'||id==='toVerify'){go(id==='toVerify'?'verify':'build');return}
+  if(id==='repeat'){say(lastMessage||bi('Run a check first.','पहले जाँच चलाएँ।'),true);return}
+  if(id==='test'){await check();return}
+  if(id==='audit'){await auditCurrent();return}
+  if(id==='png'){saveFile(await exportPNG(s,points),'PlotProof.png');return}
+  if(id==='json'){saveFile(record(),'PlotProof.json');return}
+  if(['svg','mono','worksheet'].includes(id)){
+    const style={mono:'mono',worksheet:'blank',svg:'colour'}[id];
+    saveFile(svgBlob(s,points,style),'PlotProof-'+style+'.svg');return;
+  }
+  if(id==='print'){window.print();return}
+  if(id==='camera'){await camera();return}
+  if(id==='save'){setKeys();return}
+  if(id==='clearPrefs'){
+    Object.assign(prefs,{keys:{},phrases:[],contrast:false,speak:false,vibrate:false});savePrefs();render();return;
+  }
+  if(id.startsWith('symbol-')){insertNote(...expressions()[+id.slice(7)]);return}
+  if(id.startsWith('phrase-')){insertNote(phrase(+id.slice(7))+' ');return}
+  if(id==='readNote'){
+    let spoken=note;
+    for(const [symbol,label] of expressions())spoken=spoken.replaceAll(symbol,' '+label+' ');
+    say(spoken,true);return;
+  }
+  if(id==='clearNote'){note='';$('note').value='';return}
+  if(id==='mic'){await microphone();return}
+  if(id==='measure'||id==='harmonic'){analyse(signal(getFreq('freq'),id==='harmonic'),24000,Number(id==='harmonic'));return}
+  if(id==='previous'||id==='next'){peakIndex+=id==='next'?1:-1;drawSpectrum();return}
+  if(id==='playTone'||id==='beat'){
+    const f=getFreq('freq'),b=id==='beat'?getFreq('freqB'):0;
+    $('beatResult').textContent=b?bi('Beat frequency ','बीट आवृत्ति ')+hz(Math.abs(f-b)):hz(f);
+    await playChannels([signal(f,false,b)],24000);return;
+  }
+}
+function fail(e,device=false){
+  if(device)disconnect();
+  say(device?t('denied'):e instanceof DOMException||e instanceof SyntaxError?t('fileError'):e.message);
+}
+function invoke(id){action(id).catch(e=>fail(e,['mic','camera'].includes(id)))}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(b&&!b.disabled)invoke(b.id);
+});
+document.addEventListener('input',e=>{
+  const {id,value}=e.target;
+  if(id==='note')note=value;
+  if(id==='cx'||id==='cy'){
+    const k=id[1],v=Number(value);
+    if(value!==''&&inside(s[k],v))cursor[k]=v;
+    $('position').textContent=['x','y'].every(a=>$('c'+a).value!==''&&inside(s[a],Number($('c'+a).value)))?pair(cursor):t('bounds');
+  }
+});
+async function handleChange(target){
+  const id=target.id;
+  if(id==='raised'){$('raisedGuide').hidden=!target.checked;return}
+  const key={speech:'speak',buzz:'vibrate',contrastMode:'contrast'}[id];
+  if(key){
+    prefs[key]=target.checked;
+    document.body.classList.toggle('high',prefs.contrast);
+    if(key==='speak'&&!prefs.speak)window.speechSynthesis?.cancel();
+    savePrefs();buzz();say(t(id));return;
+  }
+  if(id==='slot'){slot=Number(target.value==='B');peakIndex=0;revision++;disconnect();drawSpectrum();return}
+  if(id==='recordFile'){revision++;$('auditResult').textContent='';return}
+  const file=target.files?.[0];if(!file)return;
+  target.value='';
+  if(id==='wav'){disconnect();sounds[slot]=null;drawSpectrum();await wav(file);return}
+  invalidate();if($('auditResult'))$('auditResult').textContent='';$('report').replaceChildren();$('imageView')?.replaceChildren();
+  if(id==='upload')await check(file);
+  if(id==='photo'){
+    const key=revision;
+    if(!['image/png','image/jpeg'].includes(file.type))throw Error(t('fileError'));
+    const c=await raster(file,true);
+    if(key===revision)accept(Reader.decode(c.getContext('2d').getImageData(0,0,c.width,c.height),true),
+      bi('Single photo · experimental','एक फ़ोटो · प्रायोगिक'),null);
+  }
+}
+document.addEventListener('change',e=>handleChange(e.target).catch(err=>fail(err)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){toggleMenu(false);stopAll();return}
+  if(page!=='build'||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,select'))return;
+  let key=shortcuts.find(k=>prefs.keys[k]===e.key.toLowerCase());
+  if(e.key==='Delete')key='remove';
+  if(e.target.closest('#pad')){
+    if(e.key.startsWith('Arrow'))key=e.key.slice(5).toLowerCase();
+    if(e.key==='Enter')key='place';
+  }
+  if(key){e.preventDefault();if(!e.repeat||['left','right','up','down'].includes(key))invoke(key)}
+});
+window.addEventListener('pagehide',stopAll);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});
+toggleMenu(false);render();
+
+</script>
+</body>
+</html>

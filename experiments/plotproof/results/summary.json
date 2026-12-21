@@ -1,0 +1,91 @@
+{
+  "development": {
+    "cases": 32,
+    "confusion": {
+      "actual": {
+        "verified": {
+          "verified": 12,
+          "disputed": 0,
+          "refused": 0
+        },
+        "disputed": {
+          "verified": 0,
+          "disputed": 10,
+          "refused": 0
+        },
+        "refused": {
+          "verified": 0,
+          "disputed": 0,
+          "refused": 10
+        }
+      },
+      "baseline": {
+        "verified": {
+          "verified": 12,
+          "disputed": 0,
+          "refused": 0
+        },
+        "disputed": {
+          "verified": 6,
+          "disputed": 4,
+          "refused": 0
+        },
+        "refused": {
+          "verified": 8,
+          "disputed": 2,
+          "refused": 0
+        }
+      }
+    },
+    "error_cases": 22,
+    "worst_pixel_error": 0.87699,
+    "mean_case_max_error": 0.17001045454545455
+  },
+  "evaluation": {
+    "cases": 512,
+    "confusion": {
+      "actual": {
+        "verified": {
+          "verified": 192,
+          "disputed": 0,
+          "refused": 0
+        },
+        "disputed": {
+          "verified": 0,
+          "disputed": 160,
+          "refused": 0
+        },
+        "refused": {
+          "verified": 0,
+          "disputed": 0,
+          "refused": 160
+        }
+      },
+      "baseline": {
+        "verified": {
+          "verified": 192,
+          "disputed": 0,
+          "refused": 0
+        },
+        "disputed": {
+          "verified": 96,
+          "disputed": 64,
+          "refused": 0
+        },
+        "refused": {
+          "verified": 128,
+          "disputed": 32,
+          "refused": 0
+        }
+      }
+    },
+    "error_cases": 352,
+    "worst_pixel_error": 0.84677,
+    "mean_case_max_error": 0.15429289772727273
+  },
+  "audio": {
+    "signals": 96,
+    "max_fundamental_error_hz": 0.021533676504077448,
+    "max_dominant_error_hz": 0.015235382908173278
+  }
+}
